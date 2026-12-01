@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T03:35:53.505250+00:00",
+  "generated_at": "2026-12-01T08:47:27.062776+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-11-28T03:31:58.867612+00:00",
+      "checked_at": "2026-12-01T08:43:46.431405+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 234,
+        "scored": 233,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -46,6 +46,7 @@
           "CMA",
           "CTRA",
           "DAY",
+          "DV",
           "EQR",
           "EXAS",
           "FI",
@@ -97,23 +98,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-11-28T03:35:11.770323+00:00",
+      "checked_at": "2026-12-01T08:46:28.821471+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 125,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 250,
-          "misses": 128,
+          "hits": 125,
+          "misses": 253,
           "stale_hits": 1,
-          "hit_rate": 0.66
+          "hit_rate": 0.33
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-11-28T03:35:53.505231+00:00",
+      "checked_at": "2026-12-01T08:47:26.027700+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -251,7 +252,7 @@
     },
     "factors": {
       "status": "healthy",
-      "checked_at": "2026-11-03T00:10:54.886777+00:00",
+      "checked_at": "2026-12-01T08:47:27.062767+00:00",
       "source": "Kenneth R. French Data Library",
       "details": {
         "observations": 759
@@ -261,8 +262,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "f5347b1ed0a5465255aa795337fea51cec54d000",
+    "git_commit_sha": "ce35f7588ec751392eee5db1f74a7077311e20af",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-11-28T03:35:53.505250+00:00"
+    "generated_at": "2026-12-01T08:47:27.062776+00:00"
   }
 }

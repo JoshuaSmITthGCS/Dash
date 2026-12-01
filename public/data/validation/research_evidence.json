@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T03:30:27.175868+00:00",
+  "generated_at": "2026-12-01T08:42:37.602991+00:00",
   "model_version": "3.2.0",
-  "code_commit_hash": "f5347b1ed0a5465255aa795337fea51cec54d000",
+  "code_commit_hash": "ce35f7588ec751392eee5db1f74a7077311e20af",
   "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
   "headline": {
-    "validation_status": "no calibration history yet",
-    "ic_periods_accumulated": 0,
+    "validation_status": "calibrated",
+    "ic_periods_accumulated": 1,
     "ic_periods_required": 24,
     "forecast_target": {
       "definition": "sector_residual_return_over_trading_sessions",
@@ -466,55 +466,133 @@
     "never_present_gross_as_net": true
   },
   "calibration": {
-    "status": "insufficient_data",
-    "observations": 0,
+    "status": "measured",
+    "observations": 887,
     "target": "sector_residual_return",
     "horizon_sessions": 63,
     "fixed_score_bands": [
       {
+        "beat_sector_confidence_interval_95": [
+          0.244,
+          0.522
+        ],
+        "beat_sector_rate": 0.383,
+        "best_observation": 0.27424,
         "bucket": "80+",
-        "minimum_observations": 30,
-        "observations": 0,
-        "shortfall": 30,
-        "status": "insufficient_data"
+        "drawdown_of_sorted_outcomes": -0.9519,
+        "mean_confidence_interval_95": [
+          -0.05025,
+          0.02203
+        ],
+        "mean_residual_return": -0.01411,
+        "median_residual_return": -0.03104,
+        "observations": 47,
+        "status": "measured",
+        "volatility": 0.12641,
+        "worst_observation": -0.25206
       },
       {
+        "beat_sector_confidence_interval_95": [
+          0.4411,
+          0.6565
+        ],
+        "beat_sector_rate": 0.5488,
+        "best_observation": 0.32832,
         "bucket": "75-79",
-        "minimum_observations": 30,
-        "observations": 0,
-        "shortfall": 30,
-        "status": "insufficient_data"
+        "drawdown_of_sorted_outcomes": -0.97555,
+        "mean_confidence_interval_95": [
+          -0.00443,
+          0.05126
+        ],
+        "mean_residual_return": 0.02341,
+        "median_residual_return": 0.01747,
+        "observations": 82,
+        "status": "measured",
+        "volatility": 0.12865,
+        "worst_observation": -0.31204
       },
       {
+        "beat_sector_confidence_interval_95": [
+          0.4633,
+          0.6145
+        ],
+        "beat_sector_rate": 0.5389,
+        "best_observation": 0.46874,
         "bucket": "70-74",
-        "minimum_observations": 30,
-        "observations": 0,
-        "shortfall": 30,
-        "status": "insufficient_data"
+        "drawdown_of_sorted_outcomes": -0.99984,
+        "mean_confidence_interval_95": [
+          -0.00545,
+          0.0388
+        ],
+        "mean_residual_return": 0.01668,
+        "median_residual_return": 0.00982,
+        "observations": 167,
+        "status": "measured",
+        "volatility": 0.14587,
+        "worst_observation": -0.45893
       },
       {
+        "beat_sector_confidence_interval_95": [
+          0.4439,
+          0.6012
+        ],
+        "beat_sector_rate": 0.5226,
+        "best_observation": 0.63934,
         "bucket": "65-69",
-        "minimum_observations": 30,
-        "observations": 0,
-        "shortfall": 30,
-        "status": "insufficient_data"
+        "drawdown_of_sorted_outcomes": -0.99999,
+        "mean_confidence_interval_95": [
+          -0.0335,
+          0.01769
+        ],
+        "mean_residual_return": -0.0079,
+        "median_residual_return": 0.00314,
+        "observations": 155,
+        "status": "measured",
+        "volatility": 0.16256,
+        "worst_observation": -0.54248
       },
       {
+        "beat_sector_confidence_interval_95": [
+          0.4528,
+          0.6229
+        ],
+        "beat_sector_rate": 0.5379,
+        "best_observation": 0.54129,
         "bucket": "60-64",
-        "minimum_observations": 30,
-        "observations": 0,
-        "shortfall": 30,
-        "status": "insufficient_data"
+        "drawdown_of_sorted_outcomes": -0.99934,
+        "mean_confidence_interval_95": [
+          -0.00613,
+          0.04678
+        ],
+        "mean_residual_return": 0.02033,
+        "median_residual_return": 0.01981,
+        "observations": 132,
+        "status": "measured",
+        "volatility": 0.15507,
+        "worst_observation": -0.32824
       },
       {
+        "beat_sector_confidence_interval_95": [
+          0.4438,
+          0.5562
+        ],
+        "beat_sector_rate": 0.5,
+        "best_observation": 1.48687,
         "bucket": "0-59",
-        "minimum_observations": 30,
-        "observations": 0,
-        "shortfall": 30,
-        "status": "insufficient_data"
+        "drawdown_of_sorted_outcomes": -1.0,
+        "mean_confidence_interval_95": [
+          -0.04039,
+          0.00416
+        ],
+        "mean_residual_return": -0.01812,
+        "median_residual_return": 0.00041,
+        "observations": 304,
+        "status": "measured",
+        "volatility": 0.19815,
+        "worst_observation": -0.59862
       }
     ],
-    "publishable": false,
+    "publishable": true,
     "what_would_populate_this": "24 monthly point-in-time periods whose 63-session forward windows have closed; roughly two years of production refreshes, or a point-in-time reconstruction from SEC EDGAR filing dates"
   },
   "experiments": {
@@ -933,15 +1011,15 @@
       "score": {
         "enriched": {
           "n": 884,
-          "mean": 63.59,
+          "mean": 63.58,
           "median": 65.0,
-          "stdev": 11.43
+          "stdev": 11.33
         },
         "non_enriched": {
           "n": 4,
-          "mean": 63.62,
-          "median": 63.35,
-          "stdev": 7.86
+          "mean": 63.23,
+          "median": 62.55,
+          "stdev": 7.88
         }
       },
       "sector_distribution": {
@@ -967,7 +1045,7 @@
       },
       "market_cap_comparison": {
         "status": "not_measurable",
-        "rows_with_market_cap": 39,
+        "rows_with_market_cap": 40,
         "note": "market_cap is populated only on published research rows in this dataset -- the screen universe (where the non-enriched population lives) does not carry it, so an enriched-vs-non-enriched market-cap comparison cannot be computed from committed data without fabricating values for the missing side."
       },
       "interpretation": "This is a correlation, not yet a causal estimate: select_enrichment_priority chooses its enrichment targets partly from the same preliminary fundamentals score being compared here, so part of this gap is selection-on-the-outcome, not proof that enrichment itself lifts scores. Separating the two requires scoring the full universe with and without statement enrichment on equal footing -- the blocked full-universe comparison below."
@@ -977,8 +1055,8 @@
   },
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "f5347b1ed0a5465255aa795337fea51cec54d000",
+    "git_commit_sha": "ce35f7588ec751392eee5db1f74a7077311e20af",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-11-28T03:30:27.175868+00:00"
+    "generated_at": "2026-12-01T08:42:37.602991+00:00"
   }
 }

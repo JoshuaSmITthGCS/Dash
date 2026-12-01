@@ -1,57 +1,236 @@
 {
-  "adaptive_buckets": [],
+  "adaptive_buckets": [
+    {
+      "beat_sector_confidence_interval_95": [
+        0.4122,
+        0.5595
+      ],
+      "beat_sector_rate": 0.4859,
+      "best_observation": 1.48687,
+      "bucket": "q1 (14.9-53.4)",
+      "drawdown_of_sorted_outcomes": -1.0,
+      "mean_confidence_interval_95": [
+        -0.06605,
+        0.0007
+      ],
+      "mean_residual_return": -0.03267,
+      "median_residual_return": -0.00449,
+      "observations": 177,
+      "status": "measured",
+      "volatility": 0.22654,
+      "worst_observation": -0.59862
+    },
+    {
+      "beat_sector_confidence_interval_95": [
+        0.4775,
+        0.6236
+      ],
+      "beat_sector_rate": 0.5506,
+      "best_observation": 0.40045,
+      "bucket": "q2 (53.4-62.1)",
+      "drawdown_of_sorted_outcomes": -0.99996,
+      "mean_confidence_interval_95": [
+        -0.00633,
+        0.03777
+      ],
+      "mean_residual_return": 0.01572,
+      "median_residual_return": 0.01991,
+      "observations": 178,
+      "status": "measured",
+      "volatility": 0.15009,
+      "worst_observation": -0.35194
+    },
+    {
+      "beat_sector_confidence_interval_95": [
+        0.4405,
+        0.5878
+      ],
+      "beat_sector_rate": 0.5141,
+      "best_observation": 0.63934,
+      "bucket": "q3 (62.2-67.8)",
+      "drawdown_of_sorted_outcomes": -0.99998,
+      "mean_confidence_interval_95": [
+        -0.02045,
+        0.02504
+      ],
+      "mean_residual_return": 0.0023,
+      "median_residual_return": 0.00272,
+      "observations": 177,
+      "status": "measured",
+      "volatility": 0.15438,
+      "worst_observation": -0.42167
+    },
+    {
+      "beat_sector_confidence_interval_95": [
+        0.4378,
+        0.5847
+      ],
+      "beat_sector_rate": 0.5112,
+      "best_observation": 0.45471,
+      "bucket": "q4 (67.8-73.5)",
+      "drawdown_of_sorted_outcomes": -1.0,
+      "mean_confidence_interval_95": [
+        -0.02798,
+        0.01673
+      ],
+      "mean_residual_return": -0.00562,
+      "median_residual_return": 0.00571,
+      "observations": 178,
+      "status": "measured",
+      "volatility": 0.15216,
+      "worst_observation": -0.54248
+    },
+    {
+      "beat_sector_confidence_interval_95": [
+        0.4405,
+        0.5878
+      ],
+      "beat_sector_rate": 0.5141,
+      "best_observation": 0.46874,
+      "bucket": "q5 (73.5-96.6)",
+      "drawdown_of_sorted_outcomes": -0.99984,
+      "mean_confidence_interval_95": [
+        -0.0002,
+        0.04057
+      ],
+      "mean_residual_return": 0.02018,
+      "median_residual_return": 0.00828,
+      "observations": 177,
+      "status": "measured",
+      "volatility": 0.13836,
+      "worst_observation": -0.31204
+    }
+  ],
   "fixed_score_bands": [
     {
+      "beat_sector_confidence_interval_95": [
+        0.244,
+        0.522
+      ],
+      "beat_sector_rate": 0.383,
+      "best_observation": 0.27424,
       "bucket": "80+",
-      "minimum_observations": 30,
-      "observations": 0,
-      "shortfall": 30,
-      "status": "insufficient_data"
+      "drawdown_of_sorted_outcomes": -0.9519,
+      "mean_confidence_interval_95": [
+        -0.05025,
+        0.02203
+      ],
+      "mean_residual_return": -0.01411,
+      "median_residual_return": -0.03104,
+      "observations": 47,
+      "status": "measured",
+      "volatility": 0.12641,
+      "worst_observation": -0.25206
     },
     {
+      "beat_sector_confidence_interval_95": [
+        0.4411,
+        0.6565
+      ],
+      "beat_sector_rate": 0.5488,
+      "best_observation": 0.32832,
       "bucket": "75-79",
-      "minimum_observations": 30,
-      "observations": 0,
-      "shortfall": 30,
-      "status": "insufficient_data"
+      "drawdown_of_sorted_outcomes": -0.97555,
+      "mean_confidence_interval_95": [
+        -0.00443,
+        0.05126
+      ],
+      "mean_residual_return": 0.02341,
+      "median_residual_return": 0.01747,
+      "observations": 82,
+      "status": "measured",
+      "volatility": 0.12865,
+      "worst_observation": -0.31204
     },
     {
+      "beat_sector_confidence_interval_95": [
+        0.4633,
+        0.6145
+      ],
+      "beat_sector_rate": 0.5389,
+      "best_observation": 0.46874,
       "bucket": "70-74",
-      "minimum_observations": 30,
-      "observations": 0,
-      "shortfall": 30,
-      "status": "insufficient_data"
+      "drawdown_of_sorted_outcomes": -0.99984,
+      "mean_confidence_interval_95": [
+        -0.00545,
+        0.0388
+      ],
+      "mean_residual_return": 0.01668,
+      "median_residual_return": 0.00982,
+      "observations": 167,
+      "status": "measured",
+      "volatility": 0.14587,
+      "worst_observation": -0.45893
     },
     {
+      "beat_sector_confidence_interval_95": [
+        0.4439,
+        0.6012
+      ],
+      "beat_sector_rate": 0.5226,
+      "best_observation": 0.63934,
       "bucket": "65-69",
-      "minimum_observations": 30,
-      "observations": 0,
-      "shortfall": 30,
-      "status": "insufficient_data"
+      "drawdown_of_sorted_outcomes": -0.99999,
+      "mean_confidence_interval_95": [
+        -0.0335,
+        0.01769
+      ],
+      "mean_residual_return": -0.0079,
+      "median_residual_return": 0.00314,
+      "observations": 155,
+      "status": "measured",
+      "volatility": 0.16256,
+      "worst_observation": -0.54248
     },
     {
+      "beat_sector_confidence_interval_95": [
+        0.4528,
+        0.6229
+      ],
+      "beat_sector_rate": 0.5379,
+      "best_observation": 0.54129,
       "bucket": "60-64",
-      "minimum_observations": 30,
-      "observations": 0,
-      "shortfall": 30,
-      "status": "insufficient_data"
+      "drawdown_of_sorted_outcomes": -0.99934,
+      "mean_confidence_interval_95": [
+        -0.00613,
+        0.04678
+      ],
+      "mean_residual_return": 0.02033,
+      "median_residual_return": 0.01981,
+      "observations": 132,
+      "status": "measured",
+      "volatility": 0.15507,
+      "worst_observation": -0.32824
     },
     {
+      "beat_sector_confidence_interval_95": [
+        0.4438,
+        0.5562
+      ],
+      "beat_sector_rate": 0.5,
+      "best_observation": 1.48687,
       "bucket": "0-59",
-      "minimum_observations": 30,
-      "observations": 0,
-      "shortfall": 30,
-      "status": "insufficient_data"
+      "drawdown_of_sorted_outcomes": -1.0,
+      "mean_confidence_interval_95": [
+        -0.04039,
+        0.00416
+      ],
+      "mean_residual_return": -0.01812,
+      "median_residual_return": 0.00041,
+      "observations": 304,
+      "status": "measured",
+      "volatility": 0.19815,
+      "worst_observation": -0.59862
     }
   ],
   "horizon_sessions": 63,
   "minimum_observations_per_bucket": 30,
   "note": "historical_calibration stays null in confidence_detail until at least one bucket clears the observation minimum. A score bucket with no closed forward windows has no outcome distribution, and inventing one would turn an admitted unknown into a false claim.",
-  "observations": 0,
-  "publishable_to_confidence_detail": false,
+  "observations": 887,
+  "publishable_to_confidence_detail": true,
   "required_ic_periods": 24,
   "schema_version": 1,
-  "status": "insufficient_data",
+  "status": "measured",
   "target": "sector_residual_return",
   "what_would_populate_this": "24 monthly point-in-time periods whose 63-session forward windows have closed; roughly two years of production refreshes, or a point-in-time reconstruction from SEC EDGAR filing dates"
 }
