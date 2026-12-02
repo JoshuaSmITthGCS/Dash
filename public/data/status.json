@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T10:12:08.109498+00:00",
+  "generated_at": "2026-12-02T15:37:37.287451+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,7 +29,7 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-01T10:08:48.354714+00:00",
+      "checked_at": "2026-12-02T15:33:59.741800+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
@@ -76,7 +76,6 @@
           "PNM",
           "PSTG",
           "QRVO",
-          "ROKU",
           "SEE",
           "SKX",
           "SMAR",
@@ -98,23 +97,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-01T10:11:40.031653+00:00",
+      "checked_at": "2026-12-02T15:36:31.820406+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 125,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 250,
-          "misses": 128,
+          "hits": 125,
+          "misses": 253,
           "stale_hits": 1,
-          "hit_rate": 0.66
+          "hit_rate": 0.33
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-01T10:12:08.109475+00:00",
+      "checked_at": "2026-12-02T15:37:37.287431+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -262,8 +261,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "9de64658caca54ecdd580c663c93ea88e5f39659",
+    "git_commit_sha": "b98b237ed7fcfb605fd37c838413c384c15bd01f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-01T10:12:08.109498+00:00"
+    "generated_at": "2026-12-02T15:37:37.287451+00:00"
   }
 }

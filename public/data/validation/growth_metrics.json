@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-01T10:15:43.931357+00:00",
+  "generated_at": "2026-12-02T15:41:39.764861+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before growth_pit_store began recording - this module never reconstructs a growth score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 63,
+  "snapshot_dates_recorded": 64,
   "metrics": {
     "breakout_in_progress": {
       "requires_live_sample": true,
@@ -328,7 +328,7 @@
     "emerging_growth": {
       "requires_live_sample": true,
       "horizon_days": 91,
-      "eligible_periods": 0,
+      "eligible_periods": 1,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -338,7 +338,7 @@
       "clears_multiple_testing_bar": false,
       "periods": [],
       "attribution": {
-        "eligible_periods": 0,
+        "eligible_periods": 1,
         "minimum_icir_periods": 24,
         "status": "accumulating",
         "composite": {
@@ -359,7 +359,7 @@
           },
           "margin_score": {
             "weight": 0.2,
-            "own_eligible_periods": 0,
+            "own_eligible_periods": 1,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -367,7 +367,7 @@
           },
           "strength_score": {
             "weight": 0.2,
-            "own_eligible_periods": 0,
+            "own_eligible_periods": 1,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -388,8 +388,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "9de64658caca54ecdd580c663c93ea88e5f39659",
+    "git_commit_sha": "b98b237ed7fcfb605fd37c838413c384c15bd01f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-01T10:15:43.931357+00:00"
+    "generated_at": "2026-12-02T15:41:39.764861+00:00"
   }
 }
