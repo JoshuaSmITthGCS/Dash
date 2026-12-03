@@ -1,16 +1,31 @@
 {
   "cash_secured_puts": {
-    "ADBE": {
-      "capital_required": 21000.0,
+    "AAPL": {
+      "capital_required": 33000.0,
       "date_predicted": "2026-12-03",
-      "entry_underlying_price": 217.55999755859375,
-      "expiration": "2026-12-11",
+      "entry_underlying_price": 346.8500061035156,
+      "expiration": "2026-12-09",
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "premium": 7.025,
-          "strike": 210.0
+          "premium": 0.435,
+          "strike": 330.0
+        }
+      ],
+      "stock_leg": false
+    },
+    "AMD": {
+      "capital_required": 43000.0,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 490.42999267578125,
+      "expiration": "2026-12-09",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "premium": 1.995,
+          "strike": 430.0
         }
       ],
       "stock_leg": false
@@ -45,17 +60,32 @@
       ],
       "stock_leg": false
     },
-    "C": {
-      "capital_required": 11000.0,
+    "CRM": {
+      "capital_required": 17000.0,
       "date_predicted": "2026-12-03",
-      "entry_underlying_price": 117.92500305175781,
+      "entry_underlying_price": 182.8800048828125,
       "expiration": "2026-12-11",
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "premium": 0.28,
-          "strike": 110.0
+          "premium": 0.995,
+          "strike": 170.0
+        }
+      ],
+      "stock_leg": false
+    },
+    "DELL": {
+      "capital_required": 36000.0,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 376.0899963378906,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "premium": 9.8,
+          "strike": 360.0
         }
       ],
       "stock_leg": false
@@ -71,21 +101,6 @@
           "option_type": "put",
           "premium": 5.625,
           "strike": 97.0
-        }
-      ],
-      "stock_leg": false
-    },
-    "OXY": {
-      "capital_required": 5500.0,
-      "date_predicted": "2026-12-02",
-      "entry_underlying_price": 56.45000076293945,
-      "expiration": "2026-12-11",
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "premium": 0.49,
-          "strike": 55.0
         }
       ],
       "stock_leg": false
@@ -137,6 +152,36 @@
     }
   },
   "covered_calls": {
+    "AMD": {
+      "capital_required": 49042.999267578125,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 490.42999267578125,
+      "expiration": "2026-12-09",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "premium": 9.45,
+          "strike": 510.0
+        }
+      ],
+      "stock_leg": true
+    },
+    "AMZN": {
+      "capital_required": 25877.999877929688,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 258.7799987792969,
+      "expiration": "2026-12-09",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "premium": 2.06,
+          "strike": 265.0
+        }
+      ],
+      "stock_leg": true
+    },
     "ASTS": {
       "capital_required": 2900.0,
       "date_predicted": "2026-12-02",
@@ -197,21 +242,6 @@
       ],
       "stock_leg": true
     },
-    "MU": {
-      "capital_required": 73010.99853515625,
-      "date_predicted": "2026-12-02",
-      "entry_underlying_price": 730.1099853515625,
-      "expiration": "2026-12-09",
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "call",
-          "premium": 10.15,
-          "strike": 800.0
-        }
-      ],
-      "stock_leg": true
-    },
     "NBIS": {
       "capital_required": 10147.000122070312,
       "date_predicted": "2026-12-02",
@@ -223,6 +253,21 @@
           "option_type": "call",
           "premium": 0.805,
           "strike": 130.0
+        }
+      ],
+      "stock_leg": true
+    },
+    "OXY": {
+      "capital_required": 5500.0,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 55.0,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "premium": 0.525,
+          "strike": 56.0
         }
       ],
       "stock_leg": true
@@ -241,50 +286,20 @@
         }
       ],
       "stock_leg": true
-    },
-    "TSM": {
-      "capital_required": 37414.99938964844,
-      "date_predicted": "2026-12-03",
-      "entry_underlying_price": 374.1499938964844,
-      "expiration": "2026-12-11",
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "call",
-          "premium": 6.7,
-          "strike": 385.0
-        }
-      ],
-      "stock_leg": true
     }
   },
   "options": {
-    "ADBE": {
-      "capital_required": 1312.5,
-      "date_predicted": "2026-12-02",
-      "entry_underlying_price": 222.86500549316406,
-      "expiration": "2026-12-11",
+    "AMD": {
+      "capital_required": 2695.0,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 490.42999267578125,
+      "expiration": "2026-12-09",
       "legs": [
         {
           "action": "buy",
-          "option_type": "put",
-          "premium": 13.125,
-          "strike": 225.0
-        }
-      ],
-      "stock_leg": false
-    },
-    "ASTS": {
-      "capital_required": 132.5,
-      "date_predicted": "2026-12-02",
-      "entry_underlying_price": 29.0,
-      "expiration": "2026-12-11",
-      "legs": [
-        {
-          "action": "buy",
-          "option_type": "put",
-          "premium": 1.325,
-          "strike": 28.0
+          "option_type": "call",
+          "premium": 26.95,
+          "strike": 475.0
         }
       ],
       "stock_leg": false
@@ -304,17 +319,32 @@
       ],
       "stock_leg": false
     },
-    "C": {
-      "capital_required": 28.0,
+    "BAC": {
+      "capital_required": 160.0,
       "date_predicted": "2026-12-03",
-      "entry_underlying_price": 117.92500305175781,
+      "entry_underlying_price": 47.4900016784668,
       "expiration": "2026-12-11",
       "legs": [
         {
           "action": "buy",
           "option_type": "put",
-          "premium": 0.28,
-          "strike": 110.0
+          "premium": 1.6,
+          "strike": 48.5
+        }
+      ],
+      "stock_leg": false
+    },
+    "CMG": {
+      "capital_required": 25.5,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 38.6150016784668,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "call",
+          "premium": 0.255,
+          "strike": 40.0
         }
       ],
       "stock_leg": false
@@ -349,6 +379,21 @@
       ],
       "stock_leg": false
     },
+    "NBIS": {
+      "capital_required": 790.0,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 114.8499984741211,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "premium": 7.9,
+          "strike": 115.0
+        }
+      ],
+      "stock_leg": false
+    },
     "RKLB": {
       "capital_required": 218.0,
       "date_predicted": "2026-12-02",
@@ -379,37 +424,37 @@
       ],
       "stock_leg": false
     },
-    "ZETA": {
-      "capital_required": 30.0,
+    "XOM": {
+      "capital_required": 69.5,
       "date_predicted": "2026-12-03",
-      "entry_underlying_price": 37.810001373291016,
+      "entry_underlying_price": 161.35000610351562,
       "expiration": "2026-12-11",
       "legs": [
         {
           "action": "buy",
-          "option_type": "call",
-          "premium": 0.3,
-          "strike": 40.0
+          "option_type": "put",
+          "premium": 0.695,
+          "strike": 155.0
         }
       ],
       "stock_leg": false
     }
   },
   "short_term_trades": {
-    "ADBE": {
-      "capital_required": 21000.0,
+    "AMD": {
+      "capital_required": 49042.999267578125,
       "date_predicted": "2026-12-03",
-      "entry_underlying_price": 217.55999755859375,
-      "expiration": "2026-12-11",
+      "entry_underlying_price": 490.42999267578125,
+      "expiration": "2026-12-09",
       "legs": [
         {
           "action": "sell",
-          "option_type": "put",
-          "premium": 7.025,
-          "strike": 210.0
+          "option_type": "call",
+          "premium": 9.45,
+          "strike": 510.0
         }
       ],
-      "stock_leg": false
+      "stock_leg": true
     },
     "ASTS": {
       "capital_required": 132.5,
@@ -441,6 +486,21 @@
       ],
       "stock_leg": false
     },
+    "CRM": {
+      "capital_required": 99.5,
+      "date_predicted": "2026-12-03",
+      "entry_underlying_price": 182.8800048828125,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "premium": 0.995,
+          "strike": 170.0
+        }
+      ],
+      "stock_leg": false
+    },
     "DELL": {
       "capital_required": 34863.65051269531,
       "date_predicted": "2026-12-02",
@@ -452,21 +512,6 @@
           "option_type": "call",
           "premium": 18.625,
           "strike": 350.0
-        }
-      ],
-      "stock_leg": true
-    },
-    "MU": {
-      "capital_required": 73010.99853515625,
-      "date_predicted": "2026-12-02",
-      "entry_underlying_price": 730.1099853515625,
-      "expiration": "2026-12-09",
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "call",
-          "premium": 10.15,
-          "strike": 800.0
         }
       ],
       "stock_leg": true
@@ -531,17 +576,17 @@
       ],
       "stock_leg": false
     },
-    "ZETA": {
-      "capital_required": 30.0,
+    "XOM": {
+      "capital_required": 15500.0,
       "date_predicted": "2026-12-03",
-      "entry_underlying_price": 37.810001373291016,
+      "entry_underlying_price": 161.35000610351562,
       "expiration": "2026-12-11",
       "legs": [
         {
-          "action": "buy",
-          "option_type": "call",
-          "premium": 0.3,
-          "strike": 40.0
+          "action": "sell",
+          "option_type": "put",
+          "premium": 0.695,
+          "strike": 155.0
         }
       ],
       "stock_leg": false

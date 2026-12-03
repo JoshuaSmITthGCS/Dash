@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 271,
+  "refreshes_observed": 272,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -27914,6 +27914,113 @@
       "mean_abs_score_delta": 0.41,
       "mean_abs_confidence_delta": 0.0,
       "largest_availability_driven_movers": []
+    },
+    {
+      "previous_refresh": "advisor-2026-12-03T19:33:46.941507+00:00",
+      "current_refresh": "advisor-2026-12-03T21:15:50.004738+00:00",
+      "shared_tickers": 885,
+      "rank_turnover": {
+        "top_40": 0.025,
+        "top_100": 0.025
+      },
+      "tickers_with_availability_driven_change": 9,
+      "tickers_with_availability_driven_change_pct": 0.01,
+      "mean_abs_score_delta": 0.25,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "ARMK",
+          "metrics_with_value_change": [
+            "altman_z",
+            "ev_to_ebitda",
+            "interest_coverage",
+            "peg",
+            "return_on_invested_capital"
+          ],
+          "metrics_with_availability_change": [
+            "gross_profits_to_assets",
+            "inventory_days_trend"
+          ],
+          "score_delta": -12.1,
+          "confidence_delta": 0.04
+        },
+        {
+          "ticker": "NBIS",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": -3.2,
+          "confidence_delta": -0.01
+        },
+        {
+          "ticker": "RJF",
+          "metrics_with_value_change": [
+            "peg",
+            "sales_multiple"
+          ],
+          "metrics_with_availability_change": [
+            "days_sales_outstanding_trend",
+            "piotroski_f"
+          ],
+          "score_delta": -2.7,
+          "confidence_delta": 0.05
+        },
+        {
+          "ticker": "BC",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": -2.3,
+          "confidence_delta": -0.01
+        },
+        {
+          "ticker": "CPRI",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 1.9,
+          "confidence_delta": -0.01
+        },
+        {
+          "ticker": "FISV",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 1.1,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "SOLS",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": -0.9,
+          "confidence_delta": -0.01
+        },
+        {
+          "ticker": "MCY",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "price_to_tangible_book"
+          ],
+          "score_delta": -0.8,
+          "confidence_delta": 0.02
+        },
+        {
+          "ticker": "PGY",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": -0.4,
+          "confidence_delta": -0.01
+        }
+      ]
     }
   ],
   "peer_group_recomposition": {
