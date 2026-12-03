@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:38:36.242438+00:00",
+  "generated_at": "2026-12-03T19:38:34.815491+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-03T17:33:18.663510+00:00",
+      "checked_at": "2026-12-03T19:35:06.815839+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 885,
+        "scored": 228,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -51,12 +51,10 @@
           "EQR",
           "EXAS",
           "FI",
-          "FTI",
           "FYBR",
           "GTLS",
           "HCP",
           "HES",
-          "HIG",
           "HOLX",
           "IGT",
           "INFA",
@@ -74,8 +72,6 @@
           "MASI",
           "MMC",
           "MODG",
-          "MU",
-          "NEM",
           "NWE",
           "PCH",
           "PNM",
@@ -92,7 +88,6 @@
           "TMHC",
           "TPH",
           "TPX",
-          "TSM",
           "VAL",
           "VSCO",
           "WBA",
@@ -105,23 +100,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-03T17:37:39.196591+00:00",
+      "checked_at": "2026-12-03T19:38:02.091972+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 125,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 125,
-          "misses": 253,
+          "hits": 250,
+          "misses": 128,
           "stale_hits": 1,
-          "hit_rate": 0.33
+          "hit_rate": 0.66
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-03T17:38:36.242422+00:00",
+      "checked_at": "2026-12-03T19:38:34.815465+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -269,8 +264,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "e99faf1ec3fffaf951e860eff07d79d5b8f9a857",
+    "git_commit_sha": "30855f659e21e9713a7cff78b10fe9b0fbef2c4f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-03T17:38:36.242438+00:00"
+    "generated_at": "2026-12-03T19:38:34.815491+00:00"
   }
 }
