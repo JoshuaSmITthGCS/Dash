@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 269,
+  "refreshes_observed": 270,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -27825,6 +27825,79 @@
           ],
           "score_delta": 0.8,
           "confidence_delta": -0.02
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-02T17:01:06.489724+00:00",
+      "current_refresh": "advisor-2026-12-03T17:32:08.457207+00:00",
+      "shared_tickers": 885,
+      "rank_turnover": {
+        "top_40": 0.175,
+        "top_100": 0.175
+      },
+      "tickers_with_availability_driven_change": 6,
+      "tickers_with_availability_driven_change_pct": 0.007,
+      "mean_abs_score_delta": 1.59,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "CRDO",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "free_cash_flow_yield"
+          ],
+          "score_delta": -5.7,
+          "confidence_delta": -0.03
+        },
+        {
+          "ticker": "HRL",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 2.7,
+          "confidence_delta": 0.02
+        },
+        {
+          "ticker": "PANW",
+          "metrics_with_value_change": [
+            "sales_multiple"
+          ],
+          "metrics_with_availability_change": [
+            "ev_to_ebit"
+          ],
+          "score_delta": -1.9,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "VNO",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "revenue_growth"
+          ],
+          "score_delta": -1.8,
+          "confidence_delta": -0.01
+        },
+        {
+          "ticker": "HOG",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 1.3,
+          "confidence_delta": 0.02
+        },
+        {
+          "ticker": "SJM",
+          "metrics_with_value_change": [
+            "ev_to_fcf"
+          ],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 0.4,
+          "confidence_delta": 0.02
         }
       ]
     }

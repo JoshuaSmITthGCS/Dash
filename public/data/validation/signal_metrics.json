@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T17:11:07.166375+00:00",
+  "generated_at": "2026-12-03T17:41:44.152548+00:00",
   "groups": [
     {
       "id": "signal",
@@ -82,10 +82,10 @@
     }
   ],
   "live_sample": {
-    "days": 88,
-    "refreshes": 271,
+    "days": 89,
+    "refreshes": 272,
     "first_date": "2026-08-05",
-    "last_date": "2026-12-02"
+    "last_date": "2026-12-03"
   },
   "metrics": [
     {
@@ -1390,8 +1390,8 @@
       "id": "sector_active_weights",
       "group": "construction",
       "label": "Sector active weights",
-      "value": 26.09,
-      "display": "Energy +26.1pp largest",
+      "value": 28.23,
+      "display": "Technology -28.2pp largest",
       "reads": "Current production-sector weights minus SPY, retained prospectively by date.",
       "kill_threshold": "Strategy sector classification coverage below 80%",
       "kill_threshold_value": null,
@@ -1401,34 +1401,36 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 226,
+      "observations": 227,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-02T17:01:06.489724+00:00",
+        "as_of": "2026-12-03T17:32:08.457207+00:00",
         "strategy": "production_shadow_equal_weight_top20",
         "benchmark": "SPY",
         "active_sector_weights": {
           "basic_materials": 0.0342,
           "communication_services": -0.0842,
-          "consumer_cyclical": -0.0419,
+          "consumer_cyclical": 0.0081,
           "consumer_defensive": 0.0012,
-          "energy": 0.2609,
+          "energy": 0.2109,
           "financial_services": 0.2297,
-          "healthcare": -0.1025,
-          "industrials": -0.0761,
+          "healthcare": -0.0525,
+          "industrials": -0.0261,
           "real_estate": -0.018,
-          "technology": -0.1823,
+          "technology": -0.2823,
           "unclassified": -0.0001,
           "utilities": -0.0209
         },
         "strategy_sector_weights": {
           "basic_materials": 0.05,
-          "consumer_cyclical": 0.05,
+          "consumer_cyclical": 0.1,
           "consumer_defensive": 0.05,
-          "energy": 0.3,
+          "energy": 0.25,
           "financial_services": 0.35,
-          "technology": 0.2
+          "healthcare": 0.05,
+          "industrials": 0.05,
+          "technology": 0.1
         },
         "benchmark_sector_weights": {
           "basic_materials": 0.0158,
@@ -1447,24 +1449,6 @@
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999,
         "history": [
-          {
-            "as_of": "2026-10-29T00:07:31.402865+00:00",
-            "active_sector_weights": {
-              "basic_materials": 0.0344,
-              "communication_services": -0.0995,
-              "consumer_cyclical": -0.0874,
-              "consumer_defensive": -0.0433,
-              "energy": 0.166,
-              "financial_services": 0.438,
-              "healthcare": 0.0074,
-              "industrials": -0.0754,
-              "real_estate": -0.017,
-              "technology": -0.3045,
-              "utilities": -0.0188
-            },
-            "strategy_classified_weight": 1.0,
-            "benchmark_classified_weight": 1.0
-          },
           {
             "as_of": "2026-10-29T19:38:47.870944+00:00",
             "active_sector_weights": {
@@ -2573,6 +2557,25 @@
             },
             "strategy_classified_weight": 1.0,
             "benchmark_classified_weight": 0.9999
+          },
+          {
+            "as_of": "2026-12-03T17:32:08.457207+00:00",
+            "active_sector_weights": {
+              "basic_materials": 0.0342,
+              "communication_services": -0.0842,
+              "consumer_cyclical": 0.0081,
+              "consumer_defensive": 0.0012,
+              "energy": 0.2109,
+              "financial_services": 0.2297,
+              "healthcare": -0.0525,
+              "industrials": -0.0261,
+              "real_estate": -0.018,
+              "technology": -0.2823,
+              "unclassified": -0.0001,
+              "utilities": -0.0209
+            },
+            "strategy_classified_weight": 1.0,
+            "benchmark_classified_weight": 0.9999
           }
         ]
       },
@@ -2593,11 +2596,11 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 226,
+      "observations": 227,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-02T17:01:06.489724+00:00",
+        "as_of": "2026-12-03T17:32:08.457207+00:00",
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999
       },
@@ -2607,8 +2610,8 @@
       "id": "sector_allocation_effect",
       "group": "construction",
       "label": "Sector allocation effect",
-      "value": 2.972,
-      "display": "+2.97pp vs SPY (2026-08-14 to 2026-12-02)",
+      "value": 3.246,
+      "display": "+3.25pp vs SPY (2026-08-14 to 2026-12-03)",
       "reads": "Sum across sectors of (active weight) times (that sector's real index return minus SPY's), using real sector SPDR ETFs. Positive means the sector tilt itself added return; says nothing about which stocks were picked within each sector.",
       "kill_threshold": null,
       "kill_threshold_value": null,
@@ -2618,104 +2621,104 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 226,
+      "observations": 227,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
         "start": "2026-08-14",
-        "end": "2026-12-02",
-        "snapshots": 226,
-        "as_of": "2026-12-02T17:01:06.489724+00:00",
-        "benchmark_return_pct": -4.73,
-        "total_allocation_effect_pct": 2.972,
+        "end": "2026-12-03",
+        "snapshots": 227,
+        "as_of": "2026-12-03T17:32:08.457207+00:00",
+        "benchmark_return_pct": -4.48,
+        "total_allocation_effect_pct": 3.246,
         "sectors": {
           "basic_materials": {
             "ticker": "XLB",
             "strategy_weight": 0.05,
             "benchmark_weight": 0.0158,
             "active_weight": 0.0342,
-            "sector_return_pct": -1.31,
-            "allocation_effect_pct": 0.117
+            "sector_return_pct": -0.55,
+            "allocation_effect_pct": 0.134
           },
           "communication_services": {
             "ticker": "XLC",
             "strategy_weight": 0.0,
             "benchmark_weight": 0.0842,
             "active_weight": -0.0842,
-            "sector_return_pct": -2.18,
-            "allocation_effect_pct": -0.215
+            "sector_return_pct": -3.43,
+            "allocation_effect_pct": -0.088
           },
           "consumer_cyclical": {
             "ticker": "XLY",
-            "strategy_weight": 0.05,
+            "strategy_weight": 0.1,
             "benchmark_weight": 0.0919,
-            "active_weight": -0.0419,
-            "sector_return_pct": 2.94,
-            "allocation_effect_pct": -0.321
+            "active_weight": 0.0081,
+            "sector_return_pct": 2.54,
+            "allocation_effect_pct": 0.057
           },
           "consumer_defensive": {
             "ticker": "XLP",
             "strategy_weight": 0.05,
             "benchmark_weight": 0.0488,
             "active_weight": 0.0012,
-            "sector_return_pct": 6.92,
-            "allocation_effect_pct": 0.014
+            "sector_return_pct": 6.72,
+            "allocation_effect_pct": 0.013
           },
           "energy": {
             "ticker": "XLE",
-            "strategy_weight": 0.3,
+            "strategy_weight": 0.25,
             "benchmark_weight": 0.0391,
-            "active_weight": 0.2609,
-            "sector_return_pct": 4.09,
-            "allocation_effect_pct": 2.301
+            "active_weight": 0.2109,
+            "sector_return_pct": 2.4,
+            "allocation_effect_pct": 1.451
           },
           "financial_services": {
             "ticker": "XLF",
             "strategy_weight": 0.35,
             "benchmark_weight": 0.1203,
             "active_weight": 0.2297,
-            "sector_return_pct": -1.13,
-            "allocation_effect_pct": 0.827
+            "sector_return_pct": -2.5,
+            "allocation_effect_pct": 0.455
           },
           "healthcare": {
             "ticker": "XLV",
-            "strategy_weight": 0.0,
+            "strategy_weight": 0.05,
             "benchmark_weight": 0.1025,
-            "active_weight": -0.1025,
-            "sector_return_pct": 10.4,
-            "allocation_effect_pct": -1.551
+            "active_weight": -0.0525,
+            "sector_return_pct": 8.89,
+            "allocation_effect_pct": -0.702
           },
           "industrials": {
             "ticker": "XLI",
-            "strategy_weight": 0.0,
+            "strategy_weight": 0.05,
             "benchmark_weight": 0.0761,
-            "active_weight": -0.0761,
-            "sector_return_pct": -8.2,
-            "allocation_effect_pct": 0.264
+            "active_weight": -0.0261,
+            "sector_return_pct": -7.08,
+            "allocation_effect_pct": 0.068
           },
           "real_estate": {
             "ticker": "XLRE",
             "strategy_weight": 0.0,
             "benchmark_weight": 0.018,
             "active_weight": -0.018,
-            "sector_return_pct": -2.61,
-            "allocation_effect_pct": -0.038
+            "sector_return_pct": -2.74,
+            "allocation_effect_pct": -0.031
           },
           "technology": {
             "ticker": "XLK",
-            "strategy_weight": 0.2,
+            "strategy_weight": 0.1,
             "benchmark_weight": 0.3823,
-            "active_weight": -0.1823,
-            "sector_return_pct": -14.03,
-            "allocation_effect_pct": 1.695
+            "active_weight": -0.2823,
+            "sector_return_pct": -11.58,
+            "allocation_effect_pct": 2.004
           },
           "utilities": {
             "ticker": "XLU",
             "strategy_weight": 0.0,
             "benchmark_weight": 0.0209,
             "active_weight": -0.0209,
-            "sector_return_pct": 1.09,
-            "allocation_effect_pct": -0.122
+            "sector_return_pct": 1.04,
+            "allocation_effect_pct": -0.115
           }
         }
       },
@@ -3669,8 +3672,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": 1.126,
       "detail": {
@@ -4586,6 +4589,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -4605,8 +4620,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": 7.18,
       "detail": {
@@ -5522,6 +5537,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -5541,8 +5568,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": 1.733,
       "detail": {
@@ -6458,6 +6485,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -6477,8 +6516,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": -2.568,
       "detail": {
@@ -7394,6 +7433,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -7413,8 +7464,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": -0.486,
       "detail": {
@@ -8330,6 +8381,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -8349,8 +8412,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": 2.559,
       "detail": {
@@ -9266,6 +9329,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -9285,8 +9360,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": 1.003,
       "detail": {
@@ -10202,6 +10277,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -10221,8 +10308,8 @@
       "cadence": "Quarterly",
       "requires_live_sample": true,
       "status": "accumulating",
-      "status_message": "76 matched live return periods of 120. Any reading before roughly six months is decorative.",
-      "observations": 76,
+      "status_message": "77 matched live return periods of 120. Any reading before roughly six months is decorative.",
+      "observations": 77,
       "required_observations": 120,
       "backtest_reference": 0.166,
       "detail": {
@@ -11138,6 +11225,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -11147,8 +11246,8 @@
       "id": "live_vs_backtest_ic",
       "group": "monitoring",
       "label": "Rolling 60-day live IC versus backtest",
-      "value": 0.041174266371104475,
-      "display": "0.041",
+      "value": 0.013832411701644927,
+      "display": "0.014",
       "reads": "The decay alarm. Live IC below the backtest confidence interval means the edge is gone or was never there.",
       "kill_threshold": "Live IC below the backtest 95% interval",
       "kill_threshold_value": -0.0091,
@@ -11179,8 +11278,8 @@
       "id": "feature_psi",
       "group": "monitoring",
       "label": "Feature distribution PSI",
-      "value": 0.0455,
-      "display": "0.045 worst (peg)",
+      "value": 0.048,
+      "display": "0.048 worst (peg)",
       "reads": "Detects when the live feature population leaves its earlier PIT window.",
       "kill_threshold": "PSI above 0.25",
       "kill_threshold_value": 0.25,
@@ -11190,13 +11289,13 @@
       "requires_live_sample": true,
       "status": "ready",
       "status_message": null,
-      "observations": 88,
+      "observations": 89,
       "required_observations": 60,
       "backtest_reference": null,
       "detail": {
         "status": "ready",
-        "value": 0.0455,
-        "days": 88,
+        "value": 0.048,
+        "days": 89,
         "required_days": 60,
         "worst_feature": "peg",
         "breached": false,
@@ -11205,195 +11304,195 @@
           "2026-08-27"
         ],
         "current_window": [
-          "2026-11-04",
-          "2026-12-02"
+          "2026-11-05",
+          "2026-12-03"
         ],
         "features": [
           {
             "feature": "peg",
-            "psi": 0.0455,
+            "psi": 0.048,
             "baseline_observations": 11715,
-            "current_observations": 8946
+            "current_observations": 8947
           },
           {
             "feature": "net_debt_to_ebitda",
             "psi": 0.036,
             "baseline_observations": 5113,
-            "current_observations": 14535
+            "current_observations": 14531
           },
           {
             "feature": "ev_to_fcf",
-            "psi": 0.0347,
+            "psi": 0.0351,
             "baseline_observations": 4864,
-            "current_observations": 13793
+            "current_observations": 13791
           },
           {
             "feature": "price_to_tangible_book",
-            "psi": 0.0315,
+            "psi": 0.0324,
             "baseline_observations": 2702,
-            "current_observations": 7041
+            "current_observations": 7039
           },
           {
             "feature": "interest_coverage",
-            "psi": 0.0227,
+            "psi": 0.0225,
             "baseline_observations": 5800,
-            "current_observations": 16416
+            "current_observations": 16412
           },
           {
             "feature": "net_buyback_yield",
             "psi": 0.0192,
             "baseline_observations": 6444,
-            "current_observations": 17716
+            "current_observations": 17711
           },
           {
             "feature": "stock_comp_to_revenue",
             "psi": 0.0189,
             "baseline_observations": 5540,
-            "current_observations": 15596
+            "current_observations": 15592
           },
           {
             "feature": "ev_to_ebitda",
-            "psi": 0.0143,
+            "psi": 0.0145,
             "baseline_observations": 5073,
-            "current_observations": 14695
+            "current_observations": 14691
           },
           {
             "feature": "ev_to_ebit",
-            "psi": 0.0141,
+            "psi": 0.0139,
             "baseline_observations": 4844,
-            "current_observations": 13968
-          },
-          {
-            "feature": "return_on_invested_capital",
-            "psi": 0.012,
-            "baseline_observations": 5116,
-            "current_observations": 14263
+            "current_observations": 13964
           },
           {
             "feature": "free_cash_flow_yield",
-            "psi": 0.0119,
+            "psi": 0.0123,
             "baseline_observations": 12622,
-            "current_observations": 12985
+            "current_observations": 13005
+          },
+          {
+            "feature": "return_on_invested_capital",
+            "psi": 0.0118,
+            "baseline_observations": 5116,
+            "current_observations": 14259
           },
           {
             "feature": "forward_pe",
-            "psi": 0.0099,
+            "psi": 0.0103,
             "baseline_observations": 14289,
-            "current_observations": 14489
-          },
-          {
-            "feature": "operating_margin_trend",
-            "psi": 0.009,
-            "baseline_observations": 5417,
-            "current_observations": 15203
+            "current_observations": 14486
           },
           {
             "feature": "price_to_book",
-            "psi": 0.0087,
+            "psi": 0.009,
             "baseline_observations": 14528,
-            "current_observations": 16550
+            "current_observations": 16546
+          },
+          {
+            "feature": "operating_margin_trend",
+            "psi": 0.0089,
+            "baseline_observations": 5417,
+            "current_observations": 15200
           },
           {
             "feature": "altman_z",
-            "psi": 0.0082,
+            "psi": 0.0085,
             "baseline_observations": 4761,
-            "current_observations": 13575
+            "current_observations": 13570
           },
           {
             "feature": "profit_margin",
-            "psi": 0.0063,
+            "psi": 0.0065,
             "baseline_observations": 16172,
-            "current_observations": 17589
+            "current_observations": 17585
           },
           {
             "feature": "cash_conversion",
-            "psi": 0.0056,
+            "psi": 0.0057,
             "baseline_observations": 5519,
-            "current_observations": 15159
+            "current_observations": 15157
           },
           {
             "feature": "return_on_equity",
-            "psi": 0.005,
+            "psi": 0.0053,
             "baseline_observations": 15236,
-            "current_observations": 16650
-          },
-          {
-            "feature": "inventory_days_trend",
-            "psi": 0.0046,
-            "baseline_observations": 3417,
-            "current_observations": 8966
+            "current_observations": 16658
           },
           {
             "feature": "sales_multiple",
-            "psi": 0.0046,
+            "psi": 0.0048,
             "baseline_observations": 14334,
-            "current_observations": 15612
+            "current_observations": 15608
           },
           {
-            "feature": "piotroski_f",
-            "psi": 0.0035,
-            "baseline_observations": 5607,
-            "current_observations": 15616
+            "feature": "inventory_days_trend",
+            "psi": 0.0045,
+            "baseline_observations": 3417,
+            "current_observations": 8963
           },
           {
             "feature": "gross_profits_to_assets",
             "psi": 0.0034,
             "baseline_observations": 4836,
-            "current_observations": 13516
+            "current_observations": 13512
+          },
+          {
+            "feature": "piotroski_f",
+            "psi": 0.0034,
+            "baseline_observations": 5607,
+            "current_observations": 15611
           },
           {
             "feature": "earnings_growth",
-            "psi": 0.003,
+            "psi": 0.0031,
             "baseline_observations": 13993,
-            "current_observations": 14754
+            "current_observations": 14742
           },
           {
             "feature": "days_sales_outstanding_trend",
-            "psi": 0.0027,
+            "psi": 0.0026,
             "baseline_observations": 5507,
-            "current_observations": 14225
+            "current_observations": 14220
           },
           {
             "feature": "current_ratio",
             "psi": 0.0024,
             "baseline_observations": 13727,
-            "current_observations": 13411
+            "current_observations": 13414
+          },
+          {
+            "feature": "fcf_growth_3y",
+            "psi": 0.002,
+            "baseline_observations": 5138,
+            "current_observations": 13798
           },
           {
             "feature": "revenue_growth",
             "psi": 0.002,
             "baseline_observations": 14285,
-            "current_observations": 15589
-          },
-          {
-            "feature": "fcf_growth_3y",
-            "psi": 0.0019,
-            "baseline_observations": 5138,
-            "current_observations": 13801
+            "current_observations": 15584
           },
           {
             "feature": "accruals_ratio",
             "psi": 0.0016,
             "baseline_observations": 6430,
-            "current_observations": 17400
+            "current_observations": 17394
           },
           {
             "feature": "debt_to_equity",
             "psi": 0.0014,
             "baseline_observations": 14159,
-            "current_observations": 15767
+            "current_observations": 15764
           },
           {
             "feature": "capex_to_depreciation",
             "psi": 0.0009,
             "baseline_observations": 5137,
-            "current_observations": 12676
+            "current_observations": 12671
           },
           {
             "feature": "asset_growth",
             "psi": 0.0003,
             "baseline_observations": 6437,
-            "current_observations": 17700
+            "current_observations": 17694
           }
         ]
       },
@@ -11403,30 +11502,30 @@
       "id": "live_vs_backtest_divergence",
       "group": "monitoring",
       "label": "Live versus backtest daily return divergence",
-      "value": -6.15,
-      "display": "-6.15 bps/day",
+      "value": -6.713,
+      "display": "-6.71 bps/day",
       "reads": "Mean prospective production return versus the historical backtest mean.",
       "kill_threshold": "Absolute mean divergence above the 95% backtest sampling interval",
-      "kill_threshold_value": -24.849,
+      "kill_threshold_value": -24.687,
       "comparison": "lt",
       "breached": false,
       "cadence": "Daily",
       "requires_live_sample": true,
       "status": "ready",
       "status_message": null,
-      "observations": 76,
+      "observations": 77,
       "required_observations": 20,
       "backtest_reference": null,
       "detail": {
         "status": "ready",
-        "value": -6.15,
-        "observations": 76,
+        "value": -6.713,
+        "observations": 77,
         "required_observations": 20,
-        "live_mean_daily_return": 2.5669142032209186e-05,
+        "live_mean_daily_return": -3.06364158352755e-05,
         "backtest_mean_daily_return": 0.0006406302787775525,
-        "divergence_bps_per_day": -6.149611367453432,
-        "z_score": -0.48505341781243694,
-        "threshold_bps": 24.849,
+        "divergence_bps_per_day": -6.71266694612828,
+        "z_score": -0.5329366216626903,
+        "threshold_bps": 24.687,
         "breached": false,
         "reason": null,
         "periods": [
@@ -12341,6 +12440,18 @@
             "gross_return": 0.012895700687059164,
             "net_return": 0.012395700687059164,
             "daily_equivalent_return": 0.006178761794870757
+          },
+          {
+            "start": "2026-12-02",
+            "end": "2026-12-03",
+            "session_start": "2026-12-02",
+            "session_end": "2026-12-03",
+            "sessions_elapsed": 1,
+            "composition_change": 0,
+            "carried_weight": 0,
+            "gross_return": -0.00400985881376409,
+            "net_return": -0.00430985881376409,
+            "daily_equivalent_return": -0.004309858813764111
           }
         ]
       },
@@ -12361,15 +12472,15 @@
       "requires_live_sample": true,
       "status": "ready",
       "status_message": null,
-      "observations": 889,
+      "observations": 885,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
         "status": "ready",
         "value": 0,
-        "date": "2026-12-02",
-        "refresh_id": "advisor-2026-12-02T17:01:06.489724+00:00",
-        "rows": 889,
+        "date": "2026-12-03",
+        "refresh_id": "advisor-2026-12-03T17:32:08.457207+00:00",
+        "rows": 885,
         "missing_prices": 0,
         "missing_price_tickers": [],
         "missing_price_timestamps": 0,
@@ -12381,7 +12492,7 @@
         "universe_churn": {
           "added": [],
           "removed": [],
-          "observed_at": "2026-12-02T17:00:58.136987+00:00"
+          "observed_at": "2026-12-03T17:31:25.026875+00:00"
         },
         "corporate_action_monitoring": {
           "status": "not_available",
@@ -12437,8 +12548,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "e3ff829799576d678557d7563d2e645c91db5d86",
+    "git_commit_sha": "e99faf1ec3fffaf951e860eff07d79d5b8f9a857",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-02T17:11:07.166375+00:00"
+    "generated_at": "2026-12-03T17:41:44.152548+00:00"
   }
 }

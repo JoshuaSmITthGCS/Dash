@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-02T17:11:08.636753+00:00",
+  "generated_at": "2026-12-03T17:41:45.175005+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before shadow_store/swing or swing_pit_store began recording - this module never reconstructs a swing signal or leg score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 70,
-  "attribution_snapshot_dates_recorded": 64,
+  "snapshot_dates_recorded": 71,
+  "attribution_snapshot_dates_recorded": 65,
   "horizon_days": 14,
   "metrics": {
     "composite_z": {
       "requires_live_sample": true,
-      "eligible_periods": 61,
+      "eligible_periods": 62,
       "minimum_icir_periods": 24,
       "status": "eligible",
-      "mean_rank_ic": 0.1028,
-      "icir": 1.356,
-      "t_stat": 3.057,
-      "hit_rate": 0.639,
-      "clears_multiple_testing_bar": true,
+      "mean_rank_ic": 0.0959,
+      "icir": 1.248,
+      "t_stat": 2.837,
+      "hit_rate": 0.629,
+      "clears_multiple_testing_bar": false,
       "periods": [
         {
           "start_date": "2026-08-13",
@@ -385,60 +385,66 @@
           "end_date": "2026-12-02",
           "sample_size": 16,
           "rank_ic": -0.08235294117647059
+        },
+        {
+          "start_date": "2026-11-19",
+          "end_date": "2026-12-03",
+          "sample_size": 16,
+          "rank_ic": -0.3264705882352941
         }
       ]
     }
   },
   "attribution": {
-    "eligible_periods": 54,
+    "eligible_periods": 55,
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
-      "mean_rank_ic": -0.0572,
-      "icir": -1.408,
-      "t_stat": -2.987,
-      "hit_rate": 0.407,
+      "mean_rank_ic": -0.0537,
+      "icir": -1.31,
+      "t_stat": -2.804,
+      "hit_rate": 0.418,
       "clears_multiple_testing_bar": false
     },
     "metrics": {
       "pead_drift": {
         "weight": 0.3,
-        "own_eligible_periods": 54,
-        "own_rank_ic": -0.088,
-        "own_icir": -2.325,
-        "delta_ic": -0.0929,
+        "own_eligible_periods": 55,
+        "own_rank_ic": -0.0872,
+        "own_icir": -2.326,
+        "delta_ic": -0.091,
         "hurts_composite": true
       },
       "analyst_revision": {
         "weight": 0.25,
-        "own_eligible_periods": 54,
-        "own_rank_ic": -0.0353,
-        "own_icir": -1.138,
-        "delta_ic": -0.0275,
+        "own_eligible_periods": 55,
+        "own_rank_ic": -0.0309,
+        "own_icir": -0.961,
+        "delta_ic": -0.0242,
         "hurts_composite": true
       },
       "high_volume_premium": {
         "weight": 0.2,
-        "own_eligible_periods": 54,
-        "own_rank_ic": 0.04,
-        "own_icir": 1.921,
-        "delta_ic": 0.0256,
+        "own_eligible_periods": 55,
+        "own_rank_ic": 0.0392,
+        "own_icir": 1.891,
+        "delta_ic": 0.026,
         "hurts_composite": false
       },
       "high_52w_proximity": {
         "weight": 0.15,
-        "own_eligible_periods": 54,
-        "own_rank_ic": 0.0017,
-        "own_icir": 0.056,
-        "delta_ic": 0.0043,
+        "own_eligible_periods": 55,
+        "own_rank_ic": -0.0,
+        "own_icir": -0.001,
+        "delta_ic": 0.0038,
         "hurts_composite": false
       },
       "short_term_reversal": {
         "weight": 0.1,
-        "own_eligible_periods": 54,
-        "own_rank_ic": 0.0376,
-        "own_icir": 1.132,
-        "delta_ic": 0.0025,
+        "own_eligible_periods": 55,
+        "own_rank_ic": 0.0397,
+        "own_icir": 1.196,
+        "delta_ic": 0.0042,
         "hurts_composite": false
       }
     }
@@ -446,8 +452,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "e3ff829799576d678557d7563d2e645c91db5d86",
+    "git_commit_sha": "e99faf1ec3fffaf951e860eff07d79d5b8f9a857",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-02T17:11:08.636753+00:00"
+    "generated_at": "2026-12-03T17:41:45.175005+00:00"
   }
 }

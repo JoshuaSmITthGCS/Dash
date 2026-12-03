@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T17:07:02.806927+00:00",
+  "generated_at": "2026-12-03T17:38:36.242438+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,14 +29,15 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-02T17:02:34.564897+00:00",
+      "checked_at": "2026-12-03T17:33:18.663510+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 233,
+        "scored": 885,
         "ranked": 40,
         "failed": [
           "ABB",
+          "AES",
           "ANSS",
           "AVB",
           "BK",
@@ -50,10 +51,12 @@
           "EQR",
           "EXAS",
           "FI",
+          "FTI",
           "FYBR",
           "GTLS",
           "HCP",
           "HES",
+          "HIG",
           "HOLX",
           "IGT",
           "INFA",
@@ -71,11 +74,14 @@
           "MASI",
           "MMC",
           "MODG",
+          "MU",
+          "NEM",
           "NWE",
           "PCH",
           "PNM",
           "PSTG",
           "QRVO",
+          "ROKU",
           "SEE",
           "SKX",
           "SMAR",
@@ -86,6 +92,8 @@
           "TMHC",
           "TPH",
           "TPX",
+          "TSM",
+          "VAL",
           "VSCO",
           "WBA",
           "WBD",
@@ -97,23 +105,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-02T17:06:23.222272+00:00",
+      "checked_at": "2026-12-03T17:37:39.196591+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 125,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 250,
-          "misses": 128,
+          "hits": 125,
+          "misses": 253,
           "stale_hits": 1,
-          "hit_rate": 0.66
+          "hit_rate": 0.33
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-02T17:07:02.806885+00:00",
+      "checked_at": "2026-12-03T17:38:36.242422+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -261,8 +269,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "e3ff829799576d678557d7563d2e645c91db5d86",
+    "git_commit_sha": "e99faf1ec3fffaf951e860eff07d79d5b8f9a857",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-02T17:07:02.806927+00:00"
+    "generated_at": "2026-12-03T17:38:36.242438+00:00"
   }
 }

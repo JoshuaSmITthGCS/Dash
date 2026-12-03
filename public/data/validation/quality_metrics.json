@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-02T17:14:57.673715+00:00",
+  "generated_at": "2026-12-03T17:44:38.325723+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before quality_pit_store began recording - this module never reconstructs a category score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 64,
+  "snapshot_dates_recorded": 65,
   "horizon_days": 91,
   "composite": {
-    "eligible_periods": 1,
+    "eligible_periods": 2,
     "minimum_icir_periods": 24,
     "status": "accumulating",
     "mean_rank_ic": null,
@@ -18,7 +18,7 @@
     "clears_multiple_testing_bar": false
   },
   "attribution": {
-    "eligible_periods": 1,
+    "eligible_periods": 2,
     "minimum_icir_periods": 24,
     "status": "accumulating",
     "composite": {
@@ -31,7 +31,7 @@
     "metrics": {
       "profitability": {
         "weight": 0.35,
-        "own_eligible_periods": 1,
+        "own_eligible_periods": 2,
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
@@ -39,7 +39,7 @@
       },
       "financial_health": {
         "weight": 0.3,
-        "own_eligible_periods": 1,
+        "own_eligible_periods": 2,
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
@@ -47,7 +47,7 @@
       },
       "accounting_quality": {
         "weight": 0.2,
-        "own_eligible_periods": 1,
+        "own_eligible_periods": 2,
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
@@ -55,7 +55,7 @@
       },
       "capital_allocation": {
         "weight": 0.15,
-        "own_eligible_periods": 1,
+        "own_eligible_periods": 2,
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
@@ -66,8 +66,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "e3ff829799576d678557d7563d2e645c91db5d86",
+    "git_commit_sha": "e99faf1ec3fffaf951e860eff07d79d5b8f9a857",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-02T17:14:57.673715+00:00"
+    "generated_at": "2026-12-03T17:44:38.325723+00:00"
   }
 }
