@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-03T21:23:09.172227+00:00",
+  "generated_at": "2026-12-05T01:03:54.547484+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before shadow_store/swing or swing_pit_store began recording - this module never reconstructs a swing signal or leg score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 71,
-  "attribution_snapshot_dates_recorded": 65,
+  "snapshot_dates_recorded": 72,
+  "attribution_snapshot_dates_recorded": 66,
   "horizon_days": 14,
   "metrics": {
     "composite_z": {
       "requires_live_sample": true,
-      "eligible_periods": 62,
+      "eligible_periods": 64,
       "minimum_icir_periods": 24,
       "status": "eligible",
-      "mean_rank_ic": 0.0959,
-      "icir": 1.248,
-      "t_stat": 2.837,
-      "hit_rate": 0.629,
+      "mean_rank_ic": 0.0909,
+      "icir": 1.162,
+      "t_stat": 2.685,
+      "hit_rate": 0.625,
       "clears_multiple_testing_bar": false,
       "periods": [
         {
@@ -391,60 +391,72 @@
           "end_date": "2026-12-03",
           "sample_size": 16,
           "rank_ic": -0.3264705882352941
+        },
+        {
+          "start_date": "2026-11-20",
+          "end_date": "2026-12-05",
+          "sample_size": 9,
+          "rank_ic": -0.4166666666666667
+        },
+        {
+          "start_date": "2026-11-21",
+          "end_date": "2026-12-05",
+          "sample_size": 8,
+          "rank_ic": 0.2857142857142857
         }
       ]
     }
   },
   "attribution": {
-    "eligible_periods": 55,
+    "eligible_periods": 57,
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
-      "mean_rank_ic": -0.0537,
-      "icir": -1.312,
-      "t_stat": -2.808,
-      "hit_rate": 0.418,
+      "mean_rank_ic": -0.0481,
+      "icir": -1.168,
+      "t_stat": -2.546,
+      "hit_rate": 0.439,
       "clears_multiple_testing_bar": false
     },
     "metrics": {
       "pead_drift": {
         "weight": 0.3,
-        "own_eligible_periods": 55,
-        "own_rank_ic": -0.0875,
-        "own_icir": -2.334,
-        "delta_ic": -0.0913,
+        "own_eligible_periods": 57,
+        "own_rank_ic": -0.0869,
+        "own_icir": -2.359,
+        "delta_ic": -0.0886,
         "hurts_composite": true
       },
       "analyst_revision": {
         "weight": 0.25,
-        "own_eligible_periods": 55,
-        "own_rank_ic": -0.0311,
-        "own_icir": -0.971,
-        "delta_ic": -0.0244,
+        "own_eligible_periods": 57,
+        "own_rank_ic": -0.0246,
+        "own_icir": -0.744,
+        "delta_ic": -0.0194,
         "hurts_composite": true
       },
       "high_volume_premium": {
         "weight": 0.2,
-        "own_eligible_periods": 55,
-        "own_rank_ic": 0.0396,
-        "own_icir": 1.915,
-        "delta_ic": 0.0262,
+        "own_eligible_periods": 57,
+        "own_rank_ic": 0.0387,
+        "own_icir": 1.903,
+        "delta_ic": 0.0271,
         "hurts_composite": false
       },
       "high_52w_proximity": {
         "weight": 0.15,
-        "own_eligible_periods": 55,
-        "own_rank_ic": 0.0002,
-        "own_icir": 0.007,
-        "delta_ic": 0.004,
-        "hurts_composite": false
+        "own_eligible_periods": 57,
+        "own_rank_ic": -0.0104,
+        "own_icir": -0.315,
+        "delta_ic": -0.0008,
+        "hurts_composite": true
       },
       "short_term_reversal": {
         "weight": 0.1,
-        "own_eligible_periods": 55,
-        "own_rank_ic": 0.0396,
-        "own_icir": 1.192,
-        "delta_ic": 0.0041,
+        "own_eligible_periods": 57,
+        "own_rank_ic": 0.0505,
+        "own_icir": 1.379,
+        "delta_ic": 0.0105,
         "hurts_composite": false
       }
     }
@@ -452,8 +464,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "eb1d519dbd75c0a1b0f5a1efa3dd67b483767eb1",
+    "git_commit_sha": "9f72c110f8cce56d9b5a73099c405422cd6b0a26",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-03T21:23:09.172227+00:00"
+    "generated_at": "2026-12-05T01:03:54.547484+00:00"
   }
 }

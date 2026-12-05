@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 272,
+  "refreshes_observed": 273,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28019,6 +28019,66 @@
           ],
           "score_delta": -0.4,
           "confidence_delta": -0.01
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-03T21:15:50.004738+00:00",
+      "current_refresh": "advisor-2026-12-05T00:54:15.007923+00:00",
+      "shared_tickers": 885,
+      "rank_turnover": {
+        "top_40": 0.1,
+        "top_100": 0.1
+      },
+      "tickers_with_availability_driven_change": 5,
+      "tickers_with_availability_driven_change_pct": 0.006,
+      "mean_abs_score_delta": 0.29,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "EL",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 3.2,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "RJF",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "fcf_growth_3y"
+          ],
+          "score_delta": 2.2,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "CRDO",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "free_cash_flow_yield"
+          ],
+          "score_delta": 1.5,
+          "confidence_delta": 0.03
+        },
+        {
+          "ticker": "SPB",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "fcf_growth_3y"
+          ],
+          "score_delta": 0.7,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "CRWD",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 0.2,
+          "confidence_delta": -0.02
         }
       ]
     }
