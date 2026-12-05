@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 273,
+  "refreshes_observed": 274,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28078,6 +28078,88 @@
             "peg"
           ],
           "score_delta": 0.2,
+          "confidence_delta": -0.02
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-05T00:54:15.007923+00:00",
+      "current_refresh": "advisor-2026-12-05T03:13:55.078833+00:00",
+      "shared_tickers": 886,
+      "rank_turnover": {
+        "top_40": 0.025,
+        "top_100": 0.025
+      },
+      "tickers_with_availability_driven_change": 7,
+      "tickers_with_availability_driven_change_pct": 0.008,
+      "mean_abs_score_delta": 0.18,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "PGY",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 3.4,
+          "confidence_delta": 0.01
+        },
+        {
+          "ticker": "NBIS",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 3.2,
+          "confidence_delta": 0.01
+        },
+        {
+          "ticker": "RJF",
+          "metrics_with_value_change": [
+            "peg",
+            "sales_multiple"
+          ],
+          "metrics_with_availability_change": [
+            "days_sales_outstanding_trend",
+            "piotroski_f"
+          ],
+          "score_delta": 2.8,
+          "confidence_delta": -0.05
+        },
+        {
+          "ticker": "FISV",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": -1.0,
+          "confidence_delta": 0.02
+        },
+        {
+          "ticker": "SOLS",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 0.9,
+          "confidence_delta": 0.01
+        },
+        {
+          "ticker": "BC",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 0.8,
+          "confidence_delta": 0.01
+        },
+        {
+          "ticker": "MCY",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "price_to_tangible_book"
+          ],
+          "score_delta": 0.8,
           "confidence_delta": -0.02
         }
       ]

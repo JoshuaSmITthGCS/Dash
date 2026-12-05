@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T00:55:32.972064+00:00",
+  "generated_at": "2026-12-05T03:15:17.930577+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "reconstructed, look-ahead contaminated"
   },
-  "snapshot_refreshes": 275,
+  "snapshot_refreshes": 276,
   "monthly_score_snapshots": 5,
   "primary_horizon": "3M",
   "primary_target": "sector_residual_return_over_trading_sessions",
@@ -17,19 +17,19 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 3 of 24 periods",
-        "mean_rank_ic": 0.04876355177099286,
-        "ic_standard_deviation": 0.06682723581943464,
-        "standard_error": 0.038582722589549194,
+        "mean_rank_ic": 0.047621578915384565,
+        "ic_standard_deviation": 0.06877420833919576,
+        "standard_error": 0.03970680769793808,
         "confidence_interval_95": [
-          -0.02685858450452356,
-          0.12438568804650929
+          -0.030203764172574067,
+          0.1254469220033432
         ],
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
           0.07477203107530526,
           0.09867631062062625,
-          -0.027157686382952923
+          -0.03058360494977782
         ],
         "probable_lookahead_flags": [],
         "bucket_returns": {
@@ -37,23 +37,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.00913616737804535
+                "mean_forward_return": -0.009099628144581274
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.0067980988893435144
+                "mean_forward_return": 0.00705411464214326
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.006025904731452781
+                "mean_forward_return": -0.006275112036150488
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.0042510967038236255
+                "mean_forward_return": 0.004239457435641875
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.0038790644474985653
+                "mean_forward_return": 0.003849039170119881
               }
             ],
             "monotonicity_spearman": 0.3,
@@ -63,43 +63,43 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.013188017492949795
+                "mean_forward_return": -0.013324806108681185
               },
               {
                 "bucket": 2,
-                "mean_forward_return": -0.0050524773698778285
+                "mean_forward_return": -0.004840640652568335
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.005375979363035355
+                "mean_forward_return": 0.005640974675368442
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.008242703953883698
+                "mean_forward_return": 0.00848963810670086
               },
               {
                 "bucket": 5,
-                "mean_forward_return": -0.006323687143393051
+                "mean_forward_return": -0.006559801928505921
               },
               {
                 "bucket": 6,
-                "mean_forward_return": -0.00580311750648617
+                "mean_forward_return": -0.0060654173307687145
               },
               {
                 "bucket": 7,
-                "mean_forward_return": 0.0016781725228148707
+                "mean_forward_return": 0.002053073846245609
               },
               {
                 "bucket": 8,
-                "mean_forward_return": 0.0068377432322328565
+                "mean_forward_return": 0.006443906525153364
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.0034672245172590642
+                "mean_forward_return": 0.0033657029540084273
               },
               {
                 "bucket": 10,
-                "mean_forward_return": 0.004297490102042198
+                "mean_forward_return": 0.0043381577814807235
               }
             ],
             "monotonicity_spearman": 0.3575757575757576,
@@ -107,12 +107,12 @@
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.012015231825543916,
+          "mean_net_return": 0.011948667314701154,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
         "trials_considered": 73,
-        "deflated_sharpe_probability": 0.1853,
+        "deflated_sharpe_probability": 0.182,
         "mean_top_quintile_turnover": 0.18312384942550625,
         "mean_rank_stability": 0.9620451794880966,
         "sector_residual_fallback_rows": 12
@@ -122,7 +122,7 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 1 of 24 periods",
-        "mean_rank_ic": 0.029360595314531432,
+        "mean_rank_ic": 0.028824068890388153,
         "ic_standard_deviation": null,
         "standard_error": null,
         "confidence_interval_95": [
@@ -132,7 +132,7 @@
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
-          0.029360595314531432
+          0.028824068890388153
         ],
         "probable_lookahead_flags": [],
         "bucket_returns": {
@@ -140,23 +140,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.02475163518237286
+                "mean_forward_return": -0.024551369542514155
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.018114430876592116
+                "mean_forward_return": 0.018339682472239143
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.0017995882925768202
+                "mean_forward_return": 0.0019552541587103964
               },
               {
                 "bucket": 4,
-                "mean_forward_return": -0.009402011672369665
+                "mean_forward_return": -0.00970705076362346
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.013522946911999853
+                "mean_forward_return": 0.013245305737152614
               }
             ],
             "monotonicity_spearman": 0.3,
@@ -166,51 +166,51 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.037360712273388365
+                "mean_forward_return": -0.03721135716986715
               },
               {
                 "bucket": 2,
-                "mean_forward_return": -0.012284233114851911
+                "mean_forward_return": -0.012033628967153896
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.0014921902067726376
+                "mean_forward_return": -0.0007203681790907741
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.037943854472267835
+                "mean_forward_return": 0.03761632460824326
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.010161663835140942
+                "mean_forward_return": 0.010740081582551485
               },
               {
                 "bucket": 6,
-                "mean_forward_return": -0.006468531345014672
+                "mean_forward_return": -0.006730867339020118
               },
               {
                 "bucket": 7,
-                "mean_forward_return": -0.02129851955039895
+                "mean_forward_return": -0.022211077057415426
               },
               {
                 "bucket": 8,
-                "mean_forward_return": 0.002629683795182679
+                "mean_forward_return": 0.002939066738052508
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.024096289257769812
+                "mean_forward_return": 0.024139492756952843
               },
               {
                 "bucket": 10,
-                "mean_forward_return": 0.003068406165620567
+                "mean_forward_return": 0.002473525313080477
               }
             ],
-            "monotonicity_spearman": 0.44242424242424244,
+            "monotonicity_spearman": 0.41818181818181815,
             "monotonic": true
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.03727458209437271,
+          "mean_net_return": 0.03679667527966677,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
@@ -429,19 +429,19 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 3 of 24 periods",
-        "mean_rank_ic": 0.052035827607808186,
-        "ic_standard_deviation": 0.09188736847539962,
-        "standard_error": 0.0530511969243983,
+        "mean_rank_ic": 0.0509224380315445,
+        "ic_standard_deviation": 0.09379691837567418,
+        "standard_error": 0.05415367607335285,
         "confidence_interval_95": [
-          -0.05194451836401248,
-          0.15601617357962885
+          -0.05521876707222708,
+          0.15706364313531607
         ],
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
           0.09159145404204179,
           0.1175211529581895,
-          -0.05300512417680673
+          -0.0563452929055978
         ],
         "probable_lookahead_flags": [
           {
@@ -455,23 +455,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.00836577188994581
+                "mean_forward_return": -0.008386453721079662
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.000266899754396901
+                "mean_forward_return": 0.0004325458757273336
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.004991037569746329
+                "mean_forward_return": 0.005077283324519538
               },
               {
                 "bucket": 4,
-                "mean_forward_return": -0.001869097873354368
+                "mean_forward_return": -0.00195246593986405
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.004718480560077716
+                "mean_forward_return": 0.004570426502598028
               }
             ],
             "monotonicity_spearman": 0.5,
@@ -481,56 +481,56 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.028004588994110766
+                "mean_forward_return": -0.028040149224953882
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.011322081720987115
+                "mean_forward_return": 0.011316447362286495
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.001506470533729678
+                "mean_forward_return": -0.0011954717752588014
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.0020496272794560764
+                "mean_forward_return": 0.0020682690291331063
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.008582571709751248
+                "mean_forward_return": 0.008714638089315873
               },
               {
                 "bucket": 6,
-                "mean_forward_return": 0.0013636411174917191
+                "mean_forward_return": 0.0014040662474735122
               },
               {
                 "bucket": 7,
-                "mean_forward_return": -0.0021747418331757836
+                "mean_forward_return": -0.0025670365903849492
               },
               {
                 "bucket": 8,
-                "mean_forward_return": -0.0015400790000245053
+                "mean_forward_return": -0.0013179914622470585
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.000616488363704946
+                "mean_forward_return": 0.0006152068583735751
               },
               {
                 "bucket": 10,
-                "mean_forward_return": 0.008837190048558636
+                "mean_forward_return": 0.008544012568730053
               }
             ],
-            "monotonicity_spearman": 0.09090909090909091,
+            "monotonicity_spearman": 0.030303030303030304,
             "monotonic": true
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.012084252450023526,
+          "mean_net_return": 0.01195688022367769,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
         "trials_considered": 73,
-        "deflated_sharpe_probability": 0.2064,
+        "deflated_sharpe_probability": 0.1991,
         "mean_top_quintile_turnover": 0.1803148606614613,
         "mean_rank_stability": 0.951375117096543,
         "sector_residual_fallback_rows": 12
@@ -540,7 +540,7 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 1 of 24 periods",
-        "mean_rank_ic": 0.02838946715378138,
+        "mean_rank_ic": 0.02758724599936599,
         "ic_standard_deviation": null,
         "standard_error": null,
         "confidence_interval_95": [
@@ -550,7 +550,7 @@
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
-          0.02838946715378138
+          0.02758724599936599
         ],
         "probable_lookahead_flags": [],
         "bucket_returns": {
@@ -558,23 +558,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.01845657627915935
+                "mean_forward_return": -0.01805984395498528
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.00604332666929831
+                "mean_forward_return": 0.006002288223404712
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.007562942581895005
+                "mean_forward_return": 0.007737853973418595
               },
               {
                 "bucket": 4,
-                "mean_forward_return": -0.012481839966659644
+                "mean_forward_return": -0.012651499423818534
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.016615466221051943
+                "mean_forward_return": 0.016253023243945047
               }
             ],
             "monotonicity_spearman": 0.7,
@@ -584,43 +584,43 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.052138495609321024
+                "mean_forward_return": -0.051740954313515296
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.014846894519202751
+                "mean_forward_return": 0.01524282696131406
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.011596004696345344
+                "mean_forward_return": -0.011660765341152629
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.023883104982278823
+                "mean_forward_return": 0.023866058305741112
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.01976421522263711
+                "mean_forward_return": 0.02012215641029202
               },
               {
                 "bucket": 6,
-                "mean_forward_return": -0.004501237107827524
+                "mean_forward_return": -0.0045072989978719846
               },
               {
                 "bucket": 7,
-                "mean_forward_return": -0.015374577667559192
+                "mean_forward_return": -0.015365039963126928
               },
               {
                 "bucket": 8,
-                "mean_forward_return": -0.009556230246431692
+                "mean_forward_return": -0.009907123196563455
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.029562081016761967
+                "mean_forward_return": 0.02919213281698249
               },
               {
                 "bucket": 10,
-                "mean_forward_return": 0.0038143190073161855
+                "mean_forward_return": 0.0034592969245372347
               }
             ],
             "monotonicity_spearman": 0.28484848484848485,
@@ -628,7 +628,7 @@
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.03407204250021129,
+          "mean_net_return": 0.03331286719893033,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
@@ -849,19 +849,19 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 3 of 24 periods",
-        "mean_rank_ic": 0.02026578679425763,
-        "ic_standard_deviation": 0.09630046316097421,
-        "standard_error": 0.0555990983290741,
+        "mean_rank_ic": 0.019369760773139632,
+        "ic_standard_deviation": 0.09783743515783645,
+        "standard_error": 0.05648646952519944,
         "confidence_interval_95": [
-          -0.0887084459307276,
-          0.12924001951924285
+          -0.09134371949625125,
+          0.13008324104253052
         ],
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
           0.08877780665598457,
           0.06186066054887208,
-          -0.08984110682208377
+          -0.09252918488543775
         ],
         "probable_lookahead_flags": [],
         "bucket_returns": {
@@ -869,23 +869,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": 0.001204064928709015
+                "mean_forward_return": 0.001215493569434613
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.022888595706866112
+                "mean_forward_return": 0.02312846709084148
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.004794126655635666
+                "mean_forward_return": 0.004554852896448689
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.014300207849054778
+                "mean_forward_return": 0.014270322793501466
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.017293981668958232
+                "mean_forward_return": 0.017252307577760806
               }
             ],
             "monotonicity_spearman": 0.4,
@@ -895,43 +895,43 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.012629773320413741
+                "mean_forward_return": -0.012752322230284007
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.015073558502657932
+                "mean_forward_return": 0.015220487166145257
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.01524123949796837
+                "mean_forward_return": 0.015509163153636691
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.03050385449473002
+                "mean_forward_return": 0.030715354831197746
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.011670722085118592
+                "mean_forward_return": 0.01144305873502624
               },
               {
                 "bucket": 6,
-                "mean_forward_return": -0.00208246877384726
+                "mean_forward_return": -0.0023333529421288627
               },
               {
                 "bucket": 7,
-                "mean_forward_return": 0.008643413233485907
+                "mean_forward_return": 0.009000831884546928
               },
               {
                 "bucket": 8,
-                "mean_forward_return": 0.020001266089313144
+                "mean_forward_return": 0.01958842905418611
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.023802866014788534
+                "mean_forward_return": 0.02367758667142277
               },
               {
                 "bucket": 10,
-                "mean_forward_return": 0.010832877649521755
+                "mean_forward_return": 0.010873869425636846
               }
             ],
             "monotonicity_spearman": 0.17575757575757575,
@@ -939,12 +939,12 @@
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.015089916740249216,
+          "mean_net_return": 0.015036814008326191,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
         "trials_considered": 73,
-        "deflated_sharpe_probability": 0.089,
+        "deflated_sharpe_probability": 0.0884,
         "mean_top_quintile_turnover": 0.1807909604519774,
         "mean_rank_stability": 0.9621581449842262
       },
@@ -953,7 +953,7 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 1 of 24 periods",
-        "mean_rank_ic": -0.01594805802385935,
+        "mean_rank_ic": -0.016801824245806174,
         "ic_standard_deviation": null,
         "standard_error": null,
         "confidence_interval_95": [
@@ -963,7 +963,7 @@
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
-          -0.01594805802385935
+          -0.016801824245806174
         ],
         "probable_lookahead_flags": [],
         "bucket_returns": {
@@ -971,23 +971,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.029011699588841585
+                "mean_forward_return": -0.02873631801305793
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.006983808566471321
+                "mean_forward_return": 0.007279134635546519
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.008698631762714591
+                "mean_forward_return": -0.008439905634321369
               },
               {
                 "bucket": 4,
-                "mean_forward_return": -0.026103992877321062
+                "mean_forward_return": -0.026401433886912483
               },
               {
                 "bucket": 5,
-                "mean_forward_return": -0.009505530720791595
+                "mean_forward_return": -0.009706650138410731
               }
             ],
             "monotonicity_spearman": 0.1,
@@ -997,43 +997,43 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.04624545427933929
+                "mean_forward_return": -0.04590569262860019
               },
               {
                 "bucket": 2,
-                "mean_forward_return": -0.011971582591495538
+                "mean_forward_return": -0.011759857719038615
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.01372136226310044
+                "mean_forward_return": -0.012835891361877351
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.027924265428197304
+                "mean_forward_return": 0.027622740473850205
               },
               {
                 "bucket": 5,
-                "mean_forward_return": -0.0007060059924127991
+                "mean_forward_return": 8.522657517813629e-06
               },
               {
                 "bucket": 6,
-                "mean_forward_return": -0.016601452749080408
+                "mean_forward_return": -0.016793407765578087
               },
               {
                 "bucket": 7,
-                "mean_forward_return": -0.037144044290393065
+                "mean_forward_return": -0.03802705628194481
               },
               {
                 "bucket": 8,
-                "mean_forward_return": -0.014938486334555058
+                "mean_forward_return": -0.014643702146482064
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.010719478046084642
+                "mean_forward_return": 0.010776500635548117
               },
               {
                 "bucket": 10,
-                "mean_forward_return": -0.029503292198152366
+                "mean_forward_return": -0.029959653150864424
               }
             ],
             "monotonicity_spearman": -0.006060606060606061,
@@ -1041,7 +1041,7 @@
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.01850616886804999,
+          "mean_net_return": 0.018029667874647198,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
@@ -1257,19 +1257,19 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 3 of 24 periods",
-        "mean_rank_ic": 0.043477885054556034,
-        "ic_standard_deviation": 0.08635423540161015,
-        "standard_error": 0.049856641054783934,
+        "mean_rank_ic": 0.04234135227784022,
+        "ic_standard_deviation": 0.08829767768385054,
+        "standard_error": 0.050978687979589925,
         "confidence_interval_95": [
-          -0.05424113141282047,
-          0.14119690152193254
+          -0.057576876162156024,
+          0.14225958071783645
         ],
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
           0.10658175624538638,
           0.07878759805042987,
-          -0.05493569913214815
+          -0.058345297462295574
         ],
         "probable_lookahead_flags": [
           {
@@ -1283,23 +1283,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.0006993593189858587
+                "mean_forward_return": -0.0007145803810758652
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.014197209138156128
+                "mean_forward_return": 0.014338931911680832
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.01656287399838914
+                "mean_forward_return": 0.01664967528690694
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.009666904064037137
+                "mean_forward_return": 0.009565877097804164
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.020709303786309256
+                "mean_forward_return": 0.020535652639445047
               }
             ],
             "monotonicity_spearman": 0.7,
@@ -1309,56 +1309,56 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.030299408612842686
+                "mean_forward_return": -0.030316073895139448
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.02894731432254802
+                "mean_forward_return": 0.028933553892258032
               },
               {
                 "bucket": 3,
-                "mean_forward_return": 0.006613813630892386
+                "mean_forward_return": 0.006869911079425458
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.02173939465214555
+                "mean_forward_return": 0.021765443038445888
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.02580490519044723
+                "mean_forward_return": 0.02594389615294814
               },
               {
                 "bucket": 6,
-                "mean_forward_return": 0.007320842806331053
+                "mean_forward_return": 0.0073554544208657355
               },
               {
                 "bucket": 7,
-                "mean_forward_return": 0.005627391101218938
+                "mean_forward_return": 0.005195552555551179
               },
               {
                 "bucket": 8,
-                "mean_forward_return": 0.013783197418049058
+                "mean_forward_return": 0.014009265047212277
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.014005762292911662
+                "mean_forward_return": 0.013992970159635154
               },
               {
                 "bucket": 10,
-                "mean_forward_return": 0.02744522872632014
+                "mean_forward_return": 0.027112525970515288
               }
             ],
-            "monotonicity_spearman": 0.21212121212121213,
+            "monotonicity_spearman": 0.2,
             "monotonic": true
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.020408663105295113,
+          "mean_net_return": 0.020250233020520914,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
         "trials_considered": 73,
-        "deflated_sharpe_probability": 0.1954,
+        "deflated_sharpe_probability": 0.1903,
         "mean_top_quintile_turnover": 0.17796610169491528,
         "mean_rank_stability": 0.9515158075992697
       },
@@ -1367,7 +1367,7 @@
         "minimum_periods": 24,
         "status": "accumulating",
         "status_message": "accumulating, 1 of 24 periods",
-        "mean_rank_ic": 0.03352136369356085,
+        "mean_rank_ic": 0.032539621790351775,
         "ic_standard_deviation": null,
         "standard_error": null,
         "confidence_interval_95": [
@@ -1377,7 +1377,7 @@
         "icir": null,
         "annualized_icir": null,
         "monthly_rank_ic": [
-          0.03352136369356085
+          0.032539621790351775
         ],
         "probable_lookahead_flags": [],
         "bucket_returns": {
@@ -1385,23 +1385,23 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.028141046151283756
+                "mean_forward_return": -0.027673810838824045
               },
               {
                 "bucket": 2,
-                "mean_forward_return": -0.011179396906186141
+                "mean_forward_return": -0.011127752721768453
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.007495234534653144
+                "mean_forward_return": -0.007266064349131459
               },
               {
                 "bucket": 4,
-                "mean_forward_return": -0.027481475119885485
+                "mean_forward_return": -0.027604532728705996
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.007961106328811016
+                "mean_forward_return": 0.0076669876012739535
               }
             ],
             "monotonicity_spearman": 0.7,
@@ -1411,51 +1411,51 @@
             "buckets": [
               {
                 "bucket": 1,
-                "mean_forward_return": -0.060079534970967664
+                "mean_forward_return": -0.059541745549099474
               },
               {
                 "bucket": 2,
-                "mean_forward_return": 0.00343858324345988
+                "mean_forward_return": 0.0038360571893134637
               },
               {
                 "bucket": 3,
-                "mean_forward_return": -0.025923115106919338
+                "mean_forward_return": -0.02584022270501094
               },
               {
                 "bucket": 4,
-                "mean_forward_return": 0.0037318635468281125
+                "mean_forward_return": 0.0037519044203745185
               },
               {
                 "bucket": 5,
-                "mean_forward_return": 0.003145246904535236
+                "mean_forward_return": 0.0035195386958269946
               },
               {
                 "bucket": 6,
-                "mean_forward_return": -0.01801616000261469
+                "mean_forward_return": -0.017930480843022963
               },
               {
                 "bucket": 7,
-                "mean_forward_return": -0.02854234266598756
+                "mean_forward_return": -0.028428283525456427
               },
               {
                 "bucket": 8,
-                "mean_forward_return": -0.026408552260759523
+                "mean_forward_return": -0.026771421127447032
               },
               {
                 "bucket": 9,
-                "mean_forward_return": 0.020361093354580254
+                "mean_forward_return": 0.020021493548598585
               },
               {
                 "bucket": 10,
-                "mean_forward_return": -0.004299555000039467
+                "mean_forward_return": -0.004548703672485231
               }
             ],
-            "monotonicity_spearman": 0.18787878787878787,
+            "monotonicity_spearman": 0.16363636363636364,
             "monotonic": true
           }
         },
         "long_short_top_minus_bottom_quintile": {
-          "mean_net_return": 0.03510215248009477,
+          "mean_net_return": 0.034340798440098,
           "cost_model": "flat",
           "cost_bps": 10.0
         },
@@ -1669,13 +1669,13 @@
   "variants_label": "calendar_day_horizon_raw_return_secondary_diagnostic",
   "comparison": {
     "1M": {
-      "champion_mean_rank_ic": 0.02026578679425763,
-      "challenger_mean_rank_ic": 0.043477885054556034,
+      "champion_mean_rank_ic": 0.019369760773139632,
+      "challenger_mean_rank_ic": 0.04234135227784022,
       "eligible": false
     },
     "3M": {
-      "champion_mean_rank_ic": -0.01594805802385935,
-      "challenger_mean_rank_ic": 0.03352136369356085,
+      "champion_mean_rank_ic": -0.016801824245806174,
+      "challenger_mean_rank_ic": 0.032539621790351775,
       "eligible": false
     },
     "6M": {
@@ -1692,8 +1692,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "9f72c110f8cce56d9b5a73099c405422cd6b0a26",
+    "git_commit_sha": "c4bf3420b367a973dcb795db6109dd5f78a60b04",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-05T00:55:32.972064+00:00"
+    "generated_at": "2026-12-05T03:15:17.930577+00:00"
   }
 }

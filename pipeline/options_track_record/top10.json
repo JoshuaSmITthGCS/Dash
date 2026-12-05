@@ -45,6 +45,21 @@
       ],
       "stock_leg": false
     },
+    "BAC": {
+      "capital_required": 4600.0,
+      "date_predicted": "2026-12-05",
+      "entry_underlying_price": 46.79999923706055,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "premium": 0.485,
+          "strike": 46.0
+        }
+      ],
+      "stock_leg": false
+    },
     "LULU": {
       "capital_required": 8000.0,
       "date_predicted": "2026-12-05",
@@ -90,21 +105,6 @@
       ],
       "stock_leg": false
     },
-    "MU": {
-      "capital_required": 67000.0,
-      "date_predicted": "2026-12-05",
-      "entry_underlying_price": 727.0800170898438,
-      "expiration": "2026-12-11",
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "premium": 13.175,
-          "strike": 670.0
-        }
-      ],
-      "stock_leg": false
-    },
     "NBIS": {
       "capital_required": 9700.0,
       "date_predicted": "2026-12-02",
@@ -131,6 +131,21 @@
           "option_type": "put",
           "premium": 1.83,
           "strike": 55.0
+        }
+      ],
+      "stock_leg": false
+    },
+    "SCHW": {
+      "capital_required": 8500.0,
+      "date_predicted": "2026-12-05",
+      "entry_underlying_price": 89.88999938964844,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "premium": 0.39,
+          "strike": 85.0
         }
       ],
       "stock_leg": false
@@ -396,6 +411,21 @@
     }
   },
   "short_term_trades": {
+    "AAPL": {
+      "capital_required": 32750.0,
+      "date_predicted": "2026-12-05",
+      "entry_underlying_price": 345.8699951171875,
+      "expiration": "2026-12-11",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "premium": 0.625,
+          "strike": 327.5
+        }
+      ],
+      "stock_leg": false
+    },
     "ADBE": {
       "capital_required": 21860.000610351562,
       "date_predicted": "2026-12-05",
@@ -441,21 +471,6 @@
       ],
       "stock_leg": false
     },
-    "ASTS": {
-      "capital_required": 132.5,
-      "date_predicted": "2026-12-02",
-      "entry_underlying_price": 29.0,
-      "expiration": "2026-12-11",
-      "legs": [
-        {
-          "action": "buy",
-          "option_type": "put",
-          "premium": 1.325,
-          "strike": 28.0
-        }
-      ],
-      "stock_leg": false
-    },
     "AVGO": {
       "capital_required": 32000.0,
       "date_predicted": "2026-12-03",
@@ -486,17 +501,17 @@
       ],
       "stock_leg": false
     },
-    "META": {
-      "capital_required": 1375.0,
+    "LULU": {
+      "capital_required": 8000.0,
       "date_predicted": "2026-12-05",
-      "entry_underlying_price": 625.7000122070312,
+      "entry_underlying_price": 102.55999755859375,
       "expiration": "2026-12-11",
       "legs": [
         {
-          "action": "buy",
-          "option_type": "call",
-          "premium": 13.75,
-          "strike": 630.0
+          "action": "sell",
+          "option_type": "put",
+          "premium": 0.215,
+          "strike": 80.0
         }
       ],
       "stock_leg": false
