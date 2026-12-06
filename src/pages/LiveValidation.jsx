@@ -288,6 +288,47 @@ function CompositeAttributionValidation({ data, error, eyebrow, title: heading, 
   </section>
 }
 
+const signedIc = (value) => value == null ? '–' : `${value > 0 ? '+' : ''}${Number(value).toFixed(3)}`
+const challengerLabel = (id = '') => id.endsWith('_drop_material') ? 'Drop material legs' : 'Drop all flagged legs'
+const VERDICT_TONE = { challenger_leads: 'pass', champion_leads: 'fail' }
+
+const CHALLENGER_COLUMNS = [
+  {
+    key: 'id', label: 'Challenger', rowHeader: true, sortable: false,
+    cell: (row) => <><b>{challengerLabel(row.id)}</b><br /><small>Removes {row.removed_legs.map(title).join(', ')}</small></>,
+  },
+  {
+    key: 'overlapping', label: 'Δ IC, overlapping', numeric: true, sortable: false,
+    cell: (row) => signedIc(row.selection_sample?.overlapping_mean_difference),
+  },
+  {
+    key: 'independent', label: 'Δ IC, independent', numeric: true, sortable: false,
+    cell: (row) => {
+      const difference = row.selection_sample?.difference || {}
+      return <>{signedIc(difference.mean_ic)}<br /><small>t {difference.t_stat == null ? '–' : difference.t_stat.toFixed(2)} · {row.selection_sample?.independent_windows || 0} windows</small></>
+    },
+  },
+  {
+    key: 'verdict', label: 'Prospective', sortable: false,
+    cell: (row) => <><span className={`validation-${VERDICT_TONE[row.verdict?.status] || 'neutral'}`}>{title(row.verdict?.status)}</span><br /><small>{row.verdict?.message}</small></>,
+  },
+]
+
+function ScreenChallengers({ data, error }) {
+  if (error) return <section className="card etf-state" role="alert"><strong>Screen challengers unavailable</strong><span>Run pipeline/validation/screen_challengers.py. {error.message}</span></section>
+  const screens = Object.entries(data?.screens || {})
+  if (!screens.length) return null
+  return <section className="ic-validation-section">
+    <header className="section-heading"><div><span className="eyebrow">Prospective evidence</span><h2>Screen challengers</h2>
+      <p>Each screen whose attribution flags legs as hurting runs two frozen challengers: one without every flagged leg, one without only the material ones (Δ IC ≤ −0.005). Both are rescored from the same recorded leg values on the same names as the champion. Δ IC is challenger minus champion. The overlapping column is the sample the flags came from; the independent column keeps only non-overlapping windows. Only windows starting on or after {data.frozen_at} count toward a verdict, which needs {data.minimum_independent_windows} of them and |t| ≥ {data.promotion_t_stat}. No verdict changes a screen's production weights.</p></div>
+      <span className="chip">Frozen {data.frozen_at}</span></header>
+    {screens.map(([id, screen]) => <article key={id} className="card">
+      <header><span className="eyebrow">{screen.horizon_days}-day horizon</span><h3>{screen.label}</h3></header>
+      <DataTable columns={CHALLENGER_COLUMNS} rows={screen.challengers} getKey={(row) => row.id} className="attribution-table" />
+    </article>)}
+  </section>
+}
+
 const OPTIONS_GRADED_METRIC = 'short_term_trades_score'
 const OPTIONS_MECHANISM_LABELS = {
   buy: 'Buy calls/puts',
@@ -325,6 +366,7 @@ export default function LiveValidation() {
   const { data: momentumData, error: momentumError } = useData('validation/momentum_metrics.json')
   const { data: qualityData, error: qualityError } = useData('validation/quality_metrics.json')
   const { data: earningsTimelinessData, error: earningsTimelinessError } = useData('validation/earnings_timeliness_metrics.json')
+  const { data: challengerData, error: challengerError } = useData('validation/screen_challengers.json')
   if (loading || icLoading || signalLoading) return <><ScreenNavigation /><Loading /></>
   const overview = rankIcOverview(signalMetrics, signalError)
   return <><ScreenNavigation />
@@ -360,6 +402,7 @@ export default function LiveValidation() {
       title="Earnings-timeliness screen validation" script="pipeline/validation/earnings_timeliness_ic.py"
       snapshotLabel={`${earningsTimelinessData?.snapshot_dates_recorded || 0} snapshots`}
       description="Rank IC of the earnings-timeliness composite against a 1-month forward return, plus every one of its 15 factors' own predictive power and marginal impact on the composite." />
+    <ScreenChallengers data={challengerData} error={challengerError} />
     <OptionsIcValidation data={optionsIcData} error={optionsIcError} />
     {error ? <div className="card etf-state" role="alert"><strong>Validation artifact unavailable</strong><span>Run pipeline/live_v2_validation.py. {error.message}</span></div>
       : <><div className="shadow-evidence"><span><b>{data?.summary?.passed || 0}</b> passed</span><span><b>{data?.summary?.failed || 0}</b> failed</span><span>Cutoff {data?.data_cutoff || '–'}</span></div>

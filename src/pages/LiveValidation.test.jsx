@@ -246,4 +246,36 @@ describe('LiveValidation', () => {
     // composite section itself is what's gated - the momentum metric key still shows.
     expect(screen.getByText('Momentum 12 1')).toBeInTheDocument()
   })
+
+  it('shows each screen challenger against the champion, with the overlapping and independent readings side by side', () => {
+    const window = (difference, t, windows) => ({ independent_windows: windows, overlapping_mean_difference: 0.177,
+      difference: { mean_ic: difference, t_stat: t } })
+    useData.mockImplementation((name) => {
+      if (name.includes('signal_metrics')) return { data: signalMetrics, loading: false, error: null }
+      if (name.includes('screen_challengers')) {
+        return { data: {
+          frozen_at: '2026-12-06', minimum_independent_windows: 6, promotion_t_stat: 3,
+          screens: { momentum: { label: 'Momentum screen', horizon_days: 30, challengers: [
+            { id: 'momentum_drop_all_flagged', removed_legs: ['momentum_12_1', 'momentum_12_7'],
+              selection_sample: window(-0.0368, -0.236, 3),
+              verdict: { status: 'accumulating', message: '0 of 6 independent prospective windows' } },
+            { id: 'momentum_drop_material', removed_legs: ['momentum_12_1'],
+              selection_sample: window(0.05, 3.4, 6),
+              verdict: { status: 'challenger_leads', message: 'challenger beats champion' } },
+          ] } },
+        }, loading: false, error: null }
+      }
+      return { data: { summary: { passed: 0, failed: 0 }, results: [] }, loading: false, error: null }
+    })
+
+    render(<MemoryRouter><LiveValidation /></MemoryRouter>)
+    expect(screen.getByText('Screen challengers')).toBeInTheDocument()
+    expect(screen.getByText('Frozen 2026-12-06')).toBeInTheDocument()
+    expect(screen.getByText('Drop all flagged legs')).toBeInTheDocument()
+    expect(screen.getByText('Removes Momentum 12 1, Momentum 12 7')).toBeInTheDocument()
+    expect(screen.getByText('-0.037')).toBeInTheDocument()
+    expect(screen.getAllByText('+0.177')).toHaveLength(2)
+    expect(screen.getByText('0 of 6 independent prospective windows')).toBeInTheDocument()
+    expect(screen.getByText('Challenger Leads')).toHaveClass('validation-pass')
+  })
 })

@@ -270,5 +270,13 @@
     "holdout_start": "not_applicable",
     "number_of_variants_tested": 1,
     "decision": "PROMOTE"
+  },
+  {
+    "test_id": "R12-screen-challengers-drop-hurting-legs",
+    "declared_at": "2026-12-06T20:45:00+00:00",
+    "hypothesis": "The per-metric attribution tables flag legs as 'Hurts composite' on four screens (swing: pead_drift, analyst_revision, high_52w_proximity; momentum: momentum_12_1, momentum_12_7, momentum_6_1, industry_relative_momentum; earnings-timeliness: revision_acceleration, momentum_12_1, momentum_6_1, industry_relative_momentum, industry_revision_breadth; breakout-in-progress: burst, trend, volume). Each screen's composite with those legs removed and the rest renormalized predicts forward return better than the production composite out of sample.",
+    "holdout_start": "2026-12-06 onward, prospective",
+    "number_of_variants_tested": 8,
+    "decision": "KEEP_AS_CHALLENGER"
   }
 ]

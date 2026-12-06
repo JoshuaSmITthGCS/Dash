@@ -446,6 +446,9 @@ jobs:
           python pipeline/validation/momentum_ic.py
           python pipeline/validation/quality_ic.py
           python pipeline/validation/earnings_timeliness_ic.py
+          # Frozen drop-the-hurting-legs challengers (pipeline/config/screen_challengers.json),
+          # graded from the same point-in-time stores the four reports above just read.
+          python pipeline/validation/screen_challengers.py
       - name: Refresh the controlled Live v2 representative validation
         if: steps.refresh_window.outputs.should_run == 'true' && steps.refresh_window.outputs.universe_mode == 'full' && steps.refresh_window.outputs.is_rescore != 'true'
         # The script always writes explicit per-ticker failures before returning nonzero.

@@ -1,0 +1,61 @@
+{
+  "_comment": "Frozen challenger definitions for the screen composites whose per-metric attribution flagged legs as 'Hurts composite'. Read by pipeline/validation/screen_challengers.py. A challenger is the screen's own composite with the listed legs removed and the remaining weights renormalized - the exact construction evaluation.drop_one_leg_delta_ic used to flag them. Definitions are FROZEN at frozen_at: the legs were chosen by looking at every period recorded before that date, so only periods starting on or after frozen_at count as out-of-sample evidence. Never edit removed_legs in place to chase a newer attribution reading; add a new challenger with a new id and a new frozen_at instead, and register it in pipeline/experiment_registry.py so the trial count stays honest.",
+  "frozen_at": "2026-12-06",
+  "flagged_from": "public/data/validation/{swing,momentum,earnings_timeliness,growth}_metrics.json as of the 2026-12-05 refresh",
+  "material_delta_ic": 0.005,
+  "_material_delta_ic_comment": "drop_material variants only remove legs whose drop-one delta IC was at or below -material_delta_ic. A delta of -0.0001 is rounding noise on ~3 independent monthly windows, not evidence, and removing a leg on noise is itself a trial.",
+  "minimum_independent_windows": 6,
+  "_minimum_independent_windows_comment": "Snapshots are daily but horizons are 14-30 days, so consecutive periods overlap and are not independent observations. Verdicts are computed only on non-overlapping windows (each starts on or after the previous one's end date); this is how many of those must exist after frozen_at before any verdict other than 'accumulating' is published.",
+  "promotion_t_stat": 3.0,
+  "_promotion_t_stat_comment": "Paired t-statistic (challenger IC minus champion IC, per independent window) a challenger must clear before the report says 'challenger_leads'. 3.0 matches evaluation.ic_summary's clears_multiple_testing_bar. Clearing it does not change production: promotion is a manual weight edit plus an experiment_registry.py decision.",
+  "challengers": [
+    {
+      "id": "swing_drop_all_flagged",
+      "screen": "swing",
+      "removed_legs": ["pead_drift", "analyst_revision", "high_52w_proximity"],
+      "evidence_at_freeze": {"eligible_periods": 57, "delta_ic": {"pead_drift": -0.0892, "analyst_revision": -0.0193, "high_52w_proximity": -0.0008}}
+    },
+    {
+      "id": "swing_drop_material",
+      "screen": "swing",
+      "removed_legs": ["pead_drift", "analyst_revision"],
+      "evidence_at_freeze": {"eligible_periods": 57, "delta_ic": {"pead_drift": -0.0892, "analyst_revision": -0.0193}}
+    },
+    {
+      "id": "momentum_drop_all_flagged",
+      "screen": "momentum",
+      "removed_legs": ["momentum_12_1", "momentum_12_7", "momentum_6_1", "industry_relative_momentum"],
+      "evidence_at_freeze": {"eligible_periods": 46, "delta_ic": {"momentum_12_1": -0.0333, "momentum_12_7": -0.0171, "momentum_6_1": -0.0023, "industry_relative_momentum": -0.0031}}
+    },
+    {
+      "id": "momentum_drop_material",
+      "screen": "momentum",
+      "removed_legs": ["momentum_12_1", "momentum_12_7"],
+      "evidence_at_freeze": {"eligible_periods": 46, "delta_ic": {"momentum_12_1": -0.0333, "momentum_12_7": -0.0171}}
+    },
+    {
+      "id": "earnings_timeliness_drop_all_flagged",
+      "screen": "earnings_timeliness",
+      "removed_legs": ["revision_acceleration", "momentum_12_1", "momentum_6_1", "industry_relative_momentum", "industry_revision_breadth"],
+      "evidence_at_freeze": {"eligible_periods": 46, "delta_ic": {"revision_acceleration": -0.0001, "momentum_12_1": -0.0838, "momentum_6_1": -0.0094, "industry_relative_momentum": -0.0247, "industry_revision_breadth": -0.0524}}
+    },
+    {
+      "id": "earnings_timeliness_drop_material",
+      "screen": "earnings_timeliness",
+      "removed_legs": ["momentum_12_1", "momentum_6_1", "industry_relative_momentum", "industry_revision_breadth"],
+      "evidence_at_freeze": {"eligible_periods": 46, "delta_ic": {"momentum_12_1": -0.0838, "momentum_6_1": -0.0094, "industry_relative_momentum": -0.0247, "industry_revision_breadth": -0.0524}}
+    },
+    {
+      "id": "breakout_drop_all_flagged",
+      "screen": "breakout_in_progress",
+      "removed_legs": ["burst", "trend", "volume"],
+      "evidence_at_freeze": {"eligible_periods": 46, "delta_ic": {"burst": -0.0031, "trend": -0.021, "volume": -0.0022}}
+    },
+    {
+      "id": "breakout_drop_material",
+      "screen": "breakout_in_progress",
+      "removed_legs": ["trend"],
+      "evidence_at_freeze": {"eligible_periods": 46, "delta_ic": {"trend": -0.021}}
+    }
+  ]
+}

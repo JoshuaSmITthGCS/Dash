@@ -1,0 +1,1007 @@
+{
+  "generated_at": "2026-12-06T20:35:36.639825+00:00",
+  "data_integrity": "prospective_point_in_time",
+  "frozen_at": "2026-12-06",
+  "minimum_independent_windows": 6,
+  "promotion_t_stat": 3.0,
+  "method": "Challenger = the screen's composite with the frozen removed_legs dropped and the rest renormalized. Both composites are recomputed from the same recorded leg values over the same tickers. Periods starting before frozen_at are the sample the legs were chosen on (context only); verdicts read non-overlapping windows starting on or after frozen_at. No verdict changes production weights.",
+  "screens": {
+    "swing": {
+      "label": "Swing screen",
+      "source_report": "validation/swing_metrics.json",
+      "horizon_days": 14,
+      "snapshot_dates_recorded": 66,
+      "champion_weights": {
+        "pead_drift": 0.3,
+        "analyst_revision": 0.25,
+        "high_volume_premium": 0.2,
+        "high_52w_proximity": 0.15,
+        "short_term_reversal": 0.1
+      },
+      "currently_flagged_legs": [
+        "analyst_revision",
+        "high_52w_proximity",
+        "pead_drift"
+      ],
+      "challengers": [
+        {
+          "id": "swing_drop_all_flagged",
+          "removed_legs": [
+            "pead_drift",
+            "analyst_revision",
+            "high_52w_proximity"
+          ],
+          "weights": {
+            "high_volume_premium": 0.6667,
+            "short_term_reversal": 0.3333
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 57,
+            "delta_ic": {
+              "pead_drift": -0.0892,
+              "analyst_revision": -0.0193,
+              "high_52w_proximity": -0.0008
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 57,
+            "independent_windows": 6,
+            "champion": {
+              "periods": 6,
+              "mean_ic": -0.0525,
+              "ic_std": 0.1638,
+              "t_stat": -0.786,
+              "hit_rate": 0.5
+            },
+            "challenger": {
+              "periods": 6,
+              "mean_ic": 0.059,
+              "ic_std": 0.0851,
+              "t_stat": 1.698,
+              "hit_rate": 0.667
+            },
+            "difference": {
+              "periods": 6,
+              "mean_ic": 0.1115,
+              "ic_std": 0.2024,
+              "t_stat": 1.35,
+              "hit_rate": 0.667
+            },
+            "overlapping_mean_difference": 0.1108,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-09-16",
+                "sample_size": 256,
+                "champion_ic": 0.1478,
+                "challenger_ic": 0.0895,
+                "difference": -0.0584
+              },
+              {
+                "start_date": "2026-09-16",
+                "end_date": "2026-09-30",
+                "sample_size": 265,
+                "champion_ic": 0.0972,
+                "challenger_ic": 0.0262,
+                "difference": -0.071
+              },
+              {
+                "start_date": "2026-09-30",
+                "end_date": "2026-10-14",
+                "sample_size": 251,
+                "champion_ic": 0.0201,
+                "challenger_ic": 0.0433,
+                "difference": 0.0232
+              },
+              {
+                "start_date": "2026-10-14",
+                "end_date": "2026-10-28",
+                "sample_size": 255,
+                "champion_ic": -0.1463,
+                "challenger_ic": -0.0133,
+                "difference": 0.133
+              },
+              {
+                "start_date": "2026-10-28",
+                "end_date": "2026-11-11",
+                "sample_size": 227,
+                "champion_ic": -0.2583,
+                "challenger_ic": 0.2153,
+                "difference": 0.4737
+              },
+              {
+                "start_date": "2026-11-11",
+                "end_date": "2026-11-25",
+                "sample_size": 262,
+                "champion_ic": -0.1757,
+                "challenger_ic": -0.0069,
+                "difference": 0.1688
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        },
+        {
+          "id": "swing_drop_material",
+          "removed_legs": [
+            "pead_drift",
+            "analyst_revision"
+          ],
+          "weights": {
+            "high_volume_premium": 0.4444,
+            "high_52w_proximity": 0.3333,
+            "short_term_reversal": 0.2222
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 57,
+            "delta_ic": {
+              "pead_drift": -0.0892,
+              "analyst_revision": -0.0193
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 57,
+            "independent_windows": 6,
+            "champion": {
+              "periods": 6,
+              "mean_ic": -0.0525,
+              "ic_std": 0.1638,
+              "t_stat": -0.786,
+              "hit_rate": 0.5
+            },
+            "challenger": {
+              "periods": 6,
+              "mean_ic": 0.0798,
+              "ic_std": 0.0801,
+              "t_stat": 2.44,
+              "hit_rate": 0.833
+            },
+            "difference": {
+              "periods": 6,
+              "mean_ic": 0.1323,
+              "ic_std": 0.2044,
+              "t_stat": 1.586,
+              "hit_rate": 0.667
+            },
+            "overlapping_mean_difference": 0.1123,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-09-16",
+                "sample_size": 256,
+                "champion_ic": 0.1478,
+                "challenger_ic": 0.0898,
+                "difference": -0.058
+              },
+              {
+                "start_date": "2026-09-16",
+                "end_date": "2026-09-30",
+                "sample_size": 265,
+                "champion_ic": 0.0972,
+                "challenger_ic": 0.0034,
+                "difference": -0.0938
+              },
+              {
+                "start_date": "2026-09-30",
+                "end_date": "2026-10-14",
+                "sample_size": 251,
+                "champion_ic": 0.0201,
+                "challenger_ic": 0.1177,
+                "difference": 0.0976
+              },
+              {
+                "start_date": "2026-10-14",
+                "end_date": "2026-10-28",
+                "sample_size": 255,
+                "champion_ic": -0.1463,
+                "challenger_ic": -0.0359,
+                "difference": 0.1103
+              },
+              {
+                "start_date": "2026-10-28",
+                "end_date": "2026-11-11",
+                "sample_size": 227,
+                "champion_ic": -0.2583,
+                "challenger_ic": 0.1735,
+                "difference": 0.4319
+              },
+              {
+                "start_date": "2026-11-11",
+                "end_date": "2026-11-25",
+                "sample_size": 262,
+                "champion_ic": -0.1757,
+                "challenger_ic": 0.1302,
+                "difference": 0.3059
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        }
+      ]
+    },
+    "momentum": {
+      "label": "Momentum screen",
+      "source_report": "validation/momentum_metrics.json",
+      "horizon_days": 30,
+      "snapshot_dates_recorded": 66,
+      "champion_weights": {
+        "momentum_12_1": 0.4,
+        "momentum_12_7": 0.2,
+        "momentum_6_1": 0.15,
+        "high_52w_proximity": 0.15,
+        "industry_relative_momentum": 0.1
+      },
+      "currently_flagged_legs": [
+        "industry_relative_momentum",
+        "momentum_12_1",
+        "momentum_12_7",
+        "momentum_6_1"
+      ],
+      "challengers": [
+        {
+          "id": "momentum_drop_all_flagged",
+          "removed_legs": [
+            "momentum_12_1",
+            "momentum_12_7",
+            "momentum_6_1",
+            "industry_relative_momentum"
+          ],
+          "weights": {
+            "high_52w_proximity": 1.0
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 46,
+            "delta_ic": {
+              "momentum_12_1": -0.0333,
+              "momentum_12_7": -0.0171,
+              "momentum_6_1": -0.0023,
+              "industry_relative_momentum": -0.0031
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 46,
+            "independent_windows": 3,
+            "champion": {
+              "periods": 3,
+              "mean_ic": 0.0127,
+              "ic_std": 0.3398,
+              "t_stat": 0.065,
+              "hit_rate": 0.333
+            },
+            "challenger": {
+              "periods": 3,
+              "mean_ic": -0.0241,
+              "ic_std": 0.097,
+              "t_stat": -0.431,
+              "hit_rate": 0.667
+            },
+            "difference": {
+              "periods": 3,
+              "mean_ic": -0.0368,
+              "ic_std": 0.2703,
+              "t_stat": -0.236,
+              "hit_rate": 0.667
+            },
+            "overlapping_mean_difference": 0.1771,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-10-02",
+                "sample_size": 101,
+                "champion_ic": 0.3916,
+                "challenger_ic": 0.0429,
+                "difference": -0.3487
+              },
+              {
+                "start_date": "2026-10-02",
+                "end_date": "2026-11-03",
+                "sample_size": 117,
+                "champion_ic": -0.2651,
+                "challenger_ic": -0.1353,
+                "difference": 0.1298
+              },
+              {
+                "start_date": "2026-11-03",
+                "end_date": "2026-12-03",
+                "sample_size": 121,
+                "champion_ic": -0.0884,
+                "challenger_ic": 0.02,
+                "difference": 0.1084
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        },
+        {
+          "id": "momentum_drop_material",
+          "removed_legs": [
+            "momentum_12_1",
+            "momentum_12_7"
+          ],
+          "weights": {
+            "momentum_6_1": 0.375,
+            "high_52w_proximity": 0.375,
+            "industry_relative_momentum": 0.25
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 46,
+            "delta_ic": {
+              "momentum_12_1": -0.0333,
+              "momentum_12_7": -0.0171
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 46,
+            "independent_windows": 3,
+            "champion": {
+              "periods": 3,
+              "mean_ic": 0.0126,
+              "ic_std": 0.3399,
+              "t_stat": 0.064,
+              "hit_rate": 0.333
+            },
+            "challenger": {
+              "periods": 3,
+              "mean_ic": -0.0118,
+              "ic_std": 0.2145,
+              "t_stat": -0.095,
+              "hit_rate": 0.333
+            },
+            "difference": {
+              "periods": 3,
+              "mean_ic": -0.0244,
+              "ic_std": 0.1271,
+              "t_stat": -0.332,
+              "hit_rate": 0.667
+            },
+            "overlapping_mean_difference": 0.0884,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-10-02",
+                "sample_size": 101,
+                "champion_ic": 0.3916,
+                "challenger_ic": 0.2218,
+                "difference": -0.1698
+              },
+              {
+                "start_date": "2026-10-02",
+                "end_date": "2026-11-03",
+                "sample_size": 118,
+                "champion_ic": -0.2653,
+                "challenger_ic": -0.1999,
+                "difference": 0.0655
+              },
+              {
+                "start_date": "2026-11-03",
+                "end_date": "2026-12-03",
+                "sample_size": 121,
+                "champion_ic": -0.0884,
+                "challenger_ic": -0.0573,
+                "difference": 0.0312
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        }
+      ]
+    },
+    "earnings_timeliness": {
+      "label": "Earnings-timeliness screen",
+      "source_report": "validation/earnings_timeliness_metrics.json",
+      "horizon_days": 30,
+      "snapshot_dates_recorded": 66,
+      "champion_weights": {
+        "revision_agreement": 0.12,
+        "revision_magnitude": 0.15,
+        "revision_acceleration": 0.08,
+        "fresh_estimate_delta": 0.05,
+        "dispersion_trend": 0.05,
+        "eps_surprise": 0.08,
+        "surprise_consistency": 0.04,
+        "revenue_surprise": 0.03,
+        "post_earnings_drift": 0.05,
+        "momentum_12_1": 0.08,
+        "momentum_6_1": 0.04,
+        "high_52w_proximity": 0.04,
+        "industry_relative_momentum": 0.04,
+        "industry_revision_breadth": 0.1,
+        "risk_tradability": 0.05
+      },
+      "currently_flagged_legs": [
+        "industry_relative_momentum",
+        "industry_revision_breadth",
+        "momentum_12_1",
+        "momentum_6_1",
+        "revision_acceleration"
+      ],
+      "challengers": [
+        {
+          "id": "earnings_timeliness_drop_all_flagged",
+          "removed_legs": [
+            "revision_acceleration",
+            "momentum_12_1",
+            "momentum_6_1",
+            "industry_relative_momentum",
+            "industry_revision_breadth"
+          ],
+          "weights": {
+            "revision_agreement": 0.1818,
+            "revision_magnitude": 0.2273,
+            "fresh_estimate_delta": 0.0758,
+            "dispersion_trend": 0.0758,
+            "eps_surprise": 0.1212,
+            "surprise_consistency": 0.0606,
+            "revenue_surprise": 0.0455,
+            "post_earnings_drift": 0.0758,
+            "high_52w_proximity": 0.0606,
+            "risk_tradability": 0.0758
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 46,
+            "delta_ic": {
+              "revision_acceleration": -0.0001,
+              "momentum_12_1": -0.0838,
+              "momentum_6_1": -0.0094,
+              "industry_relative_momentum": -0.0247,
+              "industry_revision_breadth": -0.0524
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 46,
+            "independent_windows": 3,
+            "champion": {
+              "periods": 3,
+              "mean_ic": -0.061,
+              "ic_std": 0.3068,
+              "t_stat": -0.344,
+              "hit_rate": 0.333
+            },
+            "challenger": {
+              "periods": 3,
+              "mean_ic": -0.0932,
+              "ic_std": 0.1263,
+              "t_stat": -1.278,
+              "hit_rate": 0.333
+            },
+            "difference": {
+              "periods": 3,
+              "mean_ic": -0.0322,
+              "ic_std": 0.4306,
+              "t_stat": -0.13,
+              "hit_rate": 0.333
+            },
+            "overlapping_mean_difference": 0.184,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-10-02",
+                "sample_size": 222,
+                "champion_ic": 0.2238,
+                "challenger_ic": -0.1866,
+                "difference": -0.4104
+              },
+              {
+                "start_date": "2026-10-02",
+                "end_date": "2026-11-03",
+                "sample_size": 208,
+                "champion_ic": -0.3859,
+                "challenger_ic": 0.0505,
+                "difference": 0.4364
+              },
+              {
+                "start_date": "2026-11-03",
+                "end_date": "2026-12-03",
+                "sample_size": 212,
+                "champion_ic": -0.0208,
+                "challenger_ic": -0.1434,
+                "difference": -0.1226
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        },
+        {
+          "id": "earnings_timeliness_drop_material",
+          "removed_legs": [
+            "momentum_12_1",
+            "momentum_6_1",
+            "industry_relative_momentum",
+            "industry_revision_breadth"
+          ],
+          "weights": {
+            "revision_agreement": 0.1622,
+            "revision_magnitude": 0.2027,
+            "revision_acceleration": 0.1081,
+            "fresh_estimate_delta": 0.0676,
+            "dispersion_trend": 0.0676,
+            "eps_surprise": 0.1081,
+            "surprise_consistency": 0.0541,
+            "revenue_surprise": 0.0405,
+            "post_earnings_drift": 0.0676,
+            "high_52w_proximity": 0.0541,
+            "risk_tradability": 0.0676
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 46,
+            "delta_ic": {
+              "momentum_12_1": -0.0838,
+              "momentum_6_1": -0.0094,
+              "industry_relative_momentum": -0.0247,
+              "industry_revision_breadth": -0.0524
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 46,
+            "independent_windows": 3,
+            "champion": {
+              "periods": 3,
+              "mean_ic": -0.061,
+              "ic_std": 0.3068,
+              "t_stat": -0.344,
+              "hit_rate": 0.333
+            },
+            "challenger": {
+              "periods": 3,
+              "mean_ic": -0.0943,
+              "ic_std": 0.1241,
+              "t_stat": -1.317,
+              "hit_rate": 0.333
+            },
+            "difference": {
+              "periods": 3,
+              "mean_ic": -0.0333,
+              "ic_std": 0.4284,
+              "t_stat": -0.135,
+              "hit_rate": 0.333
+            },
+            "overlapping_mean_difference": 0.1844,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-10-02",
+                "sample_size": 222,
+                "champion_ic": 0.2238,
+                "challenger_ic": -0.1864,
+                "difference": -0.4101
+              },
+              {
+                "start_date": "2026-10-02",
+                "end_date": "2026-11-03",
+                "sample_size": 208,
+                "champion_ic": -0.3859,
+                "challenger_ic": 0.0468,
+                "difference": 0.4327
+              },
+              {
+                "start_date": "2026-11-03",
+                "end_date": "2026-12-03",
+                "sample_size": 212,
+                "champion_ic": -0.0208,
+                "challenger_ic": -0.1434,
+                "difference": -0.1226
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        }
+      ]
+    },
+    "breakout_in_progress": {
+      "label": "Breakout-in-progress screen",
+      "source_report": "validation/growth_metrics.json",
+      "horizon_days": 30,
+      "snapshot_dates_recorded": 66,
+      "champion_weights": {
+        "burst": 0.4,
+        "accel_score": 0.3,
+        "trend": 0.2,
+        "volume": 0.1
+      },
+      "currently_flagged_legs": [
+        "burst",
+        "trend",
+        "volume"
+      ],
+      "challengers": [
+        {
+          "id": "breakout_drop_all_flagged",
+          "removed_legs": [
+            "burst",
+            "trend",
+            "volume"
+          ],
+          "weights": {
+            "accel_score": 1.0
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 46,
+            "delta_ic": {
+              "burst": -0.0031,
+              "trend": -0.021,
+              "volume": -0.0022
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 46,
+            "independent_windows": 3,
+            "champion": {
+              "periods": 3,
+              "mean_ic": -0.1048,
+              "ic_std": 0.3635,
+              "t_stat": -0.499,
+              "hit_rate": 0.333
+            },
+            "challenger": {
+              "periods": 3,
+              "mean_ic": 0.0416,
+              "ic_std": 0.1808,
+              "t_stat": 0.398,
+              "hit_rate": 0.667
+            },
+            "difference": {
+              "periods": 3,
+              "mean_ic": 0.1465,
+              "ic_std": 0.1984,
+              "t_stat": 1.279,
+              "hit_rate": 1.0
+            },
+            "overlapping_mean_difference": 0.0478,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-10-02",
+                "sample_size": 40,
+                "champion_ic": -0.0296,
+                "challenger_ic": 0.0159,
+                "difference": 0.0456
+              },
+              {
+                "start_date": "2026-10-02",
+                "end_date": "2026-11-03",
+                "sample_size": 17,
+                "champion_ic": -0.5,
+                "challenger_ic": -0.125,
+                "difference": 0.375
+              },
+              {
+                "start_date": "2026-11-03",
+                "end_date": "2026-12-03",
+                "sample_size": 45,
+                "champion_ic": 0.2152,
+                "challenger_ic": 0.2339,
+                "difference": 0.0188
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        },
+        {
+          "id": "breakout_drop_material",
+          "removed_legs": [
+            "trend"
+          ],
+          "weights": {
+            "burst": 0.5,
+            "accel_score": 0.375,
+            "volume": 0.125
+          },
+          "evidence_at_freeze": {
+            "eligible_periods": 46,
+            "delta_ic": {
+              "trend": -0.021
+            }
+          },
+          "selection_sample": {
+            "overlapping_periods": 46,
+            "independent_windows": 3,
+            "champion": {
+              "periods": 3,
+              "mean_ic": -0.1048,
+              "ic_std": 0.3635,
+              "t_stat": -0.499,
+              "hit_rate": 0.333
+            },
+            "challenger": {
+              "periods": 3,
+              "mean_ic": -0.0642,
+              "ic_std": 0.2834,
+              "t_stat": -0.393,
+              "hit_rate": 0.333
+            },
+            "difference": {
+              "periods": 3,
+              "mean_ic": 0.0406,
+              "ic_std": 0.1099,
+              "t_stat": 0.64,
+              "hit_rate": 0.667
+            },
+            "overlapping_mean_difference": 0.021,
+            "windows": [
+              {
+                "start_date": "2026-09-02",
+                "end_date": "2026-10-02",
+                "sample_size": 40,
+                "champion_ic": -0.0296,
+                "challenger_ic": -0.0822,
+                "difference": -0.0525
+              },
+              {
+                "start_date": "2026-10-02",
+                "end_date": "2026-11-03",
+                "sample_size": 17,
+                "champion_ic": -0.5,
+                "challenger_ic": -0.3382,
+                "difference": 0.1618
+              },
+              {
+                "start_date": "2026-11-03",
+                "end_date": "2026-12-03",
+                "sample_size": 45,
+                "champion_ic": 0.2152,
+                "challenger_ic": 0.2277,
+                "difference": 0.0125
+              }
+            ]
+          },
+          "prospective": {
+            "overlapping_periods": 0,
+            "independent_windows": 0,
+            "champion": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "challenger": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "difference": {
+              "periods": 0,
+              "mean_ic": null,
+              "ic_std": null,
+              "t_stat": null,
+              "hit_rate": null
+            },
+            "overlapping_mean_difference": null,
+            "windows": []
+          },
+          "verdict": {
+            "status": "accumulating",
+            "message": "0 of 6 independent prospective windows"
+          },
+          "flags_changed_since_freeze": false
+        }
+      ]
+    }
+  },
+  "model_version": "3.2.0",
+  "model_metadata": {
+    "semantic_version": "3.2.0",
+    "git_commit_sha": "cadd7f0fb3c9645589f0db620bbd9e0b43183b83",
+    "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
+    "generated_at": "2026-12-06T20:35:36.639825+00:00"
+  }
+}

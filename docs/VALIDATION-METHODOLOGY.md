@@ -93,6 +93,30 @@ PBO currently runs across the optimizer's holdout folds. CSCV wants at least eig
 the optimizer writes three, so the result publishes as `provisional` with the block count
 attached — directional, not final.
 
+## Screen challengers for legs flagged as hurting (`pipeline/validation/screen_challengers.py`)
+
+The per-metric attribution tables mark a leg "Hurts composite" when the drop-one test
+(`evaluation.drop_one_leg_delta_ic`) finds the blend's rank IC is higher without it. That flag
+is a selection made on the periods it is measured on, so it is not grounds for editing a
+screen's weights. Each flag instead becomes a frozen challenger in
+`pipeline/config/screen_challengers.json`: the same composite with the flagged legs removed and
+the rest renormalized. There are two per screen. One drops every flagged leg. The other drops
+only legs with delta IC at or below −0.005, so a leg flagged on rounding noise is not removed.
+
+- Both composites are rescored from the leg values each screen's point-in-time store recorded
+  that day, over the same tickers, through the same `composite_score`. No new recorder is
+  involved.
+- Snapshots are daily and horizons are 14–30 days, so consecutive periods overlap. Verdicts
+  read only non-overlapping windows (each starts on or after the previous one ends). The report
+  shows both readings, because they can disagree. At the 2026-12-06 freeze, the momentum and
+  earnings-timeliness flags rested on 46 overlapping periods that are about 3 independent
+  windows, and on those windows the challengers were worse than the champion.
+- Periods starting before `frozen_at` are the selection sample and are shown only as context. A
+  verdict needs `minimum_independent_windows` windows starting on or after `frozen_at` and a
+  paired |t| at or above `promotion_t_stat`.
+- A verdict never changes production weights. A newer attribution reading means a new
+  challenger, with a new id and freeze date, registered in `pipeline/experiment_registry.py`.
+
 ## Promotion gates
 
 A challenger may replace the champion only when (per the original upgrade brief, none of

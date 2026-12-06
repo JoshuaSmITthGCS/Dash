@@ -1504,6 +1504,63 @@ REGISTRY = [
                    "of record (as .json.gz) so the scheduled refresh publishes the regime "
                    "monitor against real history instead of a stale panel."),
     },
+    {
+        "id": "R12-screen-challengers-drop-hurting-legs",
+        "declared_at": "2026-12-06T20:45:00+00:00",
+        "hypothesis": ("The per-metric attribution tables flag legs as 'Hurts composite' on four "
+                       "screens (swing: pead_drift, analyst_revision, high_52w_proximity; momentum: "
+                       "momentum_12_1, momentum_12_7, momentum_6_1, industry_relative_momentum; "
+                       "earnings-timeliness: revision_acceleration, momentum_12_1, momentum_6_1, "
+                       "industry_relative_momentum, industry_revision_breadth; breakout-in-progress: "
+                       "burst, trend, volume). Each screen's composite with those legs removed and "
+                       "the rest renormalized predicts forward return better than the production "
+                       "composite out of sample."),
+        "category": "screen_weighting",
+        "configuration": {
+            "files": ["pipeline/config/screen_challengers.json",
+                      "pipeline/validation/screen_challengers.py",
+                      "pipeline/tests/test_screen_challengers.py"],
+            "challengers": ["swing_drop_all_flagged", "swing_drop_material",
+                            "momentum_drop_all_flagged", "momentum_drop_material",
+                            "earnings_timeliness_drop_all_flagged", "earnings_timeliness_drop_material",
+                            "breakout_drop_all_flagged", "breakout_drop_material"],
+            "change": ("Two frozen challengers per screen: drop every flagged leg, and drop only "
+                       "legs with delta IC <= -0.005 (removing a leg on a -0.0001 delta is a trial "
+                       "spent on rounding noise). Both are recomputed from each screen's own "
+                       "point-in-time leg values over the same tickers as the champion. Verdicts "
+                       "read only non-overlapping windows starting on or after 2026-12-06."),
+        },
+        "train_period": "2026-09-02 to 2026-12-05 (the selection sample the flags came from)",
+        "validation_period": None,
+        "test_period": "2026-12-06 onward, prospective",
+        "metrics": {
+            "selection_sample_independent_windows": {"swing": 6, "momentum": 3,
+                                                     "earnings_timeliness": 3, "breakout_in_progress": 3},
+            "selection_sample_mean_ic_difference_independent": {
+                "swing_drop_all_flagged": 0.1115, "swing_drop_material": 0.1323,
+                "momentum_drop_all_flagged": -0.0368, "momentum_drop_material": -0.0244,
+                "earnings_timeliness_drop_all_flagged": -0.0322,
+                "earnings_timeliness_drop_material": -0.0333,
+                "breakout_drop_all_flagged": 0.1465, "breakout_drop_material": 0.0406},
+            "selection_sample_mean_ic_difference_overlapping": {
+                "momentum_drop_all_flagged": 0.1771, "earnings_timeliness_drop_all_flagged": 0.184},
+        },
+        "number_of_variants_tested": 8,
+        "result": ("On the selection sample, the overlapping daily-start periods the flags were "
+                   "computed on, every challenger looks better (momentum and earnings-timeliness "
+                   "by about +0.18 IC). Restricted to non-overlapping windows, the same data "
+                   "reverses for momentum and earnings-timeliness (challenger worse, "
+                   "t = -0.1 to -0.3 on 3 windows) and stays positive but far from significant "
+                   "for swing (t = 1.35-1.59 on 6 windows) and breakout (t = 0.64-1.28 on 3 "
+                   "windows). The 'Hurts composite' readings rest on 46-57 overlapping periods "
+                   "that are about 3-6 independent observations."),
+        "decision": "KEEP_AS_CHALLENGER",
+        "reason": ("No production weight changes. Removing legs on this evidence would ship a "
+                   "selection graded on its own selection sample, and for two of the four screens "
+                   "the independent-window reading points the other way. The challengers run on "
+                   "the prospective clock from 2026-12-06; a verdict needs 6 independent windows "
+                   "and a paired |t| >= 3, and promotion remains a manual decision."),
+    },
 ]
 
 
