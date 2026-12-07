@@ -248,6 +248,12 @@ def leg_correlations(periods, legs, overlap):
 
 # ----------------------------------------------------------------------------- screen
 
+def _independent(periods, overlap):
+    """Non-overlapping periods among ``periods`` consecutive ones: ceil(periods / overlap),
+    the count leg_statistics.non_overlapping returns."""
+    return -(-periods // max(1, overlap))
+
+
 def _mean(values):
     values = [v for v in values if v is not None]
     return round(sum(values) / len(values), 4) if values else None
@@ -282,7 +288,7 @@ def analyze_screen(periods, *, weights, horizon_sessions, step_sessions, sector,
     # Legs in the drop-one composite: enough usable periods for at least the verdict floor
     # of independent observations. Thinner legs still get standalone statistics.
     compared = [leg for leg in candidate_legs
-                if coverages[leg]["usable_periods"] >= overlap * leg_verdicts.MINIMUM_INDEPENDENT_PERIODS]
+                if _independent(coverages[leg]["usable_periods"], overlap) >= leg_verdicts.MINIMUM_INDEPENDENT_PERIODS]
     compared_weights = {leg: weights[leg] for leg in compared}
 
     eligible_tp = sum(len(_eligible(p)) for p in sample)
@@ -334,7 +340,7 @@ def analyze_screen(periods, *, weights, horizon_sessions, step_sessions, sector,
             row["drop_one"] = None
             if leg not in compared:
                 evidence["independent_periods"] = min(evidence["independent_periods"],
-                                                      coverages[leg]["usable_periods"] // max(1, overlap))
+                                                      _independent(coverages[leg]["usable_periods"], overlap))
         row["verdict"] = leg_verdicts.classify(evidence)
         row["regime_dependent_label"] = bool(leg_verdicts.regime_dependent_splits(evidence.get("regimes")))
         legs_out[leg] = row

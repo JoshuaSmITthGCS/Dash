@@ -48,7 +48,8 @@ def screen_map(spec):
         if klass != sp.NOT:
             full = lb.coverage(periods, leg)
             verdict_cov = lb.coverage(verdict_sample, leg)
-            independent = verdict_cov["usable_periods"] // overlap
+            # Same count leg_statistics.non_overlapping gives: every overlap-th usable period.
+            independent = -(-verdict_cov["usable_periods"] // overlap)
             entry.update({
                 "first_date": full["first_date"], "last_date": full["last_date"],
                 "ticker_periods": full["ticker_periods"], "eligible_ticker_periods": full["eligible_ticker_periods"],
