@@ -1,0 +1,138 @@
+{
+ "screen": "options",
+ "label": "Options",
+ "summary": {
+  "text": "0 of 15 legs have a backtest verdict; 0 hurt, 0 help, 0 inconclusive.",
+  "counts": {
+   "HELPS": 0,
+   "HURTS": 0,
+   "INCONCLUSIVE": 0,
+   "REGIME_DEPENDENT": 0,
+   "NOT_BACKTESTABLE": 15
+  },
+  "with_verdict": 0,
+  "legs": 15
+ },
+ "rows": [
+  {
+   "leg": "buy.iv_value",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "buy.liquidity",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "buy.trend_strength",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "buy.news_sentiment",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "buy.research_confidence",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_call.expected_value_pct",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_call.liquidity",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_call.cushion",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_call.news_sentiment",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_call.research_confidence",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_put.expected_value_pct",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_put.probability_otm",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_put.liquidity",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_put.news_sentiment",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  },
+  {
+   "leg": "sell_put.research_confidence",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+   "class": "NOT_BACKTESTABLE",
+   "agreement": "not_backtestable",
+   "direction_conflict": false
+  }
+ ]
+}

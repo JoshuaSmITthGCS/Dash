@@ -1,0 +1,183 @@
+{
+ "screen": "breakout_in_progress",
+ "label": "Breakout in progress",
+ "summary": {
+  "text": "4 of 4 legs have a backtest verdict; 0 hurt, 0 help, 4 inconclusive.",
+  "counts": {
+   "HELPS": 0,
+   "HURTS": 0,
+   "INCONCLUSIVE": 4,
+   "REGIME_DEPENDENT": 0,
+   "NOT_BACKTESTABLE": 0
+  },
+  "with_verdict": 4,
+  "legs": 4
+ },
+ "rows": [
+  {
+   "leg": "burst",
+   "weight": 0.4,
+   "class": "BACKTESTABLE_PRICE",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "drop-one interval includes zero in at least one slice",
+   "backtest_effective_n": 158.8,
+   "backtest_independent_periods": 61,
+   "backtest_own_ic": 0.012,
+   "backtest_own_ic_ci95": [
+    -0.0113,
+    0.0347
+   ],
+   "backtest_train_delta": 0.0017,
+   "backtest_train_delta_ci95": [
+    -0.0055,
+    0.0092
+   ],
+   "backtest_validation_delta": 0.0048,
+   "backtest_validation_delta_ci95": [
+    -0.0069,
+    0.0167
+   ],
+   "live_own_ic": -0.0589,
+   "live_delta": -0.0031,
+   "live_delta_ci95": [
+    -0.0513,
+    0.0389
+   ],
+   "live_effective_periods": 3,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (3 of 24)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": 0.0027,
+   "point_conflict": true,
+   "disagreement_tags": [
+    "sample-size"
+   ]
+  },
+  {
+   "leg": "accel_score",
+   "weight": 0.3,
+   "class": "BACKTESTABLE_PRICE",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "drop-one interval includes zero in at least one slice",
+   "backtest_effective_n": 193.9,
+   "backtest_independent_periods": 61,
+   "backtest_own_ic": 0.0201,
+   "backtest_own_ic_ci95": [
+    0.0007,
+    0.0403
+   ],
+   "backtest_train_delta": 0.0062,
+   "backtest_train_delta_ci95": [
+    0.0012,
+    0.0116
+   ],
+   "backtest_validation_delta": -0.0001,
+   "backtest_validation_delta_ci95": [
+    -0.0083,
+    0.0085
+   ],
+   "live_own_ic": -0.0172,
+   "live_delta": 0.0032,
+   "live_delta_ci95": [
+    -0.013,
+    0.0233
+   ],
+   "live_effective_periods": 3,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (3 of 24)"
+   },
+   "live_point_label": "helps",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": 0.0041,
+   "point_conflict": false
+  },
+  {
+   "leg": "trend",
+   "weight": 0.2,
+   "class": "BACKTESTABLE_PRICE",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "drop-one interval includes zero in at least one slice",
+   "backtest_effective_n": 181.8,
+   "backtest_independent_periods": 61,
+   "backtest_own_ic": -0.0084,
+   "backtest_own_ic_ci95": [
+    -0.0281,
+    0.0114
+   ],
+   "backtest_train_delta": -0.0064,
+   "backtest_train_delta_ci95": [
+    -0.0113,
+    -0.0015
+   ],
+   "backtest_validation_delta": 0.0013,
+   "backtest_validation_delta_ci95": [
+    -0.0051,
+    0.0082
+   ],
+   "live_own_ic": -0.085,
+   "live_delta": -0.021,
+   "live_delta_ci95": [
+    -0.052,
+    0.0085
+   ],
+   "live_effective_periods": 3,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (3 of 24)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": -0.0039,
+   "point_conflict": false
+  },
+  {
+   "leg": "volume",
+   "weight": 0.1,
+   "class": "BACKTESTABLE_PRICE",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "drop-one interval includes zero in at least one slice",
+   "backtest_effective_n": 175.2,
+   "backtest_independent_periods": 61,
+   "backtest_own_ic": -0.0019,
+   "backtest_own_ic_ci95": [
+    -0.0213,
+    0.0179
+   ],
+   "backtest_train_delta": 0.0018,
+   "backtest_train_delta_ci95": [
+    -0.0069,
+    0.0105
+   ],
+   "backtest_validation_delta": -0.0065,
+   "backtest_validation_delta_ci95": [
+    -0.0155,
+    0.0023
+   ],
+   "live_own_ic": 0.0024,
+   "live_delta": -0.0022,
+   "live_delta_ci95": [
+    -0.0397,
+    0.04
+   ],
+   "live_effective_periods": 3,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (3 of 24)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": -0.0009,
+   "point_conflict": false
+  }
+ ],
+ "live_source": "public/data/validation (prospective PIT store)",
+ "live_independent_periods": 3
+}

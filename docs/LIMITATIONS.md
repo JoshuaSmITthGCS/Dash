@@ -78,6 +78,17 @@ more depth.
   `research/audit/round11/`). This is evidence the uniform weighting is adequate per sector
   on the available data — not evidence that sector economics are identical.
 
+- **Per-leg attribution cannot say which legs help or hurt.** Round 12C
+  (`research/audit/round12c/`) found no HURTS or HELPS leg on any screen. Live attribution
+  has 3–6 independent periods per screen against the 24 a verdict needs. The backtest
+  intervals span zero for every leg on train or validation. 38 of 82 weighted legs cannot be
+  reconstructed point-in-time offline at all: estimate history is not stored, there are no
+  historical option chains or insider/short-interest snapshots, and the emerging-growth,
+  ROA-delta and margin-turn legs have no PIT statement adapter. The champion and quality
+  fundamental legs exist in the monthly panel only from 2025-06 or 2026-03, so their Round 11
+  drop-one deltas compared composites on different samples. The reconstruction also carries
+  survivorship bias (today's universe walked backward) and today's sector classification.
+
 *Closed in this pass:* the sector-residual, trading-session forecast target is now implemented
 (`docs/RESEARCH-CONTRACT.md` §2), as are purge/embargo controls.
 

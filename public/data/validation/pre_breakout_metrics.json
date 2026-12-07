@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:27:06.049109+00:00",
+  "generated_at": "2026-12-07T03:08:18.179520+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
@@ -19,6 +19,9 @@
   },
   "attribution": {
     "eligible_periods": 3,
+    "independent_periods": 1,
+    "minimum_independent_periods": 24,
+    "bootstrap_block": 3,
     "minimum_icir_periods": 24,
     "status": "accumulating",
     "composite": {
@@ -35,7 +38,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "revenue_acceleration": {
         "weight": 0.06666666666666667,
@@ -43,7 +51,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "roa_delta": {
         "weight": 0.06666666666666667,
@@ -51,7 +64,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "margin_turn": {
         "weight": 0.049999999999999996,
@@ -59,7 +77,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "standardized_unexpected_earnings": {
         "weight": 0.049999999999999996,
@@ -67,7 +90,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "high_52w_drawdown_sigmas": {
         "weight": 0.08333333333333333,
@@ -75,7 +103,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "momentum_12_1": {
         "weight": 0.08333333333333333,
@@ -83,7 +116,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "industry_relative_momentum": {
         "weight": 0.049999999999999996,
@@ -91,7 +129,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "trailing_month_extension": {
         "weight": 0.049999999999999996,
@@ -99,7 +142,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "volume_ratio_5d_50d": {
         "weight": 0.03333333333333333,
@@ -107,7 +155,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "path_smoothness": {
         "weight": 0.023333333333333334,
@@ -115,7 +168,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "volatility_contraction": {
         "weight": 0.009999999999999998,
@@ -123,7 +181,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "insider_cluster_score": {
         "weight": 0.19999999999999998,
@@ -131,7 +194,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "short_interest_change": {
         "weight": 0.13333333333333333,
@@ -139,15 +207,20 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       }
     }
   },
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "c4bf3420b367a973dcb795db6109dd5f78a60b04",
+    "git_commit_sha": "f44f5396a5227c9b3e3b75520fa8f9699f47b8a0",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-05T03:27:06.049109+00:00"
+    "generated_at": "2026-12-07T03:08:18.179520+00:00"
   }
 }

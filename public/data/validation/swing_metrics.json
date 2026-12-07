@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:23:31.069714+00:00",
+  "generated_at": "2026-12-07T03:08:15.908595+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
@@ -409,6 +409,9 @@
   },
   "attribution": {
     "eligible_periods": 57,
+    "independent_periods": 6,
+    "minimum_independent_periods": 24,
+    "bootstrap_block": 10,
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
@@ -425,7 +428,15 @@
         "own_rank_ic": -0.0873,
         "own_icir": -2.372,
         "delta_ic": -0.0892,
-        "hurts_composite": true
+        "hurts_composite": true,
+        "delta_ic_ci95": [
+          -0.1721,
+          -0.0053
+        ],
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (6 of 24)"
+        }
       },
       "analyst_revision": {
         "weight": 0.25,
@@ -433,7 +444,15 @@
         "own_rank_ic": -0.0245,
         "own_icir": -0.74,
         "delta_ic": -0.0193,
-        "hurts_composite": true
+        "hurts_composite": true,
+        "delta_ic_ci95": [
+          -0.0584,
+          0.0148
+        ],
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (6 of 24)"
+        }
       },
       "high_volume_premium": {
         "weight": 0.2,
@@ -441,7 +460,15 @@
         "own_rank_ic": 0.0384,
         "own_icir": 1.885,
         "delta_ic": 0.0267,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": [
+          0.0043,
+          0.0478
+        ],
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (6 of 24)"
+        }
       },
       "high_52w_proximity": {
         "weight": 0.15,
@@ -449,7 +476,15 @@
         "own_rank_ic": -0.0102,
         "own_icir": -0.309,
         "delta_ic": -0.0008,
-        "hurts_composite": true
+        "hurts_composite": true,
+        "delta_ic_ci95": [
+          -0.0312,
+          0.029
+        ],
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (6 of 24)"
+        }
       },
       "short_term_reversal": {
         "weight": 0.1,
@@ -457,15 +492,23 @@
         "own_rank_ic": 0.0505,
         "own_icir": 1.379,
         "delta_ic": 0.0102,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": [
+          -0.0039,
+          0.0246
+        ],
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (6 of 24)"
+        }
       }
     }
   },
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "c4bf3420b367a973dcb795db6109dd5f78a60b04",
+    "git_commit_sha": "f44f5396a5227c9b3e3b75520fa8f9699f47b8a0",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-05T03:23:31.069714+00:00"
+    "generated_at": "2026-12-07T03:08:15.908595+00:00"
   }
 }

@@ -1,0 +1,132 @@
+{
+ "screen": "emerging_growth",
+ "label": "Emerging growth",
+ "summary": {
+  "text": "0 of 4 legs have a backtest verdict; 0 hurt, 0 help, 0 inconclusive.",
+  "counts": {
+   "HELPS": 0,
+   "HURTS": 0,
+   "INCONCLUSIVE": 0,
+   "REGIME_DEPENDENT": 0,
+   "NOT_BACKTESTABLE": 4
+  },
+  "with_verdict": 0,
+  "legs": 4
+ },
+ "rows": [
+  {
+   "leg": "growth_score",
+   "weight": 0.35,
+   "class": "NOT_BACKTESTABLE",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+   "backtest_effective_n": null,
+   "backtest_independent_periods": null,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": null,
+   "live_delta": null,
+   "live_delta_ci95": null,
+   "live_effective_periods": 1,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (1 of 24)"
+   },
+   "live_point_label": null,
+   "agreement": "not_backtestable",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "margin_score",
+   "weight": 0.2,
+   "class": "NOT_BACKTESTABLE",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+   "backtest_effective_n": null,
+   "backtest_independent_periods": null,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": null,
+   "live_delta": null,
+   "live_delta_ci95": null,
+   "live_effective_periods": 1,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (1 of 24)"
+   },
+   "live_point_label": null,
+   "agreement": "not_backtestable",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "strength_score",
+   "weight": 0.2,
+   "class": "NOT_BACKTESTABLE",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+   "backtest_effective_n": null,
+   "backtest_independent_periods": null,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": null,
+   "live_delta": null,
+   "live_delta_ci95": null,
+   "live_effective_periods": 1,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (1 of 24)"
+   },
+   "live_point_label": null,
+   "agreement": "not_backtestable",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "contraction_score",
+   "weight": 0.15,
+   "class": "NOT_BACKTESTABLE",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+   "backtest_effective_n": null,
+   "backtest_independent_periods": null,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": null,
+   "live_delta": null,
+   "live_delta_ci95": null,
+   "live_effective_periods": 1,
+   "live_label": {
+    "status": "insufficient",
+    "label": "Too few periods (1 of 24)"
+   },
+   "live_point_label": null,
+   "agreement": "not_backtestable",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  }
+ ],
+ "live_source": "public/data/validation (prospective PIT store)",
+ "live_independent_periods": 1
+}

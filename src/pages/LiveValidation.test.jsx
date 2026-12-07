@@ -187,15 +187,25 @@ describe('LiveValidation', () => {
       eligible_periods: 24, minimum_icir_periods: 24, status: 'eligible',
       composite: { mean_rank_ic: 0.04, icir: 0.5, t_stat: 3.1, hit_rate: 0.55, clears_multiple_testing_bar: true },
       metrics: {
-        earnings_acceleration: { weight: 0.15, own_eligible_periods: 24, own_rank_ic: 0.06, own_icir: 0.6, delta_ic: 0.01, hurts_composite: false },
-        volatility_contraction: { weight: 0.02, own_eligible_periods: 24, own_rank_ic: -0.01, own_icir: -0.1, delta_ic: -0.02, hurts_composite: true },
+        earnings_acceleration: { weight: 0.15, own_eligible_periods: 24, own_rank_ic: 0.06, own_icir: 0.6, delta_ic: 0.01, hurts_composite: false,
+          delta_ic_ci95: [-0.01, 0.03], interval_verdict: { status: 'inconclusive', label: 'Inconclusive (interval spans 0)' } },
+        volatility_contraction: { weight: 0.02, own_eligible_periods: 24, own_rank_ic: -0.01, own_icir: -0.1, delta_ic: -0.02, hurts_composite: true,
+          delta_ic_ci95: [-0.03, -0.01], interval_verdict: { status: 'hurts', label: 'Hurts (interval below 0)' } },
       },
     }
+    const legVerdicts = { screens: { pre_breakout: {
+      summary: '1 of 2 legs have a backtest verdict; 1 hurt, 0 help, 0 inconclusive.',
+      legs: {
+        volatility_contraction: { verdict: 'HURTS', effective_n: 40, why: 'drop-one delta CI below zero in train and validation' },
+        earnings_acceleration: { verdict: 'NOT_BACKTESTABLE', why: 'no adapter' },
+      },
+    } } }
     useData.mockImplementation((name) => {
       if (name.includes('ic_validation')) {
         return { data: { snapshot_refreshes: 1, variants: { champion: { '1M': accumulating } } }, loading: false, error: null }
       }
       if (name.includes('signal_metrics')) return { data: signalMetrics, loading: false, error: null }
+      if (name.includes('leg_verdicts')) return { data: legVerdicts, loading: false, error: null }
       if (name.includes('pre_breakout_metrics')) {
         return { data: {
           snapshot_dates_recorded: 30, horizon_days: 91,
@@ -240,8 +250,15 @@ describe('LiveValidation', () => {
     // Attribution table rows, only rendered once the report is eligible.
     expect(screen.getByText('Earnings Acceleration')).toBeInTheDocument()
     expect(screen.getByText('Volatility Contraction')).toBeInTheDocument()
-    expect(screen.getByText('Hurts composite')).toBeInTheDocument()
-    expect(screen.getByText('Earns its weight')).toBeInTheDocument()
+    // Interval-based live verdicts replace the old point-estimate labels.
+    expect(screen.getByText('Hurts (interval below 0)')).toBeInTheDocument()
+    expect(screen.getByText('Inconclusive (interval spans 0)')).toBeInTheDocument()
+    expect(screen.queryByText('Hurts composite')).toBeNull()
+    expect(screen.queryByText('Earns its weight')).toBeNull()
+    // Backtest verdicts, with effective N, and NOT_BACKTESTABLE shown explicitly.
+    expect(screen.getByText('1 of 2 legs have a backtest verdict; 1 hurt, 0 help, 0 inconclusive.')).toBeInTheDocument()
+    expect(screen.getByText('Not backtestable')).toBeInTheDocument()
+    expect(screen.getByText('eff. N 40')).toBeInTheDocument()
     // Momentum's attribution is still accumulating, so its metric rows render but the
     // composite section itself is what's gated - the momentum metric key still shows.
     expect(screen.getByText('Momentum 12 1')).toBeInTheDocument()

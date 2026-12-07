@@ -22,7 +22,9 @@ Two questions per metric, matching what a weighted composite actually needs defe
 
 from datetime import datetime, timezone
 
-from evaluation import drop_one_leg_delta_ic, per_leg_ic
+from evaluation import _period_ic, composite_score, drop_one_leg_delta_ic, per_leg_ic
+import leg_statistics
+import leg_verdicts
 
 
 def periods_from_snapshots(snapshots, metric_fields, horizon_days):
@@ -59,6 +61,44 @@ def periods_from_snapshots(snapshots, metric_fields, horizon_days):
     return periods
 
 
+def independent_windows(periods):
+    """Greedy non-overlapping subset of dated periods: each kept window starts on or after
+    the previous kept window's end. This is the count a live verdict may lean on."""
+    kept, last_end = [], None
+    for period in sorted(periods, key=lambda item: item.get("start_date") or ""):
+        start, end = period.get("start_date"), period.get("end_date")
+        if start is None or end is None:
+            continue
+        if last_end is None or start >= last_end:
+            kept.append(period)
+            last_end = end
+    return kept
+
+
+def _interval_columns(periods, weights, samples=1000):
+    """Round 12C: per leg, a paired block-bootstrap interval on the drop-one delta and the
+    interval label that replaces the point-estimate "hurts / earns its weight" wording.
+    Periods overlap whenever snapshots are closer together than the horizon, so the block
+    length is the average number of periods per independent window and the label never
+    reads Hurts or Helps below ``leg_verdicts.LIVE_MINIMUM_EFFECTIVE_PERIODS`` windows."""
+    independent = len(independent_windows(periods))
+    block = max(1, round(len(periods) / independent)) if independent else 1
+
+    def series(active):
+        return [_period_ic(period, lambda ticker, period=period: composite_score(
+            (period.get("leg_scores") or {}).get(ticker) or {}, active)) for period in periods]
+
+    full = series(weights)
+    output = {}
+    for leg in weights:
+        remaining = {name: weight for name, weight in weights.items() if name != leg}
+        if not remaining:
+            continue
+        interval = leg_statistics.paired_block_bootstrap_ci(full, series(remaining), block=block, samples=samples)
+        output[leg] = {"delta_ic_ci95": interval, "interval_verdict": leg_verdicts.live_label(interval, independent)}
+    return independent, block, output
+
+
 def build_attribution_report(periods, weights, *, minimum_periods=24, periods_per_year=12):
     """Composite-level rank IC plus, per weighted metric, its own standalone IC and its
     marginal (drop-one) impact on the composite - hidden behind the same eligibility gate
@@ -69,8 +109,12 @@ def build_attribution_report(periods, weights, *, minimum_periods=24, periods_pe
     drop_one = drop_one_leg_delta_ic(periods, weights, periods_per_year=periods_per_year)
     composite_summary = drop_one["composite"]
     eligible = composite_summary["periods"] >= minimum_periods
+    independent, block, intervals = _interval_columns(periods, weights)
     return {
         "eligible_periods": composite_summary["periods"],
+        "independent_periods": independent,
+        "minimum_independent_periods": leg_verdicts.LIVE_MINIMUM_EFFECTIVE_PERIODS,
+        "bootstrap_block": block,
         "minimum_icir_periods": minimum_periods,
         "status": "eligible" if eligible else "accumulating",
         "composite": {
@@ -88,6 +132,9 @@ def build_attribution_report(periods, weights, *, minimum_periods=24, periods_pe
                 "own_icir": (per_leg.get(leg) or {}).get("icir") if eligible else None,
                 "delta_ic": (drop_one["legs"].get(leg) or {}).get("delta_ic") if eligible else None,
                 "hurts_composite": (drop_one["legs"].get(leg) or {}).get("hurts_composite", False) if eligible else False,
+                "delta_ic_ci95": (intervals.get(leg) or {}).get("delta_ic_ci95") if eligible else None,
+                "interval_verdict": (intervals.get(leg) or {}).get("interval_verdict")
+                                    or leg_verdicts.live_label(None, independent),
             }
             for leg in weights
         },

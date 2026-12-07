@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:27:06.878090+00:00",
+  "generated_at": "2026-12-07T03:08:18.290035+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
@@ -19,6 +19,9 @@
   },
   "attribution": {
     "eligible_periods": 3,
+    "independent_periods": 1,
+    "minimum_independent_periods": 24,
+    "bootstrap_block": 3,
     "minimum_icir_periods": 24,
     "status": "accumulating",
     "composite": {
@@ -35,7 +38,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "financial_health": {
         "weight": 0.3,
@@ -43,7 +51,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "accounting_quality": {
         "weight": 0.2,
@@ -51,7 +64,12 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       },
       "capital_allocation": {
         "weight": 0.15,
@@ -59,15 +77,20 @@
         "own_rank_ic": null,
         "own_icir": null,
         "delta_ic": null,
-        "hurts_composite": false
+        "hurts_composite": false,
+        "delta_ic_ci95": null,
+        "interval_verdict": {
+          "status": "insufficient",
+          "label": "Too few periods (1 of 24)"
+        }
       }
     }
   },
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "c4bf3420b367a973dcb795db6109dd5f78a60b04",
+    "git_commit_sha": "f44f5396a5227c9b3e3b75520fa8f9699f47b8a0",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-05T03:27:06.878090+00:00"
+    "generated_at": "2026-12-07T03:08:18.290035+00:00"
   }
 }

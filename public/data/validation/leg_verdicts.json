@@ -1,0 +1,970 @@
+{
+ "generated_at": "2026-12-07T03:21:24.855456+00:00",
+ "round": "12C",
+ "rule_frozen_at": "2026-12-07",
+ "note": "Backtest verdicts on point-in-time reconstructed history (research/audit/round12c). Diagnostics only: no production weight is changed by these results.",
+ "screens": {
+  "swing": {
+   "label": "Swing",
+   "summary": "4 of 5 legs have a backtest verdict; 0 hurt, 0 help, 3 inconclusive, 1 regime-dependent.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 3,
+    "REGIME_DEPENDENT": 1,
+    "NOT_BACKTESTABLE": 1
+   },
+   "horizon_sessions": 10,
+   "legs": {
+    "pead_drift": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 213.3,
+     "independent_periods": 167,
+     "validation_delta_ci95": [
+      -0.0165,
+      0.0118
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "analyst_revision": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "high_volume_premium": {
+     "verdict": "REGIME_DEPENDENT",
+     "why": "helps in one regime only, interaction significant: era_2021_03",
+     "effective_n": 225.2,
+     "independent_periods": 167,
+     "validation_delta_ci95": [
+      -0.0003,
+      0.0149
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "high_52w_proximity": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 228.7,
+     "independent_periods": 167,
+     "validation_delta_ci95": [
+      -0.0166,
+      0.0161
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "short_term_reversal": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 333.0,
+     "independent_periods": 167,
+     "validation_delta_ci95": [
+      -0.0033,
+      0.0115
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    }
+   }
+  },
+  "momentum": {
+   "label": "Momentum",
+   "summary": "5 of 5 legs have a backtest verdict; 0 hurt, 0 help, 5 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 5,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 0
+   },
+   "horizon_sessions": 21,
+   "legs": {
+    "momentum_12_1": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 124.4,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0054,
+      0.0057
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "momentum_12_7": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 106.6,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0033,
+      0.0136
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "momentum_6_1": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 135.8,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.007,
+      0.004
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "high_52w_proximity": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 118.1,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0091,
+      0.0055
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "industry_relative_momentum": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 110.0,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0025,
+      0.0015
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    }
+   }
+  },
+  "breakout_in_progress": {
+   "label": "Breakout in progress",
+   "summary": "4 of 4 legs have a backtest verdict; 0 hurt, 0 help, 4 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 4,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 0
+   },
+   "horizon_sessions": 21,
+   "legs": {
+    "burst": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 158.8,
+     "independent_periods": 61,
+     "validation_delta_ci95": [
+      -0.0069,
+      0.0167
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "accel_score": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 193.9,
+     "independent_periods": 61,
+     "validation_delta_ci95": [
+      -0.0083,
+      0.0085
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "trend": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 181.8,
+     "independent_periods": 61,
+     "validation_delta_ci95": [
+      -0.0051,
+      0.0082
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "volume": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 175.2,
+     "independent_periods": 61,
+     "validation_delta_ci95": [
+      -0.0155,
+      0.0023
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    }
+   }
+  },
+  "earnings_timeliness": {
+   "label": "Earnings timeliness",
+   "summary": "5 of 15 legs have a backtest verdict; 0 hurt, 0 help, 4 inconclusive, 1 regime-dependent.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 4,
+    "REGIME_DEPENDENT": 1,
+    "NOT_BACKTESTABLE": 10
+   },
+   "horizon_sessions": 21,
+   "legs": {
+    "momentum_12_1": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 124.3,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0047,
+      0.0232
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "risk_tradability": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 99.3,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0163,
+      0.0081
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "momentum_6_1": {
+     "verdict": "REGIME_DEPENDENT",
+     "why": "helps in one regime only, interaction significant: era_2021_03",
+     "effective_n": 136.0,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0059,
+      0.005
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "high_52w_proximity": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 118.0,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0067,
+      0.0049
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "industry_relative_momentum": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 110.1,
+     "independent_periods": 65,
+     "validation_delta_ci95": [
+      -0.0035,
+      0.006
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "revision_magnitude": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "revision_agreement": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "industry_revision_breadth": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "revision_acceleration": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "eps_surprise": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "fresh_estimate_delta": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "dispersion_trend": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "post_earnings_drift": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "surprise_consistency": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "revenue_surprise": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    }
+   }
+  },
+  "quality": {
+   "label": "Quality",
+   "summary": "4 of 4 legs have a backtest verdict; 0 hurt, 0 help, 4 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 4,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 0
+   },
+   "horizon_sessions": 63,
+   "legs": {
+    "profitability": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "financial_health": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "accounting_quality": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "capital_allocation": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    }
+   }
+  },
+  "pre_breakout": {
+   "label": "Pre-breakout",
+   "summary": "10 of 14 legs have a backtest verdict; 0 hurt, 0 help, 8 inconclusive, 2 regime-dependent.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 8,
+    "REGIME_DEPENDENT": 2,
+    "NOT_BACKTESTABLE": 4
+   },
+   "horizon_sessions": 63,
+   "legs": {
+    "insider_cluster_score": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical insider-cluster or short-interest snapshots are stored offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "short_interest_change": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical insider-cluster or short-interest snapshots are stored offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "earnings_acceleration": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 46.6,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0048,
+      0.0087
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "high_52w_drawdown_sigmas": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 53.4,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0141,
+      0.0135
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "momentum_12_1": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 43.0,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0122,
+      0.0126
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "revenue_acceleration": {
+     "verdict": "REGIME_DEPENDENT",
+     "why": "helps in one regime only, interaction significant: rates",
+     "effective_n": 37.4,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0071,
+      0.0053
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "roa_delta": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "margin_turn": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "standardized_unexpected_earnings": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 50.1,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0051,
+      0.0051
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "industry_relative_momentum": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 41.0,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.003,
+      0.0041
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "trailing_month_extension": {
+     "verdict": "REGIME_DEPENDENT",
+     "why": "helps in one regime only, interaction significant: trend",
+     "effective_n": 130.2,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0027,
+      0.0101
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "volume_ratio_5d_50d": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 119.0,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0019,
+      0.0035
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "path_smoothness": {
+     "verdict": "INCONCLUSIVE",
+     "why": "23 independent periods, below the floor of 24",
+     "effective_n": 40.3,
+     "independent_periods": 23,
+     "validation_delta_ci95": [
+      -0.0028,
+      0.0019
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "volatility_contraction": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval includes zero in at least one slice",
+     "effective_n": 124.0,
+     "independent_periods": 24,
+     "validation_delta_ci95": [
+      -0.0009,
+      0.0011
+     ],
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    }
+   }
+  },
+  "emerging_growth": {
+   "label": "Emerging growth",
+   "summary": "0 of 4 legs have a backtest verdict; 0 hurt, 0 help, 0 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 0,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 4
+   },
+   "horizon_sessions": 21,
+   "legs": {
+    "growth_score": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "margin_score": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "strength_score": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "contraction_score": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    }
+   }
+  },
+  "champion_21d": {
+   "label": "Champion (21d)",
+   "summary": "6 of 8 legs have a backtest verdict; 0 hurt, 0 help, 6 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 6,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 2
+   },
+   "horizon_sessions": 21,
+   "legs": {
+    "valuation": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "profitability": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "market_behavior": {
+     "verdict": "INCONCLUSIVE",
+     "why": "drop-one interval missing in train or validation",
+     "effective_n": 44.0,
+     "independent_periods": 44,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "financial_health": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "growth": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "capital_allocation": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "accounting_quality": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "news_sentiment": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical news-sentiment archive before the live store began",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    }
+   }
+  },
+  "champion_63d": {
+   "label": "Champion (63d)",
+   "summary": "6 of 8 legs have a backtest verdict; 0 hurt, 0 help, 6 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 6,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 2
+   },
+   "horizon_sessions": 63,
+   "legs": {
+    "valuation": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "profitability": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "market_behavior": {
+     "verdict": "INCONCLUSIVE",
+     "why": "13 independent periods, below the floor of 24",
+     "effective_n": 31.0,
+     "independent_periods": 13,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "financial_health": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "growth": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "capital_allocation": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "accounting_quality": {
+     "verdict": "INCONCLUSIVE",
+     "why": "0 independent periods, below the floor of 24",
+     "effective_n": 0,
+     "independent_periods": 0,
+     "validation_delta_ci95": null,
+     "agreement": "no_verdict",
+     "direction_conflict": false
+    },
+    "news_sentiment": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical news-sentiment archive before the live store began",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    }
+   }
+  },
+  "options": {
+   "label": "Options",
+   "summary": "0 of 15 legs have a backtest verdict; 0 hurt, 0 help, 0 inconclusive.",
+   "counts": {
+    "HELPS": 0,
+    "HURTS": 0,
+    "INCONCLUSIVE": 0,
+    "REGIME_DEPENDENT": 0,
+    "NOT_BACKTESTABLE": 15
+   },
+   "horizon_sessions": null,
+   "legs": {
+    "buy.iv_value": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "buy.liquidity": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "buy.trend_strength": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "buy.news_sentiment": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "buy.research_confidence": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_call.expected_value_pct": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_call.liquidity": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_call.cushion": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_call.news_sentiment": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_call.research_confidence": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_put.expected_value_pct": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_put.probability_otm": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_put.liquidity": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_put.news_sentiment": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    },
+    "sell_put.research_confidence": {
+     "verdict": "NOT_BACKTESTABLE",
+     "why": "no historical option chains; the target (option payoff) cannot be graded offline",
+     "effective_n": null,
+     "independent_periods": null,
+     "validation_delta_ci95": null,
+     "agreement": "not_backtestable",
+     "direction_conflict": false
+    }
+   }
+  }
+ }
+}

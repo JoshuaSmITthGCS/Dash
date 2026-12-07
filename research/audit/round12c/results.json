@@ -1,0 +1,7665 @@
+{
+ "generated_at": "2026-12-07T03:21:24.855456+00:00",
+ "rule_frozen_at": "2026-12-07",
+ "bonferroni_floor": 3.421,
+ "screens": {
+  "swing": {
+   "horizon_sessions": 10,
+   "step_sessions": 5,
+   "overlap": 2,
+   "periods": {
+    "train": 222,
+    "validation": 111,
+    "holdout_untouched": 112,
+    "train_dates": [
+     "2017-09-01",
+     "2022-01-24"
+    ],
+    "validation_dates": [
+     "2022-02-07",
+     "2024-04-17"
+    ]
+   },
+   "compared_legs": [
+    "pead_drift",
+    "high_volume_premium",
+    "high_52w_proximity",
+    "short_term_reversal"
+   ],
+   "compared_weight_share": 0.75,
+   "common_sample": {
+    "eligible_ticker_periods": 220390,
+    "common_ticker_periods": 160768,
+    "dropped_ticker_periods": 59622
+   },
+   "coverage_weighted_share": {
+    "pead_drift": 0.3272,
+    "analyst_revision": 0.0,
+    "high_volume_premium": 0.299,
+    "high_52w_proximity": 0.2243,
+    "short_term_reversal": 0.1495
+   },
+   "composite": {
+    "ic": {
+     "observations": 333,
+     "independent_periods": 167,
+     "effective_n": 242.9,
+     "mean_ic": 0.0071,
+     "mean_ic_independent": 0.0063,
+     "newey_west_t": 0.846,
+     "independent_t": 0.617,
+     "p_value": 0.397712,
+     "mean_ic_ci95": [
+      -0.009,
+      0.0243
+     ],
+     "icir": 0.24,
+     "icir_ci95": [
+      -0.5411,
+      1.054
+     ],
+     "hit_rate": 0.521,
+     "hit_rate_ci95": [
+      0.4456,
+      0.5954
+     ]
+    },
+    "quintiles": {
+     "independent_periods": 167,
+     "gross_spread": 0.00048,
+     "net_spread": -0.00317,
+     "net_spread_ci95": [
+      -0.0069,
+      0.0004
+     ],
+     "quintile_means": [
+      0.00588,
+      0.00632,
+      0.00556,
+      0.00626,
+      0.00636
+     ],
+     "monotone": false
+    }
+   },
+   "legs": {
+    "pead_drift": {
+     "weight": 0.3,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 160768,
+      "eligible_ticker_periods": 220390,
+      "share": 0.7295,
+      "usable_periods": 333,
+      "first_date": "2017-09-01",
+      "last_date": "2024-04-17"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 213.3,
+       "mean_ic": 0.0073,
+       "mean_ic_independent": 0.007,
+       "newey_west_t": 1.149,
+       "independent_t": 0.994,
+       "p_value": 0.250541,
+       "mean_ic_ci95": [
+        -0.0039,
+        0.0193
+       ],
+       "icir": 0.386,
+       "icir_ci95": [
+        -0.3431,
+        1.1532
+       ],
+       "hit_rate": 0.533,
+       "hit_rate_ci95": [
+        0.4574,
+        0.607
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 207.8,
+       "mean_ic": 0.0079,
+       "mean_ic_independent": 0.0075,
+       "newey_west_t": 1.393,
+       "independent_t": 1.198,
+       "p_value": 0.163706,
+       "mean_ic_ci95": [
+        -0.003,
+        0.0183
+       ],
+       "icir": 0.465,
+       "icir_ci95": [
+        -0.2798,
+        1.2197
+       ],
+       "hit_rate": 0.503,
+       "hit_rate_ci95": [
+        0.428,
+        0.5779
+       ]
+      },
+      "train_mean_ic": 0.0071,
+      "validation_mean_ic": 0.0076,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0058,
+        "post_2021_03": 0.0089
+       },
+       "trend": {
+        "bull": 0.0098,
+        "bear": -0.0027
+       },
+       "rates": {
+        "falling_rates": 0.0006,
+        "rising_rates": 0.0125
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 167,
+      "gross_spread": 0.00042,
+      "net_spread": -0.00121,
+      "net_spread_ci95": [
+       -0.0034,
+       0.0011
+      ],
+      "quintile_means": [
+       0.00634,
+       0.00559,
+       0.00542,
+       0.00627,
+       0.00676
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.009,
+      "train_delta_ci": [
+       -0.0015,
+       0.0196
+      ],
+      "validation_mean_delta": -0.0022,
+      "validation_delta_ci": [
+       -0.0165,
+       0.0118
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.0095,
+         "delta_ci": [
+          -0.0027,
+          0.0212
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 157,
+         "mean_delta": 0.0006,
+         "delta_ci": [
+          -0.0119,
+          0.0126
+         ]
+        },
+        "interaction_ci": [
+         -0.0077,
+         0.0272
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 265,
+         "mean_delta": 0.0082,
+         "delta_ci": [
+          -0.0014,
+          0.0185
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0062,
+         "delta_ci": [
+          -0.0206,
+          0.0093
+         ]
+        },
+        "interaction_ci": [
+         -0.0036,
+         0.033
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 147,
+         "mean_delta": 0.0029,
+         "delta_ci": [
+          -0.0096,
+          0.0167
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 186,
+         "mean_delta": 0.0071,
+         "delta_ci": [
+          -0.0037,
+          0.0181
+         ]
+        },
+        "interaction_ci": [
+         -0.0214,
+         0.0136
+        ]
+       }
+      },
+      "newey_west_t": 1.119905079734253
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "analyst_revision": {
+     "weight": 0.25,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "high_volume_premium": {
+     "weight": 0.2,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 220390,
+      "eligible_ticker_periods": 220390,
+      "share": 1.0,
+      "usable_periods": 333,
+      "first_date": "2017-09-01",
+      "last_date": "2024-04-17"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 225.2,
+       "mean_ic": 0.0081,
+       "mean_ic_independent": 0.008,
+       "newey_west_t": 1.718,
+       "independent_t": 1.447,
+       "p_value": 0.085876,
+       "mean_ic_ci95": [
+        -0.0003,
+        0.0165
+       ],
+       "icir": 0.562,
+       "icir_ci95": [
+        -0.2266,
+        1.3461
+       ],
+       "hit_rate": 0.539,
+       "hit_rate_ci95": [
+        0.4633,
+        0.6128
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 215.8,
+       "mean_ic": 0.0072,
+       "mean_ic_independent": 0.0089,
+       "newey_west_t": 1.775,
+       "independent_t": 1.943,
+       "p_value": 0.075883,
+       "mean_ic_ci95": [
+        0.0002,
+        0.0144
+       ],
+       "icir": 0.755,
+       "icir_ci95": [
+        -0.1264,
+        1.5617
+       ],
+       "hit_rate": 0.545,
+       "hit_rate_ci95": [
+        0.4692,
+        0.6186
+       ]
+      },
+      "train_mean_ic": 0.003,
+      "validation_mean_ic": 0.0183,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0014,
+        "post_2021_03": 0.0188
+       },
+       "trend": {
+        "bull": 0.0055,
+        "bear": 0.0183
+       },
+       "rates": {
+        "falling_rates": 0.0066,
+        "rising_rates": 0.0093
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 167,
+      "gross_spread": 0.00166,
+      "net_spread": -0.0041,
+      "net_spread_ci95": [
+       -0.0064,
+       -0.0018
+      ],
+      "quintile_means": [
+       0.00537,
+       0.00623,
+       0.00654,
+       0.00718,
+       0.00703
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0014,
+      "train_delta_ci": [
+       -0.0069,
+       0.0041
+      ],
+      "validation_mean_delta": 0.0073,
+      "validation_delta_ci": [
+       -0.0003,
+       0.0149
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0028,
+         "delta_ci": [
+          -0.0088,
+          0.0028
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 157,
+         "mean_delta": 0.0064,
+         "delta_ci": [
+          0.0004,
+          0.0127
+         ]
+        },
+        "interaction_ci": [
+         -0.0175,
+         -0.0006
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 265,
+         "mean_delta": -0.0004,
+         "delta_ci": [
+          -0.0048,
+          0.0045
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0091,
+         "delta_ci": [
+          -0.0013,
+          0.0202
+         ]
+        },
+        "interaction_ci": [
+         -0.0208,
+         0.0027
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 147,
+         "mean_delta": 0.0029,
+         "delta_ci": [
+          -0.0042,
+          0.0101
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 186,
+         "mean_delta": 0.0004,
+         "delta_ci": [
+          -0.0058,
+          0.0064
+         ]
+        },
+        "interaction_ci": [
+         -0.0067,
+         0.0111
+        ]
+       }
+      },
+      "newey_west_t": 0.6047342720378952
+     },
+     "verdict": {
+      "verdict": "REGIME_DEPENDENT",
+      "why": "helps in one regime only, interaction significant: era_2021_03"
+     },
+     "regime_dependent_label": true
+    },
+    "high_52w_proximity": {
+     "weight": 0.15,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 220390,
+      "eligible_ticker_periods": 220390,
+      "share": 1.0,
+      "usable_periods": 333,
+      "first_date": "2017-09-01",
+      "last_date": "2024-04-17"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 228.7,
+       "mean_ic": -0.0078,
+       "mean_ic_independent": -0.0121,
+       "newey_west_t": -0.577,
+       "independent_t": -0.75,
+       "p_value": 0.563878,
+       "mean_ic_ci95": [
+        -0.0341,
+        0.0192
+       ],
+       "icir": -0.291,
+       "icir_ci95": [
+        -1.0686,
+        0.5389
+       ],
+       "hit_rate": 0.455,
+       "hit_rate_ci95": [
+        0.3814,
+        0.5308
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 204.0,
+       "mean_ic": -0.0049,
+       "mean_ic_independent": -0.0072,
+       "newey_west_t": -0.414,
+       "independent_t": -0.546,
+       "p_value": 0.678516,
+       "mean_ic_ci95": [
+        -0.027,
+        0.0174
+       ],
+       "icir": -0.212,
+       "icir_ci95": [
+        -0.9606,
+        0.5994
+       ],
+       "hit_rate": 0.485,
+       "hit_rate_ci95": [
+        0.4104,
+        0.5603
+       ]
+      },
+      "train_mean_ic": -0.0112,
+      "validation_mean_ic": -0.001,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0096,
+        "post_2021_03": -0.0059
+       },
+       "trend": {
+        "bull": -0.0003,
+        "bear": -0.037
+       },
+       "rates": {
+        "falling_rates": -0.0108,
+        "rising_rates": -0.0055
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 167,
+      "gross_spread": -0.00279,
+      "net_spread": -0.00526,
+      "net_spread_ci95": [
+       -0.0113,
+       0.0007
+      ],
+      "quintile_means": [
+       0.00827,
+       0.00652,
+       0.00652,
+       0.0056,
+       0.00548
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0061,
+      "train_delta_ci": [
+       -0.0175,
+       0.0056
+      ],
+      "validation_mean_delta": -0.0005,
+      "validation_delta_ci": [
+       -0.0166,
+       0.0161
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0041,
+         "delta_ci": [
+          -0.0176,
+          0.0098
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 157,
+         "mean_delta": -0.0044,
+         "delta_ci": [
+          -0.0171,
+          0.0094
+         ]
+        },
+        "interaction_ci": [
+         -0.0167,
+         0.0181
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 265,
+         "mean_delta": -0.0014,
+         "delta_ci": [
+          -0.0113,
+          0.0094
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0154,
+         "delta_ci": [
+          -0.0402,
+          0.0101
+         ]
+        },
+        "interaction_ci": [
+         -0.0125,
+         0.0397
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 147,
+         "mean_delta": -0.0068,
+         "delta_ci": [
+          -0.0225,
+          0.0085
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 186,
+         "mean_delta": -0.0022,
+         "delta_ci": [
+          -0.0146,
+          0.0103
+         ]
+        },
+        "interaction_ci": [
+         -0.025,
+         0.0154
+        ]
+       }
+      },
+      "newey_west_t": -0.8339591601682959
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "short_term_reversal": {
+     "weight": 0.1,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 220390,
+      "eligible_ticker_periods": 220390,
+      "share": 1.0,
+      "usable_periods": 333,
+      "first_date": "2017-09-01",
+      "last_date": "2024-04-17"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 333.0,
+       "mean_ic": 0.0084,
+       "mean_ic_independent": 0.0127,
+       "newey_west_t": 0.971,
+       "independent_t": 1.006,
+       "p_value": 0.331541,
+       "mean_ic_ci95": [
+        -0.0106,
+        0.0281
+       ],
+       "icir": 0.391,
+       "icir_ci95": [
+        -0.3965,
+        1.1102
+       ],
+       "hit_rate": 0.509,
+       "hit_rate_ci95": [
+        0.4338,
+        0.5837
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 333,
+       "independent_periods": 167,
+       "effective_n": 333.0,
+       "mean_ic": 0.0104,
+       "mean_ic_independent": 0.0148,
+       "newey_west_t": 1.566,
+       "independent_t": 1.623,
+       "p_value": 0.11738,
+       "mean_ic_ci95": [
+        -0.0039,
+        0.0252
+       ],
+       "icir": 0.631,
+       "icir_ci95": [
+        -0.1393,
+        1.326
+       ],
+       "hit_rate": 0.515,
+       "hit_rate_ci95": [
+        0.4397,
+        0.5896
+       ]
+      },
+      "train_mean_ic": 0.0047,
+      "validation_mean_ic": 0.0159,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0062,
+        "post_2021_03": 0.0109
+       },
+       "trend": {
+        "bull": -0.0012,
+        "bear": 0.0458
+       },
+       "rates": {
+        "falling_rates": 0.0021,
+        "rising_rates": 0.0134
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 167,
+      "gross_spread": 0.00143,
+      "net_spread": -0.00479,
+      "net_spread_ci95": [
+       -0.0094,
+       -0.0003
+      ],
+      "quintile_means": [
+       0.00691,
+       0.00573,
+       0.00562,
+       0.00574,
+       0.00833
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0013,
+      "train_delta_ci": [
+       -0.0041,
+       0.0071
+      ],
+      "validation_mean_delta": 0.0036,
+      "validation_delta_ci": [
+       -0.0033,
+       0.0115
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.0018,
+         "delta_ci": [
+          -0.0046,
+          0.0085
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 157,
+         "mean_delta": 0.0023,
+         "delta_ci": [
+          -0.0032,
+          0.0089
+         ]
+        },
+        "interaction_ci": [
+         -0.0095,
+         0.0083
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 265,
+         "mean_delta": 0.0,
+         "delta_ci": [
+          -0.0048,
+          0.0044
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.01,
+         "delta_ci": [
+          -0.0017,
+          0.0213
+         ]
+        },
+        "interaction_ci": [
+         -0.0228,
+         0.0019
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 147,
+         "mean_delta": 0.0003,
+         "delta_ci": [
+          -0.0068,
+          0.0081
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 186,
+         "mean_delta": 0.0034,
+         "delta_ci": [
+          -0.0014,
+          0.0086
+         ]
+        },
+        "interaction_ci": [
+         -0.0121,
+         0.0061
+        ]
+       }
+      },
+      "newey_west_t": 1.0183638341739694
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    }
+   },
+   "correlations": {
+    "pead_drift|high_volume_premium": 0.0046,
+    "pead_drift|high_52w_proximity": 0.1495,
+    "pead_drift|short_term_reversal": -0.0172,
+    "high_volume_premium|high_52w_proximity": -0.0348,
+    "high_volume_premium|short_term_reversal": 0.0115,
+    "high_52w_proximity|short_term_reversal": -0.306
+   },
+   "pair_drops": {},
+   "label": "Swing"
+  },
+  "momentum": {
+   "horizon_sessions": 21,
+   "step_sessions": 5,
+   "overlap": 5,
+   "periods": {
+    "train": 218,
+    "validation": 107,
+    "holdout_untouched": 112,
+    "train_dates": [
+     "2017-09-01",
+     "2021-12-23"
+    ],
+    "validation_dates": [
+     "2022-01-31",
+     "2024-03-12"
+    ]
+   },
+   "compared_legs": [
+    "momentum_12_1",
+    "momentum_12_7",
+    "momentum_6_1",
+    "high_52w_proximity",
+    "industry_relative_momentum"
+   ],
+   "compared_weight_share": 1.0,
+   "common_sample": {
+    "eligible_ticker_periods": 262809,
+    "common_ticker_periods": 231667,
+    "dropped_ticker_periods": 31142
+   },
+   "coverage_weighted_share": {
+    "momentum_12_1": 0.4048,
+    "momentum_12_7": 0.2024,
+    "momentum_6_1": 0.1518,
+    "high_52w_proximity": 0.1518,
+    "industry_relative_momentum": 0.0892
+   },
+   "composite": {
+    "ic": {
+     "observations": 325,
+     "independent_periods": 65,
+     "effective_n": 122.6,
+     "mean_ic": 0.0092,
+     "mean_ic_independent": 0.0154,
+     "newey_west_t": 0.497,
+     "independent_t": 0.562,
+     "p_value": 0.618884,
+     "mean_ic_ci95": [
+      -0.0281,
+      0.0433
+     ],
+     "icir": 0.242,
+     "icir_ci95": [
+      -0.5489,
+      1.3152
+     ],
+     "hit_rate": 0.615,
+     "hit_rate_ci95": [
+      0.4938,
+      0.724
+     ]
+    },
+    "quintiles": {
+     "independent_periods": 65,
+     "gross_spread": -0.00025,
+     "net_spread": -0.00241,
+     "net_spread_ci95": [
+      -0.0176,
+      0.0145
+     ],
+     "quintile_means": [
+      0.01778,
+      0.01456,
+      0.01322,
+      0.01377,
+      0.01753
+     ],
+     "monotone": false
+    }
+   },
+   "legs": {
+    "momentum_12_1": {
+     "weight": 0.4,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 262809,
+      "eligible_ticker_periods": 262809,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 124.4,
+       "mean_ic": 0.0068,
+       "mean_ic_independent": 0.0135,
+       "newey_west_t": 0.371,
+       "independent_t": 0.508,
+       "p_value": 0.710618,
+       "mean_ic_ci95": [
+        -0.0301,
+        0.0401
+       ],
+       "icir": 0.218,
+       "icir_ci95": [
+        -0.5806,
+        1.2708
+       ],
+       "hit_rate": 0.646,
+       "hit_rate_ci95": [
+        0.5248,
+        0.7512
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 119.1,
+       "mean_ic": 0.0021,
+       "mean_ic_independent": 0.0067,
+       "newey_west_t": 0.136,
+       "independent_t": 0.299,
+       "p_value": 0.891525,
+       "mean_ic_ci95": [
+        -0.0301,
+        0.0307
+       ],
+       "icir": 0.128,
+       "icir_ci95": [
+        -0.6454,
+        1.1694
+       ],
+       "hit_rate": 0.6,
+       "hit_rate_ci95": [
+        0.4786,
+        0.7103
+       ]
+      },
+      "train_mean_ic": -0.0005,
+      "validation_mean_ic": 0.0215,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0032,
+        "post_2021_03": 0.0109
+       },
+       "trend": {
+        "bull": 0.0149,
+        "bear": -0.0241
+       },
+       "rates": {
+        "falling_rates": 0.0032,
+        "rising_rates": 0.0094
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.00115,
+      "net_spread": -0.00323,
+      "net_spread_ci95": [
+       -0.018,
+       0.0131
+      ],
+      "quintile_means": [
+       0.01838,
+       0.01416,
+       0.01336,
+       0.01412,
+       0.01723
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0059,
+      "train_delta_ci": [
+       0.0004,
+       0.0112
+      ],
+      "validation_mean_delta": 0.0001,
+      "validation_delta_ci": [
+       -0.0054,
+       0.0057
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.0059,
+         "delta_ci": [
+          0.0022,
+          0.0094
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": 0.0017,
+         "delta_ci": [
+          -0.0055,
+          0.0102
+         ]
+        },
+        "interaction_ci": [
+         -0.0048,
+         0.0124
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": 0.0042,
+         "delta_ci": [
+          -0.0005,
+          0.0094
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0033,
+         "delta_ci": [
+          -0.0022,
+          0.0094
+         ]
+        },
+        "interaction_ci": [
+         -0.0071,
+         0.0079
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": 0.0079,
+         "delta_ci": [
+          0.001,
+          0.016
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": 0.001,
+         "delta_ci": [
+          -0.0041,
+          0.0054
+         ]
+        },
+        "interaction_ci": [
+         -0.0016,
+         0.0156
+        ]
+       }
+      },
+      "newey_west_t": 1.8462373852435978
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "momentum_12_7": {
+     "weight": 0.2,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 262809,
+      "eligible_ticker_periods": 262809,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 106.6,
+       "mean_ic": 0.0078,
+       "mean_ic_independent": 0.0195,
+       "newey_west_t": 0.467,
+       "independent_t": 0.889,
+       "p_value": 0.640412,
+       "mean_ic_ci95": [
+        -0.0279,
+        0.0397
+       ],
+       "icir": 0.382,
+       "icir_ci95": [
+        -0.4014,
+        1.4104
+       ],
+       "hit_rate": 0.6,
+       "hit_rate_ci95": [
+        0.4786,
+        0.7103
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 103.2,
+       "mean_ic": 0.0047,
+       "mean_ic_independent": 0.0107,
+       "newey_west_t": 0.353,
+       "independent_t": 0.619,
+       "p_value": 0.724193,
+       "mean_ic_ci95": [
+        -0.0221,
+        0.0296
+       ],
+       "icir": 0.266,
+       "icir_ci95": [
+        -0.4993,
+        1.3081
+       ],
+       "hit_rate": 0.554,
+       "hit_rate_ci95": [
+        0.4334,
+        0.6683
+       ]
+      },
+      "train_mean_ic": -0.0056,
+      "validation_mean_ic": 0.0352,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0133,
+        "post_2021_03": 0.0328
+       },
+       "trend": {
+        "bull": 0.0043,
+        "bear": 0.0211
+       },
+       "rates": {
+        "falling_rates": -0.0101,
+        "rising_rates": 0.0214
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": 0.00156,
+      "net_spread": -0.00146,
+      "net_spread_ci95": [
+       -0.0145,
+       0.0106
+      ],
+      "quintile_means": [
+       0.01703,
+       0.01448,
+       0.01351,
+       0.01361,
+       0.01859
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0006,
+      "train_delta_ci": [
+       -0.0087,
+       0.008
+      ],
+      "validation_mean_delta": 0.0054,
+      "validation_delta_ci": [
+       -0.0033,
+       0.0136
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0036,
+         "delta_ci": [
+          -0.0116,
+          0.0042
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": 0.0072,
+         "delta_ci": [
+          -0.0009,
+          0.0153
+         ]
+        },
+        "interaction_ci": [
+         -0.0223,
+         0.0012
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": -0.0006,
+         "delta_ci": [
+          -0.0073,
+          0.0067
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0086,
+         "delta_ci": [
+          -0.001,
+          0.019
+         ]
+        },
+        "interaction_ci": [
+         -0.0208,
+         0.0028
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": -0.0018,
+         "delta_ci": [
+          -0.0128,
+          0.0095
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": 0.0037,
+         "delta_ci": [
+          -0.0033,
+          0.0109
+         ]
+        },
+        "interaction_ci": [
+         -0.018,
+         0.0078
+        ]
+       }
+      },
+      "newey_west_t": 0.43189404999161035
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "momentum_6_1": {
+     "weight": 0.15,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 262809,
+      "eligible_ticker_periods": 262809,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 135.8,
+       "mean_ic": 0.0026,
+       "mean_ic_independent": -0.0031,
+       "newey_west_t": 0.159,
+       "independent_t": -0.125,
+       "p_value": 0.87341,
+       "mean_ic_ci95": [
+        -0.0313,
+        0.0353
+       ],
+       "icir": -0.054,
+       "icir_ci95": [
+        -0.8845,
+        0.8905
+       ],
+       "hit_rate": 0.492,
+       "hit_rate_ci95": [
+        0.3746,
+        0.6108
+       ],
+       "bh_q_value": 0.87341
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 127.5,
+       "mean_ic": 0.0009,
+       "mean_ic_independent": -0.0035,
+       "newey_west_t": 0.062,
+       "independent_t": -0.166,
+       "p_value": 0.950727,
+       "mean_ic_ci95": [
+        -0.0285,
+        0.0286
+       ],
+       "icir": -0.071,
+       "icir_ci95": [
+        -0.8953,
+        0.8722
+       ],
+       "hit_rate": 0.492,
+       "hit_rate_ci95": [
+        0.3746,
+        0.6108
+       ]
+      },
+      "train_mean_ic": 0.0,
+      "validation_mean_ic": 0.0078,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0147,
+        "post_2021_03": -0.0117
+       },
+       "trend": {
+        "bull": 0.0122,
+        "bear": -0.0337
+       },
+       "rates": {
+        "falling_rates": 0.0067,
+        "rising_rates": -0.0005
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.00362,
+      "net_spread": -0.00665,
+      "net_spread_ci95": [
+       -0.0202,
+       0.0068
+      ],
+      "quintile_means": [
+       0.01806,
+       0.0161,
+       0.0147,
+       0.01398,
+       0.01445
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.001,
+      "train_delta_ci": [
+       -0.0052,
+       0.0069
+      ],
+      "validation_mean_delta": -0.0016,
+      "validation_delta_ci": [
+       -0.007,
+       0.004
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.0038,
+         "delta_ci": [
+          -0.0019,
+          0.01
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": -0.0043,
+         "delta_ci": [
+          -0.0105,
+          0.002
+         ]
+        },
+        "interaction_ci": [
+         -0.001,
+         0.017
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": 0.0008,
+         "delta_ci": [
+          -0.0045,
+          0.0061
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0025,
+         "delta_ci": [
+          -0.0093,
+          0.0046
+         ]
+        },
+        "interaction_ci": [
+         -0.0051,
+         0.0119
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": 0.0017,
+         "delta_ci": [
+          -0.007,
+          0.0105
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": -0.0011,
+         "delta_ci": [
+          -0.0053,
+          0.0031
+         ]
+        },
+        "interaction_ci": [
+         -0.0066,
+         0.0123
+        ]
+       }
+      },
+      "newey_west_t": 0.0483033966159118
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "high_52w_proximity": {
+     "weight": 0.15,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 262809,
+      "eligible_ticker_periods": 262809,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 118.1,
+       "mean_ic": -0.0158,
+       "mean_ic_independent": -0.0073,
+       "newey_west_t": -0.787,
+       "independent_t": -0.249,
+       "p_value": 0.431164,
+       "mean_ic_ci95": [
+        -0.0547,
+        0.0247
+       ],
+       "icir": -0.107,
+       "icir_ci95": [
+        -0.8812,
+        0.8269
+       ],
+       "hit_rate": 0.554,
+       "hit_rate_ci95": [
+        0.4334,
+        0.6683
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 110.8,
+       "mean_ic": -0.0087,
+       "mean_ic_independent": -0.0009,
+       "newey_west_t": -0.499,
+       "independent_t": -0.035,
+       "p_value": 0.618081,
+       "mean_ic_ci95": [
+        -0.0426,
+        0.0271
+       ],
+       "icir": -0.015,
+       "icir_ci95": [
+        -0.8149,
+        0.9731
+       ],
+       "hit_rate": 0.523,
+       "hit_rate_ci95": [
+        0.4038,
+        0.6398
+       ]
+      },
+      "train_mean_ic": -0.0245,
+      "validation_mean_ic": 0.002,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0242,
+        "post_2021_03": -0.0058
+       },
+       "trend": {
+        "bull": 0.0005,
+        "bear": -0.0771
+       },
+       "rates": {
+        "falling_rates": -0.0177,
+        "rising_rates": -0.0143
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.00824,
+      "net_spread": -0.01146,
+      "net_spread_ci95": [
+       -0.0288,
+       0.0067
+      ],
+      "quintile_means": [
+       0.01964,
+       0.01604,
+       0.01513,
+       0.01512,
+       0.01141
+      ],
+      "monotone": true
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0027,
+      "train_delta_ci": [
+       -0.0077,
+       0.002
+      ],
+      "validation_mean_delta": -0.0021,
+      "validation_delta_ci": [
+       -0.0091,
+       0.0055
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0023,
+         "delta_ci": [
+          -0.0069,
+          0.0026
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": -0.0027,
+         "delta_ci": [
+          -0.0098,
+          0.0043
+         ]
+        },
+        "interaction_ci": [
+         -0.008,
+         0.0091
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": -0.0009,
+         "delta_ci": [
+          -0.0055,
+          0.0036
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0083,
+         "delta_ci": [
+          -0.0163,
+          0.0
+         ]
+        },
+        "interaction_ci": [
+         -0.0013,
+         0.0163
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": -0.0028,
+         "delta_ci": [
+          -0.0109,
+          0.0042
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": -0.0022,
+         "delta_ci": [
+          -0.0069,
+          0.0028
+         ]
+        },
+        "interaction_ci": [
+         -0.0095,
+         0.008
+        ]
+       }
+      },
+      "newey_west_t": -1.141714422615964
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "industry_relative_momentum": {
+     "weight": 0.1,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 231667,
+      "eligible_ticker_periods": 262809,
+      "share": 0.8815,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 110.0,
+       "mean_ic": 0.0066,
+       "mean_ic_independent": 0.0127,
+       "newey_west_t": 0.519,
+       "independent_t": 0.727,
+       "p_value": 0.603789,
+       "mean_ic_ci95": [
+        -0.0179,
+        0.0303
+       ],
+       "icir": 0.312,
+       "icir_ci95": [
+        -0.4665,
+        1.393
+       ],
+       "hit_rate": 0.6,
+       "hit_rate_ci95": [
+        0.4786,
+        0.7103
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 114.1,
+       "mean_ic": 0.0061,
+       "mean_ic_independent": 0.0103,
+       "newey_west_t": 0.458,
+       "independent_t": 0.553,
+       "p_value": 0.647006,
+       "mean_ic_ci95": [
+        -0.0195,
+        0.0307
+       ],
+       "icir": 0.238,
+       "icir_ci95": [
+        -0.5341,
+        1.279
+       ],
+       "hit_rate": 0.6,
+       "hit_rate_ci95": [
+        0.4786,
+        0.7103
+       ]
+      },
+      "train_mean_ic": 0.0005,
+      "validation_mean_ic": 0.0189,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0017,
+        "post_2021_03": 0.0124
+       },
+       "trend": {
+        "bull": 0.0126,
+        "bear": -0.0162
+       },
+       "rates": {
+        "falling_rates": 0.0017,
+        "rising_rates": 0.0103
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.00038,
+      "net_spread": -0.00256,
+      "net_spread_ci95": [
+       -0.0127,
+       0.0084
+      ],
+      "quintile_means": [
+       0.01755,
+       0.01426,
+       0.01367,
+       0.01424,
+       0.01717
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0003,
+      "train_delta_ci": [
+       -0.0018,
+       0.0013
+      ],
+      "validation_mean_delta": -0.0006,
+      "validation_delta_ci": [
+       -0.0025,
+       0.0015
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0007,
+         "delta_ci": [
+          -0.0021,
+          0.0007
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": -0.0001,
+         "delta_ci": [
+          -0.002,
+          0.002
+         ]
+        },
+        "interaction_ci": [
+         -0.0032,
+         0.0017
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": -0.0005,
+         "delta_ci": [
+          -0.0019,
+          0.0009
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0002,
+         "delta_ci": [
+          -0.0024,
+          0.002
+         ]
+        },
+        "interaction_ci": [
+         -0.0029,
+         0.0024
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": -0.0003,
+         "delta_ci": [
+          -0.0025,
+          0.0019
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": -0.0005,
+         "delta_ci": [
+          -0.0018,
+          0.0009
+         ]
+        },
+        "interaction_ci": [
+         -0.0024,
+         0.0028
+        ]
+       }
+      },
+      "newey_west_t": -0.6792905122918569
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    }
+   },
+   "correlations": {
+    "momentum_12_1|momentum_12_7": 0.6461,
+    "momentum_12_1|momentum_6_1": 0.6353,
+    "momentum_12_1|high_52w_proximity": 0.6009,
+    "momentum_12_1|industry_relative_momentum": 0.7883,
+    "momentum_12_7|momentum_6_1": 0.0058,
+    "momentum_12_7|high_52w_proximity": 0.1842,
+    "momentum_12_7|industry_relative_momentum": 0.5223,
+    "momentum_6_1|high_52w_proximity": 0.6177,
+    "momentum_6_1|industry_relative_momentum": 0.512,
+    "high_52w_proximity|industry_relative_momentum": 0.4649
+   },
+   "pair_drops": {
+    "momentum_12_1|momentum_12_7": {
+     "correlation": 0.6461,
+     "train_mean_delta": 0.0078,
+     "train_delta_ci": [
+      -0.0132,
+      0.0273
+     ],
+     "validation_mean_delta": 0.0141,
+     "validation_delta_ci": [
+      -0.0082,
+      0.0346
+     ]
+    },
+    "momentum_12_1|momentum_6_1": {
+     "correlation": 0.6353,
+     "train_mean_delta": 0.0083,
+     "train_delta_ci": [
+      -0.0063,
+      0.0228
+     ],
+     "validation_mean_delta": -0.0035,
+     "validation_delta_ci": [
+      -0.0172,
+      0.0093
+     ]
+    },
+    "momentum_12_1|high_52w_proximity": {
+     "correlation": 0.6009,
+     "train_mean_delta": 0.0001,
+     "train_delta_ci": [
+      -0.0089,
+      0.0092
+     ],
+     "validation_mean_delta": -0.0051,
+     "validation_delta_ci": [
+      -0.0187,
+      0.0087
+     ]
+    },
+    "momentum_12_1|industry_relative_momentum": {
+     "correlation": 0.7883,
+     "train_mean_delta": 0.0072,
+     "train_delta_ci": [
+      -0.0004,
+      0.0149
+     ],
+     "validation_mean_delta": -0.0011,
+     "validation_delta_ci": [
+      -0.0093,
+      0.0067
+     ]
+    },
+    "momentum_12_7|industry_relative_momentum": {
+     "correlation": 0.5223,
+     "train_mean_delta": -0.0008,
+     "train_delta_ci": [
+      -0.0097,
+      0.0088
+     ],
+     "validation_mean_delta": 0.0055,
+     "validation_delta_ci": [
+      -0.0051,
+      0.0154
+     ]
+    },
+    "momentum_6_1|high_52w_proximity": {
+     "correlation": 0.6177,
+     "train_mean_delta": -0.0013,
+     "train_delta_ci": [
+      -0.0123,
+      0.0092
+     ],
+     "validation_mean_delta": -0.0039,
+     "validation_delta_ci": [
+      -0.0166,
+      0.0096
+     ]
+    },
+    "momentum_6_1|industry_relative_momentum": {
+     "correlation": 0.512,
+     "train_mean_delta": 0.0008,
+     "train_delta_ci": [
+      -0.0065,
+      0.0076
+     ],
+     "validation_mean_delta": -0.0027,
+     "validation_delta_ci": [
+      -0.0076,
+      0.0028
+     ]
+    }
+   },
+   "label": "Momentum"
+  },
+  "breakout_in_progress": {
+   "horizon_sessions": 21,
+   "step_sessions": 5,
+   "overlap": 5,
+   "periods": {
+    "train": 218,
+    "validation": 107,
+    "holdout_untouched": 112,
+    "train_dates": [
+     "2017-09-01",
+     "2021-12-23"
+    ],
+    "validation_dates": [
+     "2022-01-31",
+     "2024-03-12"
+    ]
+   },
+   "compared_legs": [
+    "burst",
+    "accel_score",
+    "trend",
+    "volume"
+   ],
+   "compared_weight_share": 1.0,
+   "common_sample": {
+    "eligible_ticker_periods": 57638,
+    "common_ticker_periods": 57638,
+    "dropped_ticker_periods": 0
+   },
+   "coverage_weighted_share": {
+    "burst": 0.4,
+    "accel_score": 0.3,
+    "trend": 0.2,
+    "volume": 0.1
+   },
+   "composite": {
+    "ic": {
+     "observations": 295,
+     "independent_periods": 61,
+     "effective_n": 165.4,
+     "mean_ic": 0.0106,
+     "mean_ic_independent": 0.0343,
+     "newey_west_t": 0.999,
+     "independent_t": 1.713,
+     "p_value": 0.317737,
+     "mean_ic_ci95": [
+      -0.0113,
+      0.0308
+     ],
+     "icir": 0.76,
+     "icir_ci95": [
+      -0.0546,
+      1.6688
+     ],
+     "hit_rate": 0.59,
+     "hit_rate_ci95": [
+      0.465,
+      0.7046
+     ]
+    },
+    "quintiles": {
+     "independent_periods": 61,
+     "gross_spread": 0.01165,
+     "net_spread": 0.00417,
+     "net_spread_ci95": [
+      -0.0071,
+      0.0152
+     ],
+     "quintile_means": [
+      0.01247,
+      0.0161,
+      0.01342,
+      0.01911,
+      0.02413
+     ],
+     "monotone": false
+    }
+   },
+   "legs": {
+    "burst": {
+     "weight": 0.4,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 57638,
+      "eligible_ticker_periods": 57638,
+      "share": 1.0,
+      "usable_periods": 295,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 158.8,
+       "mean_ic": 0.012,
+       "mean_ic_independent": 0.036,
+       "newey_west_t": 1.056,
+       "independent_t": 1.789,
+       "p_value": 0.290856,
+       "mean_ic_ci95": [
+        -0.0113,
+        0.0347
+       ],
+       "icir": 0.793,
+       "icir_ci95": [
+        -0.0549,
+        1.7615
+       ],
+       "hit_rate": 0.623,
+       "hit_rate_ci95": [
+        0.4975,
+        0.7339
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 165.5,
+       "mean_ic": 0.0074,
+       "mean_ic_independent": 0.0216,
+       "newey_west_t": 0.81,
+       "independent_t": 1.337,
+       "p_value": 0.418026,
+       "mean_ic_ci95": [
+        -0.0114,
+        0.026
+       ],
+       "icir": 0.593,
+       "icir_ci95": [
+        -0.2999,
+        1.53
+       ],
+       "hit_rate": 0.639,
+       "hit_rate_ci95": [
+        0.5139,
+        0.7483
+       ]
+      },
+      "train_mean_ic": 0.0195,
+      "validation_mean_ic": -0.0044,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0211,
+        "post_2021_03": 0.001
+       },
+       "trend": {
+        "bull": 0.0141,
+        "bear": 0.0018
+       },
+       "rates": {
+        "falling_rates": 0.0099,
+        "rising_rates": 0.0136
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 61,
+      "gross_spread": 0.01229,
+      "net_spread": 0.00477,
+      "net_spread_ci95": [
+       -0.0065,
+       0.0161
+      ],
+      "quintile_means": [
+       0.01061,
+       0.01595,
+       0.01715,
+       0.01918,
+       0.02291
+      ],
+      "monotone": true
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0017,
+      "train_delta_ci": [
+       -0.0055,
+       0.0092
+      ],
+      "validation_mean_delta": 0.0048,
+      "validation_delta_ci": [
+       -0.0069,
+       0.0167
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 161,
+         "mean_delta": 0.0016,
+         "delta_ci": [
+          -0.0061,
+          0.0096
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 134,
+         "mean_delta": 0.004,
+         "delta_ci": [
+          -0.0056,
+          0.0134
+         ]
+        },
+        "interaction_ci": [
+         -0.0149,
+         0.0099
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 244,
+         "mean_delta": 0.0011,
+         "delta_ci": [
+          -0.0059,
+          0.0082
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 51,
+         "mean_delta": 0.0102,
+         "delta_ci": [
+          -0.0005,
+          0.022
+         ]
+        },
+        "interaction_ci": [
+         -0.0234,
+         0.0031
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 133,
+         "mean_delta": -0.0002,
+         "delta_ci": [
+          -0.0093,
+          0.0095
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 162,
+         "mean_delta": 0.005,
+         "delta_ci": [
+          -0.003,
+          0.0134
+         ]
+        },
+        "interaction_ci": [
+         -0.0184,
+         0.0082
+        ]
+       }
+      },
+      "newey_west_t": 0.8270872300856259
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "accel_score": {
+     "weight": 0.3,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 57638,
+      "eligible_ticker_periods": 57638,
+      "share": 1.0,
+      "usable_periods": 295,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 193.9,
+       "mean_ic": 0.0201,
+       "mean_ic_independent": 0.0389,
+       "newey_west_t": 2.077,
+       "independent_t": 2.104,
+       "p_value": 0.037761,
+       "mean_ic_ci95": [
+        0.0007,
+        0.0403
+       ],
+       "icir": 0.933,
+       "icir_ci95": [
+        0.0341,
+        1.9123
+       ],
+       "hit_rate": 0.656,
+       "hit_rate_ci95": [
+        0.5305,
+        0.7625
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 192.3,
+       "mean_ic": 0.0091,
+       "mean_ic_independent": 0.0206,
+       "newey_west_t": 1.122,
+       "independent_t": 1.371,
+       "p_value": 0.261681,
+       "mean_ic_ci95": [
+        -0.0081,
+        0.0259
+       ],
+       "icir": 0.608,
+       "icir_ci95": [
+        -0.3149,
+        1.5096
+       ],
+       "hit_rate": 0.623,
+       "hit_rate_ci95": [
+        0.4975,
+        0.7339
+       ]
+      },
+      "train_mean_ic": 0.0312,
+      "validation_mean_ic": -0.0041,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0281,
+        "post_2021_03": 0.0104
+       },
+       "trend": {
+        "bull": 0.0227,
+        "bear": 0.0075
+       },
+       "rates": {
+        "falling_rates": 0.0074,
+        "rising_rates": 0.0305
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 61,
+      "gross_spread": 0.00999,
+      "net_spread": 0.00234,
+      "net_spread_ci95": [
+       -0.0079,
+       0.0124
+      ],
+      "quintile_means": [
+       0.01276,
+       0.01174,
+       0.01954,
+       0.01859,
+       0.02275
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0062,
+      "train_delta_ci": [
+       0.0012,
+       0.0116
+      ],
+      "validation_mean_delta": -0.0001,
+      "validation_delta_ci": [
+       -0.0083,
+       0.0085
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 161,
+         "mean_delta": 0.0056,
+         "delta_ci": [
+          0.0005,
+          0.0115
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 134,
+         "mean_delta": 0.0026,
+         "delta_ci": [
+          -0.0047,
+          0.0094
+         ]
+        },
+        "interaction_ci": [
+         -0.0057,
+         0.0126
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 244,
+         "mean_delta": 0.0034,
+         "delta_ci": [
+          -0.0015,
+          0.0085
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 51,
+         "mean_delta": 0.0082,
+         "delta_ci": [
+          -0.0024,
+          0.0185
+         ]
+        },
+        "interaction_ci": [
+         -0.0159,
+         0.0063
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 133,
+         "mean_delta": -0.0001,
+         "delta_ci": [
+          -0.0076,
+          0.0074
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 162,
+         "mean_delta": 0.0078,
+         "delta_ci": [
+          0.0022,
+          0.0134
+         ]
+        },
+        "interaction_ci": [
+         -0.0174,
+         0.0014
+        ]
+       }
+      },
+      "newey_west_t": 1.8352603701017223
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "trend": {
+     "weight": 0.2,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 57638,
+      "eligible_ticker_periods": 57638,
+      "share": 1.0,
+      "usable_periods": 295,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 181.8,
+       "mean_ic": -0.0084,
+       "mean_ic_independent": 0.0033,
+       "newey_west_t": -0.813,
+       "independent_t": 0.188,
+       "p_value": 0.415991,
+       "mean_ic_ci95": [
+        -0.0281,
+        0.0114
+       ],
+       "icir": 0.083,
+       "icir_ci95": [
+        -0.8619,
+        0.8955
+       ],
+       "hit_rate": 0.525,
+       "hit_rate_ci95": [
+        0.4016,
+        0.6447
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 186.4,
+       "mean_ic": -0.002,
+       "mean_ic_independent": 0.0063,
+       "newey_west_t": -0.242,
+       "independent_t": 0.443,
+       "p_value": 0.808995,
+       "mean_ic_ci95": [
+        -0.0189,
+        0.0151
+       ],
+       "icir": 0.196,
+       "icir_ci95": [
+        -0.7007,
+        0.9978
+       ],
+       "hit_rate": 0.443,
+       "hit_rate_ci95": [
+        0.3251,
+        0.567
+       ]
+      },
+      "train_mean_ic": -0.0106,
+      "validation_mean_ic": -0.0037,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0072,
+        "post_2021_03": -0.0099
+       },
+       "trend": {
+        "bull": -0.0045,
+        "bear": -0.0274
+       },
+       "rates": {
+        "falling_rates": 0.0039,
+        "rising_rates": -0.0185
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 61,
+      "gross_spread": -0.00175,
+      "net_spread": -0.00933,
+      "net_spread_ci95": [
+       -0.02,
+       0.0004
+      ],
+      "quintile_means": [
+       0.02046,
+       0.01318,
+       0.01626,
+       0.01848,
+       0.01871
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0064,
+      "train_delta_ci": [
+       -0.0113,
+       -0.0015
+      ],
+      "validation_mean_delta": 0.0013,
+      "validation_delta_ci": [
+       -0.0051,
+       0.0082
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 161,
+         "mean_delta": -0.0047,
+         "delta_ci": [
+          -0.01,
+          0.0005
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 134,
+         "mean_delta": -0.003,
+         "delta_ci": [
+          -0.0085,
+          0.0025
+         ]
+        },
+        "interaction_ci": [
+         -0.0094,
+         0.006
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 244,
+         "mean_delta": -0.0041,
+         "delta_ci": [
+          -0.0088,
+          0.0006
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 51,
+         "mean_delta": -0.003,
+         "delta_ci": [
+          -0.0095,
+          0.0039
+         ]
+        },
+        "interaction_ci": [
+         -0.0093,
+         0.0067
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 133,
+         "mean_delta": -0.001,
+         "delta_ci": [
+          -0.0077,
+          0.0049
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 162,
+         "mean_delta": -0.0063,
+         "delta_ci": [
+          -0.0114,
+          -0.0014
+         ]
+        },
+        "interaction_ci": [
+         -0.0027,
+         0.0134
+        ]
+       }
+      },
+      "newey_west_t": -1.913629795029951
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "volume": {
+     "weight": 0.1,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 57638,
+      "eligible_ticker_periods": 57638,
+      "share": 1.0,
+      "usable_periods": 295,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 175.2,
+       "mean_ic": -0.0019,
+       "mean_ic_independent": 0.0018,
+       "newey_west_t": -0.186,
+       "independent_t": 0.104,
+       "p_value": 0.852688,
+       "mean_ic_ci95": [
+        -0.0213,
+        0.0179
+       ],
+       "icir": 0.046,
+       "icir_ci95": [
+        -0.8962,
+        0.9288
+       ],
+       "hit_rate": 0.508,
+       "hit_rate_ci95": [
+        0.386,
+        0.6294
+       ],
+       "bh_q_value": 0.87341
+      },
+      "sector_residual": {
+       "observations": 295,
+       "independent_periods": 61,
+       "effective_n": 161.3,
+       "mean_ic": 0.0057,
+       "mean_ic_independent": 0.0064,
+       "newey_west_t": 0.623,
+       "independent_t": 0.386,
+       "p_value": 0.533539,
+       "mean_ic_ci95": [
+        -0.0116,
+        0.0236
+       ],
+       "icir": 0.171,
+       "icir_ci95": [
+        -0.7328,
+        1.1138
+       ],
+       "hit_rate": 0.557,
+       "hit_rate_ci95": [
+        0.433,
+        0.6749
+       ]
+      },
+      "train_mean_ic": 0.0091,
+      "validation_mean_ic": -0.0257,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0138,
+        "post_2021_03": -0.0207
+       },
+       "trend": {
+        "bull": 0.0044,
+        "bear": -0.0321
+       },
+       "rates": {
+        "falling_rates": 0.0096,
+        "rising_rates": -0.0114
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 61,
+      "gross_spread": -0.00384,
+      "net_spread": -0.01108,
+      "net_spread_ci95": [
+       -0.0212,
+       -0.002
+      ],
+      "quintile_means": [
+       0.02112,
+       0.01184,
+       0.02005,
+       0.0161,
+       0.01729
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0018,
+      "train_delta_ci": [
+       -0.0069,
+       0.0105
+      ],
+      "validation_mean_delta": -0.0065,
+      "validation_delta_ci": [
+       -0.0155,
+       0.0023
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 161,
+         "mean_delta": 0.0019,
+         "delta_ci": [
+          -0.0086,
+          0.0112
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 134,
+         "mean_delta": -0.004,
+         "delta_ci": [
+          -0.0122,
+          0.0038
+         ]
+        },
+        "interaction_ci": [
+         -0.007,
+         0.0189
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 244,
+         "mean_delta": 0.0004,
+         "delta_ci": [
+          -0.0076,
+          0.0082
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 51,
+         "mean_delta": -0.0067,
+         "delta_ci": [
+          -0.0149,
+          0.0026
+         ]
+        },
+        "interaction_ci": [
+         -0.0045,
+         0.0187
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 133,
+         "mean_delta": 0.0004,
+         "delta_ci": [
+          -0.0103,
+          0.0104
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 162,
+         "mean_delta": -0.0018,
+         "delta_ci": [
+          -0.0102,
+          0.0062
+         ]
+        },
+        "interaction_ci": [
+         -0.0123,
+         0.0163
+        ]
+       }
+      },
+      "newey_west_t": -0.23786977764316247
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    }
+   },
+   "correlations": {
+    "burst|accel_score": 0.7827,
+    "burst|trend": 0.4532,
+    "burst|volume": 0.0821,
+    "accel_score|trend": -0.0806,
+    "accel_score|volume": -0.0561,
+    "trend|volume": 0.2513
+   },
+   "pair_drops": {
+    "burst|accel_score": {
+     "correlation": 0.7827,
+     "train_mean_delta": 0.0184,
+     "train_delta_ci": [
+      -0.0005,
+      0.0415
+     ],
+     "validation_mean_delta": 0.0099,
+     "validation_delta_ci": [
+      -0.0302,
+      0.0526
+     ]
+    }
+   },
+   "label": "Breakout in progress"
+  },
+  "earnings_timeliness": {
+   "horizon_sessions": 21,
+   "step_sessions": 5,
+   "overlap": 5,
+   "periods": {
+    "train": 218,
+    "validation": 107,
+    "holdout_untouched": 112,
+    "train_dates": [
+     "2017-09-01",
+     "2021-12-23"
+    ],
+    "validation_dates": [
+     "2022-01-31",
+     "2024-03-12"
+    ]
+   },
+   "compared_legs": [
+    "momentum_12_1",
+    "momentum_6_1",
+    "high_52w_proximity",
+    "industry_relative_momentum",
+    "risk_tradability"
+   ],
+   "compared_weight_share": 0.25,
+   "common_sample": {
+    "eligible_ticker_periods": 264272,
+    "common_ticker_periods": 232929,
+    "dropped_ticker_periods": 31343
+   },
+   "coverage_weighted_share": {
+    "revision_agreement": 0.0,
+    "revision_magnitude": 0.0,
+    "revision_acceleration": 0.0,
+    "fresh_estimate_delta": 0.0,
+    "dispersion_trend": 0.0,
+    "eps_surprise": 0.0,
+    "surprise_consistency": 0.0,
+    "revenue_surprise": 0.0,
+    "post_earnings_drift": 0.0,
+    "momentum_12_1": 0.3262,
+    "momentum_6_1": 0.1631,
+    "high_52w_proximity": 0.1631,
+    "industry_relative_momentum": 0.1438,
+    "industry_revision_breadth": 0.0,
+    "risk_tradability": 0.2039
+   },
+   "composite": {
+    "ic": {
+     "observations": 325,
+     "independent_periods": 65,
+     "effective_n": 120.9,
+     "mean_ic": 0.0002,
+     "mean_ic_independent": 0.0062,
+     "newey_west_t": 0.009,
+     "independent_t": 0.212,
+     "p_value": 0.992591,
+     "mean_ic_ci95": [
+      -0.0386,
+      0.0378
+     ],
+     "icir": 0.091,
+     "icir_ci95": [
+      -0.677,
+      1.1249
+     ],
+     "hit_rate": 0.615,
+     "hit_rate_ci95": [
+      0.4938,
+      0.724
+     ]
+    },
+    "quintiles": {
+     "independent_periods": 65,
+     "gross_spread": -0.04359,
+     "net_spread": -0.04575,
+     "net_spread_ci95": [
+      -0.1343,
+      0.0097
+     ],
+     "quintile_means": [
+      0.05788,
+      0.01479,
+      0.01482,
+      0.01482,
+      0.0143
+     ],
+     "monotone": false
+    }
+   },
+   "legs": {
+    "revision_agreement": {
+     "weight": 0.12,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "revision_magnitude": {
+     "weight": 0.15,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "revision_acceleration": {
+     "weight": 0.08,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "fresh_estimate_delta": {
+     "weight": 0.05,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "dispersion_trend": {
+     "weight": 0.05,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "eps_surprise": {
+     "weight": 0.08,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "surprise_consistency": {
+     "weight": 0.04,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "revenue_surprise": {
+     "weight": 0.03,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "post_earnings_drift": {
+     "weight": 0.05,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "momentum_12_1": {
+     "weight": 0.08,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 264272,
+      "eligible_ticker_periods": 264272,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 124.3,
+       "mean_ic": 0.0072,
+       "mean_ic_independent": 0.0142,
+       "newey_west_t": 0.395,
+       "independent_t": 0.531,
+       "p_value": 0.692937,
+       "mean_ic_ci95": [
+        -0.0296,
+        0.0404
+       ],
+       "icir": 0.228,
+       "icir_ci95": [
+        -0.5668,
+        1.2833
+       ],
+       "hit_rate": 0.646,
+       "hit_rate_ci95": [
+        0.5248,
+        0.7512
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 122.2,
+       "mean_ic": 0.0048,
+       "mean_ic_independent": 0.0101,
+       "newey_west_t": 0.32,
+       "independent_t": 0.476,
+       "p_value": 0.748926,
+       "mean_ic_ci95": [
+        -0.025,
+        0.0327
+       ],
+       "icir": 0.205,
+       "icir_ci95": [
+        -0.574,
+        1.2201
+       ],
+       "hit_rate": 0.6,
+       "hit_rate_ci95": [
+        0.4786,
+        0.7103
+       ]
+      },
+      "train_mean_ic": 0.0001,
+      "validation_mean_ic": 0.0217,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0038,
+        "post_2021_03": 0.0112
+       },
+       "trend": {
+        "bull": 0.0159,
+        "bear": -0.0256
+       },
+       "rates": {
+        "falling_rates": 0.0041,
+        "rising_rates": 0.0096
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.03535,
+      "net_spread": -0.03741,
+      "net_spread_ci95": [
+       -0.1158,
+       0.0118
+      ],
+      "quintile_means": [
+       0.05285,
+       0.01445,
+       0.01349,
+       0.01409,
+       0.0175
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0096,
+      "train_delta_ci": [
+       -0.0029,
+       0.0215
+      ],
+      "validation_mean_delta": 0.0096,
+      "validation_delta_ci": [
+       -0.0047,
+       0.0232
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.012,
+         "delta_ci": [
+          0.0006,
+          0.0229
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": 0.0068,
+         "delta_ci": [
+          -0.009,
+          0.0228
+         ]
+        },
+        "interaction_ci": [
+         -0.0138,
+         0.0241
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": 0.0084,
+         "delta_ci": [
+          -0.0019,
+          0.0193
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0142,
+         "delta_ci": [
+          0.0027,
+          0.0267
+         ]
+        },
+        "interaction_ci": [
+         -0.0222,
+         0.0095
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": 0.0095,
+         "delta_ci": [
+          -0.0067,
+          0.0264
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": 0.0097,
+         "delta_ci": [
+          -0.0018,
+          0.0208
+         ]
+        },
+        "interaction_ci": [
+         -0.0193,
+         0.0204
+        ]
+       }
+      },
+      "newey_west_t": 1.9515913903317055
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "momentum_6_1": {
+     "weight": 0.04,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 264272,
+      "eligible_ticker_periods": 264272,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 136.0,
+       "mean_ic": 0.0033,
+       "mean_ic_independent": -0.0022,
+       "newey_west_t": 0.206,
+       "independent_t": -0.088,
+       "p_value": 0.836737,
+       "mean_ic_ci95": [
+        -0.0307,
+        0.0363
+       ],
+       "icir": -0.038,
+       "icir_ci95": [
+        -0.8547,
+        0.8918
+       ],
+       "hit_rate": 0.492,
+       "hit_rate_ci95": [
+        0.3746,
+        0.6108
+       ],
+       "bh_q_value": 0.87341
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 127.4,
+       "mean_ic": 0.0035,
+       "mean_ic_independent": -0.0004,
+       "newey_west_t": 0.251,
+       "independent_t": -0.017,
+       "p_value": 0.801772,
+       "mean_ic_ci95": [
+        -0.0249,
+        0.0314
+       ],
+       "icir": -0.007,
+       "icir_ci95": [
+        -0.8216,
+        0.9299
+       ],
+       "hit_rate": 0.492,
+       "hit_rate_ci95": [
+        0.3746,
+        0.6108
+       ]
+      },
+      "train_mean_ic": 0.0011,
+      "validation_mean_ic": 0.0079,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0159,
+        "post_2021_03": -0.0115
+       },
+       "trend": {
+        "bull": 0.0133,
+        "bear": -0.0345
+       },
+       "rates": {
+        "falling_rates": 0.0081,
+        "rising_rates": -0.0003
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.0377,
+      "net_spread": -0.04071,
+      "net_spread_ci95": [
+       -0.1156,
+       0.0054
+      ],
+      "quintile_means": [
+       0.05248,
+       0.01637,
+       0.01476,
+       0.01405,
+       0.01478
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0025,
+      "train_delta_ci": [
+       -0.0044,
+       0.0094
+      ],
+      "validation_mean_delta": -0.0007,
+      "validation_delta_ci": [
+       -0.0059,
+       0.005
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.0068,
+         "delta_ci": [
+          0.0004,
+          0.0134
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": -0.0049,
+         "delta_ci": [
+          -0.0126,
+          0.0016
+         ]
+        },
+        "interaction_ci": [
+         0.0017,
+         0.0217
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": 0.0013,
+         "delta_ci": [
+          -0.0047,
+          0.0074
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.002,
+         "delta_ci": [
+          -0.0035,
+          0.008
+         ]
+        },
+        "interaction_ci": [
+         -0.0093,
+         0.0075
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": 0.002,
+         "delta_ci": [
+          -0.0086,
+          0.0122
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": 0.001,
+         "delta_ci": [
+          -0.003,
+          0.0051
+         ]
+        },
+        "interaction_ci": [
+         -0.0095,
+         0.0125
+        ]
+       }
+      },
+      "newey_west_t": 0.545997856801362
+     },
+     "verdict": {
+      "verdict": "REGIME_DEPENDENT",
+      "why": "helps in one regime only, interaction significant: era_2021_03"
+     },
+     "regime_dependent_label": true
+    },
+    "high_52w_proximity": {
+     "weight": 0.04,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 264272,
+      "eligible_ticker_periods": 264272,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 118.0,
+       "mean_ic": -0.0154,
+       "mean_ic_independent": -0.0068,
+       "newey_west_t": -0.763,
+       "independent_t": -0.23,
+       "p_value": 0.445271,
+       "mean_ic_ci95": [
+        -0.054,
+        0.0253
+       ],
+       "icir": -0.099,
+       "icir_ci95": [
+        -0.8625,
+        0.8302
+       ],
+       "hit_rate": 0.554,
+       "hit_rate_ci95": [
+        0.4334,
+        0.6683
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 113.1,
+       "mean_ic": -0.006,
+       "mean_ic_independent": 0.0023,
+       "newey_west_t": -0.355,
+       "independent_t": 0.096,
+       "p_value": 0.722364,
+       "mean_ic_ci95": [
+        -0.039,
+        0.0286
+       ],
+       "icir": 0.041,
+       "icir_ci95": [
+        -0.7653,
+        1.0024
+       ],
+       "hit_rate": 0.523,
+       "hit_rate_ci95": [
+        0.4038,
+        0.6398
+       ]
+      },
+      "train_mean_ic": -0.0238,
+      "validation_mean_ic": 0.0017,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0234,
+        "post_2021_03": -0.0059
+       },
+       "trend": {
+        "bull": 0.0012,
+        "bear": -0.078
+       },
+       "rates": {
+        "falling_rates": -0.0166,
+        "rising_rates": -0.0144
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.04296,
+      "net_spread": -0.04616,
+      "net_spread_ci95": [
+       -0.1254,
+       0.0052
+      ],
+      "quintile_means": [
+       0.05447,
+       0.0161,
+       0.01502,
+       0.01539,
+       0.01151
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0039,
+      "train_delta_ci": [
+       -0.0089,
+       0.0009
+      ],
+      "validation_mean_delta": -0.0009,
+      "validation_delta_ci": [
+       -0.0067,
+       0.0049
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0034,
+         "delta_ci": [
+          -0.0074,
+          0.0008
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": -0.0023,
+         "delta_ci": [
+          -0.0092,
+          0.0042
+         ]
+        },
+        "interaction_ci": [
+         -0.0091,
+         0.0065
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": -0.0019,
+         "delta_ci": [
+          -0.0062,
+          0.0022
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0065,
+         "delta_ci": [
+          -0.0133,
+          0.0004
+         ]
+        },
+        "interaction_ci": [
+         -0.0032,
+         0.0125
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": -0.0035,
+         "delta_ci": [
+          -0.0118,
+          0.0038
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": -0.0024,
+         "delta_ci": [
+          -0.0063,
+          0.0015
+         ]
+        },
+        "interaction_ci": [
+         -0.0093,
+         0.0072
+        ]
+       }
+      },
+      "newey_west_t": -1.4721920856558885
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "industry_relative_momentum": {
+     "weight": 0.04,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 232929,
+      "eligible_ticker_periods": 264272,
+      "share": 0.8814,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 110.1,
+       "mean_ic": 0.0072,
+       "mean_ic_independent": 0.0134,
+       "newey_west_t": 0.56,
+       "independent_t": 0.754,
+       "p_value": 0.575626,
+       "mean_ic_ci95": [
+        -0.0173,
+        0.0315
+       ],
+       "icir": 0.324,
+       "icir_ci95": [
+        -0.4476,
+        1.3719
+       ],
+       "hit_rate": 0.585,
+       "hit_rate_ci95": [
+        0.4634,
+        0.6964
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 116.8,
+       "mean_ic": 0.0082,
+       "mean_ic_independent": 0.0132,
+       "newey_west_t": 0.641,
+       "independent_t": 0.736,
+       "p_value": 0.521369,
+       "mean_ic_ci95": [
+        -0.0165,
+        0.0324
+       ],
+       "icir": 0.316,
+       "icir_ci95": [
+        -0.4628,
+        1.3334
+       ],
+       "hit_rate": 0.6,
+       "hit_rate_ci95": [
+        0.4786,
+        0.7103
+       ]
+      },
+      "train_mean_ic": 0.0015,
+      "validation_mean_ic": 0.0188,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0028,
+        "post_2021_03": 0.0124
+       },
+       "trend": {
+        "bull": 0.0137,
+        "bear": -0.0175
+       },
+       "rates": {
+        "falling_rates": 0.0031,
+        "rising_rates": 0.0103
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.03902,
+      "net_spread": -0.04119,
+      "net_spread_ci95": [
+       -0.126,
+       0.008
+      ],
+      "quintile_means": [
+       0.05657,
+       0.01469,
+       0.01361,
+       0.01418,
+       0.01755
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0024,
+      "train_delta_ci": [
+       -0.0012,
+       0.0061
+      ],
+      "validation_mean_delta": 0.0015,
+      "validation_delta_ci": [
+       -0.0035,
+       0.006
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": 0.0021,
+         "delta_ci": [
+          -0.0014,
+          0.0057
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": 0.0022,
+         "delta_ci": [
+          -0.0025,
+          0.0068
+         ]
+        },
+        "interaction_ci": [
+         -0.0062,
+         0.0055
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": 0.0018,
+         "delta_ci": [
+          -0.0016,
+          0.0052
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0034,
+         "delta_ci": [
+          -0.002,
+          0.0084
+         ]
+        },
+        "interaction_ci": [
+         -0.0077,
+         0.0046
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": 0.0021,
+         "delta_ci": [
+          -0.0028,
+          0.0073
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": 0.0021,
+         "delta_ci": [
+          -0.0011,
+          0.0055
+         ]
+        },
+        "interaction_ci": [
+         -0.0061,
+         0.0061
+        ]
+       }
+      },
+      "newey_west_t": 1.3938888492074997
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "industry_revision_breadth": {
+     "weight": 0.1,
+     "backtestable": false,
+     "reason": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "estimate history is not stored: the estimate store collects forward only, so a consensus or revision as of a past date cannot be read"
+     }
+    },
+    "risk_tradability": {
+     "weight": 0.05,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 264272,
+      "eligible_ticker_periods": 264272,
+      "share": 1.0,
+      "usable_periods": 325,
+      "first_date": "2017-09-01",
+      "last_date": "2024-03-12"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 99.3,
+       "mean_ic": -0.0252,
+       "mean_ic_independent": -0.0249,
+       "newey_west_t": -1.304,
+       "independent_t": -0.972,
+       "p_value": 0.192259,
+       "mean_ic_ci95": [
+        -0.0617,
+        0.0119
+       ],
+       "icir": -0.418,
+       "icir_ci95": [
+        -1.2194,
+        0.4066
+       ],
+       "hit_rate": 0.477,
+       "hit_rate_ci95": [
+        0.3602,
+        0.5962
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 325,
+       "independent_periods": 65,
+       "effective_n": 98.9,
+       "mean_ic": -0.0173,
+       "mean_ic_independent": -0.0163,
+       "newey_west_t": -1.044,
+       "independent_t": -0.746,
+       "p_value": 0.296519,
+       "mean_ic_ci95": [
+        -0.049,
+        0.016
+       ],
+       "icir": -0.32,
+       "icir_ci95": [
+        -1.1665,
+        0.5443
+       ],
+       "hit_rate": 0.508,
+       "hit_rate_ci95": [
+        0.3892,
+        0.6254
+       ]
+      },
+      "train_mean_ic": -0.0291,
+      "validation_mean_ic": -0.0173,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0462,
+        "post_2021_03": -0.0004
+       },
+       "trend": {
+        "bull": -0.0132,
+        "bear": -0.0708
+       },
+       "rates": {
+        "falling_rates": -0.0233,
+        "rising_rates": -0.0267
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 65,
+      "gross_spread": -0.04742,
+      "net_spread": -0.04876,
+      "net_spread_ci95": [
+       -0.1258,
+       -0.0021
+      ],
+      "quintile_means": [
+       0.05908,
+       0.01611,
+       0.01372,
+       0.01194,
+       0.01166
+      ],
+      "monotone": true
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0074,
+      "train_delta_ci": [
+       -0.0178,
+       0.0024
+      ],
+      "validation_mean_delta": -0.0044,
+      "validation_delta_ci": [
+       -0.0163,
+       0.0081
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 176,
+         "mean_delta": -0.0118,
+         "delta_ci": [
+          -0.023,
+          -0.0016
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 149,
+         "mean_delta": -0.0002,
+         "delta_ci": [
+          -0.0116,
+          0.012
+         ]
+        },
+        "interaction_ci": [
+         -0.0277,
+         0.0063
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 257,
+         "mean_delta": -0.005,
+         "delta_ci": [
+          -0.0143,
+          0.0046
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0119,
+         "delta_ci": [
+          -0.0234,
+          -0.0
+         ]
+        },
+        "interaction_ci": [
+         -0.0072,
+         0.0217
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 140,
+         "mean_delta": -0.0081,
+         "delta_ci": [
+          -0.0221,
+          0.0057
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 185,
+         "mean_delta": -0.0052,
+         "delta_ci": [
+          -0.014,
+          0.0038
+         ]
+        },
+        "interaction_ci": [
+         -0.0184,
+         0.0137
+        ]
+       }
+      },
+      "newey_west_t": -1.4875744151037522
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    }
+   },
+   "correlations": {
+    "momentum_12_1|momentum_6_1": 0.6373,
+    "momentum_12_1|high_52w_proximity": 0.6015,
+    "momentum_12_1|industry_relative_momentum": 0.7906,
+    "momentum_12_1|risk_tradability": 0.107,
+    "momentum_6_1|high_52w_proximity": 0.6178,
+    "momentum_6_1|industry_relative_momentum": 0.5153,
+    "momentum_6_1|risk_tradability": 0.0864,
+    "high_52w_proximity|industry_relative_momentum": 0.4672,
+    "high_52w_proximity|risk_tradability": 0.3423,
+    "industry_relative_momentum|risk_tradability": 0.0631
+   },
+   "pair_drops": {
+    "momentum_12_1|momentum_6_1": {
+     "correlation": 0.6373,
+     "train_mean_delta": 0.0175,
+     "train_delta_ci": [
+      -0.0036,
+      0.0383
+     ],
+     "validation_mean_delta": 0.0121,
+     "validation_delta_ci": [
+      -0.0095,
+      0.0317
+     ]
+    },
+    "momentum_12_1|high_52w_proximity": {
+     "correlation": 0.6015,
+     "train_mean_delta": 0.005,
+     "train_delta_ci": [
+      -0.0086,
+      0.0187
+     ],
+     "validation_mean_delta": 0.0107,
+     "validation_delta_ci": [
+      -0.004,
+      0.0252
+     ]
+    },
+    "momentum_12_1|industry_relative_momentum": {
+     "correlation": 0.7906,
+     "train_mean_delta": 0.0147,
+     "train_delta_ci": [
+      -0.0048,
+      0.0328
+     ],
+     "validation_mean_delta": 0.0163,
+     "validation_delta_ci": [
+      -0.0064,
+      0.0374
+     ]
+    },
+    "momentum_6_1|high_52w_proximity": {
+     "correlation": 0.6178,
+     "train_mean_delta": -0.0017,
+     "train_delta_ci": [
+      -0.0119,
+      0.0086
+     ],
+     "validation_mean_delta": -0.0019,
+     "validation_delta_ci": [
+      -0.0116,
+      0.0091
+     ]
+    },
+    "momentum_6_1|industry_relative_momentum": {
+     "correlation": 0.5153,
+     "train_mean_delta": 0.0059,
+     "train_delta_ci": [
+      -0.0043,
+      0.0163
+     ],
+     "validation_mean_delta": 0.0007,
+     "validation_delta_ci": [
+      -0.007,
+      0.0081
+     ]
+    }
+   },
+   "label": "Earnings timeliness"
+  },
+  "quality": {
+   "horizon_sessions": 63,
+   "step_sessions": 21,
+   "overlap": 3,
+   "periods": {
+    "train": 26,
+    "validation": 12,
+    "holdout_untouched": 15,
+    "train_dates": [
+     "2021-09-01",
+     "2023-10-02"
+    ],
+    "validation_dates": [
+     "2024-01-02",
+     "2024-12-02"
+    ]
+   },
+   "compared_legs": [],
+   "compared_weight_share": 0.0,
+   "common_sample": {
+    "eligible_ticker_periods": 32470,
+    "common_ticker_periods": 0,
+    "dropped_ticker_periods": 32470
+   },
+   "coverage_weighted_share": {
+    "profitability": 0.0,
+    "financial_health": 0.0,
+    "accounting_quality": 0.0,
+    "capital_allocation": 0.0
+   },
+   "composite": {
+    "ic": null,
+    "quintiles": null
+   },
+   "legs": {
+    "profitability": {
+     "weight": 0.35,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "financial_health": {
+     "weight": 0.3,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "accounting_quality": {
+     "weight": 0.2,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "capital_allocation": {
+     "weight": 0.15,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    }
+   },
+   "correlations": {},
+   "pair_drops": {},
+   "label": "Quality"
+  },
+  "pre_breakout": {
+   "horizon_sessions": 63,
+   "step_sessions": 5,
+   "overlap": 13,
+   "periods": {
+    "train": 206,
+    "validation": 97,
+    "holdout_untouched": 110,
+    "train_dates": [
+     "2017-09-01",
+     "2021-09-29"
+    ],
+    "validation_dates": [
+     "2021-12-31",
+     "2023-11-29"
+    ]
+   },
+   "compared_legs": [
+    "earnings_acceleration",
+    "revenue_acceleration",
+    "standardized_unexpected_earnings",
+    "high_52w_drawdown_sigmas",
+    "momentum_12_1",
+    "industry_relative_momentum",
+    "trailing_month_extension",
+    "volume_ratio_5d_50d",
+    "path_smoothness",
+    "volatility_contraction"
+   ],
+   "compared_weight_share": 0.55,
+   "common_sample": {
+    "eligible_ticker_periods": 234075,
+    "common_ticker_periods": 146775,
+    "dropped_ticker_periods": 87300
+   },
+   "coverage_weighted_share": {
+    "earnings_acceleration": 0.1878,
+    "revenue_acceleration": 0.1188,
+    "roa_delta": 0.0,
+    "margin_turn": 0.0,
+    "standardized_unexpected_earnings": 0.0716,
+    "high_52w_drawdown_sigmas": 0.1583,
+    "momentum_12_1": 0.1583,
+    "industry_relative_momentum": 0.0835,
+    "trailing_month_extension": 0.095,
+    "volume_ratio_5d_50d": 0.0633,
+    "path_smoothness": 0.0442,
+    "volatility_contraction": 0.019,
+    "insider_cluster_score": 0.0,
+    "short_interest_change": 0.0
+   },
+   "composite": {
+    "ic": {
+     "observations": 302,
+     "independent_periods": 23,
+     "effective_n": 43.3,
+     "mean_ic": -0.0039,
+     "mean_ic_independent": -0.0177,
+     "newey_west_t": -0.17,
+     "independent_t": -0.54,
+     "p_value": 0.864906,
+     "mean_ic_ci95": [
+      -0.0526,
+      0.0422
+     ],
+     "icir": -0.225,
+     "icir_ci95": [
+      -1.1555,
+      0.6151
+     ],
+     "hit_rate": 0.522,
+     "hit_rate_ci95": [
+      0.3296,
+      0.7076
+     ]
+    },
+    "quintiles": {
+     "independent_periods": 23,
+     "gross_spread": -0.01001,
+     "net_spread": -0.01547,
+     "net_spread_ci95": [
+      -0.0486,
+      0.0147
+     ],
+     "quintile_means": [
+      0.05305,
+      0.04752,
+      0.04587,
+      0.04556,
+      0.04304
+     ],
+     "monotone": true
+    }
+   },
+   "legs": {
+    "earnings_acceleration": {
+     "weight": 0.09999999999999999,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 231379,
+      "eligible_ticker_periods": 234075,
+      "share": 0.9885,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 46.6,
+       "mean_ic": 0.0032,
+       "mean_ic_independent": 0.0041,
+       "newey_west_t": 0.36,
+       "independent_t": 0.312,
+       "p_value": 0.718683,
+       "mean_ic_ci95": [
+        -0.0135,
+        0.0205
+       ],
+       "icir": 0.127,
+       "icir_ci95": [
+        -0.731,
+        0.9633
+       ],
+       "hit_rate": 0.5,
+       "hit_rate_ci95": [
+        0.3143,
+        0.6857
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 51.4,
+       "mean_ic": -0.0048,
+       "mean_ic_independent": 0.0006,
+       "newey_west_t": -0.675,
+       "independent_t": 0.049,
+       "p_value": 0.49945,
+       "mean_ic_ci95": [
+        -0.0184,
+        0.0094
+       ],
+       "icir": 0.02,
+       "icir_ci95": [
+        -0.8066,
+        0.8411
+       ],
+       "hit_rate": 0.458,
+       "hit_rate_ci95": [
+        0.2789,
+        0.6493
+       ]
+      },
+      "train_mean_ic": 0.0041,
+      "validation_mean_ic": 0.0013,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.008,
+        "post_2021_03": -0.0034
+       },
+       "trend": {
+        "bull": 0.01,
+        "bear": -0.0202
+       },
+       "rates": {
+        "falling_rates": 0.0202,
+        "rising_rates": -0.0093
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": 0.00157,
+      "net_spread": -0.00537,
+      "net_spread_ci95": [
+       -0.0143,
+       0.0036
+      ],
+      "quintile_means": [
+       0.0471,
+       0.05228,
+       0.04602,
+       0.04868,
+       0.04867
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0032,
+      "train_delta_ci": [
+       -0.0144,
+       0.0084
+      ],
+      "validation_mean_delta": 0.0025,
+      "validation_delta_ci": [
+       -0.0048,
+       0.0087
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": 0.0013,
+         "delta_ci": [
+          -0.0088,
+          0.0134
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": -0.005,
+         "delta_ci": [
+          -0.0152,
+          0.0039
+         ]
+        },
+        "interaction_ci": [
+         -0.008,
+         0.0215
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": -0.0017,
+         "delta_ci": [
+          -0.011,
+          0.008
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0002,
+         "delta_ci": [
+          -0.0097,
+          0.0076
+         ]
+        },
+        "interaction_ci": [
+         -0.0138,
+         0.0119
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": 0.0021,
+         "delta_ci": [
+          -0.0133,
+          0.0172
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": -0.0039,
+         "delta_ci": [
+          -0.0109,
+          0.0032
+         ]
+        },
+        "interaction_ci": [
+         -0.0109,
+         0.0226
+        ]
+       }
+      },
+      "newey_west_t": -0.33878060579590824
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "revenue_acceleration": {
+     "weight": 0.06666666666666667,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 219620,
+      "eligible_ticker_periods": 234075,
+      "share": 0.9382,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 37.4,
+       "mean_ic": 0.0122,
+       "mean_ic_independent": 0.0089,
+       "newey_west_t": 0.961,
+       "independent_t": 0.501,
+       "p_value": 0.336412,
+       "mean_ic_ci95": [
+        -0.0112,
+        0.0384
+       ],
+       "icir": 0.204,
+       "icir_ci95": [
+        -0.596,
+        1.1312
+       ],
+       "hit_rate": 0.583,
+       "hit_rate_ci95": [
+        0.3883,
+        0.7553
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 39.8,
+       "mean_ic": 0.005,
+       "mean_ic_independent": 0.007,
+       "newey_west_t": 0.487,
+       "independent_t": 0.516,
+       "p_value": 0.626239,
+       "mean_ic_ci95": [
+        -0.0154,
+        0.0248
+       ],
+       "icir": 0.211,
+       "icir_ci95": [
+        -0.5588,
+        1.1724
+       ],
+       "hit_rate": 0.667,
+       "hit_rate_ci95": [
+        0.4671,
+        0.8203
+       ]
+      },
+      "train_mean_ic": 0.0192,
+      "validation_mean_ic": -0.0026,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0118,
+        "post_2021_03": 0.0128
+       },
+       "trend": {
+        "bull": 0.0197,
+        "bear": -0.0135
+       },
+       "rates": {
+        "falling_rates": 0.0227,
+        "rising_rates": 0.0045
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": 0.00192,
+      "net_spread": -0.00423,
+      "net_spread_ci95": [
+       -0.019,
+       0.0089
+      ],
+      "quintile_means": [
+       0.05105,
+       0.04536,
+       0.04528,
+       0.05114,
+       0.05298
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0022,
+      "train_delta_ci": [
+       -0.0036,
+       0.0081
+      ],
+      "validation_mean_delta": -0.0011,
+      "validation_delta_ci": [
+       -0.0071,
+       0.0053
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": 0.0008,
+         "delta_ci": [
+          -0.0049,
+          0.0069
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0016,
+         "delta_ci": [
+          -0.0043,
+          0.0078
+         ]
+        },
+        "interaction_ci": [
+         -0.0092,
+         0.0068
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": 0.0027,
+         "delta_ci": [
+          -0.002,
+          0.008
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0043,
+         "delta_ci": [
+          -0.0075,
+          -0.0008
+         ]
+        },
+        "interaction_ci": [
+         0.0009,
+         0.0133
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": 0.0066,
+         "delta_ci": [
+          0.0006,
+          0.0127
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": -0.003,
+         "delta_ci": [
+          -0.0077,
+          0.0018
+         ]
+        },
+        "interaction_ci": [
+         0.0023,
+         0.0171
+        ]
+       }
+      },
+      "newey_west_t": 0.521654986263815
+     },
+     "verdict": {
+      "verdict": "REGIME_DEPENDENT",
+      "why": "helps in one regime only, interaction significant: rates"
+     },
+     "regime_dependent_label": true
+    },
+    "roa_delta": {
+     "weight": 0.06666666666666667,
+     "backtestable": false,
+     "reason": "PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers"
+     }
+    },
+    "margin_turn": {
+     "weight": 0.049999999999999996,
+     "backtestable": false,
+     "reason": "PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers"
+     }
+    },
+    "standardized_unexpected_earnings": {
+     "weight": 0.049999999999999996,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 176445,
+      "eligible_ticker_periods": 234075,
+      "share": 0.7538,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 50.1,
+       "mean_ic": -0.0171,
+       "mean_ic_independent": -0.0218,
+       "newey_west_t": -1.496,
+       "independent_t": -1.28,
+       "p_value": 0.134702,
+       "mean_ic_ci95": [
+        -0.0404,
+        0.0062
+       ],
+       "icir": -0.522,
+       "icir_ci95": [
+        -1.3536,
+        0.2752
+       ],
+       "hit_rate": 0.458,
+       "hit_rate_ci95": [
+        0.2789,
+        0.6493
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 50.2,
+       "mean_ic": -0.0177,
+       "mean_ic_independent": -0.0201,
+       "newey_west_t": -1.757,
+       "independent_t": -1.322,
+       "p_value": 0.078878,
+       "mean_ic_ci95": [
+        -0.0383,
+        0.0026
+       ],
+       "icir": -0.54,
+       "icir_ci95": [
+        -1.365,
+        0.2675
+       ],
+       "hit_rate": 0.542,
+       "hit_rate_ci95": [
+        0.3507,
+        0.7211
+       ]
+      },
+      "train_mean_ic": -0.0222,
+      "validation_mean_ic": -0.0061,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.026,
+        "post_2021_03": -0.0046
+       },
+       "trend": {
+        "bull": -0.0119,
+        "bear": -0.035
+       },
+       "rates": {
+        "falling_rates": -0.0212,
+        "rising_rates": -0.014
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": -0.01112,
+      "net_spread": -0.01676,
+      "net_spread_ci95": [
+       -0.0313,
+       -0.0035
+      ],
+      "quintile_means": [
+       0.05395,
+       0.04904,
+       0.04868,
+       0.04641,
+       0.04283
+      ],
+      "monotone": true
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0021,
+      "train_delta_ci": [
+       -0.0048,
+       0.0004
+      ],
+      "validation_mean_delta": 0.0001,
+      "validation_delta_ci": [
+       -0.0051,
+       0.0051
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": -0.0015,
+         "delta_ci": [
+          -0.0045,
+          0.0011
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": -0.0012,
+         "delta_ci": [
+          -0.0056,
+          0.0032
+         ]
+        },
+        "interaction_ci": [
+         -0.0056,
+         0.0051
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": -0.0015,
+         "delta_ci": [
+          -0.0044,
+          0.0014
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.001,
+         "delta_ci": [
+          -0.0057,
+          0.0025
+         ]
+        },
+        "interaction_ci": [
+         -0.0052,
+         0.0048
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": -0.0023,
+         "delta_ci": [
+          -0.0059,
+          0.0015
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": -0.0007,
+         "delta_ci": [
+          -0.0041,
+          0.0024
+         ]
+        },
+        "interaction_ci": [
+         -0.0064,
+         0.0036
+        ]
+       }
+      },
+      "newey_west_t": -1.083976352385146
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "high_52w_drawdown_sigmas": {
+     "weight": 0.08333333333333333,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 234075,
+      "eligible_ticker_periods": 234075,
+      "share": 1.0,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 53.4,
+       "mean_ic": -0.0191,
+       "mean_ic_independent": -0.0429,
+       "newey_west_t": -0.854,
+       "independent_t": -1.3,
+       "p_value": 0.393128,
+       "mean_ic_ci95": [
+        -0.0631,
+        0.0189
+       ],
+       "icir": -0.531,
+       "icir_ci95": [
+        -1.2643,
+        0.2075
+       ],
+       "hit_rate": 0.458,
+       "hit_rate_ci95": [
+        0.2789,
+        0.6493
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 48.1,
+       "mean_ic": -0.0136,
+       "mean_ic_independent": -0.026,
+       "newey_west_t": -0.679,
+       "independent_t": -0.916,
+       "p_value": 0.496999,
+       "mean_ic_ci95": [
+        -0.0556,
+        0.0212
+       ],
+       "icir": -0.374,
+       "icir_ci95": [
+        -1.1622,
+        0.3832
+       ],
+       "hit_rate": 0.5,
+       "hit_rate_ci95": [
+        0.3143,
+        0.6857
+       ]
+      },
+      "train_mean_ic": -0.0248,
+      "validation_mean_ic": -0.007,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0242,
+        "post_2021_03": -0.0119
+       },
+       "trend": {
+        "bull": -0.0079,
+        "bear": -0.0576
+       },
+       "rates": {
+        "falling_rates": -0.0392,
+        "rising_rates": -0.0042
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": -0.02717,
+      "net_spread": -0.03209,
+      "net_spread_ci95": [
+       -0.0731,
+       0.0005
+      ],
+      "quintile_means": [
+       0.06486,
+       0.05092,
+       0.04901,
+       0.04022,
+       0.03769
+      ],
+      "monotone": true
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0025,
+      "train_delta_ci": [
+       -0.0144,
+       0.0109
+      ],
+      "validation_mean_delta": -0.0012,
+      "validation_delta_ci": [
+       -0.0141,
+       0.0135
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": -0.0008,
+         "delta_ci": [
+          -0.0142,
+          0.014
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": -0.0038,
+         "delta_ci": [
+          -0.0162,
+          0.0103
+         ]
+        },
+        "interaction_ci": [
+         -0.0147,
+         0.0221
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": 0.0019,
+         "delta_ci": [
+          -0.0105,
+          0.0133
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0156,
+         "delta_ci": [
+          -0.0289,
+          0.0018
+         ]
+        },
+        "interaction_ci": [
+         -0.0034,
+         0.035
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": -0.0068,
+         "delta_ci": [
+          -0.0226,
+          0.009
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": 0.0015,
+         "delta_ci": [
+          -0.0098,
+          0.0129
+         ]
+        },
+        "interaction_ci": [
+         -0.0285,
+         0.0107
+        ]
+       }
+      },
+      "newey_west_t": -0.4114953762208259
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "momentum_12_1": {
+     "weight": 0.08333333333333333,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 234075,
+      "eligible_ticker_periods": 234075,
+      "share": 1.0,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 43.0,
+       "mean_ic": -0.0119,
+       "mean_ic_independent": -0.032,
+       "newey_west_t": -0.431,
+       "independent_t": -0.828,
+       "p_value": 0.666618,
+       "mean_ic_ci95": [
+        -0.07,
+        0.04
+       ],
+       "icir": -0.338,
+       "icir_ci95": [
+        -1.12,
+        0.4038
+       ],
+       "hit_rate": 0.458,
+       "hit_rate_ci95": [
+        0.2789,
+        0.6493
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 40.9,
+       "mean_ic": -0.0142,
+       "mean_ic_independent": -0.0301,
+       "newey_west_t": -0.606,
+       "independent_t": -0.951,
+       "p_value": 0.54461,
+       "mean_ic_ci95": [
+        -0.0658,
+        0.0282
+       ],
+       "icir": -0.388,
+       "icir_ci95": [
+        -1.2026,
+        0.3653
+       ],
+       "hit_rate": 0.417,
+       "hit_rate_ci95": [
+        0.2447,
+        0.6117
+       ]
+      },
+      "train_mean_ic": -0.0174,
+      "validation_mean_ic": -0.0002,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0283,
+        "post_2021_03": 0.0108
+       },
+       "trend": {
+        "bull": -0.0112,
+        "bear": -0.0143
+       },
+       "rates": {
+        "falling_rates": -0.0355,
+        "rising_rates": 0.0056
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": -0.01475,
+      "net_spread": -0.01828,
+      "net_spread_ci95": [
+       -0.0533,
+       0.0135
+      ],
+      "quintile_means": [
+       0.06388,
+       0.05049,
+       0.04058,
+       0.03852,
+       0.04913
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0032,
+      "train_delta_ci": [
+       -0.0107,
+       0.0156
+      ],
+      "validation_mean_delta": -0.0003,
+      "validation_delta_ci": [
+       -0.0122,
+       0.0126
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": 0.0019,
+         "delta_ci": [
+          -0.0126,
+          0.0146
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0022,
+         "delta_ci": [
+          -0.0085,
+          0.0147
+         ]
+        },
+        "interaction_ci": [
+         -0.0187,
+         0.0182
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": 0.0017,
+         "delta_ci": [
+          -0.01,
+          0.0125
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0032,
+         "delta_ci": [
+          -0.0125,
+          0.0194
+         ]
+        },
+        "interaction_ci": [
+         -0.02,
+         0.017
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": -0.0031,
+         "delta_ci": [
+          -0.0211,
+          0.0138
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": 0.0059,
+         "delta_ci": [
+          -0.0039,
+          0.0163
+         ]
+        },
+        "interaction_ci": [
+         -0.0307,
+         0.0111
+        ]
+       }
+      },
+      "newey_west_t": 0.421749756616194
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "industry_relative_momentum": {
+     "weight": 0.049999999999999996,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 205776,
+      "eligible_ticker_periods": 234075,
+      "share": 0.8791,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 41.0,
+       "mean_ic": -0.0033,
+       "mean_ic_independent": -0.0129,
+       "newey_west_t": -0.171,
+       "independent_t": -0.487,
+       "p_value": 0.864178,
+       "mean_ic_ci95": [
+        -0.0444,
+        0.033
+       ],
+       "icir": -0.199,
+       "icir_ci95": [
+        -0.9641,
+        0.5777
+       ],
+       "hit_rate": 0.542,
+       "hit_rate_ci95": [
+        0.3507,
+        0.7211
+       ],
+       "bh_q_value": 0.87341
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 41.3,
+       "mean_ic": -0.0035,
+       "mean_ic_independent": -0.0137,
+       "newey_west_t": -0.182,
+       "independent_t": -0.505,
+       "p_value": 0.855359,
+       "mean_ic_ci95": [
+        -0.0453,
+        0.0329
+       ],
+       "icir": -0.206,
+       "icir_ci95": [
+        -0.9781,
+        0.5645
+       ],
+       "hit_rate": 0.542,
+       "hit_rate_ci95": [
+        0.3507,
+        0.7211
+       ]
+      },
+      "train_mean_ic": -0.0091,
+      "validation_mean_ic": 0.009,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0194,
+        "post_2021_03": 0.0191
+       },
+       "trend": {
+        "bull": -0.0023,
+        "bear": -0.0067
+       },
+       "rates": {
+        "falling_rates": -0.0182,
+        "rising_rates": 0.0078
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": -0.00985,
+      "net_spread": -0.01339,
+      "net_spread_ci95": [
+       -0.0411,
+       0.0117
+      ],
+      "quintile_means": [
+       0.05774,
+       0.04688,
+       0.0425,
+       0.04821,
+       0.04789
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0011,
+      "train_delta_ci": [
+       -0.0031,
+       0.0048
+      ],
+      "validation_mean_delta": 0.0005,
+      "validation_delta_ci": [
+       -0.003,
+       0.0041
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": 0.0003,
+         "delta_ci": [
+          -0.0042,
+          0.0042
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0017,
+         "delta_ci": [
+          -0.0019,
+          0.0055
+         ]
+        },
+        "interaction_ci": [
+         -0.0073,
+         0.0036
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": 0.0003,
+         "delta_ci": [
+          -0.0029,
+          0.0038
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0032,
+         "delta_ci": [
+          -0.001,
+          0.0071
+         ]
+        },
+        "interaction_ci": [
+         -0.0081,
+         0.002
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": -0.001,
+         "delta_ci": [
+          -0.006,
+          0.0039
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": 0.0023,
+         "delta_ci": [
+          -0.0003,
+          0.0051
+         ]
+        },
+        "interaction_ci": [
+         -0.0093,
+         0.0027
+        ]
+       }
+      },
+      "newey_west_t": 0.621234925786382
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "trailing_month_extension": {
+     "weight": 0.049999999999999996,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 234075,
+      "eligible_ticker_periods": 234075,
+      "share": 1.0,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 130.2,
+       "mean_ic": 0.0119,
+       "mean_ic_independent": 0.0467,
+       "newey_west_t": 0.967,
+       "independent_t": 1.577,
+       "p_value": 0.333369,
+       "mean_ic_ci95": [
+        -0.0119,
+        0.0366
+       ],
+       "icir": 0.644,
+       "icir_ci95": [
+        -0.1164,
+        1.3792
+       ],
+       "hit_rate": 0.583,
+       "hit_rate_ci95": [
+        0.3883,
+        0.7553
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 108.3,
+       "mean_ic": 0.0061,
+       "mean_ic_independent": 0.0164,
+       "newey_west_t": 0.565,
+       "independent_t": 0.624,
+       "p_value": 0.572277,
+       "mean_ic_ci95": [
+        -0.0137,
+        0.028
+       ],
+       "icir": 0.255,
+       "icir_ci95": [
+        -0.6489,
+        1.0177
+       ],
+       "hit_rate": 0.542,
+       "hit_rate_ci95": [
+        0.3507,
+        0.7211
+       ]
+      },
+      "train_mean_ic": 0.0042,
+      "validation_mean_ic": 0.0282,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0028,
+        "post_2021_03": 0.0322
+       },
+       "trend": {
+        "bull": -0.0014,
+        "bear": 0.058
+       },
+       "rates": {
+        "falling_rates": 0.0111,
+        "rising_rates": 0.0125
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": 0.02941,
+      "net_spread": 0.02323,
+      "net_spread_ci95": [
+       -0.0091,
+       0.0675
+      ],
+      "quintile_means": [
+       0.04073,
+       0.04063,
+       0.04028,
+       0.05043,
+       0.07014
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0003,
+      "train_delta_ci": [
+       -0.0056,
+       0.0056
+      ],
+      "validation_mean_delta": 0.0036,
+      "validation_delta_ci": [
+       -0.0027,
+       0.0101
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": -0.0013,
+         "delta_ci": [
+          -0.0073,
+          0.0046
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0051,
+         "delta_ci": [
+          -0.0008,
+          0.01
+         ]
+        },
+        "interaction_ci": [
+         -0.014,
+         0.0016
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": -0.0013,
+         "delta_ci": [
+          -0.0064,
+          0.0037
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0104,
+         "delta_ci": [
+          0.0041,
+          0.0157
+         ]
+        },
+        "interaction_ci": [
+         -0.0191,
+         -0.0036
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": 0.0027,
+         "delta_ci": [
+          -0.0047,
+          0.0101
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": 0.0004,
+         "delta_ci": [
+          -0.0042,
+          0.005
+         ]
+        },
+        "interaction_ci": [
+         -0.0065,
+         0.011
+        ]
+       }
+      },
+      "newey_west_t": 0.6228209542585225
+     },
+     "verdict": {
+      "verdict": "REGIME_DEPENDENT",
+      "why": "helps in one regime only, interaction significant: trend"
+     },
+     "regime_dependent_label": true
+    },
+    "volume_ratio_5d_50d": {
+     "weight": 0.03333333333333333,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 234075,
+      "eligible_ticker_periods": 234075,
+      "share": 1.0,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 119.0,
+       "mean_ic": -0.008,
+       "mean_ic_independent": 0.0006,
+       "newey_west_t": -1.32,
+       "independent_t": 0.052,
+       "p_value": 0.18669,
+       "mean_ic_ci95": [
+        -0.0191,
+        0.0049
+       ],
+       "icir": 0.021,
+       "icir_ci95": [
+        -0.7939,
+        0.9062
+       ],
+       "hit_rate": 0.5,
+       "hit_rate_ci95": [
+        0.3143,
+        0.6857
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 140.4,
+       "mean_ic": -0.0022,
+       "mean_ic_independent": 0.0002,
+       "newey_west_t": -0.483,
+       "independent_t": 0.02,
+       "p_value": 0.629375,
+       "mean_ic_ci95": [
+        -0.0112,
+        0.008
+       ],
+       "icir": 0.008,
+       "icir_ci95": [
+        -0.8958,
+        0.8082
+       ],
+       "hit_rate": 0.458,
+       "hit_rate_ci95": [
+        0.2789,
+        0.6493
+       ]
+      },
+      "train_mean_ic": -0.0136,
+      "validation_mean_ic": 0.0039,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0173,
+        "post_2021_03": 0.0049
+       },
+       "trend": {
+        "bull": -0.0142,
+        "bear": 0.0136
+       },
+       "rates": {
+        "falling_rates": -0.0055,
+        "rising_rates": -0.0099
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": -0.00154,
+      "net_spread": -0.00759,
+      "net_spread_ci95": [
+       -0.021,
+       0.0076
+      ],
+      "quintile_means": [
+       0.05244,
+       0.04348,
+       0.04631,
+       0.0493,
+       0.05089
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": -0.0009,
+      "train_delta_ci": [
+       -0.0023,
+       0.0004
+      ],
+      "validation_mean_delta": 0.0004,
+      "validation_delta_ci": [
+       -0.0019,
+       0.0035
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": -0.0013,
+         "delta_ci": [
+          -0.0028,
+          0.0001
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0007,
+         "delta_ci": [
+          -0.0014,
+          0.0031
+         ]
+        },
+        "interaction_ci": [
+         -0.0048,
+         0.0004
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": -0.0014,
+         "delta_ci": [
+          -0.0026,
+          -0.0002
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": 0.0026,
+         "delta_ci": [
+          -0.001,
+          0.0066
+         ]
+        },
+        "interaction_ci": [
+         -0.0078,
+         -0.0002
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": -0.0,
+         "delta_ci": [
+          -0.0023,
+          0.0021
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": -0.0008,
+         "delta_ci": [
+          -0.002,
+          0.0005
+         ]
+        },
+        "interaction_ci": [
+         -0.0019,
+         0.0033
+        ]
+       }
+      },
+      "newey_west_t": -0.6971622904461429
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "path_smoothness": {
+     "weight": 0.023333333333333334,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 233217,
+      "eligible_ticker_periods": 234075,
+      "share": 0.9963,
+      "usable_periods": 302,
+      "first_date": "2017-09-11",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 302,
+       "independent_periods": 23,
+       "effective_n": 40.3,
+       "mean_ic": -0.0187,
+       "mean_ic_independent": -0.03,
+       "newey_west_t": -0.721,
+       "independent_t": -0.928,
+       "p_value": 0.471203,
+       "mean_ic_ci95": [
+        -0.0749,
+        0.0305
+       ],
+       "icir": -0.387,
+       "icir_ci95": [
+        -1.2124,
+        0.5169
+       ],
+       "hit_rate": 0.478,
+       "hit_rate_ci95": [
+        0.2924,
+        0.6704
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 302,
+       "independent_periods": 23,
+       "effective_n": 38.6,
+       "mean_ic": -0.013,
+       "mean_ic_independent": -0.0201,
+       "newey_west_t": -0.574,
+       "independent_t": -0.686,
+       "p_value": 0.566068,
+       "mean_ic_ci95": [
+        -0.062,
+        0.0296
+       ],
+       "icir": -0.286,
+       "icir_ci95": [
+        -1.056,
+        0.546
+       ],
+       "hit_rate": 0.435,
+       "hit_rate_ci95": [
+        0.2563,
+        0.6319
+       ]
+      },
+      "train_mean_ic": -0.0234,
+      "validation_mean_ic": -0.0087,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": -0.0424,
+        "post_2021_03": 0.014
+       },
+       "trend": {
+        "bull": -0.017,
+        "bear": -0.0244
+       },
+       "rates": {
+        "falling_rates": -0.0265,
+        "rising_rates": -0.0128
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 23,
+      "gross_spread": -0.01175,
+      "net_spread": -0.01586,
+      "net_spread_ci95": [
+       -0.0408,
+       0.011
+      ],
+      "quintile_means": [
+       0.04952,
+       0.05428,
+       0.0461,
+       0.04353,
+       0.03777
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0011,
+      "train_delta_ci": [
+       -0.0016,
+       0.0038
+      ],
+      "validation_mean_delta": -0.0004,
+      "validation_delta_ci": [
+       -0.0028,
+       0.0019
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": -0.0002,
+         "delta_ci": [
+          -0.003,
+          0.0025
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0017,
+         "delta_ci": [
+          -0.0013,
+          0.0052
+         ]
+        },
+        "interaction_ci": [
+         -0.0064,
+         0.002
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": 0.0009,
+         "delta_ci": [
+          -0.0014,
+          0.0036
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0005,
+         "delta_ci": [
+          -0.0036,
+          0.0026
+         ]
+        },
+        "interaction_ci": [
+         -0.0027,
+         0.0054
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": 0.001,
+         "delta_ci": [
+          -0.0028,
+          0.0052
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": 0.0003,
+         "delta_ci": [
+          -0.0015,
+          0.0023
+         ]
+        },
+        "interaction_ci": [
+         -0.0038,
+         0.0051
+        ]
+       }
+      },
+      "newey_west_t": 0.5712918210106734
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "23 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "volatility_contraction": {
+     "weight": 0.009999999999999998,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 234075,
+      "eligible_ticker_periods": 234075,
+      "share": 1.0,
+      "usable_periods": 303,
+      "first_date": "2017-09-01",
+      "last_date": "2023-11-29"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 124.0,
+       "mean_ic": 0.0042,
+       "mean_ic_independent": 0.0027,
+       "newey_west_t": 0.529,
+       "independent_t": 0.17,
+       "p_value": 0.597077,
+       "mean_ic_ci95": [
+        -0.0116,
+        0.0193
+       ],
+       "icir": 0.069,
+       "icir_ci95": [
+        -0.7708,
+        0.9698
+       ],
+       "hit_rate": 0.5,
+       "hit_rate_ci95": [
+        0.3143,
+        0.6857
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 303,
+       "independent_periods": 24,
+       "effective_n": 101.4,
+       "mean_ic": -0.0008,
+       "mean_ic_independent": 0.0031,
+       "newey_west_t": -0.111,
+       "independent_t": 0.22,
+       "p_value": 0.911519,
+       "mean_ic_ci95": [
+        -0.0152,
+        0.0125
+       ],
+       "icir": 0.09,
+       "icir_ci95": [
+        -0.6951,
+        1.0715
+       ],
+       "hit_rate": 0.5,
+       "hit_rate_ci95": [
+        0.3143,
+        0.6857
+       ]
+      },
+      "train_mean_ic": 0.0008,
+      "validation_mean_ic": 0.0113,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": 0.0036,
+        "post_2021_03": 0.0049
+       },
+       "trend": {
+        "bull": 0.0071,
+        "bear": -0.006
+       },
+       "rates": {
+        "falling_rates": -0.0027,
+        "rising_rates": 0.0092
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 24,
+      "gross_spread": 0.00391,
+      "net_spread": -0.00265,
+      "net_spread_ci95": [
+       -0.0138,
+       0.0087
+      ],
+      "quintile_means": [
+       0.04454,
+       0.05104,
+       0.04998,
+       0.04854,
+       0.04845
+      ],
+      "monotone": false
+     },
+     "drop_one": {
+      "train_mean_delta": 0.0002,
+      "train_delta_ci": [
+       -0.0005,
+       0.0008
+      ],
+      "validation_mean_delta": 0.0001,
+      "validation_delta_ci": [
+       -0.0009,
+       0.0011
+      ],
+      "regimes": {
+       "era_2021_03": {
+        "a": {
+         "label": "pre_2021_03",
+         "periods": 175,
+         "mean_delta": 0.0002,
+         "delta_ci": [
+          -0.0004,
+          0.0009
+         ]
+        },
+        "b": {
+         "label": "post_2021_03",
+         "periods": 127,
+         "mean_delta": 0.0,
+         "delta_ci": [
+          -0.001,
+          0.0011
+         ]
+        },
+        "interaction_ci": [
+         -0.001,
+         0.0015
+        ]
+       },
+       "trend": {
+        "a": {
+         "label": "bull",
+         "periods": 234,
+         "mean_delta": 0.0003,
+         "delta_ci": [
+          -0.0004,
+          0.001
+         ]
+        },
+        "b": {
+         "label": "bear",
+         "periods": 68,
+         "mean_delta": -0.0005,
+         "delta_ci": [
+          -0.0012,
+          0.0002
+         ]
+        },
+        "interaction_ci": [
+         -0.0003,
+         0.0018
+        ]
+       },
+       "rates": {
+        "a": {
+         "label": "falling_rates",
+         "periods": 129,
+         "mean_delta": 0.0001,
+         "delta_ci": [
+          -0.0009,
+          0.0011
+         ]
+        },
+        "b": {
+         "label": "rising_rates",
+         "periods": 173,
+         "mean_delta": 0.0002,
+         "delta_ci": [
+          -0.0005,
+          0.0008
+         ]
+        },
+        "interaction_ci": [
+         -0.0012,
+         0.0011
+        ]
+       }
+      },
+      "newey_west_t": 0.5058630955838527
+     },
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval includes zero in at least one slice"
+     },
+     "regime_dependent_label": false
+    },
+    "insider_cluster_score": {
+     "weight": 0.19999999999999998,
+     "backtestable": false,
+     "reason": "no historical insider-cluster or short-interest snapshots are stored offline",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "no historical insider-cluster or short-interest snapshots are stored offline"
+     }
+    },
+    "short_interest_change": {
+     "weight": 0.13333333333333333,
+     "backtestable": false,
+     "reason": "no historical insider-cluster or short-interest snapshots are stored offline",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "no historical insider-cluster or short-interest snapshots are stored offline"
+     }
+    }
+   },
+   "correlations": {
+    "earnings_acceleration|revenue_acceleration": 0.2482,
+    "earnings_acceleration|standardized_unexpected_earnings": 0.6263,
+    "earnings_acceleration|high_52w_drawdown_sigmas": 0.0701,
+    "earnings_acceleration|momentum_12_1": 0.0673,
+    "earnings_acceleration|industry_relative_momentum": 0.0513,
+    "earnings_acceleration|trailing_month_extension": -0.021,
+    "earnings_acceleration|volume_ratio_5d_50d": 0.0076,
+    "earnings_acceleration|path_smoothness": 0.0349,
+    "earnings_acceleration|volatility_contraction": 0.0092,
+    "revenue_acceleration|standardized_unexpected_earnings": 0.1764,
+    "revenue_acceleration|high_52w_drawdown_sigmas": 0.1151,
+    "revenue_acceleration|momentum_12_1": 0.1295,
+    "revenue_acceleration|industry_relative_momentum": 0.1021,
+    "revenue_acceleration|trailing_month_extension": -0.0301,
+    "revenue_acceleration|volume_ratio_5d_50d": 0.0044,
+    "revenue_acceleration|path_smoothness": 0.0932,
+    "revenue_acceleration|volatility_contraction": -0.0032,
+    "standardized_unexpected_earnings|high_52w_drawdown_sigmas": 0.1364,
+    "standardized_unexpected_earnings|momentum_12_1": 0.2002,
+    "standardized_unexpected_earnings|industry_relative_momentum": 0.1749,
+    "standardized_unexpected_earnings|trailing_month_extension": -0.0489,
+    "standardized_unexpected_earnings|volume_ratio_5d_50d": 0.015,
+    "standardized_unexpected_earnings|path_smoothness": 0.1308,
+    "standardized_unexpected_earnings|volatility_contraction": -0.0114,
+    "high_52w_drawdown_sigmas|momentum_12_1": 0.6279,
+    "high_52w_drawdown_sigmas|industry_relative_momentum": 0.4923,
+    "high_52w_drawdown_sigmas|trailing_month_extension": -0.5074,
+    "high_52w_drawdown_sigmas|volume_ratio_5d_50d": -0.003,
+    "high_52w_drawdown_sigmas|path_smoothness": 0.485,
+    "high_52w_drawdown_sigmas|volatility_contraction": -0.0644,
+    "momentum_12_1|industry_relative_momentum": 0.782,
+    "momentum_12_1|trailing_month_extension": -0.1254,
+    "momentum_12_1|volume_ratio_5d_50d": 0.024,
+    "momentum_12_1|path_smoothness": 0.6962,
+    "momentum_12_1|volatility_contraction": -0.0101,
+    "industry_relative_momentum|trailing_month_extension": -0.0988,
+    "industry_relative_momentum|volume_ratio_5d_50d": 0.0151,
+    "industry_relative_momentum|path_smoothness": 0.5272,
+    "industry_relative_momentum|volatility_contraction": -0.0027,
+    "trailing_month_extension|volume_ratio_5d_50d": 0.0518,
+    "trailing_month_extension|path_smoothness": -0.071,
+    "trailing_month_extension|volatility_contraction": 0.1513,
+    "volume_ratio_5d_50d|path_smoothness": 0.0272,
+    "volume_ratio_5d_50d|volatility_contraction": -0.2598,
+    "path_smoothness|volatility_contraction": -0.0004
+   },
+   "pair_drops": {
+    "earnings_acceleration|standardized_unexpected_earnings": {
+     "correlation": 0.6263,
+     "train_mean_delta": -0.0058,
+     "train_delta_ci": [
+      -0.0185,
+      0.0076
+     ],
+     "validation_mean_delta": 0.0036,
+     "validation_delta_ci": [
+      -0.0072,
+      0.0137
+     ]
+    },
+    "high_52w_drawdown_sigmas|momentum_12_1": {
+     "correlation": 0.6279,
+     "train_mean_delta": -0.0016,
+     "train_delta_ci": [
+      -0.0292,
+      0.0242
+     ],
+     "validation_mean_delta": -0.0017,
+     "validation_delta_ci": [
+      -0.0325,
+      0.0321
+     ]
+    },
+    "high_52w_drawdown_sigmas|trailing_month_extension": {
+     "correlation": -0.5074,
+     "train_mean_delta": -0.0022,
+     "train_delta_ci": [
+      -0.0111,
+      0.0066
+     ],
+     "validation_mean_delta": 0.0028,
+     "validation_delta_ci": [
+      -0.0046,
+      0.0124
+     ]
+    },
+    "momentum_12_1|industry_relative_momentum": {
+     "correlation": 0.782,
+     "train_mean_delta": 0.0046,
+     "train_delta_ci": [
+      -0.0174,
+      0.0239
+     ],
+     "validation_mean_delta": 0.0013,
+     "validation_delta_ci": [
+      -0.0147,
+      0.0192
+     ]
+    },
+    "momentum_12_1|path_smoothness": {
+     "correlation": 0.6962,
+     "train_mean_delta": 0.004,
+     "train_delta_ci": [
+      -0.0141,
+      0.0195
+     ],
+     "validation_mean_delta": -0.0005,
+     "validation_delta_ci": [
+      -0.0174,
+      0.017
+     ]
+    },
+    "industry_relative_momentum|path_smoothness": {
+     "correlation": 0.5272,
+     "train_mean_delta": 0.0021,
+     "train_delta_ci": [
+      -0.0051,
+      0.0089
+     ],
+     "validation_mean_delta": 0.0006,
+     "validation_delta_ci": [
+      -0.0041,
+      0.0058
+     ]
+    }
+   },
+   "label": "Pre-breakout"
+  },
+  "emerging_growth": {
+   "horizon_sessions": 21,
+   "step_sessions": 5,
+   "overlap": 5,
+   "periods": {
+    "train": 0,
+    "validation": 0,
+    "holdout_untouched": 0,
+    "train_dates": null,
+    "validation_dates": null
+   },
+   "compared_legs": [],
+   "compared_weight_share": 0.0,
+   "common_sample": {
+    "eligible_ticker_periods": 0,
+    "common_ticker_periods": 0,
+    "dropped_ticker_periods": 0
+   },
+   "coverage_weighted_share": {
+    "growth_score": 0.0,
+    "margin_score": 0.0,
+    "strength_score": 0.0,
+    "contraction_score": 0.0
+   },
+   "composite": {
+    "ic": null,
+    "quintiles": null
+   },
+   "legs": {
+    "growth_score": {
+     "weight": 0.35,
+     "backtestable": false,
+     "reason": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers"
+     }
+    },
+    "margin_score": {
+     "weight": 0.2,
+     "backtestable": false,
+     "reason": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers"
+     }
+    },
+    "strength_score": {
+     "weight": 0.2,
+     "backtestable": false,
+     "reason": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers"
+     }
+    },
+    "contraction_score": {
+     "weight": 0.15,
+     "backtestable": false,
+     "reason": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "screen gate (PIT revenue growth) and growth/margin legs have no point-in-time adapter; PIT EDGAR data exists but no point-in-time adapter feeds this leg; the cached statements are current-as-reported and would leak restated numbers"
+     }
+    }
+   },
+   "correlations": {},
+   "pair_drops": {},
+   "label": "Emerging growth"
+  },
+  "champion_21d": {
+   "horizon_sessions": 21,
+   "step_sessions": 21,
+   "overlap": 1,
+   "periods": {
+    "train": 29,
+    "validation": 15,
+    "holdout_untouched": 15,
+    "train_dates": [
+     "2021-09-01",
+     "2024-01-02"
+    ],
+    "validation_dates": [
+     "2024-02-01",
+     "2025-04-01"
+    ]
+   },
+   "compared_legs": [
+    "market_behavior"
+   ],
+   "compared_weight_share": 0.18,
+   "common_sample": {
+    "eligible_ticker_periods": 37624,
+    "common_ticker_periods": 37609,
+    "dropped_ticker_periods": 15
+   },
+   "coverage_weighted_share": {
+    "valuation": 0.0,
+    "profitability": 0.0,
+    "financial_health": 0.0,
+    "growth": 0.0,
+    "capital_allocation": 0.0,
+    "accounting_quality": 0.0,
+    "market_behavior": 1.0,
+    "news_sentiment": 0.0
+   },
+   "composite": {
+    "ic": {
+     "observations": 44,
+     "independent_periods": 44,
+     "effective_n": 44.0,
+     "mean_ic": 0.0356,
+     "mean_ic_independent": 0.0356,
+     "newey_west_t": 1.777,
+     "independent_t": 1.241,
+     "p_value": 0.075509,
+     "mean_ic_ci95": [
+      -0.0221,
+      0.0905
+     ],
+     "icir": 0.648,
+     "icir_ci95": [
+      -0.3769,
+      2.0976
+     ],
+     "hit_rate": 0.659,
+     "hit_rate_ci95": [
+      0.5114,
+      0.7812
+     ]
+    },
+    "quintiles": {
+     "independent_periods": 44,
+     "gross_spread": 0.00436,
+     "net_spread": 0.00236,
+     "net_spread_ci95": [
+      -0.0142,
+      0.0163
+     ],
+     "quintile_means": [
+      0.00399,
+      0.00439,
+      0.00819,
+      0.00815,
+      0.00836
+     ],
+     "monotone": false
+    }
+   },
+   "legs": {
+    "valuation": {
+     "weight": 0.2184,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 37624,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "profitability": {
+     "weight": 0.2028,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 37624,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "financial_health": {
+     "weight": 0.117,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 37624,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "growth": {
+     "weight": 0.0858,
+     "backtestable": false,
+     "reason": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)"
+     }
+    },
+    "capital_allocation": {
+     "weight": 0.078,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 37624,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "accounting_quality": {
+     "weight": 0.078,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 37624,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "market_behavior": {
+     "weight": 0.18,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 37609,
+      "eligible_ticker_periods": 37624,
+      "share": 0.9996,
+      "usable_periods": 44,
+      "first_date": "2021-09-01",
+      "last_date": "2025-04-01"
+     },
+     "in_common_composite": true,
+     "standalone": {
+      "raw": {
+       "observations": 44,
+       "independent_periods": 44,
+       "effective_n": 44.0,
+       "mean_ic": 0.0356,
+       "mean_ic_independent": 0.0356,
+       "newey_west_t": 1.777,
+       "independent_t": 1.241,
+       "p_value": 0.075509,
+       "mean_ic_ci95": [
+        -0.0221,
+        0.0905
+       ],
+       "icir": 0.648,
+       "icir_ci95": [
+        -0.3769,
+        2.0976
+       ],
+       "hit_rate": 0.659,
+       "hit_rate_ci95": [
+        0.5114,
+        0.7812
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 44,
+       "independent_periods": 44,
+       "effective_n": 44.0,
+       "mean_ic": 0.0271,
+       "mean_ic_independent": 0.0271,
+       "newey_west_t": 1.608,
+       "independent_t": 1.122,
+       "p_value": 0.107922,
+       "mean_ic_ci95": [
+        -0.0212,
+        0.074
+       ],
+       "icir": 0.586,
+       "icir_ci95": [
+        -0.4418,
+        1.8815
+       ],
+       "hit_rate": 0.636,
+       "hit_rate_ci95": [
+        0.4887,
+        0.7622
+       ]
+      },
+      "train_mean_ic": 0.0176,
+      "validation_mean_ic": 0.0704,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": 0.0356
+       },
+       "trend": {
+        "bull": 0.0415,
+        "bear": 0.0156
+       },
+       "rates": {
+        "falling_rates": 0.062,
+        "rising_rates": 0.0114
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 44,
+      "gross_spread": 0.00436,
+      "net_spread": 0.00236,
+      "net_spread_ci95": [
+       -0.0142,
+       0.0163
+      ],
+      "quintile_means": [
+       0.00399,
+       0.00439,
+       0.00819,
+       0.00815,
+       0.00836
+      ],
+      "monotone": false
+     },
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "drop-one interval missing in train or validation"
+     },
+     "regime_dependent_label": false
+    },
+    "news_sentiment": {
+     "weight": 0.04,
+     "backtestable": false,
+     "reason": "no historical news-sentiment archive before the live store began",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "no historical news-sentiment archive before the live store began"
+     }
+    }
+   },
+   "correlations": {},
+   "pair_drops": {},
+   "label": "Champion (21d)"
+  },
+  "champion_63d": {
+   "horizon_sessions": 63,
+   "step_sessions": 21,
+   "overlap": 3,
+   "periods": {
+    "train": 26,
+    "validation": 12,
+    "holdout_untouched": 15,
+    "train_dates": [
+     "2021-09-01",
+     "2023-10-02"
+    ],
+    "validation_dates": [
+     "2024-01-02",
+     "2024-12-02"
+    ]
+   },
+   "compared_legs": [],
+   "compared_weight_share": 0.0,
+   "common_sample": {
+    "eligible_ticker_periods": 32470,
+    "common_ticker_periods": 0,
+    "dropped_ticker_periods": 32470
+   },
+   "coverage_weighted_share": {
+    "valuation": 0.0,
+    "profitability": 0.0,
+    "financial_health": 0.0,
+    "growth": 0.0,
+    "capital_allocation": 0.0,
+    "accounting_quality": 0.0,
+    "market_behavior": 1.0,
+    "news_sentiment": 0.0
+   },
+   "composite": {
+    "ic": null,
+    "quintiles": null
+   },
+   "legs": {
+    "valuation": {
+     "weight": 0.2184,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "profitability": {
+     "weight": 0.2028,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "financial_health": {
+     "weight": 0.117,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "growth": {
+     "weight": 0.0858,
+     "backtestable": false,
+     "reason": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)"
+     }
+    },
+    "capital_allocation": {
+     "weight": 0.078,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "accounting_quality": {
+     "weight": 0.078,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 0,
+      "eligible_ticker_periods": 32470,
+      "share": 0.0,
+      "usable_periods": 0,
+      "first_date": null,
+      "last_date": null
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null,
+       "bh_q_value": null
+      },
+      "sector_residual": {
+       "observations": 0,
+       "independent_periods": 0,
+       "effective_n": 0,
+       "mean_ic": null,
+       "mean_ic_independent": null,
+       "newey_west_t": null,
+       "independent_t": null,
+       "p_value": null,
+       "mean_ic_ci95": null,
+       "icir": null,
+       "icir_ci95": null,
+       "hit_rate": null,
+       "hit_rate_ci95": null
+      },
+      "train_mean_ic": null,
+      "validation_mean_ic": null,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": null
+       },
+       "trend": {
+        "bull": null,
+        "bear": null
+       },
+       "rates": {
+        "falling_rates": null,
+        "rising_rates": null
+       }
+      }
+     },
+     "quintiles": null,
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "0 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "market_behavior": {
+     "weight": 0.18,
+     "backtestable": true,
+     "coverage": {
+      "ticker_periods": 32457,
+      "eligible_ticker_periods": 32470,
+      "share": 0.9996,
+      "usable_periods": 38,
+      "first_date": "2021-09-01",
+      "last_date": "2024-12-02"
+     },
+     "in_common_composite": false,
+     "standalone": {
+      "raw": {
+       "observations": 38,
+       "independent_periods": 13,
+       "effective_n": 31.0,
+       "mean_ic": 0.0163,
+       "mean_ic_independent": 0.0304,
+       "newey_west_t": 0.532,
+       "independent_t": 0.791,
+       "p_value": 0.594822,
+       "mean_ic_ci95": [
+        -0.0493,
+        0.0705
+       ],
+       "icir": 0.439,
+       "icir_ci95": [
+        -0.7247,
+        2.0531
+       ],
+       "hit_rate": 0.692,
+       "hit_rate_ci95": [
+        0.4237,
+        0.8732
+       ],
+       "bh_q_value": 0.82925
+      },
+      "sector_residual": {
+       "observations": 38,
+       "independent_periods": 13,
+       "effective_n": 29.8,
+       "mean_ic": 0.0123,
+       "mean_ic_independent": 0.0263,
+       "newey_west_t": 0.45,
+       "independent_t": 0.817,
+       "p_value": 0.65288,
+       "mean_ic_ci95": [
+        -0.0483,
+        0.0633
+       ],
+       "icir": 0.453,
+       "icir_ci95": [
+        -0.6122,
+        3.5795
+       ],
+       "hit_rate": 0.769,
+       "hit_rate_ci95": [
+        0.4974,
+        0.9182
+       ]
+      },
+      "train_mean_ic": -0.0129,
+      "validation_mean_ic": 0.0794,
+      "regime_mean_ic": {
+       "era_2021_03": {
+        "pre_2021_03": null,
+        "post_2021_03": 0.0163
+       },
+       "trend": {
+        "bull": 0.0204,
+        "bear": 0.003
+       },
+       "rates": {
+        "falling_rates": 0.0539,
+        "rising_rates": -0.0142
+       }
+      }
+     },
+     "quintiles": {
+      "independent_periods": 13,
+      "gross_spread": 0.01216,
+      "net_spread": 0.00845,
+      "net_spread_ci95": [
+       -0.0218,
+       0.0384
+      ],
+      "quintile_means": [
+       0.01873,
+       0.01557,
+       0.03223,
+       0.02369,
+       0.03089
+      ],
+      "monotone": false
+     },
+     "drop_one": null,
+     "verdict": {
+      "verdict": "INCONCLUSIVE",
+      "why": "13 independent periods, below the floor of 24"
+     },
+     "regime_dependent_label": false
+    },
+    "news_sentiment": {
+     "weight": 0.04,
+     "backtestable": false,
+     "reason": "no historical news-sentiment archive before the live store began",
+     "verdict": {
+      "verdict": "NOT_BACKTESTABLE",
+      "why": "no historical news-sentiment archive before the live store began"
+     }
+    }
+   },
+   "correlations": {},
+   "pair_drops": {},
+   "label": "Champion (63d)"
+  }
+ }
+}

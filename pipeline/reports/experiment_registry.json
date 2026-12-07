@@ -13,10 +13,10 @@
     "decision",
     "reason"
   ],
-  "total_experiments": 35,
+  "total_experiments": 44,
   "by_decision": {
     "ABANDON": 5,
-    "INCONCLUSIVE": 2,
+    "INCONCLUSIVE": 11,
     "KEEP_AS_CHALLENGER": 5,
     "PROMOTE": 23
   },
@@ -980,6 +980,467 @@
       "result": "On the selection sample, the overlapping daily-start periods the flags were computed on, every challenger looks better (momentum and earnings-timeliness by about +0.18 IC). Restricted to non-overlapping windows, the same data reverses for momentum and earnings-timeliness (challenger worse, t = -0.1 to -0.3 on 3 windows) and stays positive but far from significant for swing (t = 1.35-1.59 on 6 windows) and breakout (t = 0.64-1.28 on 3 windows). The 'Hurts composite' readings rest on 46-57 overlapping periods that are about 3-6 independent observations.",
       "decision": "KEEP_AS_CHALLENGER",
       "reason": "No production weight changes. Removing legs on this evidence would ship a selection graded on its own selection sample, and for two of the four screens the independent-window reading points the other way. The challengers run on the prospective clock from 2026-12-06; a verdict needs 6 independent windows and a paired |t| >= 3, and promotion remains a manual decision."
+    },
+    {
+      "id": "R12C-leg-verdicts-swing",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the swing screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "swing"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "swing 2017-09-01 to 2022-01-24",
+      "validation_period": "swing 2022-02-07 to 2024-04-17",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "swing": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 3,
+            "REGIME_DEPENDENT": 1,
+            "NOT_BACKTESTABLE": 1
+          }
+        },
+        "leg_verdicts": {
+          "swing": {
+            "pead_drift": "INCONCLUSIVE",
+            "analyst_revision": "NOT_BACKTESTABLE",
+            "high_volume_premium": "REGIME_DEPENDENT",
+            "high_52w_proximity": "INCONCLUSIVE",
+            "short_term_reversal": "INCONCLUSIVE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 3, REGIME_DEPENDENT 1 (swing/high_volume_premium), NOT_BACKTESTABLE 1. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-momentum",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the momentum screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "momentum"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "momentum 2017-09-01 to 2021-12-23",
+      "validation_period": "momentum 2022-01-31 to 2024-03-12",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "momentum": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 5,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 0
+          }
+        },
+        "leg_verdicts": {
+          "momentum": {
+            "momentum_12_1": "INCONCLUSIVE",
+            "momentum_12_7": "INCONCLUSIVE",
+            "momentum_6_1": "INCONCLUSIVE",
+            "high_52w_proximity": "INCONCLUSIVE",
+            "industry_relative_momentum": "INCONCLUSIVE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 5, REGIME_DEPENDENT 0, NOT_BACKTESTABLE 0. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-breakout-in-progress",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the breakout-in-progress screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "breakout_in_progress"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "breakout_in_progress 2017-09-01 to 2021-12-23",
+      "validation_period": "breakout_in_progress 2022-01-31 to 2024-03-12",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "breakout_in_progress": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 4,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 0
+          }
+        },
+        "leg_verdicts": {
+          "breakout_in_progress": {
+            "burst": "INCONCLUSIVE",
+            "accel_score": "INCONCLUSIVE",
+            "trend": "INCONCLUSIVE",
+            "volume": "INCONCLUSIVE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 4, REGIME_DEPENDENT 0, NOT_BACKTESTABLE 0. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-earnings-timeliness",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the earnings-timeliness screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "earnings_timeliness"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "earnings_timeliness 2017-09-01 to 2021-12-23",
+      "validation_period": "earnings_timeliness 2022-01-31 to 2024-03-12",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "earnings_timeliness": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 4,
+            "REGIME_DEPENDENT": 1,
+            "NOT_BACKTESTABLE": 10
+          }
+        },
+        "leg_verdicts": {
+          "earnings_timeliness": {
+            "momentum_12_1": "INCONCLUSIVE",
+            "risk_tradability": "INCONCLUSIVE",
+            "momentum_6_1": "REGIME_DEPENDENT",
+            "high_52w_proximity": "INCONCLUSIVE",
+            "industry_relative_momentum": "INCONCLUSIVE",
+            "revision_magnitude": "NOT_BACKTESTABLE",
+            "revision_agreement": "NOT_BACKTESTABLE",
+            "industry_revision_breadth": "NOT_BACKTESTABLE",
+            "revision_acceleration": "NOT_BACKTESTABLE",
+            "eps_surprise": "NOT_BACKTESTABLE",
+            "fresh_estimate_delta": "NOT_BACKTESTABLE",
+            "dispersion_trend": "NOT_BACKTESTABLE",
+            "post_earnings_drift": "NOT_BACKTESTABLE",
+            "surprise_consistency": "NOT_BACKTESTABLE",
+            "revenue_surprise": "NOT_BACKTESTABLE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 4, REGIME_DEPENDENT 1 (earnings_timeliness/momentum_6_1), NOT_BACKTESTABLE 10. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-quality",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the quality screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "quality"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "quality 2021-09-01 to 2023-10-02",
+      "validation_period": "quality 2024-01-02 to 2024-12-02",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "quality": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 4,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 0
+          }
+        },
+        "leg_verdicts": {
+          "quality": {
+            "profitability": "INCONCLUSIVE",
+            "financial_health": "INCONCLUSIVE",
+            "accounting_quality": "INCONCLUSIVE",
+            "capital_allocation": "INCONCLUSIVE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 4, REGIME_DEPENDENT 0, NOT_BACKTESTABLE 0. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-pre-breakout",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the pre-breakout screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "pre_breakout"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "pre_breakout 2017-09-01 to 2021-09-29",
+      "validation_period": "pre_breakout 2021-12-31 to 2023-11-29",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "pre_breakout": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 8,
+            "REGIME_DEPENDENT": 2,
+            "NOT_BACKTESTABLE": 4
+          }
+        },
+        "leg_verdicts": {
+          "pre_breakout": {
+            "insider_cluster_score": "NOT_BACKTESTABLE",
+            "short_interest_change": "NOT_BACKTESTABLE",
+            "earnings_acceleration": "INCONCLUSIVE",
+            "high_52w_drawdown_sigmas": "INCONCLUSIVE",
+            "momentum_12_1": "INCONCLUSIVE",
+            "revenue_acceleration": "REGIME_DEPENDENT",
+            "roa_delta": "NOT_BACKTESTABLE",
+            "margin_turn": "NOT_BACKTESTABLE",
+            "standardized_unexpected_earnings": "INCONCLUSIVE",
+            "industry_relative_momentum": "INCONCLUSIVE",
+            "trailing_month_extension": "REGIME_DEPENDENT",
+            "volume_ratio_5d_50d": "INCONCLUSIVE",
+            "path_smoothness": "INCONCLUSIVE",
+            "volatility_contraction": "INCONCLUSIVE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 8, REGIME_DEPENDENT 2 (pre_breakout/revenue_acceleration, pre_breakout/trailing_month_extension), NOT_BACKTESTABLE 4. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-emerging-growth",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the emerging-growth screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "emerging_growth"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": null,
+      "validation_period": null,
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "emerging_growth": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 0,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 4
+          }
+        },
+        "leg_verdicts": {
+          "emerging_growth": {
+            "growth_score": "NOT_BACKTESTABLE",
+            "margin_score": "NOT_BACKTESTABLE",
+            "strength_score": "NOT_BACKTESTABLE",
+            "contraction_score": "NOT_BACKTESTABLE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "No leg can be reconstructed point-in-time offline (4 NOT_BACKTESTABLE); no statistic computed.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-champion",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the champion screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "champion_21d",
+          "champion_63d"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": "champion_21d 2021-09-01 to 2024-01-02; champion_63d 2021-09-01 to 2023-10-02",
+      "validation_period": "champion_21d 2024-02-01 to 2025-04-01; champion_63d 2024-01-02 to 2024-12-02",
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "champion_21d": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 6,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 2
+          },
+          "champion_63d": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 6,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 2
+          }
+        },
+        "leg_verdicts": {
+          "champion_21d": {
+            "valuation": "INCONCLUSIVE",
+            "profitability": "INCONCLUSIVE",
+            "market_behavior": "INCONCLUSIVE",
+            "financial_health": "INCONCLUSIVE",
+            "growth": "NOT_BACKTESTABLE",
+            "capital_allocation": "INCONCLUSIVE",
+            "accounting_quality": "INCONCLUSIVE",
+            "news_sentiment": "NOT_BACKTESTABLE"
+          },
+          "champion_63d": {
+            "valuation": "INCONCLUSIVE",
+            "profitability": "INCONCLUSIVE",
+            "market_behavior": "INCONCLUSIVE",
+            "financial_health": "INCONCLUSIVE",
+            "growth": "NOT_BACKTESTABLE",
+            "capital_allocation": "INCONCLUSIVE",
+            "accounting_quality": "INCONCLUSIVE",
+            "news_sentiment": "NOT_BACKTESTABLE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "HURTS 0, HELPS 0, INCONCLUSIVE 12, REGIME_DEPENDENT 0, NOT_BACKTESTABLE 4. No leg's drop-one interval sits below zero in both train and validation, and no standalone Newey-West t clears the Bonferroni floor of 3.42.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
+    },
+    {
+      "id": "R12C-leg-verdicts-options",
+      "declared_at": "2026-12-07T02:30:00+00:00",
+      "hypothesis": "Each weighted leg of the options screen helps (or hurts) its composite out of sample on point-in-time reconstructed history, judged by the frozen Round 12C rule.",
+      "category": "screen_leg_diagnostics",
+      "configuration": {
+        "files": [
+          "pipeline/leg_reconstruction.py",
+          "pipeline/leg_statistics.py",
+          "pipeline/leg_backtest.py",
+          "pipeline/leg_verdicts.py",
+          "research/audit/round12c/verdict_rule.md"
+        ],
+        "screens": [
+          "options"
+        ],
+        "step7_reweighting": "not run: no HURTS leg"
+      },
+      "train_period": null,
+      "validation_period": null,
+      "test_period": "holdout (last 25% of periods) untouched: no variant reached the holdout",
+      "metrics": {
+        "verdict_counts": {
+          "options": {
+            "HELPS": 0,
+            "HURTS": 0,
+            "INCONCLUSIVE": 0,
+            "REGIME_DEPENDENT": 0,
+            "NOT_BACKTESTABLE": 15
+          }
+        },
+        "leg_verdicts": {
+          "options": {
+            "buy.iv_value": "NOT_BACKTESTABLE",
+            "buy.liquidity": "NOT_BACKTESTABLE",
+            "buy.trend_strength": "NOT_BACKTESTABLE",
+            "buy.news_sentiment": "NOT_BACKTESTABLE",
+            "buy.research_confidence": "NOT_BACKTESTABLE",
+            "sell_call.expected_value_pct": "NOT_BACKTESTABLE",
+            "sell_call.liquidity": "NOT_BACKTESTABLE",
+            "sell_call.cushion": "NOT_BACKTESTABLE",
+            "sell_call.news_sentiment": "NOT_BACKTESTABLE",
+            "sell_call.research_confidence": "NOT_BACKTESTABLE",
+            "sell_put.expected_value_pct": "NOT_BACKTESTABLE",
+            "sell_put.probability_otm": "NOT_BACKTESTABLE",
+            "sell_put.liquidity": "NOT_BACKTESTABLE",
+            "sell_put.news_sentiment": "NOT_BACKTESTABLE",
+            "sell_put.research_confidence": "NOT_BACKTESTABLE"
+          }
+        }
+      },
+      "number_of_variants_tested": 0,
+      "result": "No leg can be reconstructed point-in-time offline (15 NOT_BACKTESTABLE); no statistic computed.",
+      "decision": "INCONCLUSIVE",
+      "reason": "Diagnostic only. No weighting variant was evaluated (Step 7 requires a HURTS leg), so no trial is added to the deflation count; production weights unchanged. Live verdicts stay 'too few periods' until 24 independent windows exist."
     }
   ]
 }

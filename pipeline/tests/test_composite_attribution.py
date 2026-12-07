@@ -73,3 +73,36 @@ def test_a_perfectly_predictive_metric_and_a_useless_one_are_told_apart():
     # across tickers within every period, so it never affects the cross-sectional rank).
     assert report["metrics"]["m2"]["delta_ic"] == 0.0
     assert report["metrics"]["m2"]["hurts_composite"] is False
+
+
+# ---------------- Round 12C interval verdicts ----------------
+
+def _overlapping_periods(days, horizon=30, tickers=12):
+    """Daily start dates against a 30-day horizon, where a 'bad' leg anti-predicts strongly."""
+    from datetime import date, timedelta
+    start = date(2026, 1, 1)
+    periods = []
+    for d in range(days):
+        begin = start + timedelta(days=d)
+        scores = {f"T{i}": {"good": float(i), "bad": float((i * 5) % tickers)} for i in range(tickers)}
+        returns = {f"T{i}": i / 100 - ((i * 5) % tickers) / 50 for i in range(tickers)}
+        periods.append({"start_date": begin.isoformat(), "end_date": (begin + timedelta(days=horizon)).isoformat(),
+                        "leg_scores": scores, "forward_returns": returns})
+    return periods
+
+
+def test_overlapping_live_periods_never_read_hurts_below_24_independent_windows():
+    report = ca.build_attribution_report(_overlapping_periods(60), {"good": 0.5, "bad": 0.5})
+    assert report["eligible_periods"] == 60
+    assert report["independent_periods"] == 2
+    for metric in report["metrics"].values():
+        assert metric["interval_verdict"]["status"] == "insufficient"
+        assert metric["interval_verdict"]["label"] == "Too few periods (2 of 24)"
+
+
+def test_enough_independent_windows_with_an_interval_below_zero_reads_hurts():
+    periods = _overlapping_periods(24 * 31, horizon=30)
+    report = ca.build_attribution_report(periods, {"good": 0.5, "bad": 0.5})
+    assert report["independent_periods"] >= 24
+    assert report["metrics"]["bad"]["delta_ic_ci95"][1] < 0
+    assert report["metrics"]["bad"]["interval_verdict"]["status"] == "hurts"

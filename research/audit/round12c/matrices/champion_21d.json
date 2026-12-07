@@ -1,0 +1,271 @@
+{
+ "screen": "champion_21d",
+ "label": "Champion (21d)",
+ "summary": {
+  "text": "6 of 8 legs have a backtest verdict; 0 hurt, 0 help, 6 inconclusive.",
+  "counts": {
+   "HELPS": 0,
+   "HURTS": 0,
+   "INCONCLUSIVE": 6,
+   "REGIME_DEPENDENT": 0,
+   "NOT_BACKTESTABLE": 2
+  },
+  "with_verdict": 6,
+  "legs": 8
+ },
+ "rows": [
+  {
+   "leg": "valuation",
+   "weight": 0.2184,
+   "class": "BACKTESTABLE_PIT_FUNDAMENTAL",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "0 independent periods, below the floor of 24",
+   "backtest_effective_n": 0,
+   "backtest_independent_periods": 0,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": 0.0857,
+   "live_delta": 0.0089,
+   "live_delta_ci95": [
+    -0.0026,
+    0.0221
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "helps",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "profitability",
+   "weight": 0.2028,
+   "class": "BACKTESTABLE_PIT_FUNDAMENTAL",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "0 independent periods, below the floor of 24",
+   "backtest_effective_n": 0,
+   "backtest_independent_periods": 0,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": -0.0168,
+   "live_delta": -0.0005,
+   "live_delta_ci95": [
+    -0.0019,
+    0.0004
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "market_behavior",
+   "weight": 0.18,
+   "class": "BACKTESTABLE_PRICE",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "drop-one interval missing in train or validation",
+   "backtest_effective_n": 44.0,
+   "backtest_independent_periods": 44,
+   "backtest_own_ic": 0.0356,
+   "backtest_own_ic_ci95": [
+    -0.0221,
+    0.0905
+   ],
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": 0.0208,
+   "live_delta": -0.0398,
+   "live_delta_ci95": [
+    -0.1282,
+    0.0334
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "financial_health",
+   "weight": 0.117,
+   "class": "BACKTESTABLE_PIT_FUNDAMENTAL",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "0 independent periods, below the floor of 24",
+   "backtest_effective_n": 0,
+   "backtest_independent_periods": 0,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": 0.031,
+   "live_delta": 0.0013,
+   "live_delta_ci95": [
+    -0.0028,
+    0.0056
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "helps",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "growth",
+   "weight": 0.0858,
+   "class": "NOT_BACKTESTABLE",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no growth-leg values in the committed panel (0 of 51,600 ticker-periods)",
+   "backtest_effective_n": null,
+   "backtest_independent_periods": null,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": null,
+   "live_delta": 0.0,
+   "live_delta_ci95": [
+    0.0,
+    0.0
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "helps",
+   "agreement": "not_backtestable",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "capital_allocation",
+   "weight": 0.078,
+   "class": "BACKTESTABLE_PIT_FUNDAMENTAL",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "0 independent periods, below the floor of 24",
+   "backtest_effective_n": 0,
+   "backtest_independent_periods": 0,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": -0.0424,
+   "live_delta": -0.0001,
+   "live_delta_ci95": [
+    -0.0011,
+    0.001
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "accounting_quality",
+   "weight": 0.078,
+   "class": "BACKTESTABLE_PIT_FUNDAMENTAL",
+   "backtest_verdict": "INCONCLUSIVE",
+   "why": "0 independent periods, below the floor of 24",
+   "backtest_effective_n": 0,
+   "backtest_independent_periods": 0,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": -0.0468,
+   "live_delta": -0.0001,
+   "live_delta_ci95": [
+    -0.0006,
+    0.0003
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "hurts",
+   "agreement": "no_verdict",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  },
+  {
+   "leg": "news_sentiment",
+   "weight": 0.04,
+   "class": "NOT_BACKTESTABLE",
+   "backtest_verdict": "NOT_BACKTESTABLE",
+   "why": "no historical news-sentiment archive before the live store began",
+   "backtest_effective_n": null,
+   "backtest_independent_periods": null,
+   "backtest_own_ic": null,
+   "backtest_own_ic_ci95": null,
+   "backtest_train_delta": null,
+   "backtest_train_delta_ci95": null,
+   "backtest_validation_delta": null,
+   "backtest_validation_delta_ci95": null,
+   "live_own_ic": null,
+   "live_delta": 0.0,
+   "live_delta_ci95": [
+    0.0,
+    0.0
+   ],
+   "live_effective_periods": 59,
+   "live_label": {
+    "status": "inconclusive",
+    "label": "Inconclusive (interval spans 0)"
+   },
+   "live_point_label": "helps",
+   "agreement": "not_backtestable",
+   "direction_conflict": false,
+   "backtest_pooled_delta": null,
+   "point_conflict": false
+  }
+ ],
+ "live_source": "Round 11 champion panel (backtest_signal_panel.json), not a prospective store",
+ "live_independent_periods": 59
+}

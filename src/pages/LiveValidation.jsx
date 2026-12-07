@@ -1,3 +1,4 @@
+import { createContext, useContext } from 'react'
 import { useData } from '../lib/useData'
 import { Loading } from '../components/Bits'
 import SignalMetricsPanel from '../components/SignalMetricsPanel.jsx'
@@ -205,23 +206,56 @@ function EtfValidation({ data, error }) {
 // and the rest reweighted; negative means the composite predicts *better* without it). Shared
 // by every composite screen below rather than duplicated per screen, since
 // composite_attribution.build_attribution_report publishes the same shape for all of them.
+// Round 12C backtest verdicts (public/data/validation/leg_verdicts.json), keyed by screen.
+const LegVerdictsContext = createContext(null)
+
+const intervalText = (ci) => Array.isArray(ci) && ci.length === 2 ? `[${signedIc(ci[0])}, ${signedIc(ci[1])}]` : '–'
+const LIVE_TONE = { hurts: 'validation-fail', helps: 'validation-pass' }
+const BACKTEST_TONE = { HURTS: 'validation-fail', HELPS: 'validation-pass' }
+const BACKTEST_LABEL = {
+  HURTS: 'Hurts', HELPS: 'Helps', INCONCLUSIVE: 'Inconclusive',
+  REGIME_DEPENDENT: 'Regime-dependent', NOT_BACKTESTABLE: 'Not backtestable',
+}
+
+// The live column is interval-based: Hurts / Helps only when the bootstrap interval on the
+// drop-one delta excludes zero AND at least 24 independent periods exist. The old point
+// estimate labels ("Hurts composite" / "Earns its weight") read noise as a verdict.
 const ATTRIBUTION_COLUMNS = [
   { key: 'name', label: 'Metric', rowHeader: true, cell: (row) => title(row.id) },
   { key: 'weight', label: 'Weight', numeric: true, cell: (row) => row.weight == null ? '–' : `${Math.round(row.weight * 100)}%` },
   { key: 'own_rank_ic', label: 'Own rank IC', numeric: true, cell: (row) => icValue(row.own_rank_ic) },
-  { key: 'delta_ic', label: 'Delta IC', numeric: true, cell: (row) => icValue(row.delta_ic) },
   {
-    key: 'verdict', label: 'Verdict', sortable: false,
-    cell: (row) => row.delta_ic == null ? '–'
-      : row.hurts_composite
-        ? <span className="validation-fail">Hurts composite</span>
-        : <span className="validation-pass">Earns its weight</span>,
+    key: 'delta_ic', label: 'Delta IC [95% CI]', numeric: true,
+    cell: (row) => row.delta_ic == null ? '–' : <>{icValue(row.delta_ic)}<br /><small>{intervalText(row.delta_ic_ci95)}</small></>,
+  },
+  {
+    key: 'verdict', label: 'Live verdict', sortable: false,
+    cell: (row) => {
+      const verdict = row.interval_verdict
+      if (!verdict) return '–'
+      return <span className={LIVE_TONE[verdict.status] || 'validation-muted'}>{verdict.label}</span>
+    },
+  },
+  {
+    key: 'backtest', label: 'Backtest verdict', sortable: false,
+    cell: (row) => {
+      const backtest = row.backtest
+      if (!backtest) return '–'
+      const label = BACKTEST_LABEL[backtest.verdict] || backtest.verdict
+      return <><span className={BACKTEST_TONE[backtest.verdict] || 'validation-muted'} title={backtest.why}>{label}</span>
+        {backtest.verdict !== 'NOT_BACKTESTABLE' && backtest.effective_n != null && <><br /><small>eff. N {backtest.effective_n}</small></>}</>
+    },
   },
 ]
 
-function AttributionTable({ attribution }) {
-  const rows = Object.entries(attribution?.metrics || {}).map(([id, metric]) => ({ id, ...metric }))
+function AttributionTable({ attribution, screen, legPrefix = '' }) {
+  const verdicts = useContext(LegVerdictsContext)
+  const backtestScreen = screen ? verdicts?.screens?.[screen] : null
+  const rows = Object.entries(attribution?.metrics || {}).map(([id, metric]) => ({
+    id, ...metric, backtest: backtestScreen?.legs?.[`${legPrefix}${id}`],
+  }))
   if (!rows.length) return null
+  const independent = attribution.independent_periods
   return <div className="attribution-block">
     <div className="ic-chart-head"><b>Per-metric attribution
       <InfoTag label="Per-metric attribution">
@@ -230,8 +264,14 @@ function AttributionTable({ attribution }) {
           entirely. Delta IC is the full composite's rank IC minus its rank IC with that
           metric's weight removed and the rest reweighted over what remains; negative means
           the composite predicts better once that metric is gone.</p>
+        <p>Live verdict reads Hurts or Helps only when the 95% block-bootstrap interval on the
+          delta excludes zero and at least 24 independent (non-overlapping) periods exist.
+          Backtest verdict is the Round 12C result on point-in-time reconstructed history,
+          judged on train and validation slices under a rule frozen before any result.</p>
       </InfoTag>
-    </b><span>{attribution.status === 'eligible' ? `${attribution.eligible_periods} periods` : 'Accumulating'}</span></div>
+    </b><span>{attribution.status === 'eligible' ? `${attribution.eligible_periods} periods` : 'Accumulating'}
+      {independent != null && ` · ${independent} independent of 24`}</span></div>
+    {backtestScreen?.summary && <p className="attribution-summary">{backtestScreen.summary}</p>}
     <DataTable columns={ATTRIBUTION_COLUMNS} rows={rows} getKey={(row) => row.id} defaultSort={{ key: 'weight', dir: 'desc' }} className="attribution-table" />
   </div>
 }
@@ -246,7 +286,7 @@ function RankIcMetricCard({ id, metric, eyebrow = 'Component' }) {
       <div><dt>ICIR</dt><dd>{metric.status === 'eligible' ? icValue(metric.icir) : 'Not available'}</dd></div>
       <div><dt>Hit rate</dt><dd>{pct(metric.hit_rate)}</dd></div>
     </dl>
-    {metric.attribution && <AttributionTable attribution={metric.attribution} />}
+    {metric.attribution && <AttributionTable attribution={metric.attribution} screen={id} />}
   </article>
 }
 
@@ -257,7 +297,7 @@ function RankIcMetricCard({ id, metric, eyebrow = 'Component' }) {
 // so one renderer covers all three instead of three near-identical ones. `attribution` is an
 // optional top-level composite_attribution report (swing has one; theme does not, since it
 // has no sub-metric weights of its own to attribute).
-function RankIcValidationSection({ data, error, eyebrow, title: heading, description, script, cardEyebrow, attribution }) {
+function RankIcValidationSection({ data, error, eyebrow, title: heading, description, script, cardEyebrow, attribution, screen }) {
   if (error) return <section className="card etf-state" role="alert"><strong>{heading} unavailable</strong><span>Run {script}. {error.message}</span></section>
   const metrics = data?.metrics || {}
   const minimumPeriods = Object.values(metrics)[0]?.minimum_icir_periods || 24
@@ -266,7 +306,7 @@ function RankIcValidationSection({ data, error, eyebrow, title: heading, descrip
       <p>{description} ICIR stays hidden until {minimumPeriods} monthly periods exist.</p></div>
       <span className="chip">{data?.snapshot_dates_recorded || 0} snapshots</span></header>
     <div className="ic-variant-grid">{Object.entries(metrics).map(([id, metric]) => <RankIcMetricCard key={id} id={id} metric={metric} eyebrow={cardEyebrow} />)}</div>
-    {attribution && <AttributionTable attribution={attribution} />}
+    {attribution && <AttributionTable attribution={attribution} screen={screen} />}
   </section>
 }
 
@@ -274,7 +314,7 @@ function RankIcValidationSection({ data, error, eyebrow, title: heading, descrip
 // paired with its own composite_attribution report - a `{ composite: {...}, attribution: {...} }`
 // shape distinct enough from RankIcValidationSection's `metrics` dict to warrant its own
 // renderer rather than forcing a single-entry metrics dict through that one.
-function CompositeAttributionValidation({ data, error, eyebrow, title: heading, description, script, snapshotLabel }) {
+function CompositeAttributionValidation({ data, error, eyebrow, title: heading, description, script, snapshotLabel, screen }) {
   if (error) return <section className="card etf-state" role="alert"><strong>{heading} unavailable</strong><span>Run {script}. {error.message}</span></section>
   const composite = data?.composite || {}
   return <section className="ic-validation-section">
@@ -284,7 +324,7 @@ function CompositeAttributionValidation({ data, error, eyebrow, title: heading, 
     <div className="ic-variant-grid">
       <RankIcMetricCard id="composite_score" metric={composite} eyebrow="Rank IC" />
     </div>
-    <AttributionTable attribution={data?.attribution} />
+    <AttributionTable attribution={data?.attribution} screen={screen} />
   </section>
 }
 
@@ -347,7 +387,7 @@ function OptionsIcValidation({ data, error }) {
     {metric && <div className="ic-variant-grid"><RankIcMetricCard id={OPTIONS_GRADED_METRIC} metric={metric} eyebrow="Options screen" /></div>}
     {Object.entries(OPTIONS_MECHANISM_LABELS).map(([mechanism, label]) => byMechanism[mechanism] && <article key={mechanism} className="card">
       <header><span className="eyebrow">Mechanism</span><h3>{label}</h3></header>
-      <AttributionTable attribution={byMechanism[mechanism]} />
+      <AttributionTable attribution={byMechanism[mechanism]} screen="options" legPrefix={`${mechanism}.`} />
     </article>)}
   </section>
 }
@@ -367,9 +407,10 @@ export default function LiveValidation() {
   const { data: qualityData, error: qualityError } = useData('validation/quality_metrics.json')
   const { data: earningsTimelinessData, error: earningsTimelinessError } = useData('validation/earnings_timeliness_metrics.json')
   const { data: challengerData, error: challengerError } = useData('validation/screen_challengers.json')
+  const { data: legVerdicts } = useData('validation/leg_verdicts.json')
   if (loading || icLoading || signalLoading) return <><ScreenNavigation /><Loading /></>
   const overview = rankIcOverview(signalMetrics, signalError)
-  return <><ScreenNavigation />
+  return <LegVerdictsContext.Provider value={legVerdicts}><ScreenNavigation />
     <div className="page-head"><div><span className="eyebrow">Controlled staging refresh</span><h1 className="page-title">Live v2 validation</h1>
       <p className="page-sub">Provider lineage, applicability, confidence gates, and independent decision layers. This view never replaces production output.</p></div></div>
     <AutoOverviewLine tone={overview.tone}>{overview.text}</AutoOverviewLine>
@@ -381,25 +422,25 @@ export default function LiveValidation() {
       title="Thematic screen validation" script="pipeline/validation/theme_ic.py"
       description="Rank IC for the theme exposure, connectivity, and structural-rank components behind the thematic and factor screens." />
     <RankIcValidationSection data={swingData} error={swingError} eyebrow="Prospective evidence" cardEyebrow="Swing screen"
-      title="Swing screen validation" script="pipeline/validation/swing_ic.py" attribution={swingData?.attribution}
+      title="Swing screen validation" script="pipeline/validation/swing_ic.py" attribution={swingData?.attribution} screen="swing"
       description="Rank IC of the swing screen's composite_z signal against a forward return at a 14-day horizon (the mid 'M' tier), read from shadow_store/swing's own daily basket rather than a separate recorder. Below, every one of its 5 legs' own predictive power and marginal impact on the composite." />
     <RankIcValidationSection data={growthData} error={growthError} eyebrow="Prospective evidence" cardEyebrow="Growth screen"
       title="Fast growth screen validation" script="pipeline/validation/growth_ic.py"
       description="Rank IC of the breakout-in-progress and emerging-growth screens' selection scores against forward return (1-month and 3-month horizons respectively), plus every weighted component's own predictive power and marginal impact on its composite - the first live measurement either screen has ever had." />
     <CompositeAttributionValidation data={preBreakoutData} error={preBreakoutError} eyebrow="Prospective evidence"
-      title="Pre-breakout screen validation" script="pipeline/validation/pre_breakout_ic.py"
+      title="Pre-breakout screen validation" screen="pre_breakout" script="pipeline/validation/pre_breakout_ic.py"
       snapshotLabel={`${preBreakoutData?.snapshot_dates_recorded || 0} snapshots`}
       description="Rank IC of the pre-breakout composite against a 3-month forward return, plus every one of its 11 standardized subfactors' own predictive power and marginal impact on the composite - across the 3 named legs (fundamental inflection, momentum/relative strength, flow sentiment)." />
     <CompositeAttributionValidation data={momentumData} error={momentumError} eyebrow="Prospective evidence"
-      title="Momentum screen validation" script="pipeline/validation/momentum_ic.py"
+      title="Momentum screen validation" screen="momentum" script="pipeline/validation/momentum_ic.py"
       snapshotLabel={`${momentumData?.snapshot_dates_recorded || 0} snapshots`}
       description="Rank IC of the momentum composite against a 1-month forward return, plus every one of its 5 factors' own predictive power and marginal impact on the composite." />
     <CompositeAttributionValidation data={qualityData} error={qualityError} eyebrow="Prospective evidence"
-      title="Quality composite validation" script="pipeline/validation/quality_ic.py"
+      title="Quality composite validation" screen="quality" script="pipeline/validation/quality_ic.py"
       snapshotLabel={`${qualityData?.snapshot_dates_recorded || 0} snapshots`}
       description="Rank IC of the quality-at-valuation-lows screen's quality composite (business quality only, never cheapness) against a 3-month forward return, plus every one of its 4 categories' own predictive power and marginal impact on the composite." />
     <CompositeAttributionValidation data={earningsTimelinessData} error={earningsTimelinessError} eyebrow="Prospective evidence"
-      title="Earnings-timeliness screen validation" script="pipeline/validation/earnings_timeliness_ic.py"
+      title="Earnings-timeliness screen validation" screen="earnings_timeliness" script="pipeline/validation/earnings_timeliness_ic.py"
       snapshotLabel={`${earningsTimelinessData?.snapshot_dates_recorded || 0} snapshots`}
       description="Rank IC of the earnings-timeliness composite against a 1-month forward return, plus every one of its 15 factors' own predictive power and marginal impact on the composite." />
     <ScreenChallengers data={challengerData} error={challengerError} />
@@ -407,5 +448,5 @@ export default function LiveValidation() {
     {error ? <div className="card etf-state" role="alert"><strong>Validation artifact unavailable</strong><span>Run pipeline/live_v2_validation.py. {error.message}</span></div>
       : <><div className="shadow-evidence"><span><b>{data?.summary?.passed || 0}</b> passed</span><span><b>{data?.summary?.failed || 0}</b> failed</span><span>Cutoff {data?.data_cutoff || '–'}</span></div>
         <div className="validation-grid">{(data?.results || []).map((row) => <TickerValidation key={row.ticker} row={row} />)}</div></>}
-  </>
+  </LegVerdictsContext.Provider>
 }

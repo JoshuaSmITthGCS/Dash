@@ -566,6 +566,18 @@ under pre-registered gates, found **0 of 11 sectors** where any sector-specific 
 beat the uniform champion weights (`research/audit/round11/harness_run_results.json`,
 `sector_search_growth_quality.json`).
 
+**No screen's per-leg attribution identifies a leg that hurts or helps its composite**
+(Round 12C, `research/audit/round12c/summary.md`). Every weighted leg on every screen was
+regraded on point-in-time reconstructed weekly panels (2017-09 to 2026-08, production
+scorers on as-of-sliced prices and the EDGAR PIT store), with overlap-honest statistics and a
+verdict rule frozen before any result. Of 82 weighted legs, 44 could be backtested: **0 HURTS,
+0 HELPS**, 40 inconclusive, and 4 regime-dependent. The regime-dependent labels are not
+corrected for the three regime splits tried per leg, so treat them as hypotheses. The other
+38 legs could not be backtested: estimate-driven, options, insider and short-interest flow,
+emerging growth, ROA delta and margin turn. The live "Hurts composite" and "Earns its weight"
+labels rested on 3–6 independent periods. They are replaced by interval labels, which read
+"too few periods" below 24 independent periods. No weight was changed.
+
 **Current classification: B — a transparent factor tilt with no demonstrated residual alpha**,
 carrying a real Verdict D caveat because the contract's own target has never been measured.
 Do not present SPY outperformance as this model's objective.

@@ -289,6 +289,8 @@
 .validation-card details p { overflow-wrap: anywhere; }
 .validation-pass { color: var(--pos); }
 .validation-fail, .validation-error { color: var(--neg); }
+.validation-muted { color: var(--text-secondary); }
+.attribution-summary { margin: 0 0 var(--sp-2); color: var(--text-secondary); }
 
 /* Standard measures, collapsed. Declared after the generic `details` rule so the card
    keeps its own border and padding instead of inheriting the bare top rule. */
