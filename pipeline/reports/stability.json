@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 274,
+  "refreshes_observed": 275,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28161,6 +28161,137 @@
           ],
           "score_delta": 0.8,
           "confidence_delta": -0.02
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-05T03:13:55.078833+00:00",
+      "current_refresh": "advisor-2026-12-08T04:26:52.196790+00:00",
+      "shared_tickers": 884,
+      "rank_turnover": {
+        "top_40": 0.3,
+        "top_100": 0.3
+      },
+      "tickers_with_availability_driven_change": 44,
+      "tickers_with_availability_driven_change_pct": 0.05,
+      "mean_abs_score_delta": 1.87,
+      "mean_abs_confidence_delta": 0.002,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "SYM",
+          "metrics_with_value_change": [
+            "ev_to_fcf"
+          ],
+          "metrics_with_availability_change": [
+            "cash_conversion",
+            "ev_to_ebit",
+            "ev_to_ebitda",
+            "interest_coverage"
+          ],
+          "score_delta": -12.3,
+          "confidence_delta": 0.14
+        },
+        {
+          "ticker": "AVAV",
+          "metrics_with_value_change": [
+            "altman_z"
+          ],
+          "metrics_with_availability_change": [
+            "ev_to_ebitda",
+            "net_debt_to_ebitda"
+          ],
+          "score_delta": -9.6,
+          "confidence_delta": 0.07
+        },
+        {
+          "ticker": "BC",
+          "metrics_with_value_change": [
+            "ev_to_ebitda",
+            "net_debt_to_ebitda"
+          ],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 8.2,
+          "confidence_delta": -0.01
+        },
+        {
+          "ticker": "PRGO",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "ev_to_ebitda",
+            "net_debt_to_ebitda"
+          ],
+          "score_delta": 6.8,
+          "confidence_delta": 0.08
+        },
+        {
+          "ticker": "PII",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "ev_to_ebitda",
+            "net_debt_to_ebitda"
+          ],
+          "score_delta": -6.3,
+          "confidence_delta": 0.08
+        },
+        {
+          "ticker": "APO",
+          "metrics_with_value_change": [
+            "ev_to_ebitda"
+          ],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 5.9,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "WOLF",
+          "metrics_with_value_change": [
+            "altman_z",
+            "days_sales_outstanding_trend",
+            "net_buyback_yield",
+            "piotroski_f"
+          ],
+          "metrics_with_availability_change": [
+            "interest_coverage"
+          ],
+          "score_delta": -5.8,
+          "confidence_delta": 0.03
+        },
+        {
+          "ticker": "CAG",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "ev_to_ebitda",
+            "net_debt_to_ebitda"
+          ],
+          "score_delta": 5.0,
+          "confidence_delta": 0.07
+        },
+        {
+          "ticker": "HOG",
+          "metrics_with_value_change": [
+            "forward_pe"
+          ],
+          "metrics_with_availability_change": [
+            "peg"
+          ],
+          "score_delta": 4.5,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "TEAM",
+          "metrics_with_value_change": [
+            "sales_multiple"
+          ],
+          "metrics_with_availability_change": [
+            "ev_to_ebit",
+            "peg"
+          ],
+          "score_delta": -4.5,
+          "confidence_delta": 0.0
         }
       ]
     }

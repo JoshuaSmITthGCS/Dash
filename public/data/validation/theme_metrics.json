@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-05T03:23:30.443470+00:00",
+  "generated_at": "2026-12-08T04:36:56.446032+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before theme_pit_store began recording - this module never reconstructs a theme score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 68,
+  "snapshot_dates_recorded": 69,
   "primary_horizon": "3M",
   "metrics": {
     "theme_exposure_score": {
       "requires_live_sample": true,
-      "eligible_periods": 5,
+      "eligible_periods": 8,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -22,7 +22,7 @@
     },
     "connectivity_score": {
       "requires_live_sample": true,
-      "eligible_periods": 5,
+      "eligible_periods": 8,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -34,7 +34,7 @@
     },
     "structural_rank_composite": {
       "requires_live_sample": true,
-      "eligible_periods": 5,
+      "eligible_periods": 8,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -48,8 +48,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "c4bf3420b367a973dcb795db6109dd5f78a60b04",
+    "git_commit_sha": "0b94071d2cbbc338a483027d3b6f615bf2071ee4",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-05T03:23:30.443470+00:00"
+    "generated_at": "2026-12-08T04:36:56.446032+00:00"
   }
 }
