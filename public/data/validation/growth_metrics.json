@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-08T07:37:28.168960+00:00",
+  "generated_at": "2026-12-09T02:18:52.736998+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before growth_pit_store began recording - this module never reconstructs a growth score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 67,
+  "snapshot_dates_recorded": 68,
   "metrics": {
     "breakout_in_progress": {
       "requires_live_sample": true,
@@ -358,7 +358,7 @@
     "emerging_growth": {
       "requires_live_sample": true,
       "horizon_days": 91,
-      "eligible_periods": 6,
+      "eligible_periods": 7,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -368,7 +368,7 @@
       "clears_multiple_testing_bar": false,
       "periods": [],
       "attribution": {
-        "eligible_periods": 6,
+        "eligible_periods": 7,
         "minimum_icir_periods": 24,
         "status": "accumulating",
         "composite": {
@@ -389,7 +389,7 @@
           },
           "margin_score": {
             "weight": 0.2,
-            "own_eligible_periods": 6,
+            "own_eligible_periods": 7,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -397,7 +397,7 @@
           },
           "strength_score": {
             "weight": 0.2,
-            "own_eligible_periods": 6,
+            "own_eligible_periods": 7,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -418,8 +418,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "85a39fc50c153b1c84a170da8a649c484fc2fe16",
+    "git_commit_sha": "ce68f21b7130fca6884fc1ff0b54933e2b3afb20",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-08T07:37:28.168960+00:00"
+    "generated_at": "2026-12-09T02:18:52.736998+00:00"
   }
 }

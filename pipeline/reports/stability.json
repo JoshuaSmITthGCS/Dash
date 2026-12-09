@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 277,
+  "refreshes_observed": 278,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28330,6 +28330,56 @@
           ],
           "score_delta": -0.8,
           "confidence_delta": 0.02
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-08T07:29:36.274176+00:00",
+      "current_refresh": "advisor-2026-12-09T02:06:11.988708+00:00",
+      "shared_tickers": 884,
+      "rank_turnover": {
+        "top_40": 0.225,
+        "top_100": 0.225
+      },
+      "tickers_with_availability_driven_change": 3,
+      "tickers_with_availability_driven_change_pct": 0.003,
+      "mean_abs_score_delta": 1.0,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "PPTA",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "forward_pe"
+          ],
+          "score_delta": -6.7,
+          "confidence_delta": 0.03
+        },
+        {
+          "ticker": "MOG.A",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "debt_to_equity",
+            "earnings_growth",
+            "forward_pe",
+            "free_cash_flow_yield",
+            "price_to_book",
+            "price_to_tangible_book",
+            "profit_margin",
+            "return_on_equity",
+            "revenue_growth"
+          ],
+          "score_delta": -2.7,
+          "confidence_delta": -0.17
+        },
+        {
+          "ticker": "MCY",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "price_to_tangible_book"
+          ],
+          "score_delta": 0.3,
+          "confidence_delta": -0.02
         }
       ]
     }
