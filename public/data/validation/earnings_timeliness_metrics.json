@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:47:10.003407+00:00",
+  "generated_at": "2026-12-10T08:11:09.321955+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
@@ -11,9 +11,9 @@
     "eligible_periods": 49,
     "minimum_icir_periods": 24,
     "status": "eligible",
-    "mean_rank_ic": -0.1337,
-    "icir": -2.988,
-    "t_stat": -6.038,
+    "mean_rank_ic": -0.1335,
+    "icir": -2.984,
+    "t_stat": -6.029,
     "hit_rate": 0.204,
     "clears_multiple_testing_bar": true
   },
@@ -22,9 +22,9 @@
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
-      "mean_rank_ic": -0.1337,
-      "icir": -2.988,
-      "t_stat": -6.037,
+      "mean_rank_ic": -0.1335,
+      "icir": -2.983,
+      "t_stat": -6.028,
       "hit_rate": 0.204,
       "clears_multiple_testing_bar": true
     },
@@ -32,16 +32,16 @@
       "revision_agreement": {
         "weight": 0.12,
         "own_eligible_periods": 49,
-        "own_rank_ic": 0.0161,
-        "own_icir": 0.812,
-        "delta_ic": 0.0168,
+        "own_rank_ic": 0.0164,
+        "own_icir": 0.829,
+        "delta_ic": 0.0171,
         "hurts_composite": false
       },
       "revision_magnitude": {
         "weight": 0.15,
         "own_eligible_periods": 49,
-        "own_rank_ic": -0.0021,
-        "own_icir": -0.101,
+        "own_rank_ic": -0.0022,
+        "own_icir": -0.102,
         "delta_ic": 0.0102,
         "hurts_composite": false
       },
@@ -50,8 +50,8 @@
         "own_eligible_periods": 0,
         "own_rank_ic": null,
         "own_icir": null,
-        "delta_ic": -0.0001,
-        "hurts_composite": true
+        "delta_ic": 0.0,
+        "hurts_composite": false
       },
       "fresh_estimate_delta": {
         "weight": 0.05,
@@ -66,7 +66,7 @@
         "own_eligible_periods": 0,
         "own_rank_ic": null,
         "own_icir": null,
-        "delta_ic": 0.0002,
+        "delta_ic": 0.0003,
         "hurts_composite": false
       },
       "eps_surprise": {
@@ -104,49 +104,49 @@
       "momentum_12_1": {
         "weight": 0.08,
         "own_eligible_periods": 49,
-        "own_rank_ic": -0.2324,
-        "own_icir": -2.337,
+        "own_rank_ic": -0.2325,
+        "own_icir": -2.339,
         "delta_ic": -0.0782,
         "hurts_composite": true
       },
       "momentum_6_1": {
         "weight": 0.04,
         "own_eligible_periods": 49,
-        "own_rank_ic": -0.1047,
-        "own_icir": -1.58,
+        "own_rank_ic": -0.1049,
+        "own_icir": -1.584,
         "delta_ic": -0.0087,
         "hurts_composite": true
       },
       "high_52w_proximity": {
         "weight": 0.04,
         "own_eligible_periods": 49,
-        "own_rank_ic": 0.0072,
-        "own_icir": 0.144,
+        "own_rank_ic": 0.0071,
+        "own_icir": 0.141,
         "delta_ic": 0.0107,
         "hurts_composite": false
       },
       "industry_relative_momentum": {
         "weight": 0.04,
         "own_eligible_periods": 49,
-        "own_rank_ic": -0.1572,
-        "own_icir": -2.422,
+        "own_rank_ic": -0.1574,
+        "own_icir": -2.427,
         "delta_ic": -0.0219,
         "hurts_composite": true
       },
       "industry_revision_breadth": {
         "weight": 0.1,
         "own_eligible_periods": 49,
-        "own_rank_ic": -0.0828,
-        "own_icir": -1.775,
-        "delta_ic": -0.0496,
+        "own_rank_ic": -0.0825,
+        "own_icir": -1.769,
+        "delta_ic": -0.0494,
         "hurts_composite": true
       },
       "risk_tradability": {
         "weight": 0.05,
         "own_eligible_periods": 49,
-        "own_rank_ic": 0.0552,
-        "own_icir": 1.411,
-        "delta_ic": -0.0012,
+        "own_rank_ic": 0.0553,
+        "own_icir": 1.417,
+        "delta_ic": -0.0011,
         "hurts_composite": true
       }
     }
@@ -154,8 +154,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "28c711d4ca0e319b2165a82c2aa948d951bb5955",
+    "git_commit_sha": "d6826d35154a5dea594b0b45d121d083ec400855",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-10T05:47:10.003407+00:00"
+    "generated_at": "2026-12-10T08:11:09.321955+00:00"
   }
 }

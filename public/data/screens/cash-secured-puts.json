@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_version": "cash-secured-put-v1.0.0",
   "config_version": "screens-v1.0.0",
-  "generated_at": "2026-12-10T05:34:25.253414+00:00",
+  "generated_at": "2026-12-10T07:58:00.319998+00:00",
   "status": "success",
   "window": {
     "min_days_to_expiration": 1,
@@ -10,11 +10,61 @@
     "target_days_to_expiration": 7,
     "target_delta": 0.3
   },
-  "results": [],
+  "results": [
+    {
+      "rank": 1,
+      "ticker": "XOM",
+      "eligibility": true,
+      "sector": "Energy",
+      "peer_group": "Integrated oil and gas producers",
+      "percentile": 0.0,
+      "score": 0.0,
+      "structural_score": 80.5,
+      "data_coverage": 0.87,
+      "price": 163.30999755859375,
+      "trend_20d": -0.0071,
+      "realized_volatility_20d": 0.2223,
+      "expiration": "2026-12-18",
+      "days_to_expiration": 8,
+      "capital_required": 16000.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 160.0,
+          "bid": 2.56,
+          "ask": 2.6,
+          "mid": 2.58,
+          "spread_pct": 0.0155,
+          "implied_volatility": 0.3991759301757813,
+          "open_interest": 4910,
+          "delta": -0.3534
+        }
+      ],
+      "metrics": {
+        "premium": 2.58,
+        "collateral": 16000.0,
+        "effective_cost_basis": 157.42,
+        "annualized_yield": 0.7357,
+        "expected_value_pct": 0.0238,
+        "probability_otm": 0.6244,
+        "probability_assigned": 0.3756,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": null,
+        "research_confidence": 26.535
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-10",
+        "pnl_dollars": 171.47,
+        "pnl_pct_of_capital": 1.07
+      }
+    }
+  ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "28c711d4ca0e319b2165a82c2aa948d951bb5955",
+    "git_commit_sha": "d6826d35154a5dea594b0b45d121d083ec400855",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-10T05:34:25.253414+00:00"
+    "generated_at": "2026-12-10T07:58:00.319998+00:00"
   }
 }

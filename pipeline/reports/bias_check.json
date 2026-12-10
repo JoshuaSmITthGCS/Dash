@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-10T05:31:46.054550+00:00",
+  "generated_at": "2026-12-10T07:56:14.184600+00:00",
   "comparison": "old_double_confidence_penalty_vs_new_single_shrinkage_challenger",
-  "comparable_universe_count": 884,
+  "comparable_universe_count": 229,
   "path_definitions": {
     "old_double_penalty": "Band-normalized fundamentals are coverage-multiplied, then the final evidence blend is confidence-multiplied again.",
     "new_single_shrinkage": "The challenger starts from raw category evidence and applies one confidence pull toward the configured neutral target before bounded modifiers."
@@ -9,38 +9,38 @@
   "correlations": {
     "log_market_cap": {
       "old_double_penalty": {
-        "count": 880,
-        "pearson": 0.202398,
-        "spearman": 0.167816
+        "count": 227,
+        "pearson": 0.092937,
+        "spearman": 0.047117
       },
       "new_single_shrinkage": {
-        "count": 880,
-        "pearson": 0.172746,
-        "spearman": 0.148884
+        "count": 227,
+        "pearson": 0.08855,
+        "spearman": 0.028368
       }
     },
     "data_coverage": {
       "old_double_penalty": {
-        "count": 884,
-        "pearson": 0.266466,
-        "spearman": 0.264909
+        "count": 229,
+        "pearson": 0.272018,
+        "spearman": 0.22522
       },
       "new_single_shrinkage": {
-        "count": 884,
-        "pearson": 0.272469,
-        "spearman": 0.285016
+        "count": 229,
+        "pearson": 0.286857,
+        "spearman": 0.353272
       }
     },
     "analyst_coverage_count": {
       "old_double_penalty": {
-        "count": 877,
-        "pearson": -0.001727,
-        "spearman": -0.029995
+        "count": 226,
+        "pearson": 0.000736,
+        "spearman": -0.016152
       },
       "new_single_shrinkage": {
-        "count": 877,
-        "pearson": -0.001732,
-        "spearman": -0.017151
+        "count": 226,
+        "pearson": 0.010152,
+        "spearman": 0.003771
       }
     }
   },

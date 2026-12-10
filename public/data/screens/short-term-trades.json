@@ -2,20 +2,71 @@
   "schema_version": "1.0.0",
   "model_version": "short-term-trades-v1.0.0",
   "config_version": "screens-v1.0.0",
-  "generated_at": "2026-12-10T05:34:25.253414+00:00",
-  "status": "unavailable",
+  "generated_at": "2026-12-10T07:58:00.319998+00:00",
+  "status": "success",
   "window": {
     "min_days_to_expiration": 1,
     "max_days_to_expiration": 14,
     "target_days_to_expiration": 7,
     "target_delta": 0.3
   },
-  "results": [],
-  "reason_code": "NO_QUALIFYING_CONTRACTS",
+  "results": [
+    {
+      "rank": 1,
+      "ticker": "XOM",
+      "strategy": "buy_put",
+      "eligibility": true,
+      "sector": "Energy",
+      "peer_group": "Integrated oil and gas producers",
+      "percentile": 0.0,
+      "score": 0.0,
+      "structural_score": 80.5,
+      "data_coverage": 0.87,
+      "price": 163.30999755859375,
+      "trend_20d": -0.0071,
+      "expiration": "2026-12-18",
+      "days_to_expiration": 8,
+      "capital_required": 258.0,
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "strike": 160.0,
+          "bid": 2.56,
+          "ask": 2.6,
+          "mid": 2.58,
+          "spread_pct": 0.0155,
+          "implied_volatility": 0.3991759301757813,
+          "open_interest": 4910
+        }
+      ],
+      "metrics": {
+        "implied_volatility": 0.3991759301757813,
+        "realized_volatility_20d": 0.2223,
+        "implied_realized_vol_ratio": 1.796,
+        "moneyness": -0.0203,
+        "news_sentiment": null,
+        "research_confidence": -26.535
+      },
+      "reason_codes": [],
+      "standardized_factors": {
+        "iv_value": 0,
+        "liquidity": 0,
+        "trend_strength": 0,
+        "news_sentiment": null,
+        "research_confidence": 0
+      },
+      "track_record": {
+        "date_predicted": "2026-12-10",
+        "pnl_dollars": null,
+        "pnl_pct_of_capital": null
+      }
+    }
+  ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "28c711d4ca0e319b2165a82c2aa948d951bb5955",
+    "git_commit_sha": "d6826d35154a5dea594b0b45d121d083ec400855",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-10T05:34:25.253414+00:00"
+    "generated_at": "2026-12-10T07:58:00.319998+00:00"
   }
 }

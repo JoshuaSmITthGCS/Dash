@@ -1,6 +1,70 @@
 {
-  "cash_secured_puts": {},
-  "covered_calls": {},
-  "options": {},
-  "short_term_trades": {}
+  "cash_secured_puts": {
+    "XOM": {
+      "capital_required": 16000.0,
+      "date_predicted": "2026-12-10",
+      "entry_underlying_price": 163.30999755859375,
+      "expiration": "2026-12-18",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "premium": 2.58,
+          "strike": 160.0
+        }
+      ],
+      "stock_leg": false
+    }
+  },
+  "covered_calls": {
+    "XOM": {
+      "capital_required": 16330.999755859375,
+      "date_predicted": "2026-12-10",
+      "entry_underlying_price": 163.30999755859375,
+      "expiration": "2026-12-18",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "premium": 1.06,
+          "strike": 170.0
+        }
+      ],
+      "stock_leg": true
+    }
+  },
+  "options": {
+    "XOM": {
+      "capital_required": 258.0,
+      "date_predicted": "2026-12-10",
+      "entry_underlying_price": 163.30999755859375,
+      "expiration": "2026-12-18",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "premium": 2.58,
+          "strike": 160.0
+        }
+      ],
+      "stock_leg": false
+    }
+  },
+  "short_term_trades": {
+    "XOM": {
+      "capital_required": 258.0,
+      "date_predicted": "2026-12-10",
+      "entry_underlying_price": 163.30999755859375,
+      "expiration": "2026-12-18",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "premium": 2.58,
+          "strike": 160.0
+        }
+      ],
+      "stock_leg": false
+    }
+  }
 }
