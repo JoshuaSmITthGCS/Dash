@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:28:52.065774+00:00",
+  "generated_at": "2026-12-11T11:22:28.343837+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-11T08:23:21.741159+00:00",
+      "checked_at": "2026-12-11T11:18:06.072582+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 884,
+        "scored": 230,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -55,7 +55,6 @@
           "GTLS",
           "HCP",
           "HES",
-          "HIG",
           "HOLX",
           "IGT",
           "INFA",
@@ -73,8 +72,6 @@
           "MASI",
           "MMC",
           "MODG",
-          "MU",
-          "NEM",
           "NWE",
           "PCH",
           "PNM",
@@ -92,8 +89,6 @@
           "TMHC",
           "TPH",
           "TPX",
-          "TRV",
-          "TSM",
           "VAL",
           "VSCO",
           "WBA",
@@ -106,23 +101,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-11T08:27:35.079814+00:00",
+      "checked_at": "2026-12-11T11:21:53.722153+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 125,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 125,
-          "misses": 253,
+          "hits": 250,
+          "misses": 128,
           "stale_hits": 1,
-          "hit_rate": 0.33
+          "hit_rate": 0.66
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-11T08:28:52.065755+00:00",
+      "checked_at": "2026-12-11T11:22:28.343818+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -270,8 +265,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "9c3a87d543364ec247fd05f35de97f3b6ac9c7fb",
+    "git_commit_sha": "2e8be735e3cb368611169986e37ca37a3146e86f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-11T08:28:52.065774+00:00"
+    "generated_at": "2026-12-11T11:22:28.343837+00:00"
   }
 }

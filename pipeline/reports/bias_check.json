@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-11T08:21:44.222395+00:00",
+  "generated_at": "2026-12-11T11:16:33.369052+00:00",
   "comparison": "old_double_confidence_penalty_vs_new_single_shrinkage_challenger",
-  "comparable_universe_count": 884,
+  "comparable_universe_count": 230,
   "path_definitions": {
     "old_double_penalty": "Band-normalized fundamentals are coverage-multiplied, then the final evidence blend is confidence-multiplied again.",
     "new_single_shrinkage": "The challenger starts from raw category evidence and applies one confidence pull toward the configured neutral target before bounded modifiers."
@@ -9,44 +9,44 @@
   "correlations": {
     "log_market_cap": {
       "old_double_penalty": {
-        "count": 881,
-        "pearson": 0.205491,
-        "spearman": 0.16978
+        "count": 228,
+        "pearson": 0.076383,
+        "spearman": 0.036601
       },
       "new_single_shrinkage": {
-        "count": 881,
-        "pearson": 0.17567,
-        "spearman": 0.150278
+        "count": 228,
+        "pearson": 0.07696,
+        "spearman": 0.020906
       }
     },
     "data_coverage": {
       "old_double_penalty": {
-        "count": 884,
-        "pearson": 0.279139,
-        "spearman": 0.271341
+        "count": 230,
+        "pearson": 0.296147,
+        "spearman": 0.256839
       },
       "new_single_shrinkage": {
-        "count": 884,
-        "pearson": 0.280863,
-        "spearman": 0.290708
+        "count": 230,
+        "pearson": 0.302893,
+        "spearman": 0.374713
       }
     },
     "analyst_coverage_count": {
       "old_double_penalty": {
-        "count": 877,
-        "pearson": 0.008789,
-        "spearman": -0.017436
+        "count": 228,
+        "pearson": -0.016039,
+        "spearman": -0.022558
       },
       "new_single_shrinkage": {
-        "count": 877,
-        "pearson": 0.009928,
-        "spearman": -0.005193
+        "count": 228,
+        "pearson": -0.00012,
+        "spearman": -0.002407
       }
     }
   },
   "market_cap_correlation_absolute_drop": {
-    "pearson": true,
+    "pearson": false,
     "spearman": true,
-    "passed": true
+    "passed": false
   }
 }

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_version": "matrix-v1.0.0",
   "config_version": "screens-v2.0.0",
-  "generated_at": "2026-12-11T08:31:35.216613+00:00",
+  "generated_at": "2026-12-11T11:25:00.306617+00:00",
   "status": "success",
   "factor_weights": {
     "revision_agreement": 0.12,
@@ -24,50 +24,20 @@
   "universe_scored": 882,
   "publish_limit": 300,
   "quadrants": {
-    "quality company, wait": 301,
-    "high-conviction candidate": 147,
-    "avoid": 322,
-    "tactical-only candidate": 112
+    "quality company, wait": 299,
+    "high-conviction candidate": 149,
+    "avoid": 323,
+    "tactical-only candidate": 111
   },
   "coverage_note": "Tactical scores use the 62% of the model's weight that today's inputs fill (revisions, price confirmation, industry breadth, tradability), renormalized. Revision acceleration, dispersion trend and the earnings-surprise factors stay absent until this pipeline's own forward collection is deep enough, which is what the FORWARD_COLLECTION_ONLY flag on each row means. The file carries the top 300 of 882 scored companies.",
   "results": [
     {
       "rank": 1,
-      "ticker": "RGA",
-      "sector": "Financial Services",
-      "peer_group": "Reinsurer",
-      "classification": "high-conviction candidate",
-      "structural_score": 82.9,
-      "tactical_score": 84.8413,
-      "price": 250.28,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 16278962176,
-      "median_dollar_volume_60d": 77380626.24206543,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_revision_breadth": 99.2,
-        "momentum_12_1": 72.78,
-        "momentum_6_1": 64.14,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 92.44,
-        "risk_tradability": 64.32
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 100.0
-    },
-    {
-      "rank": 2,
       "ticker": "TRV",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
       "classification": "high-conviction candidate",
-      "structural_score": 87.5,
+      "structural_score": 87.1,
       "tactical_score": 79.6495,
       "price": 390.8,
       "data_coverage": 0.62,
@@ -90,15 +60,15 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 99.89
+      "percentile": 100.0
     },
     {
-      "rank": 3,
+      "rank": 2,
       "ticker": "ALL",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
       "classification": "high-conviction candidate",
-      "structural_score": 84.2,
+      "structural_score": 82.4,
       "tactical_score": 82.8614,
       "price": 260.53,
       "data_coverage": 0.62,
@@ -121,10 +91,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 99.77
+      "percentile": 99.89
     },
     {
-      "rank": 4,
+      "rank": 3,
       "ticker": "THC",
       "sector": "Healthcare",
       "peer_group": "Healthcare",
@@ -152,6 +122,36 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
+      "percentile": 99.77
+    },
+    {
+      "rank": 4,
+      "ticker": "RGA",
+      "sector": "Financial Services",
+      "peer_group": "Reinsurer",
+      "classification": "high-conviction candidate",
+      "structural_score": 79.9,
+      "tactical_score": 84.8413,
+      "price": 250.28,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 16278962176,
+      "median_dollar_volume_60d": 77380626.24206543,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_revision_breadth": 99.2,
+        "momentum_12_1": 72.78,
+        "momentum_6_1": 64.14,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 92.44,
+        "risk_tradability": 64.32
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
       "percentile": 99.66
     },
     {
@@ -160,7 +160,7 @@
       "sector": "Financial Services",
       "peer_group": "Reinsurer",
       "classification": "high-conviction candidate",
-      "structural_score": 82.0,
+      "structural_score": 79.0,
       "tactical_score": 82.8431,
       "price": 323.63,
       "data_coverage": 0.58,
@@ -186,25 +186,26 @@
     },
     {
       "rank": 6,
-      "ticker": "CAH",
-      "sector": "Healthcare",
-      "peer_group": "Pharmacy Healthcare Distribution",
+      "ticker": "DELL",
+      "sector": "Technology",
+      "peer_group": "Technology",
       "classification": "high-conviction candidate",
-      "structural_score": 79.8,
-      "tactical_score": 80.8998,
-      "price": 267.83,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 61905326080,
-      "median_dollar_volume_60d": 493440652.7832031,
+      "structural_score": 72.9,
+      "tactical_score": 86.3037,
+      "price": 329.99,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 240057384960,
+      "median_dollar_volume_60d": 2937012321.0845947,
       "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_revision_breadth": 63.47,
-        "momentum_12_1": 87.69,
-        "momentum_6_1": 47.1,
+        "high_52w_proximity": 27.49,
+        "industry_relative_momentum": 99.34,
+        "industry_revision_breadth": 90.71,
+        "momentum_12_1": 99.53,
+        "momentum_6_1": 100.0,
         "revision_agreement": 84.25,
-        "revision_magnitude": 88.32,
-        "risk_tradability": 92.19
+        "revision_magnitude": 97.71,
+        "risk_tradability": 52.72
       },
       "eligibility": true,
       "current_membership": false,
@@ -251,7 +252,7 @@
       "sector": "Technology",
       "peer_group": "Saas",
       "classification": "high-conviction candidate",
-      "structural_score": 77.6,
+      "structural_score": 77.7,
       "tactical_score": 81.0878,
       "price": 259.04,
       "data_coverage": 0.37,
@@ -301,26 +302,25 @@
     },
     {
       "rank": 10,
-      "ticker": "DELL",
-      "sector": "Technology",
-      "peer_group": "Technology",
+      "ticker": "CAH",
+      "sector": "Healthcare",
+      "peer_group": "Pharmacy Healthcare Distribution",
       "classification": "high-conviction candidate",
-      "structural_score": 71.2,
-      "tactical_score": 86.3037,
-      "price": 329.99,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 240057384960,
-      "median_dollar_volume_60d": 2937012321.0845947,
+      "structural_score": 76.8,
+      "tactical_score": 80.8998,
+      "price": 267.83,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 61905326080,
+      "median_dollar_volume_60d": 493440652.7832031,
       "factors": {
-        "high_52w_proximity": 27.49,
-        "industry_relative_momentum": 99.34,
-        "industry_revision_breadth": 90.71,
-        "momentum_12_1": 99.53,
-        "momentum_6_1": 100.0,
+        "high_52w_proximity": 92.71,
+        "industry_revision_breadth": 63.47,
+        "momentum_12_1": 87.69,
+        "momentum_6_1": 47.1,
         "revision_agreement": 84.25,
-        "revision_magnitude": 97.71,
-        "risk_tradability": 52.72
+        "revision_magnitude": 88.32,
+        "risk_tradability": 92.19
       },
       "eligibility": true,
       "current_membership": false,
@@ -362,37 +362,6 @@
     },
     {
       "rank": 12,
-      "ticker": "APA",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "high-conviction candidate",
-      "structural_score": 86.7,
-      "tactical_score": 69.2094,
-      "price": 43.58,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 14632247296,
-      "median_dollar_volume_60d": 186890185.17723083,
-      "factors": {
-        "high_52w_proximity": 84.48,
-        "industry_relative_momentum": 83.16,
-        "industry_revision_breadth": 31.77,
-        "momentum_12_1": 89.11,
-        "momentum_6_1": 8.76,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 90.26,
-        "risk_tradability": 37.99
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 98.75
-    },
-    {
-      "rank": 13,
       "ticker": "ELV",
       "sector": "Healthcare",
       "peer_group": "Managed Care Insurer",
@@ -420,10 +389,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 98.64
+      "percentile": 98.75
     },
     {
-      "rank": 14,
+      "rank": 13,
       "ticker": "SAIC",
       "sector": "Technology",
       "peer_group": "It Services Consulting",
@@ -451,10 +420,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 98.52
+      "percentile": 98.64
     },
     {
-      "rank": 15,
+      "rank": 14,
       "ticker": "FTI",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -482,10 +451,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 98.41
+      "percentile": 98.52
     },
     {
-      "rank": 16,
+      "rank": 15,
       "ticker": "FLEX",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -513,71 +482,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
+      "percentile": 98.41
+    },
+    {
+      "rank": 16,
+      "ticker": "APA",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "high-conviction candidate",
+      "structural_score": 83.7,
+      "tactical_score": 69.2094,
+      "price": 43.58,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 14632247296,
+      "median_dollar_volume_60d": 186890185.17723083,
+      "factors": {
+        "high_52w_proximity": 84.48,
+        "industry_relative_momentum": 83.16,
+        "industry_revision_breadth": 31.77,
+        "momentum_12_1": 89.11,
+        "momentum_6_1": 8.76,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 90.26,
+        "risk_tradability": 37.99
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
       "percentile": 98.3
     },
     {
       "rank": 17,
-      "ticker": "PAYC",
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "classification": "high-conviction candidate",
-      "structural_score": 79.3,
-      "tactical_score": 73.0247,
-      "price": 252.79,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 11384343552,
-      "median_dollar_volume_60d": 115629905.90820312,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 77.32,
-        "industry_revision_breadth": 65.08,
-        "momentum_12_1": 36.92,
-        "momentum_6_1": 96.45,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 94.62,
-        "risk_tradability": 17.04
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 98.18
-    },
-    {
-      "rank": 18,
-      "ticker": "COF",
-      "sector": "Financial Services",
-      "peer_group": "Consumer lenders",
-      "classification": "high-conviction candidate",
-      "structural_score": 82.7,
-      "tactical_score": 69.6196,
-      "price": 170.0,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 102260637696,
-      "median_dollar_volume_60d": 861930585.7269287,
-      "factors": {
-        "high_52w_proximity": 20.73,
-        "industry_revision_breadth": 96.79,
-        "momentum_12_1": 38.93,
-        "momentum_6_1": 64.62,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 72.62,
-        "risk_tradability": 63.37
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 98.07
-    },
-    {
-      "rank": 19,
       "ticker": "HUM",
       "sector": "Healthcare",
       "peer_group": "Managed Care Insurer",
@@ -605,10 +544,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.96
+      "percentile": 98.18
     },
     {
-      "rank": 20,
+      "rank": 18,
+      "ticker": "NUE",
+      "sector": "Basic Materials",
+      "peer_group": "Commodity producers",
+      "classification": "high-conviction candidate",
+      "structural_score": 75.6,
+      "tactical_score": 76.4883,
+      "price": 252.93,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 56895127552,
+      "median_dollar_volume_60d": 349885667.18292236,
+      "factors": {
+        "high_52w_proximity": 71.56,
+        "industry_relative_momentum": 95.89,
+        "industry_revision_breadth": 31.77,
+        "momentum_12_1": 96.92,
+        "momentum_6_1": 94.79,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 78.69,
+        "risk_tradability": 81.78
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 98.07
+    },
+    {
+      "rank": 19,
       "ticker": "DLTR",
       "sector": "Consumer Defensive",
       "peer_group": "Grocery Staples Retail",
@@ -636,10 +606,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.84
+      "percentile": 97.96
     },
     {
-      "rank": 21,
+      "rank": 20,
       "ticker": "THG",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -667,41 +637,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.73
+      "percentile": 97.84
     },
     {
-      "rank": 22,
-      "ticker": "AMAT",
-      "sector": "Technology",
-      "peer_group": "Semiconductor Capital Equipment",
-      "classification": "high-conviction candidate",
-      "structural_score": 75.6,
-      "tactical_score": 74.8151,
-      "price": 296.9,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 235619074048,
-      "median_dollar_volume_60d": 4569652550.0,
-      "factors": {
-        "high_52w_proximity": 4.98,
-        "industry_relative_momentum": 94.96,
-        "industry_revision_breadth": 84.98,
-        "momentum_12_1": 98.7,
-        "momentum_6_1": 93.85,
-        "revision_agreement": 52.63,
-        "revision_magnitude": 89.4,
-        "risk_tradability": 50.3
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 97.62
-    },
-    {
-      "rank": 23,
+      "rank": 21,
       "ticker": "KEYS",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -729,10 +668,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.5
+      "percentile": 97.73
     },
     {
-      "rank": 24,
+      "rank": 22,
       "ticker": "MCK",
       "sector": "Healthcare",
       "peer_group": "Pharmacy Healthcare Distribution",
@@ -759,41 +698,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.39
+      "percentile": 97.62
     },
     {
-      "rank": 25,
-      "ticker": "NUE",
-      "sector": "Basic Materials",
-      "peer_group": "Commodity producers",
-      "classification": "high-conviction candidate",
-      "structural_score": 73.6,
-      "tactical_score": 76.4883,
-      "price": 252.93,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 56895127552,
-      "median_dollar_volume_60d": 349885667.18292236,
-      "factors": {
-        "high_52w_proximity": 71.56,
-        "industry_relative_momentum": 95.89,
-        "industry_revision_breadth": 31.77,
-        "momentum_12_1": 96.92,
-        "momentum_6_1": 94.79,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 78.69,
-        "risk_tradability": 81.78
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 97.28
-    },
-    {
-      "rank": 26,
+      "rank": 23,
       "ticker": "CVS",
       "sector": "Healthcare",
       "peer_group": "Managed Care Insurer",
@@ -821,30 +729,29 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.16
+      "percentile": 97.5
     },
     {
-      "rank": 27,
-      "ticker": "PCTY",
-      "sector": "Technology",
-      "peer_group": "Saas",
+      "rank": 24,
+      "ticker": "COF",
+      "sector": "Financial Services",
+      "peer_group": "Consumer lenders",
       "classification": "high-conviction candidate",
-      "structural_score": 78.5,
-      "tactical_score": 70.2543,
-      "price": 182.64,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 9490579456,
-      "median_dollar_volume_60d": 75553848.21166992,
+      "structural_score": 79.7,
+      "tactical_score": 69.6196,
+      "price": 170.0,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 102260637696,
+      "median_dollar_volume_60d": 861930585.7269287,
       "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 70.42,
-        "industry_revision_breadth": 65.08,
-        "momentum_12_1": 27.57,
-        "momentum_6_1": 88.76,
+        "high_52w_proximity": 20.73,
+        "industry_revision_breadth": 96.79,
+        "momentum_12_1": 38.93,
+        "momentum_6_1": 64.62,
         "revision_agreement": 84.25,
-        "revision_magnitude": 92.55,
-        "risk_tradability": 15.5
+        "revision_magnitude": 72.62,
+        "risk_tradability": 63.37
       },
       "eligibility": true,
       "current_membership": false,
@@ -852,10 +759,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 97.05
+      "percentile": 97.39
     },
     {
-      "rank": 28,
+      "rank": 25,
       "ticker": "CNC",
       "sector": "Healthcare",
       "peer_group": "Managed Care Insurer",
@@ -883,10 +790,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 96.94
+      "percentile": 97.28
     },
     {
-      "rank": 29,
+      "rank": 26,
       "ticker": "TKR",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -914,41 +821,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 96.82
+      "percentile": 97.16
     },
     {
-      "rank": 30,
-      "ticker": "COP",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "high-conviction candidate",
-      "structural_score": 87.7,
-      "tactical_score": 60.4772,
-      "price": 135.2,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 159851708416,
-      "median_dollar_volume_60d": 753397639.0411377,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 43.9,
-        "industry_revision_breadth": 32.91,
-        "momentum_12_1": 68.99,
-        "momentum_6_1": 10.53,
-        "revision_agreement": 58.68,
-        "revision_magnitude": 76.63,
-        "risk_tradability": 85.27
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 96.71
-    },
-    {
-      "rank": 31,
+      "rank": 27,
       "ticker": "EXPD",
       "sector": "Industrials",
       "peer_group": "Air Freight Logistics",
@@ -976,10 +852,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 96.59
+      "percentile": 97.05
     },
     {
-      "rank": 32,
+      "rank": 28,
       "ticker": "PINC",
       "sector": null,
       "peer_group": "Unclassified",
@@ -1002,41 +878,10 @@
         "INSUFFICIENT_PRICE_HISTORY",
         "LOW_FACTOR_COVERAGE"
       ],
-      "percentile": 96.48
+      "percentile": 96.94
     },
     {
-      "rank": 33,
-      "ticker": "NTRS",
-      "sector": "Financial Services",
-      "peer_group": "Asset Manager",
-      "classification": "quality company, wait",
-      "structural_score": 89.2,
-      "tactical_score": 58.8593,
-      "price": 155.9,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 28236265472,
-      "median_dollar_volume_60d": 168191322.54638672,
-      "factors": {
-        "high_52w_proximity": 48.34,
-        "industry_relative_momentum": 86.34,
-        "industry_revision_breadth": 18.41,
-        "momentum_12_1": 81.42,
-        "momentum_6_1": 81.3,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 42.44,
-        "risk_tradability": 60.47
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 96.37
-    },
-    {
-      "rank": 34,
+      "rank": 29,
       "ticker": "NSIT",
       "sector": "Technology",
       "peer_group": "Ems Electronic Components",
@@ -1063,10 +908,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 96.25
+      "percentile": 96.82
     },
     {
-      "rank": 35,
+      "rank": 30,
       "ticker": "ACGL",
       "sector": "Financial Services",
       "peer_group": "Diversified insurers",
@@ -1094,10 +939,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 96.14
+      "percentile": 96.71
     },
     {
-      "rank": 36,
+      "rank": 31,
       "ticker": "MRK",
       "sector": "Healthcare",
       "peer_group": "Large Cap Pharma",
@@ -1125,10 +970,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 96.03
+      "percentile": 96.59
     },
     {
-      "rank": 37,
+      "rank": 32,
       "ticker": "UNH",
       "sector": "Healthcare",
       "peer_group": "Managed Care Insurer",
@@ -1156,10 +1001,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.91
+      "percentile": 96.48
     },
     {
-      "rank": 38,
+      "rank": 33,
       "ticker": "PLXS",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -1187,10 +1032,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.8
+      "percentile": 96.37
     },
     {
-      "rank": 39,
+      "rank": 34,
+      "ticker": "AMAT",
+      "sector": "Technology",
+      "peer_group": "Semiconductor Capital Equipment",
+      "classification": "high-conviction candidate",
+      "structural_score": 72.6,
+      "tactical_score": 74.8151,
+      "price": 296.9,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 235619074048,
+      "median_dollar_volume_60d": 4569652550.0,
+      "factors": {
+        "high_52w_proximity": 4.98,
+        "industry_relative_momentum": 94.96,
+        "industry_revision_breadth": 84.98,
+        "momentum_12_1": 98.7,
+        "momentum_6_1": 93.85,
+        "revision_agreement": 52.63,
+        "revision_magnitude": 89.4,
+        "risk_tradability": 50.3
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 96.25
+    },
+    {
+      "rank": 35,
       "ticker": "CINF",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -1218,10 +1094,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.69
+      "percentile": 96.14
     },
     {
-      "rank": 40,
+      "rank": 36,
       "ticker": "BMY",
       "sector": "Healthcare",
       "peer_group": "Large Cap Pharma",
@@ -1249,10 +1125,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.57
+      "percentile": 96.03
     },
     {
-      "rank": 41,
+      "rank": 37,
       "ticker": "MCY",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -1280,10 +1156,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.46
+      "percentile": 95.91
     },
     {
-      "rank": 42,
+      "rank": 38,
       "ticker": "WHD",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -1311,30 +1187,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.35
+      "percentile": 95.8
     },
     {
-      "rank": 43,
-      "ticker": "TPR",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Retail Apparel",
+      "rank": 39,
+      "ticker": "PAYC",
+      "sector": "Technology",
+      "peer_group": "Saas",
       "classification": "high-conviction candidate",
-      "structural_score": 83.8,
-      "tactical_score": 62.2617,
-      "price": 119.97,
+      "structural_score": 73.4,
+      "tactical_score": 73.0247,
+      "price": 252.79,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 23576084480,
-      "median_dollar_volume_60d": 328554556.7108154,
+      "market_cap": 11384343552,
+      "median_dollar_volume_60d": 115629905.90820312,
       "factors": {
-        "high_52w_proximity": 32.82,
-        "industry_relative_momentum": 88.33,
-        "industry_revision_breadth": 30.79,
-        "momentum_12_1": 84.5,
-        "momentum_6_1": 55.03,
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 77.32,
+        "industry_revision_breadth": 65.08,
+        "momentum_12_1": 36.92,
+        "momentum_6_1": 96.45,
         "revision_agreement": 84.25,
-        "revision_magnitude": 64.26,
-        "risk_tradability": 39.35
+        "revision_magnitude": 94.62,
+        "risk_tradability": 17.04
       },
       "eligibility": true,
       "current_membership": false,
@@ -1342,10 +1218,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.23
+      "percentile": 95.69
     },
     {
-      "rank": 44,
+      "rank": 40,
+      "ticker": "PCTY",
+      "sector": "Technology",
+      "peer_group": "Saas",
+      "classification": "high-conviction candidate",
+      "structural_score": 75.8,
+      "tactical_score": 70.2543,
+      "price": 182.64,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 9490579456,
+      "median_dollar_volume_60d": 75553848.21166992,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 70.42,
+        "industry_revision_breadth": 65.08,
+        "momentum_12_1": 27.57,
+        "momentum_6_1": 88.76,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 92.55,
+        "risk_tradability": 15.5
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 95.57
+    },
+    {
+      "rank": 41,
       "ticker": "CSCO",
       "sector": "Technology",
       "peer_group": "Networking Equipment",
@@ -1372,10 +1279,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.12
+      "percentile": 95.46
     },
     {
-      "rank": 45,
+      "rank": 42,
       "ticker": "STRL",
       "sector": "Industrials",
       "peer_group": "Engineering Construction",
@@ -1403,10 +1310,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 95.01
+      "percentile": 95.35
     },
     {
-      "rank": 46,
+      "rank": 43,
       "ticker": "CBOE",
       "sector": "Financial Services",
       "peer_group": "Financial Exchange",
@@ -1434,10 +1341,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 94.89
+      "percentile": 95.23
     },
     {
-      "rank": 47,
+      "rank": 44,
       "ticker": "VSH",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -1465,10 +1372,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 94.78
+      "percentile": 95.12
     },
     {
-      "rank": 48,
+      "rank": 45,
       "ticker": "NVO",
       "sector": "Healthcare",
       "peer_group": "Large Cap Pharma",
@@ -1492,41 +1399,10 @@
         "FORWARD_COLLECTION_ONLY",
         "INSUFFICIENT_PRICE_HISTORY"
       ],
-      "percentile": 94.67
+      "percentile": 95.01
     },
     {
-      "rank": 49,
-      "ticker": "BBY",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Consumer Cyclical",
-      "classification": "high-conviction candidate",
-      "structural_score": 80.7,
-      "tactical_score": 64.8768,
-      "price": 99.23,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 20706555904,
-      "median_dollar_volume_60d": 279513641.63513184,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 63.93,
-        "industry_revision_breadth": 22.76,
-        "momentum_12_1": 46.75,
-        "momentum_6_1": 73.49,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 85.85,
-        "risk_tradability": 40.3
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 94.55
-    },
-    {
-      "rank": 50,
+      "rank": 46,
       "ticker": "DG",
       "sector": "Consumer Defensive",
       "peer_group": "Grocery Staples Retail",
@@ -1554,10 +1430,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 94.44
+      "percentile": 94.89
     },
     {
-      "rank": 51,
+      "rank": 47,
       "ticker": "MORN",
       "sector": "Financial Services",
       "peer_group": "Financial Exchange",
@@ -1585,10 +1461,72 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 94.32
+      "percentile": 94.78
     },
     {
-      "rank": 52,
+      "rank": 48,
+      "ticker": "COP",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "high-conviction candidate",
+      "structural_score": 84.7,
+      "tactical_score": 60.4772,
+      "price": 135.2,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 159851708416,
+      "median_dollar_volume_60d": 753397639.0411377,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 43.9,
+        "industry_revision_breadth": 32.91,
+        "momentum_12_1": 68.99,
+        "momentum_6_1": 10.53,
+        "revision_agreement": 58.68,
+        "revision_magnitude": 76.63,
+        "risk_tradability": 85.27
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 94.67
+    },
+    {
+      "rank": 49,
+      "ticker": "NTRS",
+      "sector": "Financial Services",
+      "peer_group": "Asset Manager",
+      "classification": "quality company, wait",
+      "structural_score": 86.2,
+      "tactical_score": 58.8593,
+      "price": 155.9,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 28236265472,
+      "median_dollar_volume_60d": 168191322.54638672,
+      "factors": {
+        "high_52w_proximity": 48.34,
+        "industry_relative_momentum": 86.34,
+        "industry_revision_breadth": 18.41,
+        "momentum_12_1": 81.42,
+        "momentum_6_1": 81.3,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 42.44,
+        "risk_tradability": 60.47
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 94.55
+    },
+    {
+      "rank": 50,
       "ticker": "LRCX",
       "sector": "Technology",
       "peer_group": "Semiconductor Capital Equipment",
@@ -1616,40 +1554,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 94.21
+      "percentile": 94.44
     },
     {
-      "rank": 53,
-      "ticker": "JLL",
-      "sector": "Real Estate",
-      "peer_group": "Real Estate",
-      "classification": "high-conviction candidate",
-      "structural_score": 80.1,
-      "tactical_score": 64.7715,
-      "price": 357.83,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 16345430016,
-      "median_dollar_volume_60d": 112821804.44335938,
-      "factors": {
-        "high_52w_proximity": 79.27,
-        "industry_revision_breadth": 63.25,
-        "momentum_12_1": 62.49,
-        "momentum_6_1": 61.07,
-        "revision_agreement": 61.24,
-        "revision_magnitude": 67.75,
-        "risk_tradability": 62.37
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 94.1
-    },
-    {
-      "rank": 54,
+      "rank": 51,
       "ticker": "CB",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -1677,10 +1585,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.98
+      "percentile": 94.32
     },
     {
-      "rank": 55,
+      "rank": 52,
       "ticker": "HWM",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -1708,10 +1616,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.87
+      "percentile": 94.21
     },
     {
-      "rank": 56,
+      "rank": 53,
       "ticker": "ROST",
       "sector": "Consumer Cyclical",
       "peer_group": "Retail Apparel",
@@ -1739,10 +1647,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.76
+      "percentile": 94.1
     },
     {
-      "rank": 57,
+      "rank": 54,
       "ticker": "JBL",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -1770,37 +1678,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.64
+      "percentile": 93.98
     },
     {
-      "rank": 58,
-      "ticker": "TSM",
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "classification": "quality company, wait",
-      "structural_score": 94.5,
-      "tactical_score": 50.0113,
-      "price": 324.26,
-      "data_coverage": 0.37,
-      "coverage": 0.37,
-      "market_cap": 1681765826560,
-      "median_dollar_volume_60d": null,
+      "rank": 55,
+      "ticker": "BPOP",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "high-conviction candidate",
+      "structural_score": 82.9,
+      "tactical_score": 61.6249,
+      "price": 136.42,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 8512504832,
+      "median_dollar_volume_60d": 80926178.5736084,
       "factors": {
-        "industry_revision_breadth": 57.68,
-        "revision_agreement": 53.08,
-        "revision_magnitude": 42.44
+        "high_52w_proximity": 38.51,
+        "industry_relative_momentum": 75.07,
+        "industry_revision_breadth": 39.68,
+        "momentum_12_1": 82.49,
+        "momentum_6_1": 80.36,
+        "revision_agreement": 54.05,
+        "revision_magnitude": 83.16,
+        "risk_tradability": 18.46
       },
-      "eligibility": false,
+      "eligibility": true,
       "current_membership": false,
       "reason_codes": [
         "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY",
-        "INSUFFICIENT_PRICE_HISTORY"
+        "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.53
+      "percentile": 93.87
     },
     {
-      "rank": 59,
+      "rank": 56,
       "ticker": "LFUS",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -1828,72 +1740,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.42
+      "percentile": 93.76
     },
     {
-      "rank": 60,
-      "ticker": "CHRD",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "high-conviction candidate",
-      "structural_score": 79.1,
-      "tactical_score": 65.1451,
-      "price": 123.93,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 6590992896,
-      "median_dollar_volume_60d": 93120494.57550049,
-      "factors": {
-        "high_52w_proximity": 52.61,
-        "industry_relative_momentum": 67.11,
-        "industry_revision_breadth": 31.77,
-        "momentum_12_1": 80.12,
-        "momentum_6_1": 15.15,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 89.69,
-        "risk_tradability": 36.92
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 93.3
-    },
-    {
-      "rank": 61,
-      "ticker": "NEM",
-      "sector": "Basic Materials",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 89.8,
-      "tactical_score": 54.4342,
-      "price": 107.53,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 111744442368,
-      "median_dollar_volume_60d": 772456555.0872803,
-      "factors": {
-        "high_52w_proximity": 49.05,
-        "industry_relative_momentum": 62.2,
-        "industry_revision_breadth": 36.24,
-        "momentum_12_1": 76.45,
-        "momentum_6_1": 31.12,
-        "revision_agreement": 35.27,
-        "revision_magnitude": 68.16,
-        "risk_tradability": 77.16
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 93.19
-    },
-    {
-      "rank": 62,
+      "rank": 57,
       "ticker": "CI",
       "sector": "Healthcare",
       "peer_group": "Managed Care Insurer",
@@ -1921,10 +1771,37 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 93.08
+      "percentile": 93.64
     },
     {
-      "rank": 63,
+      "rank": 58,
+      "ticker": "TSM",
+      "sector": "Technology",
+      "peer_group": "Semiconductor",
+      "classification": "quality company, wait",
+      "structural_score": 93.9,
+      "tactical_score": 50.0113,
+      "price": 324.26,
+      "data_coverage": 0.37,
+      "coverage": 0.37,
+      "market_cap": 1681765826560,
+      "median_dollar_volume_60d": null,
+      "factors": {
+        "industry_revision_breadth": 57.68,
+        "revision_agreement": 53.08,
+        "revision_magnitude": 42.44
+      },
+      "eligibility": false,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY",
+        "INSUFFICIENT_PRICE_HISTORY"
+      ],
+      "percentile": 93.53
+    },
+    {
+      "rank": 59,
       "ticker": "EOG",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -1952,70 +1829,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 92.96
+      "percentile": 93.42
     },
     {
-      "rank": 64,
-      "ticker": "VMI",
-      "sector": "Industrials",
-      "peer_group": "Industrials",
-      "classification": "high-conviction candidate",
-      "structural_score": 80.0,
-      "tactical_score": 63.8729,
-      "price": 398.77,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 7632425472,
-      "median_dollar_volume_60d": 117014493.4387207,
-      "factors": {
-        "high_52w_proximity": 24.41,
-        "industry_relative_momentum": 69.5,
-        "industry_revision_breadth": 53.38,
-        "momentum_12_1": 72.07,
-        "momentum_6_1": 71.12,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 70.33,
-        "risk_tradability": 24.73
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 92.85
-    },
-    {
-      "rank": 65,
-      "ticker": "KEX",
-      "sector": "Industrials",
-      "peer_group": "Marine Shipping",
-      "classification": "high-conviction candidate",
-      "structural_score": 83.8,
-      "tactical_score": 60.0108,
-      "price": 127.59,
-      "data_coverage": 0.48,
-      "coverage": 0.48,
-      "market_cap": 6634679808,
-      "median_dollar_volume_60d": 79202518.34106445,
-      "factors": {
-        "high_52w_proximity": 52.73,
-        "momentum_12_1": 90.18,
-        "momentum_6_1": 23.2,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 37.34,
-        "risk_tradability": 56.86
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 92.74
-    },
-    {
-      "rank": 66,
+      "rank": 60,
       "ticker": "CHE",
       "sector": "Healthcare",
       "peer_group": "Healthcare",
@@ -2043,15 +1860,15 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 92.62
+      "percentile": 93.3
     },
     {
-      "rank": 67,
+      "rank": 61,
       "ticker": "TWLO",
       "sector": "Technology",
       "peer_group": "Saas",
       "classification": "high-conviction candidate",
-      "structural_score": 71.4,
+      "structural_score": 71.3,
       "tactical_score": 71.945,
       "price": 169.13,
       "data_coverage": 0.62,
@@ -2074,10 +1891,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 92.51
+      "percentile": 93.19
     },
     {
-      "rank": 68,
+      "rank": 62,
       "ticker": "GEN",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -2105,10 +1922,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 92.4
+      "percentile": 93.08
     },
     {
-      "rank": 69,
+      "rank": 63,
+      "ticker": "TPR",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Retail Apparel",
+      "classification": "high-conviction candidate",
+      "structural_score": 80.8,
+      "tactical_score": 62.2617,
+      "price": 119.97,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 23576084480,
+      "median_dollar_volume_60d": 328554556.7108154,
+      "factors": {
+        "high_52w_proximity": 32.82,
+        "industry_relative_momentum": 88.33,
+        "industry_revision_breadth": 30.79,
+        "momentum_12_1": 84.5,
+        "momentum_6_1": 55.03,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 64.26,
+        "risk_tradability": 39.35
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 92.96
+    },
+    {
+      "rank": 64,
       "ticker": "OKTA",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -2136,10 +1984,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 92.28
+      "percentile": 92.85
     },
     {
-      "rank": 70,
+      "rank": 65,
       "ticker": "EME",
       "sector": "Industrials",
       "peer_group": "Engineering Construction",
@@ -2167,41 +2015,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 92.17
+      "percentile": 92.74
     },
     {
-      "rank": 71,
-      "ticker": "ADI",
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "classification": "high-conviction candidate",
-      "structural_score": 73.5,
-      "tactical_score": 69.2931,
-      "price": 327.89,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 158264770560,
-      "median_dollar_volume_60d": 1824574608.1237793,
-      "factors": {
-        "high_52w_proximity": 32.58,
-        "industry_relative_momentum": 53.05,
-        "industry_revision_breadth": 57.11,
-        "momentum_12_1": 88.64,
-        "momentum_6_1": 60.24,
-        "revision_agreement": 63.64,
-        "revision_magnitude": 86.03,
-        "risk_tradability": 75.68
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 92.05
-    },
-    {
-      "rank": 72,
+      "rank": 66,
       "ticker": "URI",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -2229,10 +2046,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.94
+      "percentile": 92.62
     },
     {
-      "rank": 73,
+      "rank": 67,
       "ticker": "JKHY",
       "sector": "Technology",
       "peer_group": "It Services Consulting",
@@ -2260,30 +2077,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.83
+      "percentile": 92.51
     },
     {
-      "rank": 74,
-      "ticker": "NVST",
-      "sector": "Healthcare",
-      "peer_group": "Medical Devices",
-      "classification": "high-conviction candidate",
-      "structural_score": 78.0,
-      "tactical_score": 64.5513,
-      "price": 22.99,
+      "rank": 68,
+      "ticker": "NEM",
+      "sector": "Basic Materials",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 88.2,
+      "tactical_score": 54.4342,
+      "price": 107.53,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 3686330112,
-      "median_dollar_volume_60d": 67990427.15187073,
+      "market_cap": 111744442368,
+      "median_dollar_volume_60d": 772456555.0872803,
       "factors": {
-        "high_52w_proximity": 36.61,
-        "industry_relative_momentum": 81.7,
-        "industry_revision_breadth": 76.49,
-        "momentum_12_1": 80.95,
-        "momentum_6_1": 45.56,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 56.19,
-        "risk_tradability": 16.09
+        "high_52w_proximity": 49.05,
+        "industry_relative_momentum": 62.2,
+        "industry_revision_breadth": 36.24,
+        "momentum_12_1": 76.45,
+        "momentum_6_1": 31.12,
+        "revision_agreement": 35.27,
+        "revision_magnitude": 68.16,
+        "risk_tradability": 77.16
       },
       "eligibility": true,
       "current_membership": false,
@@ -2291,10 +2108,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.71
+      "percentile": 92.4
     },
     {
-      "rank": 75,
+      "rank": 69,
+      "ticker": "BBY",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Consumer Cyclical",
+      "classification": "high-conviction candidate",
+      "structural_score": 77.7,
+      "tactical_score": 64.8768,
+      "price": 99.23,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 20706555904,
+      "median_dollar_volume_60d": 279513641.63513184,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 63.93,
+        "industry_revision_breadth": 22.76,
+        "momentum_12_1": 46.75,
+        "momentum_6_1": 73.49,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 85.85,
+        "risk_tradability": 40.3
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 92.28
+    },
+    {
+      "rank": 70,
       "ticker": "SIGI",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -2322,30 +2170,29 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.6
+      "percentile": 92.17
     },
     {
-      "rank": 76,
-      "ticker": "ZION",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 84.9,
-      "tactical_score": 57.4301,
-      "price": 56.93,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 8251773952,
-      "median_dollar_volume_60d": 104674825.54473877,
+      "rank": 71,
+      "ticker": "JLL",
+      "sector": "Real Estate",
+      "peer_group": "Real Estate",
+      "classification": "high-conviction candidate",
+      "structural_score": 77.1,
+      "tactical_score": 64.7715,
+      "price": 357.83,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 16345430016,
+      "median_dollar_volume_60d": 112821804.44335938,
       "factors": {
-        "high_52w_proximity": 40.4,
-        "industry_relative_momentum": 58.09,
-        "industry_revision_breadth": 37.44,
-        "momentum_12_1": 71.24,
-        "momentum_6_1": 69.94,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 51.89,
-        "risk_tradability": 30.65
+        "high_52w_proximity": 79.27,
+        "industry_revision_breadth": 63.25,
+        "momentum_12_1": 62.49,
+        "momentum_6_1": 61.07,
+        "revision_agreement": 61.24,
+        "revision_magnitude": 67.75,
+        "risk_tradability": 62.37
       },
       "eligibility": true,
       "current_membership": false,
@@ -2353,30 +2200,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.49
+      "percentile": 92.05
     },
     {
-      "rank": 77,
-      "ticker": "WFRD",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 83.1,
-      "tactical_score": 58.7326,
-      "price": 78.86,
+      "rank": 72,
+      "ticker": "STX",
+      "sector": "Technology",
+      "peer_group": "Technology",
+      "classification": "high-conviction candidate",
+      "structural_score": 66.8,
+      "tactical_score": 74.9694,
+      "price": 504.57,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 5715006976,
-      "median_dollar_volume_60d": 104613826.32446289,
+      "market_cap": 115829645312,
+      "median_dollar_volume_60d": 3905925434.4177246,
       "factors": {
-        "high_52w_proximity": 28.32,
-        "industry_relative_momentum": 55.84,
-        "industry_revision_breadth": 33.2,
-        "momentum_12_1": 73.14,
-        "momentum_6_1": 14.08,
-        "revision_agreement": 56.79,
-        "revision_magnitude": 97.25,
-        "risk_tradability": 38.22
+        "high_52w_proximity": 7.94,
+        "industry_relative_momentum": 99.47,
+        "industry_revision_breadth": 92.32,
+        "momentum_12_1": 99.64,
+        "momentum_6_1": 98.58,
+        "revision_agreement": 61.24,
+        "revision_magnitude": 73.88,
+        "risk_tradability": 52.13
       },
       "eligibility": true,
       "current_membership": false,
@@ -2384,10 +2231,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.37
+      "percentile": 91.94
     },
     {
-      "rank": 78,
+      "rank": 73,
       "ticker": "FIVE",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -2415,72 +2262,38 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 91.26
+      "percentile": 91.83
     },
     {
-      "rank": 79,
-      "ticker": "STX",
-      "sector": "Technology",
-      "peer_group": "Technology",
+      "rank": 74,
+      "ticker": "XOM",
+      "sector": "Energy",
+      "peer_group": "Integrated oil and gas producers",
       "classification": "high-conviction candidate",
-      "structural_score": 66.6,
-      "tactical_score": 74.9694,
-      "price": 504.57,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 115829645312,
-      "median_dollar_volume_60d": 3905925434.4177246,
+      "structural_score": 80.4,
+      "tactical_score": 61.1548,
+      "price": 161.01,
+      "data_coverage": 0.61,
+      "coverage": 0.61,
+      "market_cap": 656795566080,
+      "median_dollar_volume_60d": 2198524758.7280273,
       "factors": {
-        "high_52w_proximity": 7.94,
-        "industry_relative_momentum": 99.47,
-        "industry_revision_breadth": 92.32,
-        "momentum_12_1": 99.64,
-        "momentum_6_1": 98.58,
-        "revision_agreement": 61.24,
-        "revision_magnitude": 73.88,
-        "risk_tradability": 52.13
+        "dispersion_trend": 0.0,
+        "high_52w_proximity": 76.3,
+        "momentum_12_1": 80.83,
+        "momentum_6_1": 12.19,
+        "revision_acceleration": 71.43,
+        "revision_agreement": 55.59,
+        "revision_magnitude": 66.32,
+        "risk_tradability": 99.29
       },
       "eligibility": true,
       "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 91.15
+      "reason_codes": [],
+      "percentile": 91.71
     },
     {
-      "rank": 80,
-      "ticker": "BPOP",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "high-conviction candidate",
-      "structural_score": 79.9,
-      "tactical_score": 61.6249,
-      "price": 136.42,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 8512504832,
-      "median_dollar_volume_60d": 80926178.5736084,
-      "factors": {
-        "high_52w_proximity": 38.51,
-        "industry_relative_momentum": 75.07,
-        "industry_revision_breadth": 39.68,
-        "momentum_12_1": 82.49,
-        "momentum_6_1": 80.36,
-        "revision_agreement": 54.05,
-        "revision_magnitude": 83.16,
-        "risk_tradability": 18.46
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 91.03
-    },
-    {
-      "rank": 81,
+      "rank": 75,
       "ticker": "MIDD",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -2508,30 +2321,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.92
+      "percentile": 91.6
     },
     {
-      "rank": 82,
-      "ticker": "TEL",
-      "sector": "Technology",
-      "peer_group": "Technology",
-      "classification": "quality company, wait",
-      "structural_score": 83.9,
-      "tactical_score": 57.465,
-      "price": 198.97,
+      "rank": 76,
+      "ticker": "CHRD",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "high-conviction candidate",
+      "structural_score": 76.1,
+      "tactical_score": 65.1451,
+      "price": 123.93,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 57043726336,
-      "median_dollar_volume_60d": 490746099.74365234,
+      "market_cap": 6590992896,
+      "median_dollar_volume_60d": 93120494.57550049,
       "factors": {
-        "high_52w_proximity": 46.68,
-        "industry_relative_momentum": 3.18,
-        "industry_revision_breadth": 90.71,
-        "momentum_12_1": 31.24,
-        "momentum_6_1": 30.89,
+        "high_52w_proximity": 52.61,
+        "industry_relative_momentum": 67.11,
+        "industry_revision_breadth": 31.77,
+        "momentum_12_1": 80.12,
+        "momentum_6_1": 15.15,
         "revision_agreement": 84.25,
-        "revision_magnitude": 42.44,
-        "risk_tradability": 87.04
+        "revision_magnitude": 89.69,
+        "risk_tradability": 36.92
       },
       "eligibility": true,
       "current_membership": false,
@@ -2539,10 +2352,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.81
+      "percentile": 91.49
     },
     {
-      "rank": 83,
+      "rank": 77,
       "ticker": "TTC",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -2570,10 +2383,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.69
+      "percentile": 91.37
     },
     {
-      "rank": 84,
+      "rank": 78,
       "ticker": "ASML",
       "sector": "Technology",
       "peer_group": "Semiconductor Capital Equipment",
@@ -2597,30 +2410,30 @@
         "FORWARD_COLLECTION_ONLY",
         "INSUFFICIENT_PRICE_HISTORY"
       ],
-      "percentile": 90.58
+      "percentile": 91.26
     },
     {
-      "rank": 85,
-      "ticker": "C",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
+      "rank": 79,
+      "ticker": "VMI",
+      "sector": "Industrials",
+      "peer_group": "Industrials",
       "classification": "high-conviction candidate",
-      "structural_score": 78.3,
-      "tactical_score": 62.4411,
-      "price": 108.99,
+      "structural_score": 77.0,
+      "tactical_score": 63.8729,
+      "price": 398.77,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 180400734208,
-      "median_dollar_volume_60d": 1531663344.2230225,
+      "market_cap": 7632425472,
+      "median_dollar_volume_60d": 117014493.4387207,
       "factors": {
-        "high_52w_proximity": 35.07,
-        "industry_relative_momentum": 67.51,
-        "industry_revision_breadth": 37.44,
-        "momentum_12_1": 77.63,
-        "momentum_6_1": 60.59,
+        "high_52w_proximity": 24.41,
+        "industry_relative_momentum": 69.5,
+        "industry_revision_breadth": 53.38,
+        "momentum_12_1": 72.07,
+        "momentum_6_1": 71.12,
         "revision_agreement": 84.25,
-        "revision_magnitude": 54.58,
-        "risk_tradability": 78.7
+        "revision_magnitude": 70.33,
+        "risk_tradability": 24.73
       },
       "eligibility": true,
       "current_membership": false,
@@ -2628,30 +2441,28 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.47
+      "percentile": 91.15
     },
     {
-      "rank": 86,
-      "ticker": "EXPE",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Consumer Cyclical",
+      "rank": 80,
+      "ticker": "KEX",
+      "sector": "Industrials",
+      "peer_group": "Marine Shipping",
       "classification": "high-conviction candidate",
-      "structural_score": 77.8,
-      "tactical_score": 62.8977,
-      "price": 248.29,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 29440813056,
-      "median_dollar_volume_60d": 363300457.2998047,
+      "structural_score": 80.8,
+      "tactical_score": 60.0108,
+      "price": 127.59,
+      "data_coverage": 0.48,
+      "coverage": 0.48,
+      "market_cap": 6634679808,
+      "median_dollar_volume_60d": 79202518.34106445,
       "factors": {
-        "high_52w_proximity": 40.52,
-        "industry_relative_momentum": 89.79,
-        "industry_revision_breadth": 23.91,
-        "momentum_12_1": 84.02,
-        "momentum_6_1": 81.42,
-        "revision_agreement": 62.79,
-        "revision_magnitude": 75.89,
-        "risk_tradability": 49.94
+        "high_52w_proximity": 52.73,
+        "momentum_12_1": 90.18,
+        "momentum_6_1": 23.2,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 37.34,
+        "risk_tradability": 56.86
       },
       "eligibility": true,
       "current_membership": false,
@@ -2659,10 +2470,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.35
+      "percentile": 91.03
     },
     {
-      "rank": 87,
+      "rank": 81,
       "ticker": "ANET",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -2690,10 +2501,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.24
+      "percentile": 90.92
     },
     {
-      "rank": 88,
+      "rank": 82,
       "ticker": "MPWR",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -2721,10 +2532,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.12
+      "percentile": 90.81
     },
     {
-      "rank": 89,
+      "rank": 83,
       "ticker": "FTDR",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -2752,41 +2563,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 90.01
+      "percentile": 90.69
     },
     {
-      "rank": 90,
-      "ticker": "DINO",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 87.3,
-      "tactical_score": 53.1122,
-      "price": 86.16,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 14584403968,
-      "median_dollar_volume_60d": 180166295.2102661,
-      "factors": {
-        "high_52w_proximity": 74.29,
-        "industry_relative_momentum": 87.27,
-        "industry_revision_breadth": 32.45,
-        "momentum_12_1": 91.6,
-        "momentum_6_1": 83.08,
-        "revision_agreement": 65.01,
-        "revision_magnitude": 9.45,
-        "risk_tradability": 67.04
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 89.9
-    },
-    {
-      "rank": 91,
+      "rank": 84,
       "ticker": "BIO",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -2814,41 +2594,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 89.78
+      "percentile": 90.58
     },
     {
-      "rank": 92,
-      "ticker": "KEY",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 83.4,
-      "tactical_score": 56.9263,
-      "price": 18.28,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 19303311360,
-      "median_dollar_volume_60d": 245625686.17916107,
-      "factors": {
-        "high_52w_proximity": 37.44,
-        "industry_relative_momentum": 54.51,
-        "industry_revision_breadth": 37.44,
-        "momentum_12_1": 67.93,
-        "momentum_6_1": 52.66,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 50.06,
-        "risk_tradability": 54.26
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 89.67
-    },
-    {
-      "rank": 93,
+      "rank": 85,
       "ticker": "ETSY",
       "sector": "Consumer Cyclical",
       "peer_group": "Ecommerce Retail",
@@ -2876,10 +2625,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 89.56
+      "percentile": 90.47
     },
     {
-      "rank": 94,
+      "rank": 86,
+      "ticker": "MU",
+      "sector": "Technology",
+      "peer_group": "Semiconductor",
+      "classification": "quality company, wait",
+      "structural_score": 88.6,
+      "tactical_score": 51.6359,
+      "price": 709.77,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 805542297600,
+      "median_dollar_volume_60d": 47928412941.589355,
+      "factors": {
+        "high_52w_proximity": 14.57,
+        "industry_relative_momentum": 100.0,
+        "industry_revision_breadth": 60.67,
+        "momentum_12_1": 100.0,
+        "momentum_6_1": 99.88,
+        "revision_agreement": 27.85,
+        "revision_magnitude": 21.94,
+        "risk_tradability": 54.73
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 90.35
+    },
+    {
+      "rank": 87,
       "ticker": "NBIX",
       "sector": "Healthcare",
       "peer_group": "Healthcare",
@@ -2907,10 +2687,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 89.44
+      "percentile": 90.24
     },
     {
-      "rank": 95,
+      "rank": 88,
       "ticker": "STE",
       "sector": "Healthcare",
       "peer_group": "Medical device companies",
@@ -2938,10 +2718,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 89.33
+      "percentile": 90.12
     },
     {
-      "rank": 96,
+      "rank": 89,
       "ticker": "TDY",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -2969,10 +2749,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 89.22
+      "percentile": 90.01
     },
     {
-      "rank": 97,
+      "rank": 90,
       "ticker": "RS",
       "sector": "Basic Materials",
       "peer_group": "Commodity producers",
@@ -3000,10 +2780,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 89.1
+      "percentile": 89.9
     },
     {
-      "rank": 98,
+      "rank": 91,
+      "ticker": "NVST",
+      "sector": "Healthcare",
+      "peer_group": "Medical Devices",
+      "classification": "high-conviction candidate",
+      "structural_score": 75.1,
+      "tactical_score": 64.5513,
+      "price": 22.99,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 3686330112,
+      "median_dollar_volume_60d": 67990427.15187073,
+      "factors": {
+        "high_52w_proximity": 36.61,
+        "industry_relative_momentum": 81.7,
+        "industry_revision_breadth": 76.49,
+        "momentum_12_1": 80.95,
+        "momentum_6_1": 45.56,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 56.19,
+        "risk_tradability": 16.09
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 89.78
+    },
+    {
+      "rank": 92,
       "ticker": "DGX",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -3031,10 +2842,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 88.99
+      "percentile": 89.67
     },
     {
-      "rank": 99,
+      "rank": 93,
+      "ticker": "ZION",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "quality company, wait",
+      "structural_score": 81.9,
+      "tactical_score": 57.4301,
+      "price": 56.93,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 8251773952,
+      "median_dollar_volume_60d": 104674825.54473877,
+      "factors": {
+        "high_52w_proximity": 40.4,
+        "industry_relative_momentum": 58.09,
+        "industry_revision_breadth": 37.44,
+        "momentum_12_1": 71.24,
+        "momentum_6_1": 69.94,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 51.89,
+        "risk_tradability": 30.65
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 89.56
+    },
+    {
+      "rank": 94,
       "ticker": "CGNX",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -3058,10 +2900,10 @@
         "FORWARD_COLLECTION_ONLY",
         "INSUFFICIENT_PRICE_HISTORY"
       ],
-      "percentile": 88.88
+      "percentile": 89.44
     },
     {
-      "rank": 100,
+      "rank": 95,
       "ticker": "ONTO",
       "sector": "Technology",
       "peer_group": "Semiconductor Capital Equipment",
@@ -3089,10 +2931,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 88.76
+      "percentile": 89.33
     },
     {
-      "rank": 101,
+      "rank": 96,
       "ticker": "STLD",
       "sector": "Basic Materials",
       "peer_group": "Commodity producers",
@@ -3120,10 +2962,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 88.65
+      "percentile": 89.22
     },
     {
-      "rank": 102,
+      "rank": 97,
+      "ticker": "WFRD",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 80.1,
+      "tactical_score": 58.7326,
+      "price": 78.86,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 5715006976,
+      "median_dollar_volume_60d": 104613826.32446289,
+      "factors": {
+        "high_52w_proximity": 28.32,
+        "industry_relative_momentum": 55.84,
+        "industry_revision_breadth": 33.2,
+        "momentum_12_1": 73.14,
+        "momentum_6_1": 14.08,
+        "revision_agreement": 56.79,
+        "revision_magnitude": 97.25,
+        "risk_tradability": 38.22
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 89.1
+    },
+    {
+      "rank": 98,
       "ticker": "MTSI",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -3151,10 +3024,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 88.54
+      "percentile": 88.99
     },
     {
-      "rank": 103,
+      "rank": 99,
       "ticker": "LNG",
       "sector": "Energy",
       "peer_group": "Midstream Mlp",
@@ -3182,61 +3055,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 88.42
+      "percentile": 88.88
     },
     {
-      "rank": 104,
-      "ticker": "MU",
+      "rank": 100,
+      "ticker": "TEL",
       "sector": "Technology",
-      "peer_group": "Semiconductor",
+      "peer_group": "Technology",
       "classification": "quality company, wait",
-      "structural_score": 86.6,
-      "tactical_score": 51.6359,
-      "price": 709.77,
+      "structural_score": 80.9,
+      "tactical_score": 57.465,
+      "price": 198.97,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 805542297600,
-      "median_dollar_volume_60d": 47928412941.589355,
+      "market_cap": 57043726336,
+      "median_dollar_volume_60d": 490746099.74365234,
       "factors": {
-        "high_52w_proximity": 14.57,
-        "industry_relative_momentum": 100.0,
-        "industry_revision_breadth": 60.67,
-        "momentum_12_1": 100.0,
-        "momentum_6_1": 99.88,
-        "revision_agreement": 27.85,
-        "revision_magnitude": 21.94,
-        "risk_tradability": 54.73
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 88.31
-    },
-    {
-      "rank": 105,
-      "ticker": "CCK",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 85.7,
-      "tactical_score": 52.4915,
-      "price": 121.23,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 13099080704,
-      "median_dollar_volume_60d": 110041141.84417725,
-      "factors": {
-        "high_52w_proximity": 84.6,
-        "industry_relative_momentum": 44.96,
-        "industry_revision_breadth": 34.81,
-        "momentum_12_1": 69.59,
-        "momentum_6_1": 65.8,
-        "revision_agreement": 47.32,
+        "high_52w_proximity": 46.68,
+        "industry_relative_momentum": 3.18,
+        "industry_revision_breadth": 90.71,
+        "momentum_12_1": 31.24,
+        "momentum_6_1": 30.89,
+        "revision_agreement": 84.25,
         "revision_magnitude": 42.44,
-        "risk_tradability": 72.78
+        "risk_tradability": 87.04
       },
       "eligibility": true,
       "current_membership": false,
@@ -3244,41 +3086,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 88.2
+      "percentile": 88.76
     },
     {
-      "rank": 106,
-      "ticker": "OXY",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 78.6,
-      "tactical_score": 59.5713,
-      "price": 52.58,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 52574466048,
-      "median_dollar_volume_60d": 497982750.43029785,
-      "factors": {
-        "high_52w_proximity": 44.79,
-        "industry_relative_momentum": 34.22,
-        "industry_revision_breadth": 33.2,
-        "momentum_12_1": 61.18,
-        "momentum_6_1": 8.64,
-        "revision_agreement": 56.79,
-        "revision_magnitude": 93.59,
-        "risk_tradability": 87.22
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 88.08
-    },
-    {
-      "rank": 107,
+      "rank": 101,
       "ticker": "IEX",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -3306,29 +3117,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.97
+      "percentile": 88.65
     },
     {
-      "rank": 108,
-      "ticker": "SYF",
+      "rank": 102,
+      "ticker": "C",
       "sector": "Financial Services",
-      "peer_group": "Consumer lenders",
-      "classification": "quality company, wait",
-      "structural_score": 80.1,
-      "tactical_score": 57.7099,
-      "price": 63.32,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 19718156288,
-      "median_dollar_volume_60d": 242982346.28448486,
+      "peer_group": "Banks",
+      "classification": "high-conviction candidate",
+      "structural_score": 75.3,
+      "tactical_score": 62.4411,
+      "price": 108.99,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 180400734208,
+      "median_dollar_volume_60d": 1531663344.2230225,
       "factors": {
-        "high_52w_proximity": 31.52,
-        "industry_revision_breadth": 99.2,
-        "momentum_12_1": 50.06,
-        "momentum_6_1": 56.33,
-        "revision_agreement": 62.79,
-        "revision_magnitude": 42.44,
-        "risk_tradability": 42.66
+        "high_52w_proximity": 35.07,
+        "industry_relative_momentum": 67.51,
+        "industry_revision_breadth": 37.44,
+        "momentum_12_1": 77.63,
+        "momentum_6_1": 60.59,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 54.58,
+        "risk_tradability": 78.7
       },
       "eligibility": true,
       "current_membership": false,
@@ -3336,10 +3148,72 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.85
+      "percentile": 88.54
     },
     {
-      "rank": 109,
+      "rank": 103,
+      "ticker": "BJ",
+      "sector": "Consumer Defensive",
+      "peer_group": "Grocery Staples Retail",
+      "classification": "high-conviction candidate",
+      "structural_score": 67.3,
+      "tactical_score": 70.3981,
+      "price": 103.23,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 13036612608,
+      "median_dollar_volume_60d": 175464870.4246521,
+      "factors": {
+        "high_52w_proximity": 77.73,
+        "industry_relative_momentum": 47.08,
+        "industry_revision_breadth": 87.5,
+        "momentum_12_1": 37.99,
+        "momentum_6_1": 21.07,
+        "revision_agreement": 66.55,
+        "revision_magnitude": 96.22,
+        "risk_tradability": 72.07
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 88.42
+    },
+    {
+      "rank": 104,
+      "ticker": "EXPE",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Consumer Cyclical",
+      "classification": "high-conviction candidate",
+      "structural_score": 74.8,
+      "tactical_score": 62.8977,
+      "price": 248.29,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 29440813056,
+      "median_dollar_volume_60d": 363300457.2998047,
+      "factors": {
+        "high_52w_proximity": 40.52,
+        "industry_relative_momentum": 89.79,
+        "industry_revision_breadth": 23.91,
+        "momentum_12_1": 84.02,
+        "momentum_6_1": 81.42,
+        "revision_agreement": 62.79,
+        "revision_magnitude": 75.89,
+        "risk_tradability": 49.94
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 88.31
+    },
+    {
+      "rank": 105,
       "ticker": "PRI",
       "sector": "Financial Services",
       "peer_group": "Life insurers",
@@ -3367,10 +3241,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.74
+      "percentile": 88.2
     },
     {
-      "rank": 110,
+      "rank": 106,
       "ticker": "FTNT",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -3398,10 +3272,72 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.63
+      "percentile": 88.08
     },
     {
-      "rank": 111,
+      "rank": 107,
+      "ticker": "DINO",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 84.3,
+      "tactical_score": 53.1122,
+      "price": 86.16,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 14584403968,
+      "median_dollar_volume_60d": 180166295.2102661,
+      "factors": {
+        "high_52w_proximity": 74.29,
+        "industry_relative_momentum": 87.27,
+        "industry_revision_breadth": 32.45,
+        "momentum_12_1": 91.6,
+        "momentum_6_1": 83.08,
+        "revision_agreement": 65.01,
+        "revision_magnitude": 9.45,
+        "risk_tradability": 67.04
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 87.97
+    },
+    {
+      "rank": 108,
+      "ticker": "KEY",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "quality company, wait",
+      "structural_score": 80.4,
+      "tactical_score": 56.9263,
+      "price": 18.28,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 19303311360,
+      "median_dollar_volume_60d": 245625686.17916107,
+      "factors": {
+        "high_52w_proximity": 37.44,
+        "industry_relative_momentum": 54.51,
+        "industry_revision_breadth": 37.44,
+        "momentum_12_1": 67.93,
+        "momentum_6_1": 52.66,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 50.06,
+        "risk_tradability": 54.26
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 87.85
+    },
+    {
+      "rank": 109,
       "ticker": "RL",
       "sector": "Consumer Cyclical",
       "peer_group": "Retail Apparel",
@@ -3429,10 +3365,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.51
+      "percentile": 87.74
     },
     {
-      "rank": 112,
+      "rank": 110,
       "ticker": "G",
       "sector": "Technology",
       "peer_group": "It Services Consulting",
@@ -3460,10 +3396,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.4
+      "percentile": 87.63
     },
     {
-      "rank": 113,
+      "rank": 111,
       "ticker": "JBHT",
       "sector": "Industrials",
       "peer_group": "Air Freight Logistics",
@@ -3491,10 +3427,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.29
+      "percentile": 87.51
     },
     {
-      "rank": 114,
+      "rank": 112,
       "ticker": "LDOS",
       "sector": "Technology",
       "peer_group": "It Services Consulting",
@@ -3522,10 +3458,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.17
+      "percentile": 87.4
     },
     {
-      "rank": 115,
+      "rank": 113,
       "ticker": "WST",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -3553,10 +3489,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 87.06
+      "percentile": 87.29
     },
     {
-      "rank": 116,
+      "rank": 114,
       "ticker": "PH",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -3584,41 +3520,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 86.95
+      "percentile": 87.17
     },
     {
-      "rank": 117,
-      "ticker": "CFG",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 83.7,
-      "tactical_score": 53.1444,
-      "price": 55.73,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 23361738752,
-      "median_dollar_volume_60d": 294690225.32463074,
-      "factors": {
-        "high_52w_proximity": 35.43,
-        "industry_relative_momentum": 74.54,
-        "industry_revision_breadth": 41.17,
-        "momentum_12_1": 81.78,
-        "momentum_6_1": 67.1,
-        "revision_agreement": 47.32,
-        "revision_magnitude": 48.74,
-        "risk_tradability": 44.38
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 86.83
-    },
-    {
-      "rank": 118,
+      "rank": 115,
       "ticker": "CPAY",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -3646,41 +3551,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 86.72
+      "percentile": 87.06
     },
     {
-      "rank": 119,
-      "ticker": "MAS",
-      "sector": "Industrials",
-      "peer_group": "Building Products",
-      "classification": "quality company, wait",
-      "structural_score": 83.7,
-      "tactical_score": 53.042,
-      "price": 82.6,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 15922727936,
-      "median_dollar_volume_60d": 165151534.68475342,
-      "factors": {
-        "high_52w_proximity": 84.83,
-        "industry_relative_momentum": 74.67,
-        "industry_revision_breadth": 4.93,
-        "momentum_12_1": 47.57,
-        "momentum_6_1": 76.57,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 42.44,
-        "risk_tradability": 53.37
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 86.61
-    },
-    {
-      "rank": 120,
+      "rank": 116,
       "ticker": "PFE",
       "sector": "Healthcare",
       "peer_group": "Large Cap Pharma",
@@ -3708,10 +3582,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 86.49
+      "percentile": 86.95
     },
     {
-      "rank": 121,
+      "rank": 117,
       "ticker": "WCC",
       "sector": "Industrials",
       "peer_group": "Industrial Distribution",
@@ -3739,72 +3613,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 86.38
+      "percentile": 86.83
     },
     {
-      "rank": 122,
-      "ticker": "VNT",
-      "sector": "Technology",
-      "peer_group": "Technology",
-      "classification": "quality company, wait",
-      "structural_score": 80.3,
-      "tactical_score": 55.892,
-      "price": 43.02,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 5713056256,
-      "median_dollar_volume_60d": 50971732.374572754,
-      "factors": {
-        "high_52w_proximity": 83.29,
-        "industry_relative_momentum": 1.06,
-        "industry_revision_breadth": 90.71,
-        "momentum_12_1": 15.98,
-        "momentum_6_1": 22.96,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 60.25,
-        "risk_tradability": 17.28
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 86.27
-    },
-    {
-      "rank": 123,
-      "ticker": "VTRS",
-      "sector": "Healthcare",
-      "peer_group": "Other Pre Profit",
-      "classification": "tactical-only candidate",
-      "structural_score": 63.2,
-      "tactical_score": 72.9819,
-      "price": 19.31,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 22138040320,
-      "median_dollar_volume_60d": 150981366.897583,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 96.42,
-        "industry_revision_breadth": 16.86,
-        "momentum_12_1": 93.14,
-        "momentum_6_1": 68.52,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 89.06,
-        "risk_tradability": 46.75
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 86.15
-    },
-    {
-      "rank": 124,
+      "rank": 118,
       "ticker": "HAE",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -3832,10 +3644,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 86.04
+      "percentile": 86.72
     },
     {
-      "rank": 125,
+      "rank": 119,
       "ticker": "TER",
       "sector": "Technology",
       "peer_group": "Semiconductor Capital Equipment",
@@ -3863,10 +3675,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.93
+      "percentile": 86.61
     },
     {
-      "rank": 126,
+      "rank": 120,
+      "ticker": "ADI",
+      "sector": "Technology",
+      "peer_group": "Semiconductor",
+      "classification": "high-conviction candidate",
+      "structural_score": 66.6,
+      "tactical_score": 69.2931,
+      "price": 327.89,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 158264770560,
+      "median_dollar_volume_60d": 1824574608.1237793,
+      "factors": {
+        "high_52w_proximity": 32.58,
+        "industry_relative_momentum": 53.05,
+        "industry_revision_breadth": 57.11,
+        "momentum_12_1": 88.64,
+        "momentum_6_1": 60.24,
+        "revision_agreement": 63.64,
+        "revision_magnitude": 86.03,
+        "risk_tradability": 75.68
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 86.49
+    },
+    {
+      "rank": 121,
       "ticker": "AER",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -3894,10 +3737,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.81
+      "percentile": 86.38
     },
     {
-      "rank": 127,
+      "rank": 122,
       "ticker": "ALGN",
       "sector": "Healthcare",
       "peer_group": "Medical device companies",
@@ -3925,10 +3768,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.7
+      "percentile": 86.27
     },
     {
-      "rank": 128,
+      "rank": 123,
       "ticker": "EBAY",
       "sector": "Consumer Cyclical",
       "peer_group": "Ecommerce Retail",
@@ -3956,10 +3799,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.58
+      "percentile": 86.15
     },
     {
-      "rank": 129,
+      "rank": 124,
       "ticker": "WTS",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -3987,10 +3830,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.47
+      "percentile": 86.04
     },
     {
-      "rank": 130,
+      "rank": 125,
       "ticker": "CRDO",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -4018,10 +3861,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.36
+      "percentile": 85.93
     },
     {
-      "rank": 131,
+      "rank": 126,
       "ticker": "APH",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -4049,10 +3892,72 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.24
+      "percentile": 85.81
     },
     {
-      "rank": 132,
+      "rank": 127,
+      "ticker": "CCK",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 82.7,
+      "tactical_score": 52.4915,
+      "price": 121.23,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 13099080704,
+      "median_dollar_volume_60d": 110041141.84417725,
+      "factors": {
+        "high_52w_proximity": 84.6,
+        "industry_relative_momentum": 44.96,
+        "industry_revision_breadth": 34.81,
+        "momentum_12_1": 69.59,
+        "momentum_6_1": 65.8,
+        "revision_agreement": 47.32,
+        "revision_magnitude": 42.44,
+        "risk_tradability": 72.78
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 85.7
+    },
+    {
+      "rank": 128,
+      "ticker": "OXY",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 75.6,
+      "tactical_score": 59.5713,
+      "price": 52.58,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 52574466048,
+      "median_dollar_volume_60d": 497982750.43029785,
+      "factors": {
+        "high_52w_proximity": 44.79,
+        "industry_relative_momentum": 34.22,
+        "industry_revision_breadth": 33.2,
+        "momentum_12_1": 61.18,
+        "momentum_6_1": 8.64,
+        "revision_agreement": 56.79,
+        "revision_magnitude": 93.59,
+        "risk_tradability": 87.22
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 85.58
+    },
+    {
+      "rank": 129,
       "ticker": "RTX",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -4080,10 +3985,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.13
+      "percentile": 85.47
     },
     {
-      "rank": 133,
+      "rank": 130,
       "ticker": "REGN",
       "sector": "Healthcare",
       "peer_group": "Biopharmaceutical companies",
@@ -4110,10 +4015,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 85.02
+      "percentile": 85.36
     },
     {
-      "rank": 134,
+      "rank": 131,
       "ticker": "HSIC",
       "sector": "Healthcare",
       "peer_group": "Pharmacy Healthcare Distribution",
@@ -4140,10 +4045,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.9
+      "percentile": 85.24
     },
     {
-      "rank": 135,
+      "rank": 132,
       "ticker": "LECO",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -4171,10 +4076,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.79
+      "percentile": 85.13
     },
     {
-      "rank": 136,
+      "rank": 133,
       "ticker": "COHR",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -4202,10 +4107,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.68
+      "percentile": 85.02
     },
     {
-      "rank": 137,
+      "rank": 134,
       "ticker": "GRMN",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -4233,10 +4138,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.56
+      "percentile": 84.9
     },
     {
-      "rank": 138,
+      "rank": 135,
       "ticker": "EHC",
       "sector": "Healthcare",
       "peer_group": "Healthcare",
@@ -4264,30 +4169,29 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.45
+      "percentile": 84.79
     },
     {
-      "rank": 139,
-      "ticker": "BJ",
-      "sector": "Consumer Defensive",
-      "peer_group": "Grocery Staples Retail",
-      "classification": "tactical-only candidate",
-      "structural_score": 64.3,
-      "tactical_score": 70.3981,
-      "price": 103.23,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 13036612608,
-      "median_dollar_volume_60d": 175464870.4246521,
+      "rank": 136,
+      "ticker": "SYF",
+      "sector": "Financial Services",
+      "peer_group": "Consumer lenders",
+      "classification": "quality company, wait",
+      "structural_score": 77.1,
+      "tactical_score": 57.7099,
+      "price": 63.32,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 19718156288,
+      "median_dollar_volume_60d": 242982346.28448486,
       "factors": {
-        "high_52w_proximity": 77.73,
-        "industry_relative_momentum": 47.08,
-        "industry_revision_breadth": 87.5,
-        "momentum_12_1": 37.99,
-        "momentum_6_1": 21.07,
-        "revision_agreement": 66.55,
-        "revision_magnitude": 96.22,
-        "risk_tradability": 72.07
+        "high_52w_proximity": 31.52,
+        "industry_revision_breadth": 99.2,
+        "momentum_12_1": 50.06,
+        "momentum_6_1": 56.33,
+        "revision_agreement": 62.79,
+        "revision_magnitude": 42.44,
+        "risk_tradability": 42.66
       },
       "eligibility": true,
       "current_membership": false,
@@ -4295,10 +4199,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.34
+      "percentile": 84.68
     },
     {
-      "rank": 140,
+      "rank": 137,
       "ticker": "AMGN",
       "sector": "Healthcare",
       "peer_group": "Large Cap Pharma",
@@ -4326,10 +4230,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.22
+      "percentile": 84.56
     },
     {
-      "rank": 141,
+      "rank": 138,
       "ticker": "CVX",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -4357,10 +4261,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.11
+      "percentile": 84.45
     },
     {
-      "rank": 142,
+      "rank": 139,
       "ticker": "ADP",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -4388,10 +4292,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 84.0
+      "percentile": 84.34
     },
     {
-      "rank": 143,
+      "rank": 140,
       "ticker": "QGEN",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -4419,10 +4323,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 83.88
+      "percentile": 84.22
     },
     {
-      "rank": 144,
+      "rank": 141,
       "ticker": "HIG",
       "sector": "Financial Services",
       "peer_group": "Diversified insurers",
@@ -4449,38 +4353,10 @@
       "eligibility": true,
       "current_membership": false,
       "reason_codes": [],
-      "percentile": 83.77
+      "percentile": 84.11
     },
     {
-      "rank": 145,
-      "ticker": "XOM",
-      "sector": "Energy",
-      "peer_group": "Integrated oil and gas producers",
-      "classification": "quality company, wait",
-      "structural_score": 78.9,
-      "tactical_score": 55.5342,
-      "price": 161.01,
-      "data_coverage": 0.61,
-      "coverage": 0.61,
-      "market_cap": 656795566080,
-      "median_dollar_volume_60d": 2198524758.7280273,
-      "factors": {
-        "dispersion_trend": 0.0,
-        "high_52w_proximity": 76.3,
-        "momentum_12_1": 80.83,
-        "momentum_6_1": 12.19,
-        "revision_acceleration": 28.57,
-        "revision_agreement": 55.59,
-        "revision_magnitude": 66.32,
-        "risk_tradability": 99.29
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [],
-      "percentile": 83.65
-    },
-    {
-      "rank": 146,
+      "rank": 142,
       "ticker": "NDSN",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -4508,10 +4384,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 83.54
+      "percentile": 84.0
     },
     {
-      "rank": 147,
+      "rank": 143,
       "ticker": "PANW",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -4539,41 +4415,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 83.43
+      "percentile": 83.88
     },
     {
-      "rank": 148,
-      "ticker": "WTFC",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 82.3,
-      "tactical_score": 51.9357,
-      "price": 135.07,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 9115108352,
-      "median_dollar_volume_60d": 77205708.4350586,
-      "factors": {
-        "high_52w_proximity": 47.75,
-        "industry_relative_momentum": 45.89,
-        "industry_revision_breadth": 38.53,
-        "momentum_12_1": 62.37,
-        "momentum_6_1": 53.96,
-        "revision_agreement": 65.47,
-        "revision_magnitude": 50.06,
-        "risk_tradability": 41.78
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 83.31
-    },
-    {
-      "rank": 149,
+      "rank": 144,
       "ticker": "FIX",
       "sector": "Industrials",
       "peer_group": "Engineering Construction",
@@ -4601,10 +4446,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 83.2
+      "percentile": 83.77
     },
     {
-      "rank": 150,
+      "rank": 145,
       "ticker": "USB",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -4632,10 +4477,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 83.09
+      "percentile": 83.65
     },
     {
-      "rank": 151,
+      "rank": 146,
       "ticker": "AFL",
       "sector": "Financial Services",
       "peer_group": "Life insurers",
@@ -4663,41 +4508,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 82.97
+      "percentile": 83.54
     },
     {
-      "rank": 152,
-      "ticker": "AAPL",
-      "sector": "Technology",
-      "peer_group": "Technology",
-      "classification": "high-conviction candidate",
-      "structural_score": 68.7,
-      "tactical_score": 65.398,
-      "price": 341.43,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 4961722695680,
-      "median_dollar_volume_60d": 15375466800.0,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 12.47,
-        "industry_revision_breadth": 93.46,
-        "momentum_12_1": 64.14,
-        "momentum_6_1": 68.64,
-        "revision_agreement": 24.77,
-        "revision_magnitude": 75.26,
-        "risk_tradability": 97.1
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 82.86
-    },
-    {
-      "rank": 153,
+      "rank": 147,
       "ticker": "DBX",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -4725,72 +4539,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 82.75
+      "percentile": 83.43
     },
     {
-      "rank": 154,
-      "ticker": "ZETA",
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "classification": "tactical-only candidate",
-      "structural_score": 54.1,
-      "tactical_score": 79.8406,
-      "price": 34.09,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 8708596736,
-      "median_dollar_volume_60d": 168802889.50595856,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 91.38,
-        "industry_revision_breadth": 65.08,
-        "momentum_12_1": 74.56,
-        "momentum_6_1": 95.38,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 98.74,
-        "risk_tradability": 18.58
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 82.63
-    },
-    {
-      "rank": 155,
-      "ticker": "BDX",
-      "sector": "Healthcare",
-      "peer_group": "Medical Devices",
-      "classification": "high-conviction candidate",
-      "structural_score": 73.2,
-      "tactical_score": 60.7306,
-      "price": 205.3,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 55657414656,
-      "median_dollar_volume_60d": 333548892.1386719,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 64.59,
-        "industry_revision_breadth": 81.31,
-        "momentum_12_1": 63.67,
-        "momentum_6_1": 48.64,
-        "revision_agreement": 42.29,
-        "revision_magnitude": 48.74,
-        "risk_tradability": 76.09
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 82.52
-    },
-    {
-      "rank": 156,
+      "rank": 148,
       "ticker": "LLY",
       "sector": "Healthcare",
       "peer_group": "Large Cap Pharma",
@@ -4818,10 +4570,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 82.41
+      "percentile": 83.31
     },
     {
-      "rank": 157,
+      "rank": 149,
       "ticker": "CIEN",
       "sector": "Technology",
       "peer_group": "Networking Equipment",
@@ -4848,10 +4600,103 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 82.29
+      "percentile": 83.2
     },
     {
-      "rank": 158,
+      "rank": 150,
+      "ticker": "CFG",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "quality company, wait",
+      "structural_score": 80.7,
+      "tactical_score": 53.1444,
+      "price": 55.73,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 23361738752,
+      "median_dollar_volume_60d": 294690225.32463074,
+      "factors": {
+        "high_52w_proximity": 35.43,
+        "industry_relative_momentum": 74.54,
+        "industry_revision_breadth": 41.17,
+        "momentum_12_1": 81.78,
+        "momentum_6_1": 67.1,
+        "revision_agreement": 47.32,
+        "revision_magnitude": 48.74,
+        "risk_tradability": 44.38
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 83.09
+    },
+    {
+      "rank": 151,
+      "ticker": "ZETA",
+      "sector": "Technology",
+      "peer_group": "Saas",
+      "classification": "tactical-only candidate",
+      "structural_score": 54.0,
+      "tactical_score": 79.8406,
+      "price": 34.09,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 8708596736,
+      "median_dollar_volume_60d": 168802889.50595856,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 91.38,
+        "industry_revision_breadth": 65.08,
+        "momentum_12_1": 74.56,
+        "momentum_6_1": 95.38,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 98.74,
+        "risk_tradability": 18.58
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 82.97
+    },
+    {
+      "rank": 152,
+      "ticker": "AAPL",
+      "sector": "Technology",
+      "peer_group": "Technology",
+      "classification": "high-conviction candidate",
+      "structural_score": 68.4,
+      "tactical_score": 65.398,
+      "price": 341.43,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 4961722695680,
+      "median_dollar_volume_60d": 15375466800.0,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 12.47,
+        "industry_revision_breadth": 93.46,
+        "momentum_12_1": 64.14,
+        "momentum_6_1": 68.64,
+        "revision_agreement": 24.77,
+        "revision_magnitude": 75.26,
+        "risk_tradability": 97.1
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 82.86
+    },
+    {
+      "rank": 153,
       "ticker": "MKSI",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -4879,10 +4724,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 82.18
+      "percentile": 82.75
     },
     {
-      "rank": 159,
+      "rank": 154,
+      "ticker": "MAS",
+      "sector": "Industrials",
+      "peer_group": "Building Products",
+      "classification": "quality company, wait",
+      "structural_score": 80.7,
+      "tactical_score": 53.042,
+      "price": 82.6,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 15922727936,
+      "median_dollar_volume_60d": 165151534.68475342,
+      "factors": {
+        "high_52w_proximity": 84.83,
+        "industry_relative_momentum": 74.67,
+        "industry_revision_breadth": 4.93,
+        "momentum_12_1": 47.57,
+        "momentum_6_1": 76.57,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 42.44,
+        "risk_tradability": 53.37
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 82.63
+    },
+    {
+      "rank": 155,
       "ticker": "UBSI",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -4910,10 +4786,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 82.07
+      "percentile": 82.52
     },
     {
-      "rank": 160,
+      "rank": 156,
       "ticker": "HP",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -4941,41 +4817,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.95
+      "percentile": 82.41
     },
     {
-      "rank": 161,
-      "ticker": "COLB",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 78.6,
-      "tactical_score": 54.9524,
-      "price": 26.24,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 7421117952,
-      "median_dollar_volume_60d": 83193450.7232666,
-      "factors": {
-        "high_52w_proximity": 41.23,
-        "industry_relative_momentum": 52.92,
-        "industry_revision_breadth": 37.44,
-        "momentum_12_1": 66.86,
-        "momentum_6_1": 52.19,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 47.19,
-        "risk_tradability": 38.7
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 81.84
-    },
-    {
-      "rank": 162,
+      "rank": 157,
       "ticker": "SSNC",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -5003,10 +4848,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.73
+      "percentile": 82.29
     },
     {
-      "rank": 163,
+      "rank": 158,
+      "ticker": "ABNB",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Consumer Cyclical",
+      "classification": "high-conviction candidate",
+      "structural_score": 71.7,
+      "tactical_score": 61.7428,
+      "price": 184.07,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 109842341888,
+      "median_dollar_volume_60d": 483176496.9177246,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 79.31,
+        "industry_revision_breadth": 23.62,
+        "momentum_12_1": 66.51,
+        "momentum_6_1": 62.84,
+        "revision_agreement": 63.81,
+        "revision_magnitude": 67.07,
+        "risk_tradability": 69.7
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 82.18
+    },
+    {
+      "rank": 159,
       "ticker": "MSM",
       "sector": "Industrials",
       "peer_group": "Industrial Distribution",
@@ -5034,10 +4910,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.61
+      "percentile": 82.07
     },
     {
-      "rank": 164,
+      "rank": 160,
       "ticker": "FISV",
       "sector": null,
       "peer_group": "Unclassified",
@@ -5061,10 +4937,10 @@
         "FORWARD_COLLECTION_ONLY",
         "INSUFFICIENT_PRICE_HISTORY"
       ],
-      "percentile": 81.5
+      "percentile": 81.95
     },
     {
-      "rank": 165,
+      "rank": 161,
       "ticker": "CDW",
       "sector": "Technology",
       "peer_group": "It Services Consulting",
@@ -5092,10 +4968,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.38
+      "percentile": 81.84
     },
     {
-      "rank": 166,
+      "rank": 162,
       "ticker": "NDAQ",
       "sector": "Financial Services",
       "peer_group": "Financial Exchange",
@@ -5123,10 +4999,72 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.27
+      "percentile": 81.73
     },
     {
-      "rank": 167,
+      "rank": 163,
+      "ticker": "VNT",
+      "sector": "Technology",
+      "peer_group": "Technology",
+      "classification": "quality company, wait",
+      "structural_score": 77.3,
+      "tactical_score": 55.892,
+      "price": 43.02,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 5713056256,
+      "median_dollar_volume_60d": 50971732.374572754,
+      "factors": {
+        "high_52w_proximity": 83.29,
+        "industry_relative_momentum": 1.06,
+        "industry_revision_breadth": 90.71,
+        "momentum_12_1": 15.98,
+        "momentum_6_1": 22.96,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 60.25,
+        "risk_tradability": 17.28
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 81.61
+    },
+    {
+      "rank": 164,
+      "ticker": "VTRS",
+      "sector": "Healthcare",
+      "peer_group": "Other Pre Profit",
+      "classification": "tactical-only candidate",
+      "structural_score": 60.2,
+      "tactical_score": 72.9819,
+      "price": 19.31,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 22138040320,
+      "median_dollar_volume_60d": 150981366.897583,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 96.42,
+        "industry_revision_breadth": 16.86,
+        "momentum_12_1": 93.14,
+        "momentum_6_1": 68.52,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 89.06,
+        "risk_tradability": 46.75
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 81.5
+    },
+    {
+      "rank": 165,
       "ticker": "PWR",
       "sector": "Industrials",
       "peer_group": "Engineering Construction",
@@ -5154,10 +5092,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.16
+      "percentile": 81.38
     },
     {
-      "rank": 168,
+      "rank": 166,
       "ticker": "TXN",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -5185,10 +5123,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 81.04
+      "percentile": 81.27
     },
     {
-      "rank": 169,
+      "rank": 167,
       "ticker": "FN",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -5216,41 +5154,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.93
+      "percentile": 81.16
     },
     {
-      "rank": 170,
-      "ticker": "DXCM",
-      "sector": "Healthcare",
-      "peer_group": "Medical device companies",
-      "classification": "quality company, wait",
-      "structural_score": 73.4,
-      "tactical_score": 59.5637,
-      "price": 76.08,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 28374106112,
-      "median_dollar_volume_60d": 384768247.2999573,
-      "factors": {
-        "high_52w_proximity": 60.55,
-        "industry_relative_momentum": 65.52,
-        "industry_revision_breadth": 78.67,
-        "momentum_12_1": 64.5,
-        "momentum_6_1": 80.71,
-        "revision_agreement": 62.79,
-        "revision_magnitude": 33.33,
-        "risk_tradability": 61.95
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 80.82
-    },
-    {
-      "rank": 171,
+      "rank": 168,
       "ticker": "HPQ",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -5278,10 +5185,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.7
+      "percentile": 81.04
     },
     {
-      "rank": 172,
+      "rank": 169,
       "ticker": "EQIX",
       "sector": "Real Estate",
       "peer_group": "Data-center REITs",
@@ -5308,10 +5215,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.59
+      "percentile": 80.93
     },
     {
-      "rank": 173,
+      "rank": 170,
       "ticker": "HII",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -5339,10 +5246,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.48
+      "percentile": 80.82
     },
     {
-      "rank": 174,
+      "rank": 171,
       "ticker": "UCB",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -5370,10 +5277,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.36
+      "percentile": 80.7
     },
     {
-      "rank": 175,
+      "rank": 172,
       "ticker": "MUSA",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -5401,41 +5308,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.25
+      "percentile": 80.59
     },
     {
-      "rank": 176,
-      "ticker": "BC",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Leisure Products",
-      "classification": "high-conviction candidate",
-      "structural_score": 68.3,
-      "tactical_score": 64.448,
-      "price": 69.93,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 4491563520,
-      "median_dollar_volume_60d": 52243487.409210205,
-      "factors": {
-        "high_52w_proximity": 43.72,
-        "industry_relative_momentum": 87.4,
-        "industry_revision_breadth": 63.07,
-        "momentum_12_1": 73.96,
-        "momentum_6_1": 46.27,
-        "revision_agreement": 58.68,
-        "revision_magnitude": 84.77,
-        "risk_tradability": 17.63
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 80.14
-    },
-    {
-      "rank": 177,
+      "rank": 173,
       "ticker": "BEN",
       "sector": "Financial Services",
       "peer_group": "Asset Manager",
@@ -5463,10 +5339,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 80.02
+      "percentile": 80.48
     },
     {
-      "rank": 178,
+      "rank": 174,
       "ticker": "MPC",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -5494,10 +5370,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.91
+      "percentile": 80.36
     },
     {
-      "rank": 179,
+      "rank": 175,
       "ticker": "MAR",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -5525,41 +5401,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.8
+      "percentile": 80.25
     },
     {
-      "rank": 180,
-      "ticker": "MTB",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 81.3,
-      "tactical_score": 51.3335,
-      "price": 195.01,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 27971147776,
-      "median_dollar_volume_60d": 256501613.52539062,
-      "factors": {
-        "high_52w_proximity": 38.15,
-        "industry_relative_momentum": 61.8,
-        "industry_revision_breadth": 42.26,
-        "momentum_12_1": 73.02,
-        "momentum_6_1": 66.98,
-        "revision_agreement": 35.27,
-        "revision_magnitude": 57.16,
-        "risk_tradability": 45.5
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 79.68
-    },
-    {
-      "rank": 181,
+      "rank": 176,
       "ticker": "KNSL",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -5587,10 +5432,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.57
+      "percentile": 80.14
     },
     {
-      "rank": 182,
+      "rank": 177,
       "ticker": "FTV",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -5618,10 +5463,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.46
+      "percentile": 80.02
     },
     {
-      "rank": 183,
+      "rank": 178,
       "ticker": "COKE",
       "sector": "Consumer Defensive",
       "peer_group": "Beverage Manufacturer",
@@ -5647,10 +5492,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.34
+      "percentile": 79.91
     },
     {
-      "rank": 184,
+      "rank": 179,
       "ticker": "CRWD",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -5678,10 +5523,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.23
+      "percentile": 79.8
     },
     {
-      "rank": 185,
+      "rank": 180,
       "ticker": "ROP",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -5709,10 +5554,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.11
+      "percentile": 79.68
     },
     {
-      "rank": 186,
+      "rank": 181,
       "ticker": "MET",
       "sector": "Financial Services",
       "peer_group": "Life insurers",
@@ -5740,10 +5585,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 79.0
+      "percentile": 79.57
     },
     {
-      "rank": 187,
+      "rank": 182,
       "ticker": "ZBRA",
       "sector": "Technology",
       "peer_group": "Networking Equipment",
@@ -5770,10 +5615,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.89
+      "percentile": 79.46
     },
     {
-      "rank": 188,
+      "rank": 183,
       "ticker": "DIS",
       "sector": "Communication Services",
       "peer_group": "Media Entertainment",
@@ -5801,10 +5646,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.77
+      "percentile": 79.34
     },
     {
-      "rank": 189,
+      "rank": 184,
       "ticker": "KLAC",
       "sector": "Technology",
       "peer_group": "Semiconductor Capital Equipment",
@@ -5832,37 +5677,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.66
+      "percentile": 79.23
     },
     {
-      "rank": 190,
-      "ticker": "PGY",
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "classification": "high-conviction candidate",
-      "structural_score": 68.7,
-      "tactical_score": 63.028,
-      "price": 14.71,
-      "data_coverage": 0.37,
-      "coverage": 0.37,
-      "market_cap": 1236047232,
-      "median_dollar_volume_60d": null,
-      "factors": {
-        "industry_revision_breadth": 68.12,
-        "revision_agreement": 58.68,
-        "revision_magnitude": 63.12
-      },
-      "eligibility": false,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY",
-        "INSUFFICIENT_PRICE_HISTORY"
-      ],
-      "percentile": 78.55
-    },
-    {
-      "rank": 191,
+      "rank": 185,
       "ticker": "HQY",
       "sector": "Healthcare",
       "peer_group": "Healthcare It",
@@ -5889,10 +5707,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.43
+      "percentile": 79.11
     },
     {
-      "rank": 192,
+      "rank": 186,
+      "ticker": "AME",
+      "sector": "Industrials",
+      "peer_group": "Machinery",
+      "classification": "high-conviction candidate",
+      "structural_score": 65.6,
+      "tactical_score": 65.9805,
+      "price": 224.42,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 51463544832,
+      "median_dollar_volume_60d": 257050704.1168213,
+      "factors": {
+        "high_52w_proximity": 63.63,
+        "industry_relative_momentum": 66.98,
+        "industry_revision_breadth": 43.41,
+        "momentum_12_1": 77.4,
+        "momentum_6_1": 57.63,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 57.16,
+        "risk_tradability": 83.25
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 79.0
+    },
+    {
+      "rank": 187,
       "ticker": "GD",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -5920,10 +5769,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.32
+      "percentile": 78.89
     },
     {
-      "rank": 193,
+      "rank": 188,
       "ticker": "SSD",
       "sector": "Basic Materials",
       "peer_group": "Basic Materials",
@@ -5950,10 +5799,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.21
+      "percentile": 78.77
     },
     {
-      "rank": 194,
+      "rank": 189,
       "ticker": "CRM",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -5981,10 +5830,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 78.09
+      "percentile": 78.66
     },
     {
-      "rank": 195,
+      "rank": 190,
       "ticker": "PPG",
       "sector": "Basic Materials",
       "peer_group": "Specialty Chemicals",
@@ -6012,10 +5861,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.98
+      "percentile": 78.55
     },
     {
-      "rank": 196,
+      "rank": 191,
       "ticker": "MANH",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -6043,10 +5892,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.87
+      "percentile": 78.43
     },
     {
-      "rank": 197,
+      "rank": 192,
       "ticker": "A",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -6074,10 +5923,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.75
+      "percentile": 78.32
     },
     {
-      "rank": 198,
+      "rank": 193,
       "ticker": "TRU",
       "sector": "Financial Services",
       "peer_group": "Financial Exchange",
@@ -6105,10 +5954,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.64
+      "percentile": 78.21
     },
     {
-      "rank": 199,
+      "rank": 194,
+      "ticker": "BDX",
+      "sector": "Healthcare",
+      "peer_group": "Medical Devices",
+      "classification": "high-conviction candidate",
+      "structural_score": 70.2,
+      "tactical_score": 60.7306,
+      "price": 205.3,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 55657414656,
+      "median_dollar_volume_60d": 333548892.1386719,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 64.59,
+        "industry_revision_breadth": 81.31,
+        "momentum_12_1": 63.67,
+        "momentum_6_1": 48.64,
+        "revision_agreement": 42.29,
+        "revision_magnitude": 48.74,
+        "risk_tradability": 76.09
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 78.09
+    },
+    {
+      "rank": 195,
       "ticker": "IRDM",
       "sector": "Communication Services",
       "peer_group": "Telecom Carrier",
@@ -6136,10 +6016,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.53
+      "percentile": 77.98
     },
     {
-      "rank": 200,
+      "rank": 196,
       "ticker": "SPSC",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -6167,10 +6047,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.41
+      "percentile": 77.87
     },
     {
-      "rank": 201,
+      "rank": 197,
       "ticker": "KSS",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -6198,10 +6078,72 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.3
+      "percentile": 77.75
     },
     {
-      "rank": 202,
+      "rank": 198,
+      "ticker": "WTFC",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "quality company, wait",
+      "structural_score": 78.7,
+      "tactical_score": 51.9357,
+      "price": 135.07,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 9115108352,
+      "median_dollar_volume_60d": 77205708.4350586,
+      "factors": {
+        "high_52w_proximity": 47.75,
+        "industry_relative_momentum": 45.89,
+        "industry_revision_breadth": 38.53,
+        "momentum_12_1": 62.37,
+        "momentum_6_1": 53.96,
+        "revision_agreement": 65.47,
+        "revision_magnitude": 50.06,
+        "risk_tradability": 41.78
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 77.64
+    },
+    {
+      "rank": 199,
+      "ticker": "COLB",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "quality company, wait",
+      "structural_score": 75.6,
+      "tactical_score": 54.9524,
+      "price": 26.24,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 7421117952,
+      "median_dollar_volume_60d": 83193450.7232666,
+      "factors": {
+        "high_52w_proximity": 41.23,
+        "industry_relative_momentum": 52.92,
+        "industry_revision_breadth": 37.44,
+        "momentum_12_1": 66.86,
+        "momentum_6_1": 52.19,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 47.19,
+        "risk_tradability": 38.7
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 77.53
+    },
+    {
+      "rank": 200,
       "ticker": "TDC",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -6229,10 +6171,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.19
+      "percentile": 77.41
     },
     {
-      "rank": 203,
+      "rank": 201,
       "ticker": "FANG",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -6260,10 +6202,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 77.07
+      "percentile": 77.3
     },
     {
-      "rank": 204,
+      "rank": 202,
       "ticker": "SLAB",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -6291,41 +6233,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.96
+      "percentile": 77.19
     },
     {
-      "rank": 205,
-      "ticker": "ABNB",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Consumer Cyclical",
-      "classification": "high-conviction candidate",
-      "structural_score": 68.7,
-      "tactical_score": 61.7428,
-      "price": 184.07,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 109842341888,
-      "median_dollar_volume_60d": 483176496.9177246,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 79.31,
-        "industry_revision_breadth": 23.62,
-        "momentum_12_1": 66.51,
-        "momentum_6_1": 62.84,
-        "revision_agreement": 63.81,
-        "revision_magnitude": 67.07,
-        "risk_tradability": 69.7
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 76.84
-    },
-    {
-      "rank": 206,
+      "rank": 203,
       "ticker": "GHC",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -6353,10 +6264,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.73
+      "percentile": 77.07
     },
     {
-      "rank": 207,
+      "rank": 204,
       "ticker": "DOCU",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -6384,10 +6295,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.62
+      "percentile": 76.96
     },
     {
-      "rank": 208,
+      "rank": 205,
       "ticker": "HON",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -6415,10 +6326,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.5
+      "percentile": 76.84
     },
     {
-      "rank": 209,
+      "rank": 206,
       "ticker": "TRGP",
       "sector": "Energy",
       "peer_group": "Midstream Mlp",
@@ -6446,10 +6357,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.39
+      "percentile": 76.73
     },
     {
-      "rank": 210,
+      "rank": 207,
       "ticker": "CSX",
       "sector": "Industrials",
       "peer_group": "Railroad",
@@ -6476,10 +6387,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.28
+      "percentile": 76.62
     },
     {
-      "rank": 211,
+      "rank": 208,
       "ticker": "GMED",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -6507,10 +6418,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.16
+      "percentile": 76.5
     },
     {
-      "rank": 212,
+      "rank": 209,
+      "ticker": "DXCM",
+      "sector": "Healthcare",
+      "peer_group": "Medical device companies",
+      "classification": "quality company, wait",
+      "structural_score": 70.4,
+      "tactical_score": 59.5637,
+      "price": 76.08,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 28374106112,
+      "median_dollar_volume_60d": 384768247.2999573,
+      "factors": {
+        "high_52w_proximity": 60.55,
+        "industry_relative_momentum": 65.52,
+        "industry_revision_breadth": 78.67,
+        "momentum_12_1": 64.5,
+        "momentum_6_1": 80.71,
+        "revision_agreement": 62.79,
+        "revision_magnitude": 33.33,
+        "risk_tradability": 61.95
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 76.39
+    },
+    {
+      "rank": 210,
       "ticker": "NVDA",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -6538,10 +6480,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 76.05
+      "percentile": 76.28
     },
     {
-      "rank": 213,
+      "rank": 211,
       "ticker": "CROX",
       "sector": "Consumer Cyclical",
       "peer_group": "Retail Apparel",
@@ -6569,10 +6511,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.94
+      "percentile": 76.16
     },
     {
-      "rank": 214,
+      "rank": 212,
+      "ticker": "MTB",
+      "sector": "Financial Services",
+      "peer_group": "Banks",
+      "classification": "quality company, wait",
+      "structural_score": 78.3,
+      "tactical_score": 51.3335,
+      "price": 195.01,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 27971147776,
+      "median_dollar_volume_60d": 256501613.52539062,
+      "factors": {
+        "high_52w_proximity": 38.15,
+        "industry_relative_momentum": 61.8,
+        "industry_revision_breadth": 42.26,
+        "momentum_12_1": 73.02,
+        "momentum_6_1": 66.98,
+        "revision_agreement": 35.27,
+        "revision_magnitude": 57.16,
+        "risk_tradability": 45.5
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 76.05
+    },
+    {
+      "rank": 213,
       "ticker": "BR",
       "sector": "Technology",
       "peer_group": "It Services Consulting",
@@ -6600,10 +6573,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.82
+      "percentile": 75.94
     },
     {
-      "rank": 215,
+      "rank": 214,
       "ticker": "TTMI",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -6631,70 +6604,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.71
+      "percentile": 75.82
     },
     {
-      "rank": 216,
-      "ticker": "LRN",
-      "sector": "Consumer Defensive",
-      "peer_group": "Education Services",
-      "classification": "quality company, wait",
-      "structural_score": 86.7,
-      "tactical_score": 42.8735,
-      "price": 81.63,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 3432447744,
-      "median_dollar_volume_60d": 59286875.19836426,
-      "factors": {
-        "high_52w_proximity": 8.41,
-        "industry_revision_breadth": 0.4,
-        "momentum_12_1": 2.25,
-        "momentum_6_1": 12.78,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 87.51,
-        "risk_tradability": 11.24
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 75.6
-    },
-    {
-      "rank": 217,
-      "ticker": "AYI",
-      "sector": "Industrials",
-      "peer_group": "Electrical Equipment",
-      "classification": "quality company, wait",
-      "structural_score": 80.5,
-      "tactical_score": 49.0082,
-      "price": 308.86,
-      "data_coverage": 0.58,
-      "coverage": 0.58,
-      "market_cap": 9171758080,
-      "median_dollar_volume_60d": 110633724.26147461,
-      "factors": {
-        "high_52w_proximity": 49.41,
-        "industry_revision_breadth": 84.86,
-        "momentum_12_1": 37.28,
-        "momentum_6_1": 75.15,
-        "revision_agreement": 25.8,
-        "revision_magnitude": 51.89,
-        "risk_tradability": 21.89
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 75.48
-    },
-    {
-      "rank": 218,
+      "rank": 215,
       "ticker": "CW",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -6722,10 +6635,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.37
+      "percentile": 75.71
     },
     {
-      "rank": 219,
+      "rank": 216,
+      "ticker": "BC",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Leisure Products",
+      "classification": "tactical-only candidate",
+      "structural_score": 64.8,
+      "tactical_score": 64.448,
+      "price": 69.93,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 4491563520,
+      "median_dollar_volume_60d": 52243487.409210205,
+      "factors": {
+        "high_52w_proximity": 43.72,
+        "industry_relative_momentum": 87.4,
+        "industry_revision_breadth": 63.07,
+        "momentum_12_1": 73.96,
+        "momentum_6_1": 46.27,
+        "revision_agreement": 58.68,
+        "revision_magnitude": 84.77,
+        "risk_tradability": 17.63
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 75.6
+    },
+    {
+      "rank": 217,
       "ticker": "GTES",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -6753,30 +6697,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.26
+      "percentile": 75.48
     },
     {
-      "rank": 220,
-      "ticker": "UPS",
+      "rank": 218,
+      "ticker": "ETN",
       "sector": "Industrials",
-      "peer_group": "Air Freight Logistics",
+      "peer_group": "Machinery",
       "classification": "quality company, wait",
-      "structural_score": 72.6,
-      "tactical_score": 56.4949,
-      "price": 109.23,
+      "structural_score": 69.3,
+      "tactical_score": 59.8398,
+      "price": 319.93,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 93006004224,
-      "median_dollar_volume_60d": 530689382.9483032,
+      "market_cap": 124292800512,
+      "median_dollar_volume_60d": 938337578.8513184,
       "factors": {
-        "high_52w_proximity": 73.58,
-        "industry_relative_momentum": 25.73,
-        "industry_revision_breadth": 36.47,
-        "momentum_12_1": 75.15,
-        "momentum_6_1": 40.59,
-        "revision_agreement": 59.76,
-        "revision_magnitude": 53.49,
-        "risk_tradability": 91.54
+        "high_52w_proximity": 28.91,
+        "industry_relative_momentum": 40.45,
+        "industry_revision_breadth": 43.41,
+        "momentum_12_1": 60.24,
+        "momentum_6_1": 73.02,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 63.63,
+        "risk_tradability": 51.83
       },
       "eligibility": true,
       "current_membership": false,
@@ -6784,10 +6728,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.14
+      "percentile": 75.37
     },
     {
-      "rank": 221,
+      "rank": 219,
+      "ticker": "VLO",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 79.7,
+      "tactical_score": 49.4069,
+      "price": 345.05,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 96229064704,
+      "median_dollar_volume_60d": 747896254.3945312,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 92.44,
+        "industry_revision_breadth": 38.19,
+        "momentum_12_1": 95.03,
+        "momentum_6_1": 67.81,
+        "revision_agreement": 27.85,
+        "revision_magnitude": 11.0,
+        "risk_tradability": 82.01
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 75.26
+    },
+    {
+      "rank": 220,
       "ticker": "RLI",
       "sector": "Financial Services",
       "peer_group": "Property & casualty insurers",
@@ -6815,10 +6790,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 75.03
+      "percentile": 75.14
     },
     {
-      "rank": 222,
+      "rank": 221,
       "ticker": "ROK",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -6846,10 +6821,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 74.91
+      "percentile": 75.03
     },
     {
-      "rank": 223,
+      "rank": 222,
       "ticker": "UNP",
       "sector": "Industrials",
       "peer_group": "Railroad",
@@ -6876,10 +6851,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 74.8
+      "percentile": 74.91
     },
     {
-      "rank": 224,
+      "rank": 223,
       "ticker": "MEDP",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -6907,10 +6882,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 74.69
+      "percentile": 74.8
     },
     {
-      "rank": 225,
+      "rank": 224,
       "ticker": "DLR",
       "sector": "Real Estate",
       "peer_group": "Data-center REITs",
@@ -6937,10 +6912,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 74.57
+      "percentile": 74.69
     },
     {
-      "rank": 226,
+      "rank": 225,
       "ticker": "GLW",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -6967,6 +6942,33 @@
       "reason_codes": [
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 74.57
+    },
+    {
+      "rank": 226,
+      "ticker": "PGY",
+      "sector": "Technology",
+      "peer_group": "Saas",
+      "classification": "high-conviction candidate",
+      "structural_score": 65.7,
+      "tactical_score": 63.028,
+      "price": 14.71,
+      "data_coverage": 0.37,
+      "coverage": 0.37,
+      "market_cap": 1236047232,
+      "median_dollar_volume_60d": null,
+      "factors": {
+        "industry_revision_breadth": 68.12,
+        "revision_agreement": 58.68,
+        "revision_magnitude": 63.12
+      },
+      "eligibility": false,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY",
+        "INSUFFICIENT_PRICE_HISTORY"
       ],
       "percentile": 74.46
     },
@@ -7003,68 +7005,6 @@
     },
     {
       "rank": 228,
-      "ticker": "AME",
-      "sector": "Industrials",
-      "peer_group": "Machinery",
-      "classification": "tactical-only candidate",
-      "structural_score": 62.6,
-      "tactical_score": 65.9805,
-      "price": 224.42,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 51463544832,
-      "median_dollar_volume_60d": 257050704.1168213,
-      "factors": {
-        "high_52w_proximity": 63.63,
-        "industry_relative_momentum": 66.98,
-        "industry_revision_breadth": 43.41,
-        "momentum_12_1": 77.4,
-        "momentum_6_1": 57.63,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 57.16,
-        "risk_tradability": 83.25
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 74.23
-    },
-    {
-      "rank": 229,
-      "ticker": "HAL",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 81.1,
-      "tactical_score": 47.4013,
-      "price": 30.23,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 25004027904,
-      "median_dollar_volume_60d": 397823182.18460083,
-      "factors": {
-        "high_52w_proximity": 27.61,
-        "industry_relative_momentum": 62.33,
-        "industry_revision_breadth": 35.44,
-        "momentum_12_1": 77.16,
-        "momentum_6_1": 6.04,
-        "revision_agreement": 42.75,
-        "revision_magnitude": 42.44,
-        "risk_tradability": 86.75
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 74.12
-    },
-    {
-      "rank": 230,
       "ticker": "VAC",
       "sector": "Consumer Cyclical",
       "peer_group": "Other Pre Profit",
@@ -7092,10 +7032,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 74.01
+      "percentile": 74.23
     },
     {
-      "rank": 231,
+      "rank": 229,
       "ticker": "VOYA",
       "sector": "Financial Services",
       "peer_group": "Financial Services",
@@ -7122,41 +7062,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 73.89
+      "percentile": 74.12
     },
     {
-      "rank": 232,
-      "ticker": "ADBE",
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "classification": "quality company, wait",
-      "structural_score": 79.0,
-      "tactical_score": 49.3195,
-      "price": 204.01,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 79402639360,
-      "median_dollar_volume_60d": 1285690244.8913574,
-      "factors": {
-        "high_52w_proximity": 12.44,
-        "industry_relative_momentum": 32.89,
-        "industry_revision_breadth": 72.25,
-        "momentum_12_1": 9.11,
-        "momentum_6_1": 37.63,
-        "revision_agreement": 30.31,
-        "revision_magnitude": 83.91,
-        "risk_tradability": 61.66
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 73.78
-    },
-    {
-      "rank": 233,
+      "rank": 230,
       "ticker": "FCX",
       "sector": "Basic Materials",
       "peer_group": "Commodity producers",
@@ -7184,41 +7093,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 73.67
+      "percentile": 74.01
     },
     {
-      "rank": 234,
-      "ticker": "HRB",
-      "sector": "Consumer Cyclical",
-      "peer_group": "Consumer Cyclical",
-      "classification": "quality company, wait",
-      "structural_score": 80.2,
-      "tactical_score": 48.0235,
-      "price": 49.72,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 6043619840,
-      "median_dollar_volume_60d": 85928664.35623169,
-      "factors": {
-        "high_52w_proximity": 75.12,
-        "industry_relative_momentum": 32.63,
-        "industry_revision_breadth": 25.4,
-        "momentum_12_1": 25.09,
-        "momentum_6_1": 91.01,
-        "revision_agreement": 35.27,
-        "revision_magnitude": 74.4,
-        "risk_tradability": 37.69
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 73.55
-    },
-    {
-      "rank": 235,
+      "rank": 231,
       "ticker": "KR",
       "sector": "Consumer Defensive",
       "peer_group": "Grocery Staples Retail",
@@ -7246,10 +7124,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 73.44
+      "percentile": 73.89
     },
     {
-      "rank": 236,
+      "rank": 232,
       "ticker": "DOV",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -7277,10 +7155,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 73.33
+      "percentile": 73.78
     },
     {
-      "rank": 237,
+      "rank": 233,
       "ticker": "ODFL",
       "sector": "Industrials",
       "peer_group": "Trucking",
@@ -7308,10 +7186,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 73.21
+      "percentile": 73.67
     },
     {
-      "rank": 238,
+      "rank": 234,
       "ticker": "ZD",
       "sector": "Communication Services",
       "peer_group": "Publishing Advertising",
@@ -7339,10 +7217,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 73.1
+      "percentile": 73.55
     },
     {
-      "rank": 239,
+      "rank": 235,
       "ticker": "RRX",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -7370,41 +7248,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.99
+      "percentile": 73.44
     },
     {
-      "rank": 240,
-      "ticker": "AMH",
-      "sector": "Real Estate",
-      "peer_group": "Residential Reit",
-      "classification": "high-conviction candidate",
-      "structural_score": 65.4,
-      "tactical_score": 62.6693,
-      "price": 32.9,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 13411125248,
-      "median_dollar_volume_60d": 71740561.62414551,
-      "factors": {
-        "high_52w_proximity": 77.96,
-        "industry_relative_momentum": 48.41,
-        "industry_revision_breadth": 2.52,
-        "momentum_12_1": 42.84,
-        "momentum_6_1": 72.31,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 92.78,
-        "risk_tradability": 64.02
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 72.87
-    },
-    {
-      "rank": 241,
+      "rank": 236,
       "ticker": "EXEL",
       "sector": "Healthcare",
       "peer_group": "Profitable Biotechnology",
@@ -7432,10 +7279,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.76
+      "percentile": 73.33
     },
     {
-      "rank": 242,
+      "rank": 237,
+      "ticker": "ADBE",
+      "sector": "Technology",
+      "peer_group": "Saas",
+      "classification": "quality company, wait",
+      "structural_score": 78.6,
+      "tactical_score": 49.3195,
+      "price": 204.01,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 79402639360,
+      "median_dollar_volume_60d": 1285690244.8913574,
+      "factors": {
+        "high_52w_proximity": 12.44,
+        "industry_relative_momentum": 32.89,
+        "industry_revision_breadth": 72.25,
+        "momentum_12_1": 9.11,
+        "momentum_6_1": 37.63,
+        "revision_agreement": 30.31,
+        "revision_magnitude": 83.91,
+        "risk_tradability": 61.66
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 73.21
+    },
+    {
+      "rank": 238,
       "ticker": "GWW",
       "sector": "Industrials",
       "peer_group": "Industrial Distribution",
@@ -7463,10 +7341,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.64
+      "percentile": 73.1
     },
     {
-      "rank": 243,
+      "rank": 239,
       "ticker": "KO",
       "sector": "Consumer Defensive",
       "peer_group": "Beverage Manufacturer",
@@ -7494,10 +7372,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.53
+      "percentile": 72.99
     },
     {
-      "rank": 244,
+      "rank": 240,
       "ticker": "LAMR",
       "sector": "Real Estate",
       "peer_group": "REITs",
@@ -7525,10 +7403,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.42
+      "percentile": 72.87
     },
     {
-      "rank": 245,
+      "rank": 241,
       "ticker": "ZTS",
       "sector": "Healthcare",
       "peer_group": "Healthcare",
@@ -7556,10 +7434,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.3
+      "percentile": 72.76
     },
     {
-      "rank": 246,
+      "rank": 242,
       "ticker": "HST",
       "sector": "Real Estate",
       "peer_group": "Hotel Reit",
@@ -7586,10 +7464,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.19
+      "percentile": 72.64
     },
     {
-      "rank": 247,
+      "rank": 243,
       "ticker": "NSC",
       "sector": "Industrials",
       "peer_group": "Railroad",
@@ -7616,41 +7494,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 72.08
+      "percentile": 72.53
     },
     {
-      "rank": 248,
-      "ticker": "BIIB",
-      "sector": "Healthcare",
-      "peer_group": "Large Cap Pharma",
-      "classification": "quality company, wait",
-      "structural_score": 68.8,
-      "tactical_score": 58.5873,
-      "price": 301.41,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 44554493952,
-      "median_dollar_volume_60d": 215532896.7590332,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 56.23,
-        "industry_revision_breadth": 67.43,
-        "momentum_12_1": 85.44,
-        "momentum_6_1": 46.39,
-        "revision_agreement": 46.69,
-        "revision_magnitude": 54.58,
-        "risk_tradability": 22.84
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 71.96
-    },
-    {
-      "rank": 249,
+      "rank": 244,
       "ticker": "MMSI",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -7678,10 +7525,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.85
+      "percentile": 72.42
     },
     {
-      "rank": 250,
+      "rank": 245,
       "ticker": "FLS",
       "sector": "Industrials",
       "peer_group": "Machinery",
@@ -7709,10 +7556,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.74
+      "percentile": 72.3
     },
     {
-      "rank": 251,
+      "rank": 246,
       "ticker": "UMBF",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -7740,10 +7587,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.62
+      "percentile": 72.19
     },
     {
-      "rank": 252,
+      "rank": 247,
       "ticker": "LH",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -7771,10 +7618,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.51
+      "percentile": 72.08
     },
     {
-      "rank": 253,
+      "rank": 248,
       "ticker": "PSX",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -7802,41 +7649,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.4
+      "percentile": 71.96
     },
     {
-      "rank": 254,
-      "ticker": "HELE",
-      "sector": "Consumer Defensive",
-      "peer_group": "Other Pre Profit",
-      "classification": "tactical-only candidate",
-      "structural_score": 60.7,
-      "tactical_score": 66.4949,
-      "price": 33.55,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 784638848,
-      "median_dollar_volume_60d": 14047617.332267761,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 82.63,
-        "industry_revision_breadth": 16.86,
-        "momentum_12_1": 52.07,
-        "momentum_6_1": 98.11,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 94.73,
-        "risk_tradability": 2.37
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 71.28
-    },
-    {
-      "rank": 255,
+      "rank": 249,
       "ticker": "IQV",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -7864,10 +7680,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.17
+      "percentile": 71.85
     },
     {
-      "rank": 256,
+      "rank": 250,
       "ticker": "ICUI",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -7895,10 +7711,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 71.06
+      "percentile": 71.74
     },
     {
-      "rank": 257,
+      "rank": 251,
       "ticker": "GILD",
       "sector": "Healthcare",
       "peer_group": "Biopharmaceutical companies",
@@ -7925,10 +7741,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.94
+      "percentile": 71.62
     },
     {
-      "rank": 258,
+      "rank": 252,
       "ticker": "AMD",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -7956,10 +7772,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.83
+      "percentile": 71.51
     },
     {
-      "rank": 259,
+      "rank": 253,
       "ticker": "IBOC",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -7987,10 +7803,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.72
+      "percentile": 71.4
     },
     {
-      "rank": 260,
+      "rank": 254,
       "ticker": "GEHC",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -8018,10 +7834,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.6
+      "percentile": 71.28
     },
     {
-      "rank": 261,
+      "rank": 255,
       "ticker": "WSFS",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -8049,10 +7865,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.49
+      "percentile": 71.17
     },
     {
-      "rank": 262,
+      "rank": 256,
       "ticker": "ULTA",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -8080,10 +7896,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.37
+      "percentile": 71.06
     },
     {
-      "rank": 263,
+      "rank": 257,
       "ticker": "CME",
       "sector": "Financial Services",
       "peer_group": "Financial Exchange",
@@ -8111,10 +7927,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.26
+      "percentile": 70.94
     },
     {
-      "rank": 264,
+      "rank": 258,
       "ticker": "LMT",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -8142,10 +7958,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.15
+      "percentile": 70.83
     },
     {
-      "rank": 265,
+      "rank": 259,
       "ticker": "RMD",
       "sector": "Healthcare",
       "peer_group": "Medical device companies",
@@ -8173,10 +7989,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 70.03
+      "percentile": 70.72
     },
     {
-      "rank": 266,
+      "rank": 260,
       "ticker": "RRC",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -8204,10 +8020,40 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.92
+      "percentile": 70.6
     },
     {
-      "rank": 267,
+      "rank": 261,
+      "ticker": "LRN",
+      "sector": "Consumer Defensive",
+      "peer_group": "Education Services",
+      "classification": "quality company, wait",
+      "structural_score": 83.7,
+      "tactical_score": 42.8735,
+      "price": 81.63,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 3432447744,
+      "median_dollar_volume_60d": 59286875.19836426,
+      "factors": {
+        "high_52w_proximity": 8.41,
+        "industry_revision_breadth": 0.4,
+        "momentum_12_1": 2.25,
+        "momentum_6_1": 12.78,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 87.51,
+        "risk_tradability": 11.24
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 70.49
+    },
+    {
+      "rank": 262,
       "ticker": "LIVN",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -8235,10 +8081,67 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.81
+      "percentile": 70.37
     },
     {
-      "rank": 268,
+      "rank": 263,
+      "ticker": "AYI",
+      "sector": "Industrials",
+      "peer_group": "Electrical Equipment",
+      "classification": "quality company, wait",
+      "structural_score": 77.5,
+      "tactical_score": 49.0082,
+      "price": 308.86,
+      "data_coverage": 0.58,
+      "coverage": 0.58,
+      "market_cap": 9171758080,
+      "median_dollar_volume_60d": 110633724.26147461,
+      "factors": {
+        "high_52w_proximity": 49.41,
+        "industry_revision_breadth": 84.86,
+        "momentum_12_1": 37.28,
+        "momentum_6_1": 75.15,
+        "revision_agreement": 25.8,
+        "revision_magnitude": 51.89,
+        "risk_tradability": 21.89
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 70.26
+    },
+    {
+      "rank": 264,
+      "ticker": "VRT",
+      "sector": "Industrials",
+      "peer_group": "Electrical Equipment",
+      "classification": "high-conviction candidate",
+      "structural_score": 66.1,
+      "tactical_score": 60.339,
+      "price": 170.46,
+      "data_coverage": 0.37,
+      "coverage": 0.37,
+      "market_cap": 65637400576,
+      "median_dollar_volume_60d": null,
+      "factors": {
+        "industry_revision_breadth": 44.32,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 51.89
+      },
+      "eligibility": false,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY",
+        "INSUFFICIENT_PRICE_HISTORY"
+      ],
+      "percentile": 70.15
+    },
+    {
+      "rank": 265,
       "ticker": "NWSA",
       "sector": "Communication Services",
       "peer_group": "Media Entertainment",
@@ -8266,30 +8169,30 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.69
+      "percentile": 70.03
     },
     {
-      "rank": 269,
-      "ticker": "ETN",
+      "rank": 266,
+      "ticker": "UPS",
       "sector": "Industrials",
-      "peer_group": "Machinery",
+      "peer_group": "Air Freight Logistics",
       "classification": "quality company, wait",
-      "structural_score": 66.3,
-      "tactical_score": 59.8398,
-      "price": 319.93,
+      "structural_score": 69.6,
+      "tactical_score": 56.4949,
+      "price": 109.23,
       "data_coverage": 0.62,
       "coverage": 0.62,
-      "market_cap": 124292800512,
-      "median_dollar_volume_60d": 938337578.8513184,
+      "market_cap": 93006004224,
+      "median_dollar_volume_60d": 530689382.9483032,
       "factors": {
-        "high_52w_proximity": 28.91,
-        "industry_relative_momentum": 40.45,
-        "industry_revision_breadth": 43.41,
-        "momentum_12_1": 60.24,
-        "momentum_6_1": 73.02,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 63.63,
-        "risk_tradability": 51.83
+        "high_52w_proximity": 73.58,
+        "industry_relative_momentum": 25.73,
+        "industry_revision_breadth": 36.47,
+        "momentum_12_1": 75.15,
+        "momentum_6_1": 40.59,
+        "revision_agreement": 59.76,
+        "revision_magnitude": 53.49,
+        "risk_tradability": 91.54
       },
       "eligibility": true,
       "current_membership": false,
@@ -8297,72 +8200,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.58
+      "percentile": 69.92
     },
     {
-      "rank": 270,
-      "ticker": "PNFP",
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "classification": "quality company, wait",
-      "structural_score": 82.0,
-      "tactical_score": 44.1107,
-      "price": 86.13,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 13016097792,
-      "median_dollar_volume_60d": 119659759.01870728,
-      "factors": {
-        "high_52w_proximity": 43.25,
-        "industry_relative_momentum": 33.95,
-        "industry_revision_breadth": 40.48,
-        "momentum_12_1": 53.49,
-        "momentum_6_1": 71.83,
-        "revision_agreement": 49.09,
-        "revision_magnitude": 37.34,
-        "risk_tradability": 31.36
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 69.47
-    },
-    {
-      "rank": 271,
-      "ticker": "VLO",
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "classification": "quality company, wait",
-      "structural_score": 76.7,
-      "tactical_score": 49.4069,
-      "price": 345.05,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 96229064704,
-      "median_dollar_volume_60d": 747896254.3945312,
-      "factors": {
-        "high_52w_proximity": 92.71,
-        "industry_relative_momentum": 92.44,
-        "industry_revision_breadth": 38.19,
-        "momentum_12_1": 95.03,
-        "momentum_6_1": 67.81,
-        "revision_agreement": 27.85,
-        "revision_magnitude": 11.0,
-        "risk_tradability": 82.01
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 69.35
-    },
-    {
-      "rank": 272,
+      "rank": 267,
       "ticker": "FR",
       "sector": "Real Estate",
       "peer_group": "Industrial Reit",
@@ -8390,10 +8231,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.24
+      "percentile": 69.81
     },
     {
-      "rank": 273,
+      "rank": 268,
       "ticker": "ITRI",
       "sector": "Technology",
       "peer_group": "Technology",
@@ -8421,10 +8262,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.13
+      "percentile": 69.69
     },
     {
-      "rank": 274,
+      "rank": 269,
       "ticker": "CASY",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -8452,10 +8293,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 69.01
+      "percentile": 69.58
     },
     {
-      "rank": 275,
+      "rank": 270,
       "ticker": "EWBC",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -8483,10 +8324,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.9
+      "percentile": 69.47
     },
     {
-      "rank": 276,
+      "rank": 271,
       "ticker": "CL",
       "sector": "Consumer Defensive",
       "peer_group": "Consumer Defensive",
@@ -8514,10 +8355,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.79
+      "percentile": 69.35
     },
     {
-      "rank": 277,
+      "rank": 272,
       "ticker": "MO",
       "sector": "Consumer Defensive",
       "peer_group": "Tobacco",
@@ -8544,10 +8385,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.67
+      "percentile": 69.24
     },
     {
-      "rank": 278,
+      "rank": 273,
       "ticker": "UTHR",
       "sector": "Healthcare",
       "peer_group": "Healthcare",
@@ -8575,10 +8416,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.56
+      "percentile": 69.13
     },
     {
-      "rank": 279,
+      "rank": 274,
       "ticker": "VZ",
       "sector": "Communication Services",
       "peer_group": "Telecom Carrier",
@@ -8606,10 +8447,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.44
+      "percentile": 69.01
     },
     {
-      "rank": 280,
+      "rank": 275,
+      "ticker": "HAL",
+      "sector": "Energy",
+      "peer_group": "Commodity producers",
+      "classification": "quality company, wait",
+      "structural_score": 78.1,
+      "tactical_score": 47.4013,
+      "price": 30.23,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 25004027904,
+      "median_dollar_volume_60d": 397823182.18460083,
+      "factors": {
+        "high_52w_proximity": 27.61,
+        "industry_relative_momentum": 62.33,
+        "industry_revision_breadth": 35.44,
+        "momentum_12_1": 77.16,
+        "momentum_6_1": 6.04,
+        "revision_agreement": 42.75,
+        "revision_magnitude": 42.44,
+        "risk_tradability": 86.75
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 68.9
+    },
+    {
+      "rank": 276,
       "ticker": "ZBH",
       "sector": "Healthcare",
       "peer_group": "Medical Devices",
@@ -8637,41 +8509,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.33
+      "percentile": 68.79
     },
     {
-      "rank": 281,
-      "ticker": "BAX",
-      "sector": "Healthcare",
-      "peer_group": "Medical Devices",
-      "classification": "tactical-only candidate",
-      "structural_score": 50.7,
-      "tactical_score": 74.6938,
-      "price": 25.11,
-      "data_coverage": 0.62,
-      "coverage": 0.62,
-      "market_cap": 12990613504,
-      "median_dollar_volume_60d": 136665854.26769257,
-      "factors": {
-        "high_52w_proximity": 64.69,
-        "industry_relative_momentum": 60.88,
-        "industry_revision_breadth": 76.49,
-        "momentum_12_1": 57.63,
-        "momentum_6_1": 94.67,
-        "revision_agreement": 84.25,
-        "revision_magnitude": 86.71,
-        "risk_tradability": 42.49
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [
-        "REVISION_BACKTEST_UNAVAILABLE",
-        "FORWARD_COLLECTION_ONLY"
-      ],
-      "percentile": 68.22
-    },
-    {
-      "rank": 282,
+      "rank": 277,
       "ticker": "MSCI",
       "sector": "Financial Services",
       "peer_group": "Financial Exchange",
@@ -8699,10 +8540,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 68.1
+      "percentile": 68.67
     },
     {
-      "rank": 283,
+      "rank": 278,
       "ticker": "NOV",
       "sector": "Energy",
       "peer_group": "Commodity producers",
@@ -8730,10 +8571,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.99
+      "percentile": 68.56
     },
     {
-      "rank": 284,
+      "rank": 279,
       "ticker": "HEI",
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
@@ -8761,10 +8602,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.88
+      "percentile": 68.44
     },
     {
-      "rank": 285,
+      "rank": 280,
       "ticker": "DDOG",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -8792,10 +8633,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.76
+      "percentile": 68.33
     },
     {
-      "rank": 286,
+      "rank": 281,
+      "ticker": "HRB",
+      "sector": "Consumer Cyclical",
+      "peer_group": "Consumer Cyclical",
+      "classification": "quality company, wait",
+      "structural_score": 77.2,
+      "tactical_score": 48.0235,
+      "price": 49.72,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 6043619840,
+      "median_dollar_volume_60d": 85928664.35623169,
+      "factors": {
+        "high_52w_proximity": 75.12,
+        "industry_relative_momentum": 32.63,
+        "industry_revision_breadth": 25.4,
+        "momentum_12_1": 25.09,
+        "momentum_6_1": 91.01,
+        "revision_agreement": 35.27,
+        "revision_magnitude": 74.4,
+        "risk_tradability": 37.69
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 68.22
+    },
+    {
+      "rank": 282,
       "ticker": "STT",
       "sector": "Financial Services",
       "peer_group": "Asset Manager",
@@ -8823,10 +8695,41 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.65
+      "percentile": 68.1
     },
     {
-      "rank": 287,
+      "rank": 283,
+      "ticker": "AMH",
+      "sector": "Real Estate",
+      "peer_group": "Residential Reit",
+      "classification": "tactical-only candidate",
+      "structural_score": 62.4,
+      "tactical_score": 62.6693,
+      "price": 32.9,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 13411125248,
+      "median_dollar_volume_60d": 71740561.62414551,
+      "factors": {
+        "high_52w_proximity": 77.96,
+        "industry_relative_momentum": 48.41,
+        "industry_revision_breadth": 2.52,
+        "momentum_12_1": 42.84,
+        "momentum_6_1": 72.31,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 92.78,
+        "risk_tradability": 64.02
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 67.99
+    },
+    {
+      "rank": 284,
       "ticker": "IDXX",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -8854,10 +8757,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.54
+      "percentile": 67.88
     },
     {
-      "rank": 288,
+      "rank": 285,
       "ticker": "NTNX",
       "sector": "Technology",
       "peer_group": "Saas",
@@ -8885,10 +8788,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.42
+      "percentile": 67.76
     },
     {
-      "rank": 289,
+      "rank": 286,
       "ticker": "CRL",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -8916,10 +8819,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.31
+      "percentile": 67.65
     },
     {
-      "rank": 290,
+      "rank": 287,
       "ticker": "VNO",
       "sector": "Real Estate",
       "peer_group": "REITs",
@@ -8947,10 +8850,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.2
+      "percentile": 67.54
     },
     {
-      "rank": 291,
+      "rank": 288,
       "ticker": "EPR",
       "sector": "Real Estate",
       "peer_group": "REITs",
@@ -8978,10 +8881,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 67.08
+      "percentile": 67.42
     },
     {
-      "rank": 292,
+      "rank": 289,
       "ticker": "SJM",
       "sector": "Consumer Defensive",
       "peer_group": "Packaged Food Processor",
@@ -9009,40 +8912,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.97
+      "percentile": 67.31
     },
     {
-      "rank": 293,
-      "ticker": "MSFT",
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "classification": "quality company, wait",
-      "structural_score": 70.1,
-      "tactical_score": 54.6392,
-      "price": 441.6,
-      "data_coverage": 0.75,
-      "coverage": 0.75,
-      "market_cap": 3279407546368,
-      "median_dollar_volume_60d": 13762391830.947876,
-      "factors": {
-        "dispersion_trend": 57.14,
-        "high_52w_proximity": 49.17,
-        "industry_relative_momentum": 71.49,
-        "industry_revision_breadth": 67.78,
-        "momentum_12_1": 29.11,
-        "momentum_6_1": 84.62,
-        "revision_acceleration": 14.29,
-        "revision_agreement": 60.67,
-        "revision_magnitude": 55.44,
-        "risk_tradability": 81.3
-      },
-      "eligibility": true,
-      "current_membership": false,
-      "reason_codes": [],
-      "percentile": 66.86
-    },
-    {
-      "rank": 294,
+      "rank": 290,
       "ticker": "RF",
       "sector": "Financial Services",
       "peer_group": "Banks",
@@ -9070,10 +8943,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.74
+      "percentile": 67.2
     },
     {
-      "rank": 295,
+      "rank": 291,
       "ticker": "HLT",
       "sector": "Consumer Cyclical",
       "peer_group": "Consumer Cyclical",
@@ -9101,10 +8974,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.63
+      "percentile": 67.08
     },
     {
-      "rank": 296,
+      "rank": 292,
       "ticker": "GFS",
       "sector": "Technology",
       "peer_group": "Semiconductor",
@@ -9132,10 +9005,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.52
+      "percentile": 66.97
     },
     {
-      "rank": 297,
+      "rank": 293,
       "ticker": "MSI",
       "sector": "Technology",
       "peer_group": "Networking Equipment",
@@ -9162,10 +9035,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.4
+      "percentile": 66.86
     },
     {
-      "rank": 298,
+      "rank": 294,
       "ticker": "MSA",
       "sector": "Industrials",
       "peer_group": "Industrials",
@@ -9193,10 +9066,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.29
+      "percentile": 66.74
     },
     {
-      "rank": 299,
+      "rank": 295,
       "ticker": "ADM",
       "sector": "Consumer Defensive",
       "peer_group": "Agricultural Processor",
@@ -9223,10 +9096,10 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
-      "percentile": 66.17
+      "percentile": 66.63
     },
     {
-      "rank": 300,
+      "rank": 296,
       "ticker": "MTD",
       "sector": "Healthcare",
       "peer_group": "Life Science Tools Diagnostics",
@@ -9254,13 +9127,137 @@
         "REVISION_BACKTEST_UNAVAILABLE",
         "FORWARD_COLLECTION_ONLY"
       ],
+      "percentile": 66.52
+    },
+    {
+      "rank": 297,
+      "ticker": "AMP",
+      "sector": "Financial Services",
+      "peer_group": "Asset Manager",
+      "classification": "quality company, wait",
+      "structural_score": 78.6,
+      "tactical_score": 45.8666,
+      "price": 475.03,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 41238528000,
+      "median_dollar_volume_60d": 293385505.4321289,
+      "factors": {
+        "high_52w_proximity": 54.98,
+        "industry_relative_momentum": 66.45,
+        "industry_revision_breadth": 26.49,
+        "momentum_12_1": 54.32,
+        "momentum_6_1": 74.08,
+        "revision_agreement": 20.38,
+        "revision_magnitude": 50.06,
+        "risk_tradability": 73.37
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 66.4
+    },
+    {
+      "rank": 298,
+      "ticker": "BIIB",
+      "sector": "Healthcare",
+      "peer_group": "Large Cap Pharma",
+      "classification": "quality company, wait",
+      "structural_score": 65.8,
+      "tactical_score": 58.5873,
+      "price": 301.41,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 44554493952,
+      "median_dollar_volume_60d": 215532896.7590332,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 56.23,
+        "industry_revision_breadth": 67.43,
+        "momentum_12_1": 85.44,
+        "momentum_6_1": 46.39,
+        "revision_agreement": 46.69,
+        "revision_magnitude": 54.58,
+        "risk_tradability": 22.84
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 66.29
+    },
+    {
+      "rank": 299,
+      "ticker": "TFX",
+      "sector": "Healthcare",
+      "peer_group": "Medical Devices",
+      "classification": "tactical-only candidate",
+      "structural_score": 53.2,
+      "tactical_score": 71.1831,
+      "price": 163.51,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 6485012480,
+      "median_dollar_volume_60d": 70212168.58062744,
+      "factors": {
+        "high_52w_proximity": 92.71,
+        "industry_relative_momentum": 39.39,
+        "industry_revision_breadth": 76.49,
+        "momentum_12_1": 48.4,
+        "momentum_6_1": 47.57,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 94.85,
+        "risk_tradability": 21.78
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
+      "percentile": 66.17
+    },
+    {
+      "rank": 300,
+      "ticker": "PLD",
+      "sector": "Real Estate",
+      "peer_group": "Industrial Reit",
+      "classification": "tactical-only candidate",
+      "structural_score": 49.0,
+      "tactical_score": 75.3475,
+      "price": 124.54,
+      "data_coverage": 0.62,
+      "coverage": 0.62,
+      "market_cap": 121086631936,
+      "median_dollar_volume_60d": 511311135.7116699,
+      "factors": {
+        "high_52w_proximity": 51.3,
+        "industry_relative_momentum": 55.97,
+        "industry_revision_breadth": 62.61,
+        "momentum_12_1": 66.98,
+        "momentum_6_1": 36.69,
+        "revision_agreement": 84.25,
+        "revision_magnitude": 98.28,
+        "risk_tradability": 89.7
+      },
+      "eligibility": true,
+      "current_membership": false,
+      "reason_codes": [
+        "REVISION_BACKTEST_UNAVAILABLE",
+        "FORWARD_COLLECTION_ONLY"
+      ],
       "percentile": 66.06
     }
   ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "9c3a87d543364ec247fd05f35de97f3b6ac9c7fb",
+    "git_commit_sha": "2e8be735e3cb368611169986e37ca37a3146e86f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-11T08:31:35.216613+00:00"
+    "generated_at": "2026-12-11T11:25:00.306617+00:00"
   }
 }

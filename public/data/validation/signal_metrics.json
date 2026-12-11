@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-11T08:33:28.005109+00:00",
+  "generated_at": "2026-12-11T11:26:34.666716+00:00",
   "groups": [
     {
       "id": "signal",
@@ -83,7 +83,7 @@
   ],
   "live_sample": {
     "days": 94,
-    "refreshes": 285,
+    "refreshes": 286,
     "first_date": "2026-08-05",
     "last_date": "2026-12-11"
   },
@@ -1390,8 +1390,8 @@
       "id": "sector_active_weights",
       "group": "construction",
       "label": "Sector active weights",
-      "value": 21.44,
-      "display": "Energy +21.4pp largest",
+      "value": 26.44,
+      "display": "Energy +26.4pp largest",
       "reads": "Current production-sector weights minus SPY, retained prospectively by date.",
       "kill_threshold": "Strategy sector classification coverage below 80%",
       "kill_threshold_value": null,
@@ -1401,22 +1401,22 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 240,
+      "observations": 241,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-11T08:21:44.222395+00:00",
+        "as_of": "2026-12-11T11:16:33.369052+00:00",
         "strategy": "production_shadow_equal_weight_top20",
         "benchmark": "SPY",
         "active_sector_weights": {
           "basic_materials": 0.0338,
           "communication_services": -0.0921,
-          "consumer_cyclical": -0.0495,
+          "consumer_cyclical": -0.0995,
           "consumer_defensive": -0.0013,
-          "energy": 0.2144,
+          "energy": 0.2644,
           "financial_services": 0.1755,
-          "healthcare": -0.0547,
-          "industrials": -0.0279,
+          "healthcare": -0.0047,
+          "industrials": -0.0779,
           "real_estate": -0.0187,
           "technology": -0.1579,
           "unclassified": -0.0001,
@@ -1424,12 +1424,10 @@
         },
         "strategy_sector_weights": {
           "basic_materials": 0.05,
-          "consumer_cyclical": 0.05,
           "consumer_defensive": 0.05,
-          "energy": 0.25,
+          "energy": 0.3,
           "financial_services": 0.3,
-          "healthcare": 0.05,
-          "industrials": 0.05,
+          "healthcare": 0.1,
           "technology": 0.2
         },
         "benchmark_sector_weights": {
@@ -1449,25 +1447,6 @@
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999,
         "history": [
-          {
-            "as_of": "2026-11-05T22:24:11.872473+00:00",
-            "active_sector_weights": {
-              "basic_materials": 0.0342,
-              "communication_services": -0.0842,
-              "consumer_cyclical": -0.0419,
-              "consumer_defensive": 0.0012,
-              "energy": 0.1609,
-              "financial_services": 0.2797,
-              "healthcare": -0.0025,
-              "industrials": -0.0261,
-              "real_estate": -0.018,
-              "technology": -0.2823,
-              "unclassified": -0.0001,
-              "utilities": -0.0209
-            },
-            "strategy_classified_weight": 1.0,
-            "benchmark_classified_weight": 0.9999
-          },
           {
             "as_of": "2026-11-06T01:53:28.816596+00:00",
             "active_sector_weights": {
@@ -2588,6 +2567,25 @@
             },
             "strategy_classified_weight": 1.0,
             "benchmark_classified_weight": 0.9999
+          },
+          {
+            "as_of": "2026-12-11T11:16:33.369052+00:00",
+            "active_sector_weights": {
+              "basic_materials": 0.0338,
+              "communication_services": -0.0921,
+              "consumer_cyclical": -0.0995,
+              "consumer_defensive": -0.0013,
+              "energy": 0.2644,
+              "financial_services": 0.1755,
+              "healthcare": -0.0047,
+              "industrials": -0.0779,
+              "real_estate": -0.0187,
+              "technology": -0.1579,
+              "unclassified": -0.0001,
+              "utilities": -0.0215
+            },
+            "strategy_classified_weight": 1.0,
+            "benchmark_classified_weight": 0.9999
           }
         ]
       },
@@ -2608,11 +2606,11 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 240,
+      "observations": 241,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-11T08:21:44.222395+00:00",
+        "as_of": "2026-12-11T11:16:33.369052+00:00",
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999
       },
@@ -2622,8 +2620,8 @@
       "id": "sector_allocation_effect",
       "group": "construction",
       "label": "Sector allocation effect",
-      "value": 2.328,
-      "display": "+2.33pp vs SPY (2026-08-14 to 2026-12-11)",
+      "value": 3.52,
+      "display": "+3.52pp vs SPY (2026-08-14 to 2026-12-11)",
       "reads": "Sum across sectors of (active weight) times (that sector's real index return minus SPY's), using real sector SPDR ETFs. Positive means the sector tilt itself added return; says nothing about which stocks were picked within each sector.",
       "kill_threshold": null,
       "kill_threshold_value": null,
@@ -2633,16 +2631,16 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 240,
+      "observations": 241,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
         "start": "2026-08-14",
         "end": "2026-12-11",
-        "snapshots": 240,
-        "as_of": "2026-12-11T08:21:44.222395+00:00",
+        "snapshots": 241,
+        "as_of": "2026-12-11T11:16:33.369052+00:00",
         "benchmark_return_pct": -9.16,
-        "total_allocation_effect_pct": 2.328,
+        "total_allocation_effect_pct": 3.52,
         "sectors": {
           "basic_materials": {
             "ticker": "XLB",
@@ -2662,11 +2660,11 @@
           },
           "consumer_cyclical": {
             "ticker": "XLY",
-            "strategy_weight": 0.05,
+            "strategy_weight": 0.0,
             "benchmark_weight": 0.0995,
-            "active_weight": -0.0495,
+            "active_weight": -0.0995,
             "sector_return_pct": -3.04,
-            "allocation_effect_pct": -0.303
+            "allocation_effect_pct": -0.609
           },
           "consumer_defensive": {
             "ticker": "XLP",
@@ -2678,11 +2676,11 @@
           },
           "energy": {
             "ticker": "XLE",
-            "strategy_weight": 0.25,
+            "strategy_weight": 0.3,
             "benchmark_weight": 0.0356,
-            "active_weight": 0.2144,
+            "active_weight": 0.2644,
             "sector_return_pct": 0.4,
-            "allocation_effect_pct": 2.05
+            "allocation_effect_pct": 2.528
           },
           "financial_services": {
             "ticker": "XLF",
@@ -2694,19 +2692,19 @@
           },
           "healthcare": {
             "ticker": "XLV",
-            "strategy_weight": 0.05,
+            "strategy_weight": 0.1,
             "benchmark_weight": 0.1047,
-            "active_weight": -0.0547,
+            "active_weight": -0.0047,
             "sector_return_pct": 7.74,
-            "allocation_effect_pct": -0.924
+            "allocation_effect_pct": -0.079
           },
           "industrials": {
             "ticker": "XLI",
-            "strategy_weight": 0.05,
+            "strategy_weight": 0.0,
             "benchmark_weight": 0.0779,
-            "active_weight": -0.0279,
+            "active_weight": -0.0779,
             "sector_return_pct": -12.66,
-            "allocation_effect_pct": 0.098
+            "allocation_effect_pct": 0.273
           },
           "real_estate": {
             "ticker": "XLRE",
@@ -11844,13 +11842,13 @@
           },
           {
             "feature": "ev_to_ebitda",
-            "psi": 0.0147,
+            "psi": 0.0146,
             "baseline_observations": 5073,
             "current_observations": 14697
           },
           {
             "feature": "free_cash_flow_yield",
-            "psi": 0.0129,
+            "psi": 0.013,
             "baseline_observations": 12622,
             "current_observations": 13068
           },
@@ -13031,7 +13029,7 @@
         "status": "ready",
         "value": 1,
         "date": "2026-12-11",
-        "refresh_id": "advisor-2026-12-11T08:21:44.222395+00:00",
+        "refresh_id": "advisor-2026-12-11T11:16:33.369052+00:00",
         "rows": 884,
         "missing_prices": 1,
         "missing_price_tickers": [
@@ -13046,7 +13044,7 @@
         "universe_churn": {
           "added": [],
           "removed": [],
-          "observed_at": "2026-12-11T08:20:57.942328+00:00"
+          "observed_at": "2026-12-11T11:16:23.498921+00:00"
         },
         "corporate_action_monitoring": {
           "status": "not_available",
@@ -13102,8 +13100,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "9c3a87d543364ec247fd05f35de97f3b6ac9c7fb",
+    "git_commit_sha": "2e8be735e3cb368611169986e37ca37a3146e86f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-11T08:33:28.005109+00:00"
+    "generated_at": "2026-12-11T11:26:34.666716+00:00"
   }
 }
