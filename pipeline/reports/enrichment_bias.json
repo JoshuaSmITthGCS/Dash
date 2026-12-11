@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:49:47.503401+00:00",
+  "generated_at": "2026-12-11T08:32:24.296026+00:00",
   "method": "Computed entirely from public/data/advisor.json as committed -- no network calls.",
   "coverage_by_collection": {
     "research": {
@@ -15,7 +15,7 @@
           "total": 40
         },
         "financial_health": {
-          "scored": 31,
+          "scored": 33,
           "total": 40
         },
         "growth": {
@@ -37,7 +37,7 @@
       "total_rows": 844,
       "categories": {
         "accounting_quality": {
-          "scored": 840,
+          "scored": 841,
           "total": 844
         },
         "capital_allocation": {
@@ -45,7 +45,7 @@
           "total": 844
         },
         "financial_health": {
-          "scored": 806,
+          "scored": 804,
           "total": 844
         },
         "growth": {
@@ -64,27 +64,27 @@
     }
   },
   "enriched_vs_non_enriched": {
-    "enriched_count": 880,
-    "non_enriched_count": 4,
+    "enriched_count": 881,
+    "non_enriched_count": 3,
     "score": {
       "enriched": {
-        "n": 880,
-        "mean": 63.65,
-        "median": 65.25,
-        "stdev": 11.29
+        "n": 881,
+        "mean": 64.13,
+        "median": 65.3,
+        "stdev": 11.72
       },
       "non_enriched": {
-        "n": 4,
-        "mean": 61.15,
-        "median": 58.75,
-        "stdev": 8.75
+        "n": 3,
+        "mean": 55.03,
+        "median": 53.9,
+        "stdev": 3.05
       }
     },
     "sector_distribution": {
       "enriched": {
         "Technology": 154,
         "Industrials": 147,
-        "Financial Services": 123,
+        "Financial Services": 124,
         "Consumer Cyclical": 112,
         "Healthcare": 100,
         "Consumer Defensive": 55,
@@ -97,7 +97,6 @@
       },
       "non_enriched": {
         "ETF": 2,
-        "Financial Services": 1,
         "Unknown": 1
       }
     },

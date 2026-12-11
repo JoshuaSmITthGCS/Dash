@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 282,
+  "refreshes_observed": 283,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28466,6 +28466,83 @@
           ],
           "score_delta": 0.8,
           "confidence_delta": -0.02
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-10T09:40:52.374066+00:00",
+      "current_refresh": "advisor-2026-12-11T08:21:44.222395+00:00",
+      "shared_tickers": 884,
+      "rank_turnover": {
+        "top_40": 0.25,
+        "top_100": 0.25
+      },
+      "tickers_with_availability_driven_change": 6,
+      "tickers_with_availability_driven_change_pct": 0.007,
+      "mean_abs_score_delta": 1.34,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "AZO",
+          "metrics_with_value_change": [
+            "earnings_growth"
+          ],
+          "metrics_with_availability_change": [
+            "free_cash_flow_yield"
+          ],
+          "score_delta": 3.0,
+          "confidence_delta": -0.02
+        },
+        {
+          "ticker": "NBIS",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "ev_to_ebit"
+          ],
+          "score_delta": -2.5,
+          "confidence_delta": 0.03
+        },
+        {
+          "ticker": "MCY",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "price_to_tangible_book"
+          ],
+          "score_delta": 0.5,
+          "confidence_delta": 0.02
+        },
+        {
+          "ticker": "CPB",
+          "metrics_with_value_change": [
+            "return_on_equity",
+            "sales_multiple"
+          ],
+          "metrics_with_availability_change": [
+            "earnings_growth"
+          ],
+          "score_delta": 0.3,
+          "confidence_delta": 0.02
+        },
+        {
+          "ticker": "OZK",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "accruals_ratio",
+            "asset_growth"
+          ],
+          "score_delta": 0.2,
+          "confidence_delta": 0.07
+        },
+        {
+          "ticker": "ADBE",
+          "metrics_with_value_change": [
+            "earnings_growth"
+          ],
+          "metrics_with_availability_change": [
+            "free_cash_flow_yield"
+          ],
+          "score_delta": -0.1,
+          "confidence_delta": -0.03
         }
       ]
     }

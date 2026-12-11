@@ -1,0 +1,206 @@
+{
+  "schema_version": "1.0.0",
+  "ticker": "O",
+  "observed_at": "2026-12-11T05:56:24+00:00",
+  "source": "yahoo",
+  "point_in_time": true,
+  "content_sha256": "ee02a21052f298313ab4e26432a2977783549d41450a374ea257423dfb1450de",
+  "estimates": {
+    "provider": "yahoo",
+    "fetched_at": "2026-12-11T05:56:24+00:00",
+    "freshness": "current",
+    "collection_status": "FORWARD_COLLECTION_ONLY",
+    "horizons": {
+      "current_quarter": {
+        "eps_consensus": 0.43582,
+        "revenue_consensus": 1492634290,
+        "analyst_count": 2,
+        "upward_revisions": 1,
+        "downward_revisions": 0,
+        "estimate_high": 0.45599,
+        "estimate_low": 0.41564,
+        "dispersion": 0.0925840943508788,
+        "fiscal_period": "current_quarter",
+        "available_at": "2026-12-11T05:56:24+00:00"
+      },
+      "next_quarter": {
+        "eps_consensus": 0.26788,
+        "revenue_consensus": 1529533000,
+        "analyst_count": 1,
+        "upward_revisions": 0,
+        "downward_revisions": 1,
+        "estimate_high": 0.26788,
+        "estimate_low": 0.26788,
+        "dispersion": 0.0,
+        "fiscal_period": "next_quarter",
+        "available_at": "2026-12-11T05:56:24+00:00"
+      },
+      "current_year": {
+        "eps_consensus": 1.56805,
+        "revenue_consensus": 5842400700,
+        "analyst_count": 8,
+        "upward_revisions": 2,
+        "downward_revisions": 0,
+        "estimate_high": 1.65,
+        "estimate_low": 1.52,
+        "dispersion": 0.08290551959440062,
+        "fiscal_period": "current_year",
+        "available_at": "2026-12-11T05:56:24+00:00"
+      },
+      "next_year": {
+        "eps_consensus": 1.61881,
+        "revenue_consensus": 6274221620,
+        "analyst_count": 3,
+        "upward_revisions": 1,
+        "downward_revisions": 1,
+        "estimate_high": 1.85712,
+        "estimate_low": 1.20932,
+        "dispersion": 0.40017049561097356,
+        "fiscal_period": "next_year",
+        "available_at": "2026-12-11T05:56:24+00:00"
+      }
+    },
+    "raw_provider_tables": {
+      "earnings_estimate": {
+        "0q": {
+          "avg": 0.43582,
+          "low": 0.41564,
+          "high": 0.45599,
+          "yearAgoEps": 0.3317,
+          "numberOfAnalysts": 2,
+          "growth": 0.3139,
+          "currency": "USD"
+        },
+        "+1q": {
+          "avg": 0.26788,
+          "low": 0.26788,
+          "high": 0.26788,
+          "yearAgoEps": 0.3442,
+          "numberOfAnalysts": 1,
+          "growth": -0.2217,
+          "currency": "USD"
+        },
+        "0y": {
+          "avg": 1.56805,
+          "low": 1.52,
+          "high": 1.65,
+          "yearAgoEps": 1.17,
+          "numberOfAnalysts": 8,
+          "growth": 0.3402,
+          "currency": "USD"
+        },
+        "+1y": {
+          "avg": 1.61881,
+          "low": 1.20932,
+          "high": 1.85712,
+          "yearAgoEps": 1.62126,
+          "numberOfAnalysts": 3,
+          "growth": -0.0015,
+          "currency": "USD"
+        }
+      },
+      "revenue_estimate": {
+        "0q": {
+          "avg": 1492634290,
+          "low": 1447358000,
+          "high": 1532000000,
+          "numberOfAnalysts": 7,
+          "yearAgoRevenue": 1399585000,
+          "growth": 0.0665,
+          "currency": "USD"
+        },
+        "+1q": {
+          "avg": 1529533000,
+          "low": 1489484000,
+          "high": 1562766000,
+          "numberOfAnalysts": 3,
+          "yearAgoRevenue": 1440817000,
+          "growth": 0.0616,
+          "currency": "USD"
+        },
+        "0y": {
+          "avg": 5842400700,
+          "low": 5798441000,
+          "high": 5883100000,
+          "numberOfAnalysts": 8,
+          "yearAgoRevenue": 5437332000,
+          "growth": 0.074499995,
+          "currency": "USD"
+        },
+        "+1y": {
+          "avg": 6274221620,
+          "low": 5979314000,
+          "high": 6758100000,
+          "numberOfAnalysts": 8,
+          "yearAgoRevenue": 5842400700,
+          "growth": 0.0739,
+          "currency": "USD"
+        }
+      },
+      "eps_trend": {
+        "0q": {
+          "current": 0.43582,
+          "7daysAgo": 0.41564,
+          "30daysAgo": 0.42592,
+          "60daysAgo": 0.42592,
+          "90daysAgo": 0.42592,
+          "currency": "USD"
+        },
+        "+1q": {
+          "current": 0.26788,
+          "7daysAgo": 0.37449,
+          "30daysAgo": 0.37449,
+          "60daysAgo": 0.37449,
+          "90daysAgo": 0.35345,
+          "currency": "USD"
+        },
+        "0y": {
+          "current": 1.56805,
+          "7daysAgo": 1.56714,
+          "30daysAgo": 1.55333,
+          "60daysAgo": 1.511,
+          "90daysAgo": 1.50987,
+          "currency": "USD"
+        },
+        "+1y": {
+          "current": 1.61881,
+          "7daysAgo": 1.58531,
+          "30daysAgo": 1.55302,
+          "60daysAgo": 1.55302,
+          "90daysAgo": 1.55302,
+          "currency": "USD"
+        }
+      },
+      "eps_revisions": {
+        "0q": {
+          "upLast7days": 1,
+          "upLast30days": 1,
+          "downLast30days": 0,
+          "downLast7Days": 0,
+          "currency": "USD"
+        },
+        "+1q": {
+          "upLast7days": 0,
+          "upLast30days": 0,
+          "downLast30days": 1,
+          "downLast7Days": 1,
+          "currency": "USD"
+        },
+        "0y": {
+          "upLast7days": 2,
+          "upLast30days": 6,
+          "downLast30days": 0,
+          "downLast7Days": 0,
+          "currency": "USD"
+        },
+        "+1y": {
+          "upLast7days": 1,
+          "upLast30days": 1,
+          "downLast30days": 1,
+          "downLast7Days": 0,
+          "currency": "USD"
+        }
+      }
+    }
+  }
+}

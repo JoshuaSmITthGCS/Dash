@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-10T09:50:43.076750+00:00",
+  "generated_at": "2026-12-11T08:33:30.116427+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before growth_pit_store began recording - this module never reconstructs a growth score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 69,
+  "snapshot_dates_recorded": 70,
   "metrics": {
     "breakout_in_progress": {
       "requires_live_sample": true,
       "horizon_days": 30,
-      "eligible_periods": 49,
+      "eligible_periods": 50,
       "minimum_icir_periods": 24,
       "status": "eligible",
-      "mean_rank_ic": -0.0616,
-      "icir": -0.824,
-      "t_stat": -1.665,
-      "hit_rate": 0.347,
+      "mean_rank_ic": -0.0599,
+      "icir": -0.809,
+      "t_stat": -1.651,
+      "hit_rate": 0.36,
       "clears_multiple_testing_bar": false,
       "periods": [
         {
@@ -312,50 +312,56 @@
           "end_date": "2026-12-10",
           "sample_size": 73,
           "rank_ic": 0.09005923731951129
+        },
+        {
+          "start_date": "2026-11-11",
+          "end_date": "2026-12-11",
+          "sample_size": 90,
+          "rank_ic": 0.022661233897188954
         }
       ],
       "attribution": {
-        "eligible_periods": 49,
+        "eligible_periods": 50,
         "minimum_icir_periods": 24,
         "status": "eligible",
         "composite": {
-          "mean_rank_ic": -0.0616,
-          "icir": -0.824,
-          "t_stat": -1.665,
-          "hit_rate": 0.347,
+          "mean_rank_ic": -0.0599,
+          "icir": -0.809,
+          "t_stat": -1.651,
+          "hit_rate": 0.36,
           "clears_multiple_testing_bar": false
         },
         "metrics": {
           "burst": {
             "weight": 0.4,
-            "own_eligible_periods": 49,
-            "own_rank_ic": -0.0578,
-            "own_icir": -0.774,
-            "delta_ic": -0.0055,
+            "own_eligible_periods": 50,
+            "own_rank_ic": -0.0562,
+            "own_icir": -0.76,
+            "delta_ic": -0.005,
             "hurts_composite": true
           },
           "accel_score": {
             "weight": 0.3,
-            "own_eligible_periods": 49,
-            "own_rank_ic": -0.0253,
-            "own_icir": -0.38,
-            "delta_ic": -0.0006,
+            "own_eligible_periods": 50,
+            "own_rank_ic": -0.0268,
+            "own_icir": -0.405,
+            "delta_ic": -0.0013,
             "hurts_composite": true
           },
           "trend": {
             "weight": 0.2,
-            "own_eligible_periods": 49,
-            "own_rank_ic": -0.0696,
-            "own_icir": -0.958,
-            "delta_ic": -0.0175,
+            "own_eligible_periods": 50,
+            "own_rank_ic": -0.0637,
+            "own_icir": -0.874,
+            "delta_ic": -0.0159,
             "hurts_composite": true
           },
           "volume": {
             "weight": 0.1,
-            "own_eligible_periods": 49,
-            "own_rank_ic": 0.0136,
-            "own_icir": 0.179,
-            "delta_ic": -0.0001,
+            "own_eligible_periods": 50,
+            "own_rank_ic": 0.0116,
+            "own_icir": 0.153,
+            "delta_ic": -0.0002,
             "hurts_composite": true
           }
         }
@@ -364,7 +370,7 @@
     "emerging_growth": {
       "requires_live_sample": true,
       "horizon_days": 91,
-      "eligible_periods": 8,
+      "eligible_periods": 9,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -374,7 +380,7 @@
       "clears_multiple_testing_bar": false,
       "periods": [],
       "attribution": {
-        "eligible_periods": 8,
+        "eligible_periods": 9,
         "minimum_icir_periods": 24,
         "status": "accumulating",
         "composite": {
@@ -395,7 +401,7 @@
           },
           "margin_score": {
             "weight": 0.2,
-            "own_eligible_periods": 8,
+            "own_eligible_periods": 9,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -403,7 +409,7 @@
           },
           "strength_score": {
             "weight": 0.2,
-            "own_eligible_periods": 8,
+            "own_eligible_periods": 9,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -424,8 +430,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "36ee121e9cf39bdc04394c3290329ac04ca35963",
+    "git_commit_sha": "9c3a87d543364ec247fd05f35de97f3b6ac9c7fb",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-10T09:50:43.076750+00:00"
+    "generated_at": "2026-12-11T08:33:30.116427+00:00"
   }
 }
