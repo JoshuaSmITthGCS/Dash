@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 284,
+  "refreshes_observed": 285,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28559,6 +28559,30 @@
       "mean_abs_score_delta": 0.4,
       "mean_abs_confidence_delta": 0.0,
       "largest_availability_driven_movers": []
+    },
+    {
+      "previous_refresh": "advisor-2026-12-11T11:16:33.369052+00:00",
+      "current_refresh": "advisor-2026-12-14T08:06:08.317127+00:00",
+      "shared_tickers": 884,
+      "rank_turnover": {
+        "top_40": 0.1,
+        "top_100": 0.1
+      },
+      "tickers_with_availability_driven_change": 1,
+      "tickers_with_availability_driven_change_pct": 0.001,
+      "mean_abs_score_delta": 0.3,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "COO",
+          "metrics_with_value_change": [],
+          "metrics_with_availability_change": [
+            "free_cash_flow_yield"
+          ],
+          "score_delta": -3.3,
+          "confidence_delta": 0.03
+        }
+      ]
     }
   ],
   "peer_group_recomposition": {
