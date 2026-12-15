@@ -1,6 +1,38 @@
 {
   "cash_secured_puts": {},
-  "covered_calls": {},
+  "covered_calls": {
+    "BAC": {
+      "capital_required": 4425.99983215332,
+      "date_predicted": "2026-12-15",
+      "entry_underlying_price": 44.2599983215332,
+      "expiration": "2026-12-24",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "premium": 0.025,
+          "strike": 48.0
+        }
+      ],
+      "stock_leg": true
+    }
+  },
   "options": {},
-  "short_term_trades": {}
+  "short_term_trades": {
+    "BAC": {
+      "capital_required": 4425.99983215332,
+      "date_predicted": "2026-12-15",
+      "entry_underlying_price": 44.2599983215332,
+      "expiration": "2026-12-24",
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "premium": 0.025,
+          "strike": 48.0
+        }
+      ],
+      "stock_leg": true
+    }
+  }
 }

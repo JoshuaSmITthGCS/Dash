@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_version": "covered-call-v1.0.0",
   "config_version": "screens-v1.0.0",
-  "generated_at": "2026-12-14T08:07:31.282915+00:00",
+  "generated_at": "2026-12-15T14:26:49.396481+00:00",
   "status": "success",
   "window": {
     "min_days_to_expiration": 1,
@@ -10,11 +10,61 @@
     "target_days_to_expiration": 7,
     "target_delta": 0.3
   },
-  "results": [],
+  "results": [
+    {
+      "rank": 1,
+      "ticker": "BAC",
+      "eligibility": true,
+      "sector": "Financial Services",
+      "peer_group": "Large banks",
+      "percentile": 0.0,
+      "score": 0.0,
+      "structural_score": 66.3,
+      "data_coverage": 0.7,
+      "price": 44.2599983215332,
+      "trend_20d": -0.1325,
+      "realized_volatility_20d": 0.2115,
+      "expiration": "2026-12-24",
+      "days_to_expiration": 9,
+      "capital_required": 4425.99983215332,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "call",
+          "strike": 48.0,
+          "bid": 0.01,
+          "ask": 0.04,
+          "mid": 0.025,
+          "spread_pct": 1.2,
+          "implied_volatility": 0.2890696093749999,
+          "open_interest": 611,
+          "delta": 0.0388
+        }
+      ],
+      "metrics": {
+        "premium": 0.025,
+        "breakeven": 44.235,
+        "annualized_yield": 0.0229,
+        "expected_value_pct": 0.0035,
+        "max_return_if_assigned_pct": 0.0851,
+        "probability_assigned": 0.0388,
+        "downside_cushion_pct": 0.0006,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": null,
+        "research_confidence": 11.41
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-15",
+        "pnl_dollars": 2.13,
+        "pnl_pct_of_capital": 0.05
+      }
+    }
+  ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "5e98d1bb10d1b3caa56a6c1aad8e3365f2523a15",
+    "git_commit_sha": "a7fa1067239acb94a9448a35cdede74eb32fca2e",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-14T08:07:31.282915+00:00"
+    "generated_at": "2026-12-15T14:26:49.396481+00:00"
   }
 }

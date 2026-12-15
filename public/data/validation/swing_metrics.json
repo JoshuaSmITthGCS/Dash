@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-14T08:14:37.555993+00:00",
+  "generated_at": "2026-12-15T14:34:50.872044+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before shadow_store/swing or swing_pit_store began recording - this module never reconstructs a swing signal or leg score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 77,
-  "attribution_snapshot_dates_recorded": 71,
+  "snapshot_dates_recorded": 78,
+  "attribution_snapshot_dates_recorded": 72,
   "horizon_days": 14,
   "metrics": {
     "composite_z": {
       "requires_live_sample": true,
-      "eligible_periods": 68,
+      "eligible_periods": 69,
       "minimum_icir_periods": 24,
       "status": "eligible",
-      "mean_rank_ic": 0.0881,
-      "icir": 1.118,
-      "t_stat": 2.662,
-      "hit_rate": 0.618,
+      "mean_rank_ic": 0.0889,
+      "icir": 1.136,
+      "t_stat": 2.725,
+      "hit_rate": 0.623,
       "clears_multiple_testing_bar": false,
       "periods": [
         {
@@ -427,60 +427,66 @@
           "end_date": "2026-12-11",
           "sample_size": 7,
           "rank_ic": 0.5357142857142857
+        },
+        {
+          "start_date": "2026-12-01",
+          "end_date": "2026-12-15",
+          "sample_size": 6,
+          "rank_ic": 0.14285714285714285
         }
       ]
     }
   },
   "attribution": {
-    "eligible_periods": 62,
+    "eligible_periods": 63,
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
-      "mean_rank_ic": -0.0385,
-      "icir": -0.949,
-      "t_stat": -2.157,
-      "hit_rate": 0.484,
+      "mean_rank_ic": -0.0383,
+      "icir": -0.953,
+      "t_stat": -2.183,
+      "hit_rate": 0.476,
       "clears_multiple_testing_bar": false
     },
     "metrics": {
       "pead_drift": {
         "weight": 0.3,
-        "own_eligible_periods": 62,
-        "own_rank_ic": -0.0832,
-        "own_icir": -2.336,
-        "delta_ic": -0.0813,
+        "own_eligible_periods": 63,
+        "own_rank_ic": -0.0842,
+        "own_icir": -2.379,
+        "delta_ic": -0.0815,
         "hurts_composite": true
       },
       "analyst_revision": {
         "weight": 0.25,
-        "own_eligible_periods": 62,
-        "own_rank_ic": -0.0084,
-        "own_icir": -0.238,
-        "delta_ic": -0.0081,
+        "own_eligible_periods": 63,
+        "own_rank_ic": -0.007,
+        "own_icir": -0.197,
+        "delta_ic": -0.0064,
         "hurts_composite": true
       },
       "high_volume_premium": {
         "weight": 0.2,
-        "own_eligible_periods": 62,
-        "own_rank_ic": 0.0314,
-        "own_icir": 1.501,
-        "delta_ic": 0.0234,
+        "own_eligible_periods": 63,
+        "own_rank_ic": 0.0306,
+        "own_icir": 1.465,
+        "delta_ic": 0.023,
         "hurts_composite": false
       },
       "high_52w_proximity": {
         "weight": 0.15,
-        "own_eligible_periods": 62,
-        "own_rank_ic": -0.0133,
-        "own_icir": -0.402,
-        "delta_ic": -0.0008,
-        "hurts_composite": true
+        "own_eligible_periods": 63,
+        "own_rank_ic": -0.0118,
+        "own_icir": -0.359,
+        "delta_ic": 0.0005,
+        "hurts_composite": false
       },
       "short_term_reversal": {
         "weight": 0.1,
-        "own_eligible_periods": 62,
-        "own_rank_ic": 0.0536,
-        "own_icir": 1.472,
-        "delta_ic": 0.013,
+        "own_eligible_periods": 63,
+        "own_rank_ic": 0.052,
+        "own_icir": 1.432,
+        "delta_ic": 0.0123,
         "hurts_composite": false
       }
     }
@@ -488,8 +494,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "5e98d1bb10d1b3caa56a6c1aad8e3365f2523a15",
+    "git_commit_sha": "a7fa1067239acb94a9448a35cdede74eb32fca2e",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-14T08:14:37.555993+00:00"
+    "generated_at": "2026-12-15T14:34:50.872044+00:00"
   }
 }
