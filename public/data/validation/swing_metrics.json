@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:34:50.872044+00:00",
+  "generated_at": "2026-12-15T16:10:21.537782+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
@@ -442,9 +442,9 @@
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
-      "mean_rank_ic": -0.0383,
-      "icir": -0.953,
-      "t_stat": -2.183,
+      "mean_rank_ic": -0.0381,
+      "icir": -0.946,
+      "t_stat": -2.168,
       "hit_rate": 0.476,
       "clears_multiple_testing_bar": false
     },
@@ -452,41 +452,41 @@
       "pead_drift": {
         "weight": 0.3,
         "own_eligible_periods": 63,
-        "own_rank_ic": -0.0842,
-        "own_icir": -2.379,
-        "delta_ic": -0.0815,
+        "own_rank_ic": -0.0841,
+        "own_icir": -2.378,
+        "delta_ic": -0.0813,
         "hurts_composite": true
       },
       "analyst_revision": {
         "weight": 0.25,
         "own_eligible_periods": 63,
-        "own_rank_ic": -0.007,
-        "own_icir": -0.197,
-        "delta_ic": -0.0064,
+        "own_rank_ic": -0.0068,
+        "own_icir": -0.191,
+        "delta_ic": -0.0062,
         "hurts_composite": true
       },
       "high_volume_premium": {
         "weight": 0.2,
         "own_eligible_periods": 63,
-        "own_rank_ic": 0.0306,
-        "own_icir": 1.465,
-        "delta_ic": 0.023,
+        "own_rank_ic": 0.0304,
+        "own_icir": 1.455,
+        "delta_ic": 0.0229,
         "hurts_composite": false
       },
       "high_52w_proximity": {
         "weight": 0.15,
         "own_eligible_periods": 63,
-        "own_rank_ic": -0.0118,
-        "own_icir": -0.359,
-        "delta_ic": 0.0005,
+        "own_rank_ic": -0.0122,
+        "own_icir": -0.372,
+        "delta_ic": 0.0003,
         "hurts_composite": false
       },
       "short_term_reversal": {
         "weight": 0.1,
         "own_eligible_periods": 63,
-        "own_rank_ic": 0.052,
-        "own_icir": 1.432,
-        "delta_ic": 0.0123,
+        "own_rank_ic": 0.0525,
+        "own_icir": 1.45,
+        "delta_ic": 0.0126,
         "hurts_composite": false
       }
     }
@@ -494,8 +494,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "a7fa1067239acb94a9448a35cdede74eb32fca2e",
+    "git_commit_sha": "2f8370993c462fa1052a1dc891c89286f7a15954",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-15T14:34:50.872044+00:00"
+    "generated_at": "2026-12-15T16:10:21.537782+00:00"
   }
 }
