@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T16:10:19.766593+00:00",
+  "generated_at": "2026-12-16T08:29:54.593471+00:00",
   "groups": [
     {
       "id": "signal",
@@ -82,10 +82,10 @@
     }
   ],
   "live_sample": {
-    "days": 96,
-    "refreshes": 289,
+    "days": 97,
+    "refreshes": 290,
     "first_date": "2026-08-05",
-    "last_date": "2026-12-15"
+    "last_date": "2026-12-16"
   },
   "metrics": [
     {
@@ -1390,8 +1390,8 @@
       "id": "sector_active_weights",
       "group": "construction",
       "label": "Sector active weights",
-      "value": 36.44,
-      "display": "Energy +36.4pp largest",
+      "value": 21.44,
+      "display": "Energy +21.4pp largest",
       "reads": "Current production-sector weights minus SPY, retained prospectively by date.",
       "kill_threshold": "Strategy sector classification coverage below 80%",
       "kill_threshold_value": null,
@@ -1401,11 +1401,11 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 244,
+      "observations": 245,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-15T15:58:44.808319+00:00",
+        "as_of": "2026-12-16T08:19:30.720744+00:00",
         "strategy": "production_shadow_equal_weight_top20",
         "benchmark": "SPY",
         "active_sector_weights": {
@@ -1413,12 +1413,12 @@
           "communication_services": -0.0921,
           "consumer_cyclical": -0.0495,
           "consumer_defensive": -0.0013,
-          "energy": 0.3644,
-          "financial_services": 0.0755,
+          "energy": 0.2144,
+          "financial_services": 0.1255,
           "healthcare": -0.0547,
-          "industrials": -0.0279,
+          "industrials": 0.0221,
           "real_estate": -0.0187,
-          "technology": -0.2079,
+          "technology": -0.1579,
           "unclassified": -0.0001,
           "utilities": -0.0215
         },
@@ -1426,11 +1426,11 @@
           "basic_materials": 0.05,
           "consumer_cyclical": 0.05,
           "consumer_defensive": 0.05,
-          "energy": 0.4,
-          "financial_services": 0.2,
+          "energy": 0.25,
+          "financial_services": 0.25,
           "healthcare": 0.05,
-          "industrials": 0.05,
-          "technology": 0.15
+          "industrials": 0.1,
+          "technology": 0.2
         },
         "benchmark_sector_weights": {
           "basic_materials": 0.0162,
@@ -1449,25 +1449,6 @@
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999,
         "history": [
-          {
-            "as_of": "2026-11-07T00:56:40.811831+00:00",
-            "active_sector_weights": {
-              "basic_materials": 0.0342,
-              "communication_services": -0.0842,
-              "consumer_cyclical": -0.0919,
-              "consumer_defensive": -0.0488,
-              "energy": 0.2609,
-              "financial_services": 0.2797,
-              "healthcare": -0.0525,
-              "industrials": -0.0261,
-              "real_estate": -0.018,
-              "technology": -0.2323,
-              "unclassified": -0.0001,
-              "utilities": -0.0209
-            },
-            "strategy_classified_weight": 1.0,
-            "benchmark_classified_weight": 0.9999
-          },
           {
             "as_of": "2026-11-10T00:38:22.320805+00:00",
             "active_sector_weights": {
@@ -2588,6 +2569,25 @@
             },
             "strategy_classified_weight": 1.0,
             "benchmark_classified_weight": 0.9999
+          },
+          {
+            "as_of": "2026-12-16T08:19:30.720744+00:00",
+            "active_sector_weights": {
+              "basic_materials": 0.0338,
+              "communication_services": -0.0921,
+              "consumer_cyclical": -0.0495,
+              "consumer_defensive": -0.0013,
+              "energy": 0.2144,
+              "financial_services": 0.1255,
+              "healthcare": -0.0547,
+              "industrials": 0.0221,
+              "real_estate": -0.0187,
+              "technology": -0.1579,
+              "unclassified": -0.0001,
+              "utilities": -0.0215
+            },
+            "strategy_classified_weight": 1.0,
+            "benchmark_classified_weight": 0.9999
           }
         ]
       },
@@ -2608,11 +2608,11 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 244,
+      "observations": 245,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-15T15:58:44.808319+00:00",
+        "as_of": "2026-12-16T08:19:30.720744+00:00",
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999
       },
@@ -2622,8 +2622,8 @@
       "id": "sector_allocation_effect",
       "group": "construction",
       "label": "Sector allocation effect",
-      "value": 1.101,
-      "display": "+1.10pp vs SPY (2026-08-14 to 2026-12-15)",
+      "value": 0.137,
+      "display": "+0.14pp vs SPY (2026-08-14 to 2026-12-16)",
       "reads": "Sum across sectors of (active weight) times (that sector's real index return minus SPY's), using real sector SPDR ETFs. Positive means the sector tilt itself added return; says nothing about which stocks were picked within each sector.",
       "kill_threshold": null,
       "kill_threshold_value": null,
@@ -2633,16 +2633,16 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 244,
+      "observations": 245,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
         "start": "2026-08-14",
-        "end": "2026-12-15",
-        "snapshots": 244,
-        "as_of": "2026-12-15T15:58:44.808319+00:00",
+        "end": "2026-12-16",
+        "snapshots": 245,
+        "as_of": "2026-12-16T08:19:30.720744+00:00",
         "benchmark_return_pct": -9.4,
-        "total_allocation_effect_pct": 1.101,
+        "total_allocation_effect_pct": 0.137,
         "sectors": {
           "basic_materials": {
             "ticker": "XLB",
@@ -2678,19 +2678,19 @@
           },
           "energy": {
             "ticker": "XLE",
-            "strategy_weight": 0.4,
+            "strategy_weight": 0.25,
             "benchmark_weight": 0.0356,
-            "active_weight": 0.3644,
+            "active_weight": 0.2144,
             "sector_return_pct": -6.44,
-            "allocation_effect_pct": 1.079
+            "allocation_effect_pct": 0.635
           },
           "financial_services": {
             "ticker": "XLF",
-            "strategy_weight": 0.2,
+            "strategy_weight": 0.25,
             "benchmark_weight": 0.1245,
-            "active_weight": 0.0755,
+            "active_weight": 0.1255,
             "sector_return_pct": -7.58,
-            "allocation_effect_pct": 0.137
+            "allocation_effect_pct": 0.228
           },
           "healthcare": {
             "ticker": "XLV",
@@ -2702,11 +2702,11 @@
           },
           "industrials": {
             "ticker": "XLI",
-            "strategy_weight": 0.05,
+            "strategy_weight": 0.1,
             "benchmark_weight": 0.0779,
-            "active_weight": -0.0279,
+            "active_weight": 0.0221,
             "sector_return_pct": -12.43,
-            "allocation_effect_pct": 0.085
+            "allocation_effect_pct": -0.067
           },
           "real_estate": {
             "ticker": "XLRE",
@@ -2718,11 +2718,11 @@
           },
           "technology": {
             "ticker": "XLK",
-            "strategy_weight": 0.15,
+            "strategy_weight": 0.2,
             "benchmark_weight": 0.3579,
-            "active_weight": -0.2079,
+            "active_weight": -0.1579,
             "sector_return_pct": -18.6,
-            "allocation_effect_pct": 1.913
+            "allocation_effect_pct": 1.453
           },
           "utilities": {
             "ticker": "XLU",
@@ -11930,8 +11930,8 @@
       "id": "live_vs_backtest_ic",
       "group": "monitoring",
       "label": "Rolling 60-day live IC versus backtest",
-      "value": 0.01030279173700948,
-      "display": "0.010",
+      "value": 0.0061866499191545075,
+      "display": "0.006",
       "reads": "The decay alarm. Live IC below the backtest confidence interval means the edge is gone or was never there.",
       "kill_threshold": "Live IC below the backtest 95% interval",
       "kill_threshold_value": -0.0091,
@@ -11962,8 +11962,8 @@
       "id": "feature_psi",
       "group": "monitoring",
       "label": "Feature distribution PSI",
-      "value": 0.0909,
-      "display": "0.091 worst (peg)",
+      "value": 0.1032,
+      "display": "0.103 worst (peg)",
       "reads": "Detects when the live feature population leaves its earlier PIT window.",
       "kill_threshold": "PSI above 0.25",
       "kill_threshold_value": 0.25,
@@ -11973,13 +11973,13 @@
       "requires_live_sample": true,
       "status": "ready",
       "status_message": null,
-      "observations": 96,
+      "observations": 97,
       "required_observations": 60,
       "backtest_reference": null,
       "detail": {
         "status": "ready",
-        "value": 0.0909,
-        "days": 96,
+        "value": 0.1032,
+        "days": 97,
         "required_days": 60,
         "worst_feature": "peg",
         "breached": false,
@@ -11988,195 +11988,195 @@
           "2026-08-27"
         ],
         "current_window": [
-          "2026-11-17",
-          "2026-12-15"
+          "2026-11-18",
+          "2026-12-16"
         ],
         "features": [
           {
             "feature": "peg",
-            "psi": 0.0909,
+            "psi": 0.1032,
             "baseline_observations": 11715,
-            "current_observations": 8818
+            "current_observations": 8797
           },
           {
             "feature": "price_to_tangible_book",
-            "psi": 0.0433,
+            "psi": 0.0451,
             "baseline_observations": 2702,
-            "current_observations": 7042
+            "current_observations": 7043
           },
           {
             "feature": "net_debt_to_ebitda",
-            "psi": 0.0338,
+            "psi": 0.0335,
             "baseline_observations": 5113,
-            "current_observations": 14549
+            "current_observations": 14551
           },
           {
             "feature": "ev_to_fcf",
-            "psi": 0.0329,
+            "psi": 0.0315,
             "baseline_observations": 4864,
-            "current_observations": 13770
+            "current_observations": 13765
           },
           {
             "feature": "interest_coverage",
             "psi": 0.0223,
             "baseline_observations": 5800,
-            "current_observations": 16397
+            "current_observations": 16394
           },
           {
             "feature": "net_buyback_yield",
             "psi": 0.0195,
             "baseline_observations": 6444,
-            "current_observations": 17675
+            "current_observations": 17668
           },
           {
             "feature": "stock_comp_to_revenue",
-            "psi": 0.0183,
+            "psi": 0.0182,
             "baseline_observations": 5540,
-            "current_observations": 15551
-          },
-          {
-            "feature": "ev_to_ebitda",
-            "psi": 0.0147,
-            "baseline_observations": 5073,
-            "current_observations": 14703
-          },
-          {
-            "feature": "free_cash_flow_yield",
-            "psi": 0.014,
-            "baseline_observations": 12622,
-            "current_observations": 13063
+            "current_observations": 15543
           },
           {
             "feature": "forward_pe",
-            "psi": 0.0138,
+            "psi": 0.0151,
             "baseline_observations": 14289,
-            "current_observations": 14453
+            "current_observations": 14447
           },
           {
-            "feature": "ev_to_ebit",
-            "psi": 0.012,
-            "baseline_observations": 4844,
-            "current_observations": 13949
+            "feature": "ev_to_ebitda",
+            "psi": 0.0149,
+            "baseline_observations": 5073,
+            "current_observations": 14704
+          },
+          {
+            "feature": "free_cash_flow_yield",
+            "psi": 0.0148,
+            "baseline_observations": 12622,
+            "current_observations": 13058
           },
           {
             "feature": "price_to_book",
-            "psi": 0.012,
+            "psi": 0.0132,
             "baseline_observations": 14528,
-            "current_observations": 16514
+            "current_observations": 16507
+          },
+          {
+            "feature": "ev_to_ebit",
+            "psi": 0.0115,
+            "baseline_observations": 4844,
+            "current_observations": 13946
           },
           {
             "feature": "return_on_invested_capital",
-            "psi": 0.0113,
+            "psi": 0.0111,
             "baseline_observations": 5116,
-            "current_observations": 14231
+            "current_observations": 14225
           },
           {
             "feature": "altman_z",
-            "psi": 0.0102,
+            "psi": 0.0104,
             "baseline_observations": 4761,
-            "current_observations": 13541
+            "current_observations": 13535
           },
           {
             "feature": "operating_margin_trend",
-            "psi": 0.0079,
+            "psi": 0.0078,
             "baseline_observations": 5417,
-            "current_observations": 15173
+            "current_observations": 15167
           },
           {
             "feature": "profit_margin",
             "psi": 0.0069,
             "baseline_observations": 16172,
-            "current_observations": 17548
+            "current_observations": 17540
+          },
+          {
+            "feature": "cash_conversion",
+            "psi": 0.0061,
+            "baseline_observations": 5519,
+            "current_observations": 15145
           },
           {
             "feature": "return_on_equity",
             "psi": 0.0061,
             "baseline_observations": 15236,
-            "current_observations": 16660
-          },
-          {
-            "feature": "cash_conversion",
-            "psi": 0.006,
-            "baseline_observations": 5519,
-            "current_observations": 15148
+            "current_observations": 16652
           },
           {
             "feature": "sales_multiple",
-            "psi": 0.0058,
+            "psi": 0.006,
             "baseline_observations": 14334,
-            "current_observations": 15575
+            "current_observations": 15568
           },
           {
             "feature": "inventory_days_trend",
             "psi": 0.004,
             "baseline_observations": 3417,
-            "current_observations": 8953
+            "current_observations": 8950
           },
           {
             "feature": "earnings_growth",
-            "psi": 0.0038,
+            "psi": 0.0039,
             "baseline_observations": 13993,
-            "current_observations": 14711
+            "current_observations": 14706
           },
           {
             "feature": "piotroski_f",
             "psi": 0.0036,
             "baseline_observations": 5607,
-            "current_observations": 15582
+            "current_observations": 15576
           },
           {
             "feature": "gross_profits_to_assets",
             "psi": 0.0032,
             "baseline_observations": 4836,
-            "current_observations": 13491
+            "current_observations": 13486
           },
           {
             "feature": "current_ratio",
-            "psi": 0.0026,
+            "psi": 0.0027,
             "baseline_observations": 13727,
-            "current_observations": 13415
+            "current_observations": 13409
           },
           {
             "feature": "revenue_growth",
-            "psi": 0.0025,
+            "psi": 0.0026,
             "baseline_observations": 14285,
-            "current_observations": 15540
+            "current_observations": 15532
           },
           {
             "feature": "days_sales_outstanding_trend",
             "psi": 0.0023,
             "baseline_observations": 5507,
-            "current_observations": 14196
+            "current_observations": 14191
           },
           {
             "feature": "fcf_growth_3y",
             "psi": 0.0023,
             "baseline_observations": 5138,
-            "current_observations": 13761
+            "current_observations": 13755
           },
           {
             "feature": "accruals_ratio",
-            "psi": 0.0012,
+            "psi": 0.0011,
             "baseline_observations": 6430,
-            "current_observations": 17358
+            "current_observations": 17352
           },
           {
             "feature": "debt_to_equity",
             "psi": 0.0011,
             "baseline_observations": 14159,
-            "current_observations": 15740
+            "current_observations": 15733
           },
           {
             "feature": "capex_to_depreciation",
             "psi": 0.0009,
             "baseline_observations": 5137,
-            "current_observations": 12635
+            "current_observations": 12628
           },
           {
             "feature": "asset_growth",
             "psi": 0.0005,
             "baseline_observations": 6437,
-            "current_observations": 17658
+            "current_observations": 17652
           }
         ]
       },
@@ -13240,15 +13240,15 @@
       "requires_live_sample": true,
       "status": "ready",
       "status_message": null,
-      "observations": 884,
+      "observations": 883,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
         "status": "ready",
         "value": 1,
-        "date": "2026-12-15",
-        "refresh_id": "advisor-2026-12-15T15:58:44.808319+00:00",
-        "rows": 884,
+        "date": "2026-12-16",
+        "refresh_id": "advisor-2026-12-16T08:19:30.720744+00:00",
+        "rows": 883,
         "missing_prices": 1,
         "missing_price_tickers": [
           "MOG.A"
@@ -13262,7 +13262,7 @@
         "universe_churn": {
           "added": [],
           "removed": [],
-          "observed_at": "2026-12-15T15:58:34.555233+00:00"
+          "observed_at": "2026-12-16T08:18:43.719736+00:00"
         },
         "corporate_action_monitoring": {
           "status": "not_available",
@@ -13318,8 +13318,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "2f8370993c462fa1052a1dc891c89286f7a15954",
+    "git_commit_sha": "d5972c42bcb651e1a4f25354f09b132c74b55d68",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-15T16:10:19.766593+00:00"
+    "generated_at": "2026-12-16T08:29:54.593471+00:00"
   }
 }

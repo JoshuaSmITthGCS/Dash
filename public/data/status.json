@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:05:35.219128+00:00",
+  "generated_at": "2026-12-16T08:25:38.867135+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-15T16:00:26.365121+00:00",
+      "checked_at": "2026-12-16T08:21:07.031532+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 236,
+        "scored": 883,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -48,6 +48,7 @@
           "CTRA",
           "DAY",
           "DV",
+          "EOG",
           "EQR",
           "EXAS",
           "FI",
@@ -72,7 +73,10 @@
           "MASI",
           "MMC",
           "MODG",
+          "MU",
+          "NEM",
           "NWE",
+          "OGN",
           "PCH",
           "PNM",
           "PSTG",
@@ -86,9 +90,11 @@
           "SUM",
           "TECH",
           "TGNA",
+          "THC",
           "TMHC",
           "TPH",
           "TPX",
+          "TSM",
           "VAL",
           "VSCO",
           "WBA",
@@ -101,23 +107,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-15T16:04:53.371123+00:00",
+      "checked_at": "2026-12-16T08:25:05.567131+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
-        "received": 125,
+        "received": 124,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 250,
-          "misses": 128,
+          "hits": 125,
+          "misses": 253,
           "stale_hits": 1,
-          "hit_rate": 0.66
+          "hit_rate": 0.33
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-15T16:05:35.219099+00:00",
+      "checked_at": "2026-12-16T08:25:38.867116+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -265,8 +271,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "2f8370993c462fa1052a1dc891c89286f7a15954",
+    "git_commit_sha": "d5972c42bcb651e1a4f25354f09b132c74b55d68",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-15T16:05:35.219128+00:00"
+    "generated_at": "2026-12-16T08:25:38.867135+00:00"
   }
 }

@@ -1,7 +1,7 @@
 {
   "status": "ok",
   "variant": "champion",
-  "refreshes_observed": 287,
+  "refreshes_observed": 288,
   "transitions": [
     {
       "previous_refresh": "advisor-2026-08-06T00:23:32.352074+00:00",
@@ -28629,6 +28629,45 @@
           ],
           "score_delta": -0.8,
           "confidence_delta": 0.02
+        }
+      ]
+    },
+    {
+      "previous_refresh": "advisor-2026-12-15T15:58:44.808319+00:00",
+      "current_refresh": "advisor-2026-12-16T08:19:30.720744+00:00",
+      "shared_tickers": 883,
+      "rank_turnover": {
+        "top_40": 0.225,
+        "top_100": 0.225
+      },
+      "tickers_with_availability_driven_change": 2,
+      "tickers_with_availability_driven_change_pct": 0.002,
+      "mean_abs_score_delta": 1.3,
+      "mean_abs_confidence_delta": 0.0,
+      "largest_availability_driven_movers": [
+        {
+          "ticker": "PL",
+          "metrics_with_value_change": [
+            "free_cash_flow_yield"
+          ],
+          "metrics_with_availability_change": [
+            "forward_pe"
+          ],
+          "score_delta": -2.9,
+          "confidence_delta": 0.03
+        },
+        {
+          "ticker": "RH",
+          "metrics_with_value_change": [
+            "ev_to_ebitda",
+            "peg",
+            "price_to_book"
+          ],
+          "metrics_with_availability_change": [
+            "earnings_growth"
+          ],
+          "score_delta": -0.1,
+          "confidence_delta": -0.02
         }
       ]
     }
