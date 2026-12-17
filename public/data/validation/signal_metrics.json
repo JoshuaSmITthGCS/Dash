@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T01:12:53.523403+00:00",
+  "generated_at": "2026-12-17T02:33:07.239590+00:00",
   "groups": [
     {
       "id": "signal",
@@ -83,7 +83,7 @@
   ],
   "live_sample": {
     "days": 98,
-    "refreshes": 291,
+    "refreshes": 292,
     "first_date": "2026-08-05",
     "last_date": "2026-12-17"
   },
@@ -1401,11 +1401,11 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 246,
+      "observations": 247,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-17T01:04:41.408280+00:00",
+        "as_of": "2026-12-17T02:21:30.010533+00:00",
         "strategy": "production_shadow_equal_weight_top20",
         "benchmark": "SPY",
         "active_sector_weights": {
@@ -1448,25 +1448,6 @@
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999,
         "history": [
-          {
-            "as_of": "2026-11-10T03:25:18.792753+00:00",
-            "active_sector_weights": {
-              "basic_materials": 0.0342,
-              "communication_services": -0.0842,
-              "consumer_cyclical": -0.0919,
-              "consumer_defensive": -0.0488,
-              "energy": 0.2609,
-              "financial_services": 0.2297,
-              "healthcare": -0.0025,
-              "industrials": -0.0261,
-              "real_estate": -0.018,
-              "technology": -0.2323,
-              "unclassified": -0.0001,
-              "utilities": -0.0209
-            },
-            "strategy_classified_weight": 1.0,
-            "benchmark_classified_weight": 0.9999
-          },
           {
             "as_of": "2026-11-10T22:01:51.389696+00:00",
             "active_sector_weights": {
@@ -2587,6 +2568,25 @@
             },
             "strategy_classified_weight": 1.0,
             "benchmark_classified_weight": 0.9999
+          },
+          {
+            "as_of": "2026-12-17T02:21:30.010533+00:00",
+            "active_sector_weights": {
+              "basic_materials": 0.0338,
+              "communication_services": -0.0921,
+              "consumer_cyclical": -0.0995,
+              "consumer_defensive": -0.0013,
+              "energy": 0.3144,
+              "financial_services": 0.1255,
+              "healthcare": -0.0547,
+              "industrials": -0.0279,
+              "real_estate": -0.0187,
+              "technology": -0.1579,
+              "unclassified": -0.0001,
+              "utilities": -0.0215
+            },
+            "strategy_classified_weight": 1.0,
+            "benchmark_classified_weight": 0.9999
           }
         ]
       },
@@ -2607,11 +2607,11 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 246,
+      "observations": 247,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
-        "as_of": "2026-12-17T01:04:41.408280+00:00",
+        "as_of": "2026-12-17T02:21:30.010533+00:00",
         "strategy_classified_weight": 1.0,
         "benchmark_classified_weight": 0.9999
       },
@@ -2632,14 +2632,14 @@
       "requires_live_sample": false,
       "status": "ready",
       "status_message": null,
-      "observations": 246,
+      "observations": 247,
       "required_observations": null,
       "backtest_reference": null,
       "detail": {
         "start": "2026-08-14",
         "end": "2026-12-17",
-        "snapshots": 246,
-        "as_of": "2026-12-17T01:04:41.408280+00:00",
+        "snapshots": 247,
+        "as_of": "2026-12-17T02:21:30.010533+00:00",
         "benchmark_return_pct": -11.09,
         "total_allocation_effect_pct": 0.404,
         "sectors": {
@@ -11929,7 +11929,7 @@
       "id": "live_vs_backtest_ic",
       "group": "monitoring",
       "label": "Rolling 60-day live IC versus backtest",
-      "value": 0.013160948203977075,
+      "value": 0.013358729170102586,
       "display": "0.013",
       "reads": "The decay alarm. Live IC below the backtest confidence interval means the edge is gone or was never there.",
       "kill_threshold": "Live IC below the backtest 95% interval",
@@ -11999,9 +11999,9 @@
           },
           {
             "feature": "price_to_tangible_book",
-            "psi": 0.046,
+            "psi": 0.0461,
             "baseline_observations": 2702,
-            "current_observations": 7045
+            "current_observations": 7044
           },
           {
             "feature": "net_debt_to_ebitda",
@@ -12041,7 +12041,7 @@
           },
           {
             "feature": "free_cash_flow_yield",
-            "psi": 0.0154,
+            "psi": 0.0153,
             "baseline_observations": 12622,
             "current_observations": 13054
           },
@@ -13246,7 +13246,7 @@
         "status": "ready",
         "value": 1,
         "date": "2026-12-17",
-        "refresh_id": "advisor-2026-12-17T01:04:41.408280+00:00",
+        "refresh_id": "advisor-2026-12-17T02:21:30.010533+00:00",
         "rows": 883,
         "missing_prices": 1,
         "missing_price_tickers": [
@@ -13261,7 +13261,7 @@
         "universe_churn": {
           "added": [],
           "removed": [],
-          "observed_at": "2026-12-17T01:04:34.777909+00:00"
+          "observed_at": "2026-12-17T02:21:19.853142+00:00"
         },
         "corporate_action_monitoring": {
           "status": "not_available",
@@ -13317,8 +13317,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "f76b160881154ac2a4b1c015565180bf27484ba0",
+    "git_commit_sha": "98c123ed53d36189e34eaa31bec45fe90dfbe0ee",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-17T01:12:53.523403+00:00"
+    "generated_at": "2026-12-17T02:33:07.239590+00:00"
   }
 }
