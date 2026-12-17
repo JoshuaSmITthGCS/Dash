@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:25:38.867135+00:00",
+  "generated_at": "2026-12-17T01:10:05.148511+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-16T08:21:07.031532+00:00",
+      "checked_at": "2026-12-17T01:05:57.479567+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 883,
+        "scored": 231,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -48,7 +48,6 @@
           "CTRA",
           "DAY",
           "DV",
-          "EOG",
           "EQR",
           "EXAS",
           "FI",
@@ -73,8 +72,6 @@
           "MASI",
           "MMC",
           "MODG",
-          "MU",
-          "NEM",
           "NWE",
           "OGN",
           "PCH",
@@ -90,11 +87,9 @@
           "SUM",
           "TECH",
           "TGNA",
-          "THC",
           "TMHC",
           "TPH",
           "TPX",
-          "TSM",
           "VAL",
           "VSCO",
           "WBA",
@@ -107,7 +102,7 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-16T08:25:05.567131+00:00",
+      "checked_at": "2026-12-17T01:09:05.492849+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
@@ -123,7 +118,7 @@
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-16T08:25:38.867116+00:00",
+      "checked_at": "2026-12-17T01:10:05.148493+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -271,8 +266,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "d5972c42bcb651e1a4f25354f09b132c74b55d68",
+    "git_commit_sha": "f76b160881154ac2a4b1c015565180bf27484ba0",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-16T08:25:38.867135+00:00"
+    "generated_at": "2026-12-17T01:10:05.148511+00:00"
   }
 }
