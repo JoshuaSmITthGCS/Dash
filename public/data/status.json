@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T00:36:24.670786+00:00",
+  "generated_at": "2026-12-18T22:26:07.969535+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-18T00:32:24.472378+00:00",
+      "checked_at": "2026-12-18T22:21:36.219473+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 231,
+        "scored": 232,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -103,23 +103,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-18T00:35:43.469782+00:00",
+      "checked_at": "2026-12-18T22:24:50.030489+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 124,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 250,
-          "misses": 128,
+          "hits": 125,
+          "misses": 253,
           "stale_hits": 1,
-          "hit_rate": 0.66
+          "hit_rate": 0.33
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-18T00:36:24.670769+00:00",
+      "checked_at": "2026-12-18T22:26:07.969516+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -267,8 +267,8 @@
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "39b978fccd10afe209da3c1842115a90cac4e9d4",
+    "git_commit_sha": "1451864d79a1a0b3af093135a67c90a7987822bc",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-18T00:36:24.670786+00:00"
+    "generated_at": "2026-12-18T22:26:07.969535+00:00"
   }
 }
