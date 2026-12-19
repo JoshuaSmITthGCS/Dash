@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-18T22:19:52.061478+00:00",
+  "generated_at": "2026-12-19T00:34:26.220983+00:00",
   "comparison": "old_double_confidence_penalty_vs_new_single_shrinkage_challenger",
-  "comparable_universe_count": 232,
+  "comparable_universe_count": 231,
   "path_definitions": {
     "old_double_penalty": "Band-normalized fundamentals are coverage-multiplied, then the final evidence blend is confidence-multiplied again.",
     "new_single_shrinkage": "The challenger starts from raw category evidence and applies one confidence pull toward the configured neutral target before bounded modifiers."
@@ -10,43 +10,43 @@
     "log_market_cap": {
       "old_double_penalty": {
         "count": 229,
-        "pearson": 0.137545,
-        "spearman": 0.112702
+        "pearson": 0.192281,
+        "spearman": 0.150376
       },
       "new_single_shrinkage": {
         "count": 229,
-        "pearson": 0.110553,
-        "spearman": 0.066495
+        "pearson": 0.199822,
+        "spearman": 0.150645
       }
     },
     "data_coverage": {
       "old_double_penalty": {
-        "count": 232,
-        "pearson": 0.239718,
-        "spearman": 0.196548
+        "count": 231,
+        "pearson": 0.266237,
+        "spearman": 0.226941
       },
       "new_single_shrinkage": {
-        "count": 232,
-        "pearson": 0.260748,
-        "spearman": 0.307482
+        "count": 231,
+        "pearson": 0.299461,
+        "spearman": 0.3632
       }
     },
     "analyst_coverage_count": {
       "old_double_penalty": {
-        "count": 228,
-        "pearson": -0.039885,
-        "spearman": -0.037415
+        "count": 227,
+        "pearson": 0.01234,
+        "spearman": -0.006648
       },
       "new_single_shrinkage": {
-        "count": 228,
-        "pearson": -0.048546,
-        "spearman": -0.061417
+        "count": 227,
+        "pearson": 0.017445,
+        "spearman": 0.004995
       }
     }
   },
   "market_cap_correlation_absolute_drop": {
-    "pearson": true,
-    "spearman": true,
-    "passed": true
+    "pearson": false,
+    "spearman": false,
+    "passed": false
   }
 }
