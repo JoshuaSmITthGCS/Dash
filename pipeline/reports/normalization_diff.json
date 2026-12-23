@@ -1,108 +1,18 @@
 {
-  "generated_at": "2026-12-23T21:35:35.554162+00:00",
+  "generated_at": "2026-12-23T22:44:09.098624+00:00",
   "comparison": "bands_champion_vs_cross_sectional_challenger",
-  "universe_count": 881,
-  "spearman_rank_correlation": 0.833793,
+  "universe_count": 229,
+  "spearman_rank_correlation": 0.793545,
   "largest_rank_movers": [
-    {
-      "ticker": "ED",
-      "sector": "Utilities",
-      "champion_score": 55.8,
-      "challenger_score": 61.4,
-      "score_delta": 5.6,
-      "champion_rank": 665,
-      "challenger_rank": 76,
-      "rank_delta": 589,
-      "reasons": [
-        {
-          "metric": "cash_conversion",
-          "champion": 10.0,
-          "challenger": 75.0,
-          "delta": 65.0
-        },
-        {
-          "metric": "gross_profits_to_assets",
-          "champion": 30.0,
-          "challenger": 87.5,
-          "delta": 57.5
-        },
-        {
-          "metric": "profit_margin",
-          "champion": 80.0,
-          "challenger": 30.3,
-          "delta": -49.7
-        }
-      ]
-    },
-    {
-      "ticker": "OGE",
-      "sector": "Utilities",
-      "champion_score": 56.0,
-      "challenger_score": 61.3,
-      "score_delta": 5.3,
-      "champion_rank": 662,
-      "challenger_rank": 80,
-      "rank_delta": 582,
-      "reasons": [
-        {
-          "metric": "cash_conversion",
-          "champion": 10.0,
-          "challenger": 78.1,
-          "delta": 68.1
-        },
-        {
-          "metric": "altman_z",
-          "champion": 30.0,
-          "challenger": 84.8,
-          "delta": 54.8
-        },
-        {
-          "metric": "stock_comp_to_revenue",
-          "champion": 100.0,
-          "challenger": 46.4,
-          "delta": -53.6
-        }
-      ]
-    },
-    {
-      "ticker": "UGI",
-      "sector": "Utilities",
-      "champion_score": 61.2,
-      "challenger_score": 69.8,
-      "score_delta": 8.6,
-      "champion_rank": 534,
-      "challenger_rank": 6,
-      "rank_delta": 528,
-      "reasons": [
-        {
-          "metric": "accruals_ratio",
-          "champion": 100.0,
-          "challenger": 33.3,
-          "delta": -66.7
-        },
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 30.0,
-          "challenger": 90.3,
-          "delta": 60.3
-        },
-        {
-          "metric": "altman_z",
-          "champion": 30.0,
-          "challenger": 87.9,
-          "delta": 57.9
-        }
-      ]
-    },
     {
       "ticker": "EIX",
       "sector": "Utilities",
       "champion_score": 60.9,
       "challenger_score": 67.1,
       "score_delta": 6.2,
-      "champion_rank": 545,
-      "challenger_rank": 17,
-      "rank_delta": 528,
+      "champion_rank": 184,
+      "challenger_rank": 9,
+      "rank_delta": 175,
       "reasons": [
         {
           "metric": "accruals_ratio",
@@ -125,122 +35,182 @@
       ]
     },
     {
-      "ticker": "NJR",
-      "sector": "Utilities",
-      "champion_score": 61.0,
-      "challenger_score": 67.3,
-      "score_delta": 6.3,
-      "champion_rank": 541,
-      "challenger_rank": 16,
-      "rank_delta": 525,
-      "reasons": [
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 10.0,
-          "challenger": 71.0,
-          "delta": 61.0
-        },
-        {
-          "metric": "cash_conversion",
-          "champion": 10.0,
-          "challenger": 65.6,
-          "delta": 55.6
-        },
-        {
-          "metric": "return_on_invested_capital",
-          "champion": 30.0,
-          "challenger": 84.8,
-          "delta": 54.8
-        }
-      ]
-    },
-    {
-      "ticker": "ES",
-      "sector": "Utilities",
-      "champion_score": 51.4,
-      "challenger_score": 56.3,
-      "score_delta": 4.9,
-      "champion_rank": 750,
-      "challenger_rank": 232,
-      "rank_delta": 518,
-      "reasons": [
-        {
-          "metric": "cash_conversion",
-          "champion": 10.0,
-          "challenger": 71.9,
-          "delta": 61.9
-        },
-        {
-          "metric": "gross_profits_to_assets",
-          "champion": 30.0,
-          "challenger": 81.2,
-          "delta": 51.2
-        },
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 10.0,
-          "challenger": 48.4,
-          "delta": 38.4
-        }
-      ]
-    },
-    {
-      "ticker": "FDS",
+      "ticker": "MORN",
       "sector": "Financial Services",
-      "champion_score": 74.5,
-      "challenger_score": 45.7,
-      "score_delta": -28.8,
-      "champion_rank": 153,
-      "challenger_rank": 657,
-      "rank_delta": -504,
+      "champion_score": 80.4,
+      "challenger_score": 52.0,
+      "score_delta": -28.4,
+      "champion_rank": 30,
+      "challenger_rank": 158,
+      "rank_delta": -128,
       "reasons": [
-        {
-          "metric": "interest_coverage",
-          "champion": 100.0,
-          "challenger": 40.3,
-          "delta": -59.7
-        },
         {
           "metric": "forward_pe",
           "champion": 80.0,
-          "challenger": 22.7,
-          "delta": -57.3
+          "challenger": 17.2,
+          "delta": -62.8
         },
         {
-          "metric": "profit_margin",
+          "metric": "interest_coverage",
           "champion": 100.0,
-          "challenger": 45.1,
-          "delta": -54.9
+          "challenger": 44.8,
+          "delta": -55.2
+        },
+        {
+          "metric": "stock_comp_to_revenue",
+          "champion": 80.0,
+          "challenger": 32.2,
+          "delta": -47.8
         }
       ]
     },
     {
-      "ticker": "CPT",
-      "sector": "Real Estate",
-      "champion_score": 56.0,
-      "challenger_score": 57.9,
-      "score_delta": 1.9,
-      "champion_rank": 661,
-      "challenger_rank": 169,
-      "rank_delta": 492,
+      "ticker": "SIGI",
+      "sector": "Financial Services",
+      "champion_score": 80.4,
+      "challenger_score": 53.0,
+      "score_delta": -27.4,
+      "champion_rank": 31,
+      "challenger_rank": 148,
+      "rank_delta": -117,
       "reasons": [
         {
-          "metric": "cash_conversion",
+          "metric": "forward_pe",
           "champion": 100.0,
-          "challenger": 25.0,
-          "delta": -75.0
+          "challenger": 33.2,
+          "delta": -66.8
         },
         {
-          "metric": "sales_multiple",
-          "champion": 15.0,
-          "challenger": 78.0,
-          "delta": 63.0
+          "metric": "interest_coverage",
+          "champion": 100.0,
+          "challenger": 41.8,
+          "delta": -58.2
         },
         {
-          "metric": "net_debt_to_ebitda",
-          "champion": 30.0,
-          "challenger": 81.6,
-          "delta": 51.6
+          "metric": "profit_margin",
+          "champion": 55.0,
+          "challenger": 14.8,
+          "delta": -40.2
+        }
+      ]
+    },
+    {
+      "ticker": "TRV",
+      "sector": "Financial Services",
+      "champion_score": 86.6,
+      "challenger_score": 55.7,
+      "score_delta": -30.9,
+      "champion_rank": 5,
+      "challenger_rank": 112,
+      "rank_delta": -107,
+      "reasons": [
+        {
+          "metric": "forward_pe",
+          "champion": 80.0,
+          "challenger": 28.2,
+          "delta": -51.8
+        },
+        {
+          "metric": "price_to_book",
+          "champion": 75.0,
+          "challenger": 24.2,
+          "delta": -50.8
+        },
+        {
+          "metric": "price_to_tangible_book",
+          "champion": 75.0,
+          "challenger": 30.1,
+          "delta": -44.9
+        }
+      ]
+    },
+    {
+      "ticker": "THG",
+      "sector": "Financial Services",
+      "champion_score": 84.0,
+      "challenger_score": 55.1,
+      "score_delta": -28.9,
+      "champion_rank": 14,
+      "challenger_rank": 120,
+      "rank_delta": -106,
+      "reasons": [
+        {
+          "metric": "forward_pe",
+          "champion": 100.0,
+          "challenger": 33.6,
+          "delta": -66.4
+        },
+        {
+          "metric": "price_to_book",
+          "champion": 75.0,
+          "challenger": 28.8,
+          "delta": -46.2
+        },
+        {
+          "metric": "interest_coverage",
+          "champion": 100.0,
+          "challenger": 58.2,
+          "delta": -41.8
+        }
+      ]
+    },
+    {
+      "ticker": "WRB",
+      "sector": "Financial Services",
+      "champion_score": 77.2,
+      "challenger_score": 48.6,
+      "score_delta": -28.6,
+      "champion_rank": 78,
+      "challenger_rank": 183,
+      "rank_delta": -105,
+      "reasons": [
+        {
+          "metric": "forward_pe",
+          "champion": 80.0,
+          "challenger": 15.5,
+          "delta": -64.5
+        },
+        {
+          "metric": "profit_margin",
+          "champion": 80.0,
+          "challenger": 23.0,
+          "delta": -57.0
+        },
+        {
+          "metric": "price_to_book",
+          "champion": 75.0,
+          "challenger": 21.2,
+          "delta": -53.8
+        }
+      ]
+    },
+    {
+      "ticker": "SFBS",
+      "sector": "Financial Services",
+      "champion_score": 80.2,
+      "challenger_score": 54.4,
+      "score_delta": -25.8,
+      "champion_rank": 32,
+      "challenger_rank": 131,
+      "rank_delta": -99,
+      "reasons": [
+        {
+          "metric": "forward_pe",
+          "champion": 100.0,
+          "challenger": 41.6,
+          "delta": -58.4
+        },
+        {
+          "metric": "price_to_book",
+          "champion": 75.0,
+          "challenger": 37.9,
+          "delta": -37.1
+        },
+        {
+          "metric": "asset_growth",
+          "champion": 100.0,
+          "challenger": 68.0,
+          "delta": -32.0
         }
       ]
     },
@@ -248,11 +218,11 @@
       "ticker": "AEP",
       "sector": "Utilities",
       "champion_score": 52.3,
-      "challenger_score": 56.0,
-      "score_delta": 3.7,
-      "champion_rank": 728,
-      "challenger_rank": 241,
-      "rank_delta": 487,
+      "challenger_score": 55.8,
+      "score_delta": 3.5,
+      "champion_rank": 209,
+      "challenger_rank": 110,
+      "rank_delta": 99,
       "reasons": [
         {
           "metric": "accruals_ratio",
@@ -275,14 +245,164 @@
       ]
     },
     {
+      "ticker": "AEE",
+      "sector": "Utilities",
+      "champion_score": 54.9,
+      "challenger_score": 56.1,
+      "score_delta": 1.2,
+      "champion_rank": 205,
+      "challenger_rank": 106,
+      "rank_delta": 99,
+      "reasons": [
+        {
+          "metric": "net_debt_to_ebitda",
+          "champion": 10.0,
+          "challenger": 64.5,
+          "delta": 54.5
+        },
+        {
+          "metric": "cash_conversion",
+          "champion": 10.0,
+          "challenger": 59.4,
+          "delta": 49.4
+        },
+        {
+          "metric": "forward_pe",
+          "champion": 80.0,
+          "challenger": 33.9,
+          "delta": -46.1
+        }
+      ]
+    },
+    {
+      "ticker": "ALL",
+      "sector": "Financial Services",
+      "champion_score": 82.8,
+      "challenger_score": 55.5,
+      "score_delta": -27.3,
+      "champion_rank": 16,
+      "challenger_rank": 113,
+      "rank_delta": -97,
+      "reasons": [
+        {
+          "metric": "accruals_ratio",
+          "champion": 80.0,
+          "challenger": 22.1,
+          "delta": -57.9
+        },
+        {
+          "metric": "profit_margin",
+          "champion": 80.0,
+          "challenger": 33.6,
+          "delta": -46.4
+        },
+        {
+          "metric": "price_to_book",
+          "champion": 75.0,
+          "challenger": 31.3,
+          "delta": -43.7
+        }
+      ]
+    },
+    {
+      "ticker": "TDW",
+      "sector": "Energy",
+      "champion_score": 77.8,
+      "challenger_score": 52.1,
+      "score_delta": -25.7,
+      "champion_rank": 67,
+      "challenger_rank": 156,
+      "rank_delta": -89,
+      "reasons": [
+        {
+          "metric": "accruals_ratio",
+          "champion": 80.0,
+          "challenger": 12.8,
+          "delta": -67.2
+        },
+        {
+          "metric": "forward_pe",
+          "champion": 100.0,
+          "challenger": 45.3,
+          "delta": -54.7
+        },
+        {
+          "metric": "ev_to_ebitda",
+          "champion": 100.0,
+          "challenger": 48.6,
+          "delta": -51.4
+        }
+      ]
+    },
+    {
+      "ticker": "RJF",
+      "sector": "Financial Services",
+      "champion_score": 77.9,
+      "challenger_score": 52.4,
+      "score_delta": -25.5,
+      "champion_rank": 63,
+      "challenger_rank": 152,
+      "rank_delta": -89,
+      "reasons": [
+        {
+          "metric": "profit_margin",
+          "champion": 80.0,
+          "challenger": 27.9,
+          "delta": -52.1
+        },
+        {
+          "metric": "cash_conversion",
+          "champion": 100.0,
+          "challenger": 50.6,
+          "delta": -49.4
+        },
+        {
+          "metric": "forward_pe",
+          "champion": 100.0,
+          "challenger": 53.4,
+          "delta": -46.6
+        }
+      ]
+    },
+    {
+      "ticker": "ACGL",
+      "sector": "Financial Services",
+      "champion_score": 82.0,
+      "challenger_score": 56.0,
+      "score_delta": -26.0,
+      "champion_rank": 21,
+      "challenger_rank": 107,
+      "rank_delta": -86,
+      "reasons": [
+        {
+          "metric": "forward_pe",
+          "champion": 100.0,
+          "challenger": 39.9,
+          "delta": -60.1
+        },
+        {
+          "metric": "profit_margin",
+          "champion": 100.0,
+          "challenger": 49.2,
+          "delta": -50.8
+        },
+        {
+          "metric": "asset_growth",
+          "champion": 100.0,
+          "challenger": 68.0,
+          "delta": -32.0
+        }
+      ]
+    },
+    {
       "ticker": "AFL",
       "sector": "Financial Services",
       "champion_score": 70.6,
-      "challenger_score": 41.5,
-      "score_delta": -29.1,
-      "champion_rank": 262,
-      "challenger_rank": 744,
-      "rank_delta": -482,
+      "challenger_score": 41.6,
+      "score_delta": -29.0,
+      "champion_rank": 126,
+      "challenger_rank": 211,
+      "rank_delta": -85,
       "reasons": [
         {
           "metric": "accruals_ratio",
@@ -293,8 +413,8 @@
         {
           "metric": "forward_pe",
           "champion": 80.0,
-          "challenger": 17.6,
-          "delta": -62.4
+          "challenger": 18.5,
+          "delta": -61.5
         },
         {
           "metric": "profit_margin",
@@ -305,14 +425,44 @@
       ]
     },
     {
+      "ticker": "BBWI",
+      "sector": "Consumer Cyclical",
+      "champion_score": 68.5,
+      "challenger_score": 60.1,
+      "score_delta": -8.4,
+      "champion_rank": 140,
+      "challenger_rank": 58,
+      "rank_delta": 82,
+      "reasons": [
+        {
+          "metric": "asset_growth",
+          "champion": 100.0,
+          "challenger": 66.2,
+          "delta": -33.8
+        },
+        {
+          "metric": "piotroski_f",
+          "champion": 55.0,
+          "challenger": 24.8,
+          "delta": -30.2
+        },
+        {
+          "metric": "cash_conversion",
+          "champion": 100.0,
+          "challenger": 71.6,
+          "delta": -28.4
+        }
+      ]
+    },
+    {
       "ticker": "ATO",
       "sector": "Utilities",
       "champion_score": 55.0,
-      "challenger_score": 56.8,
-      "score_delta": 1.8,
-      "champion_rank": 681,
-      "challenger_rank": 208,
-      "rank_delta": 473,
+      "challenger_score": 54.9,
+      "score_delta": -0.1,
+      "champion_rank": 203,
+      "challenger_rank": 122,
+      "rank_delta": 81,
       "reasons": [
         {
           "metric": "accruals_ratio",
@@ -335,454 +485,259 @@
       ]
     },
     {
-      "ticker": "CUBE",
-      "sector": "Real Estate",
-      "champion_score": 58.7,
-      "challenger_score": 58.6,
-      "score_delta": -0.1,
-      "champion_rank": 605,
-      "challenger_rank": 154,
-      "rank_delta": 451,
+      "ticker": "RRC",
+      "sector": "Energy",
+      "champion_score": 82.7,
+      "challenger_score": 57.1,
+      "score_delta": -25.6,
+      "champion_rank": 17,
+      "challenger_rank": 97,
+      "rank_delta": -80,
       "reasons": [
         {
-          "metric": "net_debt_to_ebitda",
-          "champion": 10.0,
-          "challenger": 67.3,
-          "delta": 57.3
-        },
-        {
-          "metric": "gross_profits_to_assets",
-          "champion": 30.0,
-          "challenger": 74.5,
-          "delta": 44.5
-        },
-        {
-          "metric": "asset_growth",
+          "metric": "earnings_growth",
           "champion": 100.0,
-          "challenger": 64.0,
-          "delta": -36.0
-        }
-      ]
-    },
-    {
-      "ticker": "AEE",
-      "sector": "Utilities",
-      "champion_score": 54.9,
-      "challenger_score": 56.2,
-      "score_delta": 1.3,
-      "champion_rank": 685,
-      "challenger_rank": 237,
-      "rank_delta": 448,
-      "reasons": [
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 10.0,
-          "challenger": 64.5,
-          "delta": 54.5
+          "challenger": 30.3,
+          "delta": -69.7
         },
         {
-          "metric": "cash_conversion",
-          "champion": 10.0,
-          "challenger": 59.4,
-          "delta": 49.4
+          "metric": "stock_comp_to_revenue",
+          "champion": 80.0,
+          "challenger": 18.5,
+          "delta": -61.5
         },
-        {
-          "metric": "return_on_invested_capital",
-          "champion": 30.0,
-          "challenger": 75.8,
-          "delta": 45.8
-        }
-      ]
-    },
-    {
-      "ticker": "OHI",
-      "sector": "Real Estate",
-      "champion_score": 58.9,
-      "challenger_score": 58.2,
-      "score_delta": -0.7,
-      "champion_rank": 603,
-      "challenger_rank": 163,
-      "rank_delta": 440,
-      "reasons": [
-        {
-          "metric": "accruals_ratio",
-          "champion": 100.0,
-          "challenger": 38.0,
-          "delta": -62.0
-        },
-        {
-          "metric": "cash_conversion",
-          "champion": 100.0,
-          "challenger": 41.7,
-          "delta": -58.3
-        },
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 30.0,
-          "challenger": 83.7,
-          "delta": 53.7
-        }
-      ]
-    },
-    {
-      "ticker": "TRU",
-      "sector": "Financial Services",
-      "champion_score": 75.3,
-      "challenger_score": 48.1,
-      "score_delta": -27.2,
-      "champion_rank": 133,
-      "challenger_rank": 570,
-      "rank_delta": -437,
-      "reasons": [
         {
           "metric": "forward_pe",
-          "champion": 80.0,
-          "challenger": 23.5,
-          "delta": -56.5
-        },
+          "champion": 100.0,
+          "challenger": 42.2,
+          "delta": -57.8
+        }
+      ]
+    },
+    {
+      "ticker": "WTFC",
+      "sector": "Financial Services",
+      "champion_score": 77.6,
+      "challenger_score": 52.5,
+      "score_delta": -25.1,
+      "champion_rank": 71,
+      "challenger_rank": 150,
+      "rank_delta": -79,
+      "reasons": [
         {
-          "metric": "price_to_book",
-          "champion": 75.0,
-          "challenger": 22.2,
+          "metric": "cash_conversion",
+          "champion": 100.0,
+          "challenger": 47.2,
           "delta": -52.8
         },
         {
-          "metric": "profit_margin",
-          "champion": 80.0,
-          "challenger": 32.0,
-          "delta": -48.0
-        }
-      ]
-    },
-    {
-      "ticker": "DTE",
-      "sector": "Utilities",
-      "champion_score": 53.1,
-      "challenger_score": 55.2,
-      "score_delta": 2.1,
-      "champion_rank": 719,
-      "challenger_rank": 285,
-      "rank_delta": 434,
-      "reasons": [
-        {
-          "metric": "price_to_book",
-          "champion": 75.0,
-          "challenger": 29.0,
-          "delta": -46.0
-        },
-        {
-          "metric": "sales_multiple",
-          "champion": 45.0,
-          "challenger": 87.9,
-          "delta": 42.9
-        },
-        {
-          "metric": "profit_margin",
-          "champion": 55.0,
-          "challenger": 12.1,
-          "delta": -42.9
-        }
-      ]
-    },
-    {
-      "ticker": "DOC",
-      "sector": "Real Estate",
-      "champion_score": 59.4,
-      "challenger_score": 58.0,
-      "score_delta": -1.4,
-      "champion_rank": 589,
-      "challenger_rank": 166,
-      "rank_delta": 423,
-      "reasons": [
-        {
-          "metric": "sales_multiple",
-          "champion": 15.0,
-          "challenger": 66.0,
-          "delta": 51.0
-        },
-        {
-          "metric": "profit_margin",
+          "metric": "accruals_ratio",
           "champion": 80.0,
           "challenger": 34.0,
           "delta": -46.0
         },
         {
-          "metric": "asset_growth",
+          "metric": "forward_pe",
           "champion": 100.0,
-          "challenger": 64.0,
-          "delta": -36.0
+          "challenger": 56.3,
+          "delta": -43.7
         }
       ]
     },
     {
-      "ticker": "CBSH",
+      "ticker": "PRI",
       "sector": "Financial Services",
-      "champion_score": 75.2,
-      "challenger_score": 48.5,
-      "score_delta": -26.7,
-      "champion_rank": 135,
-      "challenger_rank": 557,
-      "rank_delta": -422,
+      "champion_score": 80.0,
+      "challenger_score": 55.4,
+      "score_delta": -24.6,
+      "champion_rank": 37,
+      "challenger_rank": 116,
+      "rank_delta": -79,
       "reasons": [
+        {
+          "metric": "profit_margin",
+          "champion": 100.0,
+          "challenger": 46.7,
+          "delta": -53.3
+        },
+        {
+          "metric": "price_to_book",
+          "champion": 75.0,
+          "challenger": 23.2,
+          "delta": -51.8
+        },
         {
           "metric": "forward_pe",
           "champion": 100.0,
-          "challenger": 40.8,
-          "delta": -59.2
-        },
+          "challenger": 50.8,
+          "delta": -49.2
+        }
+      ]
+    },
+    {
+      "ticker": "PGY",
+      "sector": "Technology",
+      "champion_score": 64.2,
+      "challenger_score": 58.2,
+      "score_delta": -6.0,
+      "champion_rank": 165,
+      "challenger_rank": 86,
+      "rank_delta": 79,
+      "reasons": [
         {
-          "metric": "cash_conversion",
-          "champion": 100.0,
-          "challenger": 48.3,
-          "delta": -51.7
-        },
-        {
-          "metric": "accruals_ratio",
+          "metric": "revenue_growth",
           "champion": 80.0,
-          "challenger": 41.8,
-          "delta": -38.2
-        }
-      ]
-    },
-    {
-      "ticker": "VST",
-      "sector": "Utilities",
-      "champion_score": 55.5,
-      "challenger_score": 55.5,
-      "score_delta": 0.0,
-      "champion_rank": 670,
-      "challenger_rank": 270,
-      "rank_delta": 400,
-      "reasons": [
+          "challenger": 34.0,
+          "delta": -46.0
+        },
         {
-          "metric": "stock_comp_to_revenue",
+          "metric": "return_on_equity",
           "champion": 100.0,
-          "challenger": 7.1,
-          "delta": -92.9
+          "challenger": 58.6,
+          "delta": -41.4
         },
         {
-          "metric": "return_on_invested_capital",
-          "champion": 30.0,
-          "challenger": 87.9,
-          "delta": 57.9
-        },
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 30.0,
-          "challenger": 87.1,
-          "delta": 57.1
-        }
-      ]
-    },
-    {
-      "ticker": "NRG",
-      "sector": "Utilities",
-      "champion_score": 61.6,
-      "challenger_score": 59.5,
-      "score_delta": -2.1,
-      "champion_rank": 519,
-      "challenger_rank": 120,
-      "rank_delta": 399,
-      "reasons": [
-        {
-          "metric": "net_debt_to_ebitda",
-          "champion": 30.0,
-          "challenger": 93.5,
-          "delta": 63.5
-        },
-        {
-          "metric": "asset_growth",
-          "champion": 65.0,
-          "challenger": 6.1,
-          "delta": -58.9
-        },
-        {
-          "metric": "stock_comp_to_revenue",
-          "champion": 100.0,
-          "challenger": 46.4,
-          "delta": -53.6
+          "metric": "forward_pe",
+          "champion": 60.0,
+          "challenger": 99.3,
+          "delta": 39.3
         }
       ]
     }
   ],
   "mean_absolute_score_change_by_sector": {
-    "Basic Materials": 8.544,
-    "Communication Services": 13.332,
-    "Consumer Cyclical": 13.977,
-    "Consumer Defensive": 13.205,
-    "Energy": 18.012,
-    "Financial Services": 19.641,
-    "Healthcare": 11.977,
-    "Industrials": 12.304,
-    "Real Estate": 3.171,
-    "Technology": 14.064,
-    "Utilities": 3.821
+    "Basic Materials": 10.725,
+    "Consumer Cyclical": 15.216,
+    "Consumer Defensive": 13.0,
+    "Energy": 19.055,
+    "Financial Services": 21.723,
+    "Healthcare": 12.177,
+    "Industrials": 10.967,
+    "Technology": 15.742
   },
   "sector_mean_scores": {
     "champion": {
-      "Basic Materials": 59.279,
-      "Communication Services": 62.359,
-      "Consumer Cyclical": 63.461,
-      "Consumer Defensive": 63.745,
-      "Energy": 70.002,
-      "Financial Services": 69.939,
-      "Healthcare": 63.795,
-      "Industrials": 63.829,
-      "Real Estate": 53.316,
-      "Technology": 64.094,
-      "Utilities": 52.053
+      "Basic Materials": 65.162,
+      "Consumer Cyclical": 72.008,
+      "Consumer Defensive": 65.888,
+      "Energy": 75.83,
+      "Financial Services": 75.13,
+      "Healthcare": 68.41,
+      "Industrials": 64.753,
+      "Technology": 69.772
     },
     "challenger": {
-      "Basic Materials": 50.844,
-      "Communication Services": 49.027,
-      "Consumer Cyclical": 49.484,
-      "Consumer Defensive": 50.54,
-      "Energy": 52.03,
-      "Financial Services": 50.398,
-      "Healthcare": 51.843,
-      "Industrials": 51.532,
-      "Real Estate": 50.247,
-      "Technology": 50.081,
-      "Utilities": 51.068
+      "Basic Materials": 54.438,
+      "Consumer Cyclical": 56.792,
+      "Consumer Defensive": 52.888,
+      "Energy": 56.775,
+      "Financial Services": 53.406,
+      "Healthcare": 56.313,
+      "Industrials": 53.787,
+      "Technology": 54.049
     }
   },
   "sector_score_statistics": {
     "Basic Materials": {
       "champion": {
-        "count": 39,
-        "mean": 59.279,
-        "standard_deviation": 11.539
+        "count": 8,
+        "mean": 65.162,
+        "standard_deviation": 9.551
       },
       "challenger": {
-        "count": 39,
-        "mean": 50.844,
-        "standard_deviation": 8.801
-      }
-    },
-    "Communication Services": {
-      "champion": {
-        "count": 22,
-        "mean": 62.359,
-        "standard_deviation": 11.97
-      },
-      "challenger": {
-        "count": 22,
-        "mean": 49.027,
-        "standard_deviation": 8.296
+        "count": 8,
+        "mean": 54.438,
+        "standard_deviation": 7.419
       }
     },
     "Consumer Cyclical": {
       "champion": {
-        "count": 112,
-        "mean": 63.461,
-        "standard_deviation": 10.228
+        "count": 25,
+        "mean": 72.008,
+        "standard_deviation": 6.131
       },
       "challenger": {
-        "count": 112,
-        "mean": 49.484,
-        "standard_deviation": 8.556
+        "count": 25,
+        "mean": 56.792,
+        "standard_deviation": 5.273
       }
     },
     "Consumer Defensive": {
       "champion": {
-        "count": 55,
-        "mean": 63.745,
-        "standard_deviation": 8.699
+        "count": 8,
+        "mean": 65.888,
+        "standard_deviation": 10.632
       },
       "challenger": {
-        "count": 55,
-        "mean": 50.54,
-        "standard_deviation": 7.329
+        "count": 8,
+        "mean": 52.888,
+        "standard_deviation": 8.203
       }
     },
     "Energy": {
       "champion": {
-        "count": 40,
-        "mean": 70.002,
-        "standard_deviation": 14.255
+        "count": 20,
+        "mean": 75.83,
+        "standard_deviation": 13.167
       },
       "challenger": {
-        "count": 40,
-        "mean": 52.03,
-        "standard_deviation": 10.706
+        "count": 20,
+        "mean": 56.775,
+        "standard_deviation": 9.454
       }
     },
     "Financial Services": {
       "champion": {
-        "count": 123,
-        "mean": 69.939,
-        "standard_deviation": 10.61
+        "count": 47,
+        "mean": 75.13,
+        "standard_deviation": 7.878
       },
       "challenger": {
-        "count": 123,
-        "mean": 50.398,
-        "standard_deviation": 7.38
+        "count": 47,
+        "mean": 53.406,
+        "standard_deviation": 6.469
       }
     },
     "Healthcare": {
       "champion": {
-        "count": 98,
-        "mean": 63.795,
-        "standard_deviation": 11.97
+        "count": 30,
+        "mean": 68.41,
+        "standard_deviation": 12.255
       },
       "challenger": {
-        "count": 98,
-        "mean": 51.843,
-        "standard_deviation": 9.3
+        "count": 30,
+        "mean": 56.313,
+        "standard_deviation": 9.523
       }
     },
     "Industrials": {
       "champion": {
-        "count": 147,
-        "mean": 63.829,
-        "standard_deviation": 11.031
+        "count": 30,
+        "mean": 64.753,
+        "standard_deviation": 15.179
       },
       "challenger": {
-        "count": 147,
-        "mean": 51.532,
-        "standard_deviation": 8.739
-      }
-    },
-    "Real Estate": {
-      "champion": {
-        "count": 51,
-        "mean": 53.316,
-        "standard_deviation": 8.444
-      },
-      "challenger": {
-        "count": 51,
-        "mean": 50.247,
-        "standard_deviation": 7.813
+        "count": 30,
+        "mean": 53.787,
+        "standard_deviation": 11.62
       }
     },
     "Technology": {
       "champion": {
-        "count": 154,
-        "mean": 64.094,
-        "standard_deviation": 10.982
+        "count": 43,
+        "mean": 69.772,
+        "standard_deviation": 12.066
       },
       "challenger": {
-        "count": 154,
-        "mean": 50.081,
-        "standard_deviation": 8.531
-      }
-    },
-    "Utilities": {
-      "champion": {
-        "count": 34,
-        "mean": 52.053,
-        "standard_deviation": 5.798
-      },
-      "challenger": {
-        "count": 34,
-        "mean": 51.068,
-        "standard_deviation": 9.046
+        "count": 43,
+        "mean": 54.049,
+        "standard_deviation": 9.936
       }
     }
   },
   "sector_mean_dispersion": {
-    "champion": 5.424824,
-    "challenger": 0.898135,
+    "champion": 4.086613,
+    "challenger": 1.47808,
     "challenger_is_lower": true
   }
 }

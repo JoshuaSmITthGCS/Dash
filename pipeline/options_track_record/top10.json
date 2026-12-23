@@ -30,17 +30,17 @@
       ],
       "stock_leg": false
     },
-    "BAC": {
-      "capital_required": 4600.0,
-      "date_predicted": "2026-12-22",
-      "entry_underlying_price": 46.900001525878906,
+    "BMY": {
+      "capital_required": 5400.0,
+      "date_predicted": "2026-12-23",
+      "entry_underlying_price": 56.150001525878906,
       "expiration": "2026-12-31",
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "premium": 0.3,
-          "strike": 46.0
+          "premium": 0.19,
+          "strike": 54.0
         }
       ],
       "stock_leg": false
@@ -319,17 +319,17 @@
       ],
       "stock_leg": false
     },
-    "BSX": {
-      "capital_required": 25.0,
+    "BMY": {
+      "capital_required": 19.0,
       "date_predicted": "2026-12-23",
-      "entry_underlying_price": 46.40999984741211,
+      "entry_underlying_price": 56.150001525878906,
       "expiration": "2026-12-31",
       "legs": [
         {
           "action": "buy",
-          "option_type": "call",
-          "premium": 0.25,
-          "strike": 48.0
+          "option_type": "put",
+          "premium": 0.19,
+          "strike": 54.0
         }
       ],
       "stock_leg": false
@@ -411,21 +411,6 @@
     }
   },
   "short_term_trades": {
-    "AMZN": {
-      "capital_required": 412.5,
-      "date_predicted": "2026-12-23",
-      "entry_underlying_price": 272.8299865722656,
-      "expiration": "2026-12-30",
-      "legs": [
-        {
-          "action": "buy",
-          "option_type": "call",
-          "premium": 4.125,
-          "strike": 272.5
-        }
-      ],
-      "stock_leg": false
-    },
     "ASTS": {
       "capital_required": 1900.0,
       "date_predicted": "2026-12-17",
@@ -455,6 +440,21 @@
         }
       ],
       "stock_leg": true
+    },
+    "BMY": {
+      "capital_required": 19.0,
+      "date_predicted": "2026-12-23",
+      "entry_underlying_price": 56.150001525878906,
+      "expiration": "2026-12-31",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "premium": 0.19,
+          "strike": 54.0
+        }
+      ],
+      "stock_leg": false
     },
     "CRM": {
       "capital_required": 14500.0,
