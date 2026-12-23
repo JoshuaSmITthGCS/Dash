@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-22T23:12:16.151977+00:00",
+  "generated_at": "2026-12-23T01:41:35.446453+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
     "label": "no history exists before growth_pit_store began recording - this module never reconstructs a growth score for a date it did not observe"
   },
-  "snapshot_dates_recorded": 77,
+  "snapshot_dates_recorded": 78,
   "metrics": {
     "breakout_in_progress": {
       "requires_live_sample": true,
@@ -400,7 +400,7 @@
     "emerging_growth": {
       "requires_live_sample": true,
       "horizon_days": 91,
-      "eligible_periods": 15,
+      "eligible_periods": 16,
       "minimum_icir_periods": 24,
       "status": "accumulating",
       "mean_rank_ic": null,
@@ -410,7 +410,7 @@
       "clears_multiple_testing_bar": false,
       "periods": [],
       "attribution": {
-        "eligible_periods": 15,
+        "eligible_periods": 16,
         "minimum_icir_periods": 24,
         "status": "accumulating",
         "composite": {
@@ -431,7 +431,7 @@
           },
           "margin_score": {
             "weight": 0.2,
-            "own_eligible_periods": 15,
+            "own_eligible_periods": 16,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -439,7 +439,7 @@
           },
           "strength_score": {
             "weight": 0.2,
-            "own_eligible_periods": 15,
+            "own_eligible_periods": 16,
             "own_rank_ic": null,
             "own_icir": null,
             "delta_ic": null,
@@ -460,8 +460,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "2bb622f914dafb40f37e57f6e25a0d64bbf2bbbd",
+    "git_commit_sha": "ee7826e439d050b0ecf861b3c8616cf089f6f02f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-22T23:12:16.151977+00:00"
+    "generated_at": "2026-12-23T01:41:35.446453+00:00"
   }
 }
