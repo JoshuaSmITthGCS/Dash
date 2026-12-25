@@ -274,6 +274,21 @@
     }
   },
   "options": {
+    "AAPL": {
+      "capital_required": 557.5,
+      "date_predicted": "2026-12-25",
+      "entry_underlying_price": 345.6700134277344,
+      "expiration": "2026-12-31",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "put",
+          "premium": 5.575,
+          "strike": 350.0
+        }
+      ],
+      "stock_leg": false
+    },
     "AMD": {
       "capital_required": 120.0,
       "date_predicted": "2026-12-24",
@@ -345,21 +360,6 @@
           "option_type": "call",
           "premium": 33.625,
           "strike": 700.0
-        }
-      ],
-      "stock_leg": false
-    },
-    "MSFT": {
-      "capital_required": 56.0,
-      "date_predicted": "2026-12-24",
-      "entry_underlying_price": 458.9100036621094,
-      "expiration": "2026-12-31",
-      "legs": [
-        {
-          "action": "buy",
-          "option_type": "put",
-          "premium": 0.56,
-          "strike": 435.0
         }
       ],
       "stock_leg": false
@@ -441,6 +441,21 @@
       ],
       "stock_leg": false
     },
+    "AMZN": {
+      "capital_required": 115.0,
+      "date_predicted": "2026-12-25",
+      "entry_underlying_price": 274.2099914550781,
+      "expiration": "2026-12-31",
+      "legs": [
+        {
+          "action": "buy",
+          "option_type": "call",
+          "premium": 1.15,
+          "strike": 280.0
+        }
+      ],
+      "stock_leg": false
+    },
     "ASTS": {
       "capital_required": 1900.0,
       "date_predicted": "2026-12-17",
@@ -452,21 +467,6 @@
           "option_type": "put",
           "premium": 0.245,
           "strike": 19.0
-        }
-      ],
-      "stock_leg": false
-    },
-    "AVGO": {
-      "capital_required": 820.0,
-      "date_predicted": "2026-12-24",
-      "entry_underlying_price": 388.94000244140625,
-      "expiration": "2026-12-31",
-      "legs": [
-        {
-          "action": "buy",
-          "option_type": "call",
-          "premium": 8.2,
-          "strike": 400.0
         }
       ],
       "stock_leg": false
