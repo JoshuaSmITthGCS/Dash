@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T23:06:41.496806+00:00",
+  "generated_at": "2026-12-25T01:03:23.662857+00:00",
   "comparison": "old_double_confidence_penalty_vs_new_single_shrinkage_challenger",
   "comparable_universe_count": 232,
   "path_definitions": {
@@ -9,44 +9,44 @@
   "correlations": {
     "log_market_cap": {
       "old_double_penalty": {
-        "count": 230,
-        "pearson": 0.107202,
-        "spearman": 0.084721
+        "count": 229,
+        "pearson": 0.122051,
+        "spearman": 0.103166
       },
       "new_single_shrinkage": {
-        "count": 230,
-        "pearson": 0.090521,
-        "spearman": 0.04993
+        "count": 229,
+        "pearson": 0.135237,
+        "spearman": 0.115339
       }
     },
     "data_coverage": {
       "old_double_penalty": {
         "count": 232,
-        "pearson": 0.260308,
-        "spearman": 0.217013
+        "pearson": 0.251009,
+        "spearman": 0.226207
       },
       "new_single_shrinkage": {
         "count": 232,
-        "pearson": 0.263944,
-        "spearman": 0.306833
+        "pearson": 0.273355,
+        "spearman": 0.337219
       }
     },
     "analyst_coverage_count": {
       "old_double_penalty": {
         "count": 228,
-        "pearson": -0.067555,
-        "spearman": -0.05329
+        "pearson": -0.010743,
+        "spearman": -0.021998
       },
       "new_single_shrinkage": {
         "count": 228,
-        "pearson": -0.066802,
-        "spearman": -0.06129
+        "pearson": -0.023972,
+        "spearman": -0.036921
       }
     }
   },
   "market_cap_correlation_absolute_drop": {
-    "pearson": true,
-    "spearman": true,
-    "passed": true
+    "pearson": false,
+    "spearman": false,
+    "passed": false
   }
 }
