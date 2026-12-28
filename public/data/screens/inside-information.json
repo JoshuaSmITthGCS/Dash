@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
   "model_version": "inside-information-v1.0.0",
-  "generated_at": "2026-12-25T19:31:37.138386+00:00",
+  "generated_at": "2026-12-28T23:35:45.272609+00:00",
   "status": "success",
   "sources": {
     "congress": {
-      "generated_at": "2026-12-21T21:30:45.746018+00:00",
+      "generated_at": "2026-12-26T17:57:57.871218+00:00",
       "status": "partial"
     },
     "institutional_13f": {
@@ -13,19 +13,19 @@
       "status": "success"
     }
   },
-  "ranked_count": 29,
-  "notable_count": 27,
+  "ranked_count": 34,
+  "notable_count": 31,
   "disclaimer": "Congressional STOCK Act disclosures and curated active-manager Schedule 13F filings, merged and shown only where the underlying screen already flagged the activity as a cluster (3+ managers moving together, 3+ representatives in a 14-day span, a same-name buy/sell round trip, or a representative's first-ever disclosed trade in a small, unfamiliar company). Not a claim that any of this activity was informed or improper - see the congress-trades and institutional-13f screens for the full, unfiltered disclosures.",
   "results": [
     {
       "ticker": "MSFT",
-      "score": 1.71,
-      "political_points": 1.71,
+      "score": 1.82,
+      "political_points": 1.82,
       "institutional_points": 0.0,
-      "members_buying": 3,
+      "members_buying": 4,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 10,
-      "disclosed_purchase_value_lower": 2650026.0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 2705053.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -37,49 +37,51 @@
       ]
     },
     {
-      "ticker": "LEU",
-      "score": 1.15,
-      "political_points": 1.15,
+      "ticker": "AAPL",
+      "score": 1.37,
+      "political_points": 1.37,
       "institutional_points": 0.0,
-      "members_buying": 1,
-      "extraordinary_members": 1,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 15001.0,
+      "members_buying": 2,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 360036.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 2,
       "congress_flags": [
-        "EXTRAORDINARY_BUY"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "UPS",
-      "score": 0.61,
-      "political_points": 0.61,
+      "ticker": "XOM",
+      "score": 1.37,
+      "political_points": 1.37,
       "institutional_points": 0.0,
-      "members_buying": 1,
+      "members_buying": 2,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 32,
-      "disclosed_purchase_value_lower": 17003.0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 309018.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 3,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "LYB",
-      "score": 0.61,
-      "political_points": 0.61,
+      "ticker": "LEU",
+      "score": 1.1,
+      "political_points": 1.1,
       "institutional_points": 0.0,
       "members_buying": 1,
-      "extraordinary_members": 0,
-      "days_since_latest_disclosure": 32,
+      "extraordinary_members": 1,
+      "days_since_latest_disclosure": 39,
       "disclosed_purchase_value_lower": 15001.0,
       "managers_added": 0,
       "managers_dropped": 0,
@@ -87,18 +89,18 @@
       "institutional_filed": null,
       "rank": 4,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "EXTRAORDINARY_BUY"
       ]
     },
     {
-      "ticker": "META",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "QCOM",
+      "score": 0.91,
+      "political_points": 0.91,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 10489019.0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 23009.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -110,14 +112,14 @@
       ]
     },
     {
-      "ticker": "INTU",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "UPS",
+      "score": 0.87,
+      "political_points": 0.87,
       "institutional_points": 0.0,
-      "members_buying": 1,
+      "members_buying": 2,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 2187014.0,
+      "days_since_latest_disclosure": 35,
+      "disclosed_purchase_value_lower": 44016.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -129,14 +131,14 @@
       ]
     },
     {
-      "ticker": "CRM",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "LYB",
+      "score": 0.87,
+      "political_points": 0.87,
       "institutional_points": 0.0,
-      "members_buying": 1,
+      "members_buying": 2,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 2165012.0,
+      "days_since_latest_disclosure": 35,
+      "disclosed_purchase_value_lower": 31003.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -148,14 +150,14 @@
       ]
     },
     {
-      "ticker": "BSX",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "META",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 852016.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 10509039.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -167,14 +169,14 @@
       ]
     },
     {
-      "ticker": "AMZN",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "INTU",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 568014.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 2191018.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -186,14 +188,14 @@
       ]
     },
     {
-      "ticker": "AAPL",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "CRM",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 307011.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 2174021.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -205,69 +207,70 @@
       ]
     },
     {
-      "ticker": "TEL",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "BSX",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 110005.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 855019.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 11,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "DELL",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "AMZN",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 101003.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 701048.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 12,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "AMD",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "TEL",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 94010.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 112007.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 13,
       "congress_flags": [
-        "BUY_SELL_FLIP",
-        "CLUSTER_TRADE"
+        "BUY_SELL_FLIP"
       ]
     },
     {
-      "ticker": "MU",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "AMD",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 37009.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 110026.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -279,32 +282,33 @@
       ]
     },
     {
-      "ticker": "C",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "DELL",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 32004.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 107009.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 15,
       "congress_flags": [
+        "BUY_SELL_FLIP",
         "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "PYPL",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "MU",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 32004.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 50022.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -316,87 +320,89 @@
       ]
     },
     {
-      "ticker": "CFG",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "PYPL",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 30002.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 40012.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 17,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "VRT",
-      "score": 0.57,
-      "political_points": 0.57,
+      "ticker": "C",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 30002.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 37009.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 18,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "COP",
-      "score": 0.3,
-      "political_points": 0.3,
+      "ticker": "VRT",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 2005007.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 31003.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 19,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "AVGO",
-      "score": 0.3,
-      "political_points": 0.3,
+      "ticker": "CFG",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 287010.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 30002.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 20,
       "congress_flags": [
-        "BUY_SELL_FLIP",
-        "CLUSTER_TRADE"
+        "BUY_SELL_FLIP"
       ]
     },
     {
       "ticker": "CEG",
-      "score": 0.3,
-      "political_points": 0.3,
+      "score": 0.42,
+      "political_points": 0.42,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 200002.0,
+      "days_since_latest_disclosure": 57,
+      "disclosed_purchase_value_lower": 263016.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -407,32 +413,33 @@
       ]
     },
     {
-      "ticker": "EOG",
-      "score": 0.3,
-      "political_points": 0.3,
+      "ticker": "AMAT",
+      "score": 0.42,
+      "political_points": 0.42,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 200002.0,
+      "days_since_latest_disclosure": 57,
+      "disclosed_purchase_value_lower": 29015.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 22,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
     {
-      "ticker": "ACN",
-      "score": 0.3,
-      "political_points": 0.3,
+      "ticker": "BAC",
+      "score": 0.42,
+      "political_points": 0.42,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 89012.0,
+      "days_since_latest_disclosure": 57,
+      "disclosed_purchase_value_lower": 24010.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -444,37 +451,112 @@
       ]
     },
     {
-      "ticker": "FISV",
-      "score": 0.3,
-      "political_points": 0.3,
+      "ticker": "COP",
+      "score": 0.29,
+      "political_points": 0.29,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 20006.0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 2012014.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
-      "rank": 24,
+      "rank": 25,
+      "congress_flags": [
+        "BUY_SELL_FLIP"
+      ]
+    },
+    {
+      "ticker": "AVGO",
+      "score": 0.29,
+      "political_points": 0.29,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 305028.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 26,
+      "congress_flags": [
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
+      ]
+    },
+    {
+      "ticker": "EOG",
+      "score": 0.29,
+      "political_points": 0.29,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 203005.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 27,
+      "congress_flags": [
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
+      ]
+    },
+    {
+      "ticker": "ACN",
+      "score": 0.29,
+      "political_points": 0.29,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 102025.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 28,
+      "congress_flags": [
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
+      ]
+    },
+    {
+      "ticker": "FISV",
+      "score": 0.29,
+      "political_points": 0.29,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 23009.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 29,
       "congress_flags": [
         "BUY_SELL_FLIP"
       ]
     },
     {
       "ticker": "ADBE",
-      "score": 0.24,
-      "political_points": 0.24,
+      "score": 0.22,
+      "political_points": 0.22,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 94,
-      "disclosed_purchase_value_lower": 1158013.0,
+      "days_since_latest_disclosure": 97,
+      "disclosed_purchase_value_lower": 1165020.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
-      "rank": 25,
+      "rank": 30,
       "congress_flags": [
         "BUY_SELL_FLIP",
         "CLUSTER_TRADE"
@@ -482,36 +564,36 @@
     },
     {
       "ticker": "CMG",
-      "score": 0.24,
-      "political_points": 0.24,
+      "score": 0.22,
+      "political_points": 0.22,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 94,
-      "disclosed_purchase_value_lower": 200002.0,
+      "days_since_latest_disclosure": 97,
+      "disclosed_purchase_value_lower": 204006.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
-      "rank": 26,
+      "rank": 31,
       "congress_flags": [
         "BUY_SELL_FLIP"
       ]
     },
     {
       "ticker": "ETN",
-      "score": 0.2,
-      "political_points": 0.2,
+      "score": 0.19,
+      "political_points": 0.19,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 106,
-      "disclosed_purchase_value_lower": 16002.0,
+      "days_since_latest_disclosure": 109,
+      "disclosed_purchase_value_lower": 20006.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
-      "rank": 28,
+      "rank": 33,
       "congress_flags": [
         "BUY_SELL_FLIP",
         "CLUSTER_TRADE"
@@ -521,13 +603,13 @@
   "by_ticker": {
     "MSFT": {
       "ticker": "MSFT",
-      "score": 1.71,
-      "political_points": 1.71,
+      "score": 1.82,
+      "political_points": 1.82,
       "institutional_points": 0.0,
-      "members_buying": 3,
+      "members_buying": 4,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 10,
-      "disclosed_purchase_value_lower": 2650026.0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 2705053.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -538,50 +620,52 @@
         "CLUSTER_TRADE"
       ]
     },
-    "LEU": {
-      "ticker": "LEU",
-      "score": 1.15,
-      "political_points": 1.15,
+    "AAPL": {
+      "ticker": "AAPL",
+      "score": 1.37,
+      "political_points": 1.37,
       "institutional_points": 0.0,
-      "members_buying": 1,
-      "extraordinary_members": 1,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 15001.0,
+      "members_buying": 2,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 360036.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 2,
       "congress_flags": [
-        "EXTRAORDINARY_BUY"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "UPS": {
-      "ticker": "UPS",
-      "score": 0.61,
-      "political_points": 0.61,
+    "XOM": {
+      "ticker": "XOM",
+      "score": 1.37,
+      "political_points": 1.37,
       "institutional_points": 0.0,
-      "members_buying": 1,
+      "members_buying": 2,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 32,
-      "disclosed_purchase_value_lower": 17003.0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 309018.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 3,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "LYB": {
-      "ticker": "LYB",
-      "score": 0.61,
-      "political_points": 0.61,
+    "LEU": {
+      "ticker": "LEU",
+      "score": 1.1,
+      "political_points": 1.1,
       "institutional_points": 0.0,
       "members_buying": 1,
-      "extraordinary_members": 0,
-      "days_since_latest_disclosure": 32,
+      "extraordinary_members": 1,
+      "days_since_latest_disclosure": 39,
       "disclosed_purchase_value_lower": 15001.0,
       "managers_added": 0,
       "managers_dropped": 0,
@@ -589,18 +673,18 @@
       "institutional_filed": null,
       "rank": 4,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "EXTRAORDINARY_BUY"
       ]
     },
-    "META": {
-      "ticker": "META",
-      "score": 0.57,
-      "political_points": 0.57,
+    "QCOM": {
+      "ticker": "QCOM",
+      "score": 0.91,
+      "political_points": 0.91,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 10489019.0,
+      "days_since_latest_disclosure": 6,
+      "disclosed_purchase_value_lower": 23009.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -611,15 +695,15 @@
         "CLUSTER_TRADE"
       ]
     },
-    "INTU": {
-      "ticker": "INTU",
-      "score": 0.57,
-      "political_points": 0.57,
+    "UPS": {
+      "ticker": "UPS",
+      "score": 0.87,
+      "political_points": 0.87,
       "institutional_points": 0.0,
-      "members_buying": 1,
+      "members_buying": 2,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 2187014.0,
+      "days_since_latest_disclosure": 35,
+      "disclosed_purchase_value_lower": 44016.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -630,15 +714,15 @@
         "CLUSTER_TRADE"
       ]
     },
-    "CRM": {
-      "ticker": "CRM",
-      "score": 0.57,
-      "political_points": 0.57,
+    "LYB": {
+      "ticker": "LYB",
+      "score": 0.87,
+      "political_points": 0.87,
       "institutional_points": 0.0,
-      "members_buying": 1,
+      "members_buying": 2,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 2165012.0,
+      "days_since_latest_disclosure": 35,
+      "disclosed_purchase_value_lower": 31003.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -649,15 +733,15 @@
         "CLUSTER_TRADE"
       ]
     },
-    "BSX": {
-      "ticker": "BSX",
-      "score": 0.57,
-      "political_points": 0.57,
+    "META": {
+      "ticker": "META",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 852016.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 10509039.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -668,15 +752,15 @@
         "CLUSTER_TRADE"
       ]
     },
-    "AMZN": {
-      "ticker": "AMZN",
-      "score": 0.57,
-      "political_points": 0.57,
+    "INTU": {
+      "ticker": "INTU",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 568014.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 2191018.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -687,15 +771,15 @@
         "CLUSTER_TRADE"
       ]
     },
-    "AAPL": {
-      "ticker": "AAPL",
-      "score": 0.57,
-      "political_points": 0.57,
+    "CRM": {
+      "ticker": "CRM",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 307011.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 2174021.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -706,70 +790,71 @@
         "CLUSTER_TRADE"
       ]
     },
-    "TEL": {
-      "ticker": "TEL",
-      "score": 0.57,
-      "political_points": 0.57,
+    "BSX": {
+      "ticker": "BSX",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 110005.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 855019.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 11,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "DELL": {
-      "ticker": "DELL",
-      "score": 0.57,
-      "political_points": 0.57,
+    "AMZN": {
+      "ticker": "AMZN",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 101003.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 701048.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 12,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "AMD": {
-      "ticker": "AMD",
-      "score": 0.57,
-      "political_points": 0.57,
+    "TEL": {
+      "ticker": "TEL",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 94010.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 112007.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 13,
       "congress_flags": [
-        "BUY_SELL_FLIP",
-        "CLUSTER_TRADE"
+        "BUY_SELL_FLIP"
       ]
     },
-    "MU": {
-      "ticker": "MU",
-      "score": 0.57,
-      "political_points": 0.57,
+    "AMD": {
+      "ticker": "AMD",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 37009.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 110026.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -780,33 +865,34 @@
         "CLUSTER_TRADE"
       ]
     },
-    "C": {
-      "ticker": "C",
-      "score": 0.57,
-      "political_points": 0.57,
+    "DELL": {
+      "ticker": "DELL",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 32004.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 107009.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 15,
       "congress_flags": [
+        "BUY_SELL_FLIP",
         "CLUSTER_TRADE"
       ]
     },
-    "PYPL": {
-      "ticker": "PYPL",
-      "score": 0.57,
-      "political_points": 0.57,
+    "MU": {
+      "ticker": "MU",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 32004.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 50022.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -817,88 +903,90 @@
         "CLUSTER_TRADE"
       ]
     },
-    "CFG": {
-      "ticker": "CFG",
-      "score": 0.57,
-      "political_points": 0.57,
+    "PYPL": {
+      "ticker": "PYPL",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 30002.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 40012.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 17,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "VRT": {
-      "ticker": "VRT",
-      "score": 0.57,
-      "political_points": 0.57,
+    "C": {
+      "ticker": "C",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 36,
-      "disclosed_purchase_value_lower": 30002.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 37009.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 18,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "COP": {
-      "ticker": "COP",
-      "score": 0.3,
-      "political_points": 0.3,
+    "VRT": {
+      "ticker": "VRT",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 2005007.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 31003.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 19,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "AVGO": {
-      "ticker": "AVGO",
-      "score": 0.3,
-      "political_points": 0.3,
+    "CFG": {
+      "ticker": "CFG",
+      "score": 0.55,
+      "political_points": 0.55,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 287010.0,
+      "days_since_latest_disclosure": 39,
+      "disclosed_purchase_value_lower": 30002.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 20,
       "congress_flags": [
-        "BUY_SELL_FLIP",
-        "CLUSTER_TRADE"
+        "BUY_SELL_FLIP"
       ]
     },
     "CEG": {
       "ticker": "CEG",
-      "score": 0.3,
-      "political_points": 0.3,
+      "score": 0.42,
+      "political_points": 0.42,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 200002.0,
+      "days_since_latest_disclosure": 57,
+      "disclosed_purchase_value_lower": 263016.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -908,33 +996,34 @@
         "BUY_SELL_FLIP"
       ]
     },
-    "EOG": {
-      "ticker": "EOG",
-      "score": 0.3,
-      "political_points": 0.3,
+    "AMAT": {
+      "ticker": "AMAT",
+      "score": 0.42,
+      "political_points": 0.42,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 200002.0,
+      "days_since_latest_disclosure": 57,
+      "disclosed_purchase_value_lower": 29015.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 22,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "ACN": {
-      "ticker": "ACN",
-      "score": 0.3,
-      "political_points": 0.3,
+    "BAC": {
+      "ticker": "BAC",
+      "score": 0.42,
+      "political_points": 0.42,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 89012.0,
+      "days_since_latest_disclosure": 57,
+      "disclosed_purchase_value_lower": 24010.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -945,70 +1034,71 @@
         "CLUSTER_TRADE"
       ]
     },
-    "FISV": {
-      "ticker": "FISV",
-      "score": 0.3,
-      "political_points": 0.3,
+    "COP": {
+      "ticker": "COP",
+      "score": 0.29,
+      "political_points": 0.29,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 78,
-      "disclosed_purchase_value_lower": 20006.0,
-      "managers_added": 0,
-      "managers_dropped": 0,
-      "institutional_flag": null,
-      "institutional_filed": null,
-      "rank": 24,
-      "congress_flags": [
-        "BUY_SELL_FLIP"
-      ]
-    },
-    "ADBE": {
-      "ticker": "ADBE",
-      "score": 0.24,
-      "political_points": 0.24,
-      "institutional_points": 0.0,
-      "members_buying": 1,
-      "extraordinary_members": 0,
-      "days_since_latest_disclosure": 94,
-      "disclosed_purchase_value_lower": 1158013.0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 2012014.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 25,
       "congress_flags": [
-        "BUY_SELL_FLIP",
-        "CLUSTER_TRADE"
+        "BUY_SELL_FLIP"
       ]
     },
-    "CMG": {
-      "ticker": "CMG",
-      "score": 0.24,
-      "political_points": 0.24,
+    "AVGO": {
+      "ticker": "AVGO",
+      "score": 0.29,
+      "political_points": 0.29,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 94,
-      "disclosed_purchase_value_lower": 200002.0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 305028.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
       "institutional_filed": null,
       "rank": 26,
       "congress_flags": [
-        "BUY_SELL_FLIP"
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
       ]
     },
-    "ETN": {
-      "ticker": "ETN",
-      "score": 0.2,
-      "political_points": 0.2,
+    "EOG": {
+      "ticker": "EOG",
+      "score": 0.29,
+      "political_points": 0.29,
       "institutional_points": 0.0,
       "members_buying": 1,
       "extraordinary_members": 0,
-      "days_since_latest_disclosure": 106,
-      "disclosed_purchase_value_lower": 16002.0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 203005.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 27,
+      "congress_flags": [
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
+      ]
+    },
+    "ACN": {
+      "ticker": "ACN",
+      "score": 0.29,
+      "political_points": 0.29,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 102025.0,
       "managers_added": 0,
       "managers_dropped": 0,
       "institutional_flag": null,
@@ -1018,12 +1108,86 @@
         "BUY_SELL_FLIP",
         "CLUSTER_TRADE"
       ]
+    },
+    "FISV": {
+      "ticker": "FISV",
+      "score": 0.29,
+      "political_points": 0.29,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 81,
+      "disclosed_purchase_value_lower": 23009.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 29,
+      "congress_flags": [
+        "BUY_SELL_FLIP"
+      ]
+    },
+    "ADBE": {
+      "ticker": "ADBE",
+      "score": 0.22,
+      "political_points": 0.22,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 97,
+      "disclosed_purchase_value_lower": 1165020.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 30,
+      "congress_flags": [
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
+      ]
+    },
+    "CMG": {
+      "ticker": "CMG",
+      "score": 0.22,
+      "political_points": 0.22,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 97,
+      "disclosed_purchase_value_lower": 204006.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 31,
+      "congress_flags": [
+        "BUY_SELL_FLIP"
+      ]
+    },
+    "ETN": {
+      "ticker": "ETN",
+      "score": 0.19,
+      "political_points": 0.19,
+      "institutional_points": 0.0,
+      "members_buying": 1,
+      "extraordinary_members": 0,
+      "days_since_latest_disclosure": 109,
+      "disclosed_purchase_value_lower": 20006.0,
+      "managers_added": 0,
+      "managers_dropped": 0,
+      "institutional_flag": null,
+      "institutional_filed": null,
+      "rank": 33,
+      "congress_flags": [
+        "BUY_SELL_FLIP",
+        "CLUSTER_TRADE"
+      ]
     }
   },
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "ac16173e445d1f831088dc1273a274ae5042750a",
+    "git_commit_sha": "33b91ad543043c4f9fdf480be6fe84b13f104795",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-25T19:31:37.138386+00:00"
+    "generated_at": "2026-12-28T23:35:45.272609+00:00"
   }
 }
