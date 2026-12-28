@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
   "model_version": "sec-filings-v1.0.0",
-  "generated_at": "2026-12-25T19:17:03.708973+00:00",
+  "generated_at": "2026-12-28T23:18:44.821856+00:00",
   "status": "success",
   "degraded_reason": null,
-  "symbols_reviewed": 128,
-  "symbols_configured": 128,
+  "symbols_reviewed": 129,
+  "symbols_configured": 129,
   "failures": [],
-  "new_filings_logged": 6,
+  "new_filings_logged": 16,
   "disclaimer": "10-K/10-Q dates and late-filing notices (NT 10-K/NT 10-Q), DEF 14A form variant (contested DEFC14A / soliciting-material DEFA14A), and 8-K Item-code materiality, classified from SEC EDGAR form codes alone - never parsed from filing text. Coverage is limited to the currently scored shortlist, not the full universe.",
   "results": [
     {
@@ -34,15 +34,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -0.67,
+        "score_points": -0.62,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 2,
         "latest_item": "1.02",
         "latest_filed": "2026-11-12",
-        "points": -0.67,
+        "points": -0.62,
         "notes": [
-          "8-K Item 1.02 filed 2026-11-12 (43 day(s) ago) is a materially negative event"
+          "8-K Item 1.02 filed 2026-11-12 (46 day(s) ago) is a materially negative event"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -306,15 +306,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -1.85,
+        "score_points": -1.72,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 2,
         "latest_item": "2.06",
         "latest_filed": "2026-12-07",
-        "points": -1.85,
+        "points": -1.72,
         "notes": [
-          "8-K Item 2.06 filed 2026-12-07 (18 day(s) ago) is a materially negative event"
+          "8-K Item 2.06 filed 2026-12-07 (21 day(s) ago) is a materially negative event"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -442,15 +442,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -0.18,
+        "score_points": -0.0,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 1,
         "latest_item": "3.02",
         "latest_filed": "2026-09-28",
-        "points": -0.18,
+        "points": -0.0,
         "notes": [
-          "8-K Item 3.02 filed 2026-09-28 (88 day(s) ago) is a materially negative event"
+          "8-K Item 3.02 filed 2026-09-28 has decayed out of the scoring window"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -757,39 +757,6 @@
       }
     },
     {
-      "ticker": "BBY",
-      "filing_integrity": {
-        "score_points": 0.0,
-        "available": true,
-        "latest_10k_filed": "2026-03-18",
-        "latest_10q_filed": "2026-12-02",
-        "points": 0.0,
-        "notes": [
-          "no late-filing notification (NT 10-K/NT 10-Q) on record"
-        ]
-      },
-      "proxy_activity": {
-        "score_points": 0.0,
-        "available": true,
-        "filings_reviewed": 3,
-        "contested_filings": 0,
-        "soliciting_material_filings": 2,
-        "points": 0.0,
-        "notes": [
-          "2 DEFA14A soliciting-material filing(s) seen - informational only, not scored"
-        ]
-      },
-      "eightk_activity": {
-        "score_points": 0.0,
-        "available": true,
-        "filings_reviewed": 8,
-        "material_items": 0,
-        "notes": [
-          "no materially negative 8-K item in the reviewed filings"
-        ]
-      }
-    },
-    {
       "ticker": "BC",
       "filing_integrity": {
         "score_points": 0.0,
@@ -1044,15 +1011,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -0.6,
+        "score_points": -0.56,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 1,
         "latest_item": "4.01",
         "latest_filed": "2026-10-30",
-        "points": -0.6,
+        "points": -0.56,
         "notes": [
-          "8-K Item 4.01 filed 2026-10-30 (56 day(s) ago) is a materially negative event"
+          "8-K Item 4.01 filed 2026-10-30 (59 day(s) ago) is a materially negative event"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -1469,6 +1436,39 @@
         "points": 0.0,
         "notes": [
           "2 DEFA14A soliciting-material filing(s) seen - informational only, not scored"
+        ]
+      },
+      "eightk_activity": {
+        "score_points": 0.0,
+        "available": true,
+        "filings_reviewed": 8,
+        "material_items": 0,
+        "notes": [
+          "no materially negative 8-K item in the reviewed filings"
+        ]
+      }
+    },
+    {
+      "ticker": "EHC",
+      "filing_integrity": {
+        "score_points": 0.0,
+        "available": true,
+        "latest_10k_filed": "2026-02-26",
+        "latest_10q_filed": "2026-11-03",
+        "points": 0.0,
+        "notes": [
+          "no late-filing notification (NT 10-K/NT 10-Q) on record"
+        ]
+      },
+      "proxy_activity": {
+        "score_points": 0.0,
+        "available": true,
+        "filings_reviewed": 3,
+        "contested_filings": 0,
+        "soliciting_material_filings": 0,
+        "points": 0.0,
+        "notes": [
+          "no contested (DEFC14A) or soliciting-material (DEFA14A) proxy filings"
         ]
       },
       "eightk_activity": {
@@ -2020,15 +2020,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -1.34,
+        "score_points": -1.25,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 2,
         "latest_item": "3.02",
         "latest_filed": "2026-12-23",
-        "points": -1.34,
+        "points": -1.25,
         "notes": [
-          "8-K Item 3.02 filed 2026-12-23 (2 day(s) ago) is a materially negative event"
+          "8-K Item 3.02 filed 2026-12-23 (5 day(s) ago) is a materially negative event"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -2996,15 +2996,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -1.01,
+        "score_points": -0.94,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 1,
         "latest_item": "1.02",
         "latest_filed": "2026-11-30",
-        "points": -1.01,
+        "points": -0.94,
         "notes": [
-          "8-K Item 1.02 filed 2026-11-30 (25 day(s) ago) is a materially negative event"
+          "8-K Item 1.02 filed 2026-11-30 (28 day(s) ago) is a materially negative event"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -4195,6 +4195,39 @@
       }
     },
     {
+      "ticker": "XOM",
+      "filing_integrity": {
+        "score_points": 0.0,
+        "available": true,
+        "latest_10k_filed": null,
+        "latest_10q_filed": "2026-11-02",
+        "points": 0.0,
+        "notes": [
+          "no late-filing notification (NT 10-K/NT 10-Q) on record"
+        ]
+      },
+      "proxy_activity": {
+        "score_points": 0.0,
+        "available": true,
+        "filings_reviewed": 2,
+        "contested_filings": 0,
+        "soliciting_material_filings": 2,
+        "points": 0.0,
+        "notes": [
+          "2 DEFA14A soliciting-material filing(s) seen - informational only, not scored"
+        ]
+      },
+      "eightk_activity": {
+        "score_points": 0.0,
+        "available": true,
+        "filings_reviewed": 6,
+        "material_items": 0,
+        "notes": [
+          "no materially negative 8-K item in the reviewed filings"
+        ]
+      }
+    },
+    {
       "ticker": "YETI",
       "filing_integrity": {
         "score_points": 0.0,
@@ -4251,15 +4284,15 @@
         ]
       },
       "eightk_activity": {
-        "score_points": -0.95,
+        "score_points": -0.88,
         "available": true,
         "filings_reviewed": 8,
         "material_items": 3,
         "latest_item": "3.02",
         "latest_filed": "2026-12-08",
-        "points": -0.95,
+        "points": -0.88,
         "notes": [
-          "8-K Item 3.02 filed 2026-12-08 (17 day(s) ago) is a materially negative event"
+          "8-K Item 3.02 filed 2026-12-08 (20 day(s) ago) is a materially negative event"
         ],
         "method": "SEC 8-K Item-code materiality lookup; freshest qualifying item only; 30-day half-life"
       }
@@ -4300,8 +4333,8 @@
   ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "459f11c2964979d385b24658f1121b7ab4487d8a",
+    "git_commit_sha": "2a55a49e4368669db7f84b7ca1676cf3af36c9ba",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-25T19:17:03.708973+00:00"
+    "generated_at": "2026-12-28T23:18:44.821856+00:00"
   }
 }
