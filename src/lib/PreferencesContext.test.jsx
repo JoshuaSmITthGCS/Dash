@@ -45,9 +45,9 @@ describe('interface preferences', () => {
     })
     // v6 adds `medium` (the 12-medium rebuild) alongside the pre-existing fields below —
     // additive, not lossy: nothing a v5 blob held is dropped by the migration.
-    expect(value.version).toBe(6)
+    expect(value.version).toBe(7)
     expect(value.medium).toBe('classic')
-    expect(value.theme).toBe('light')
+    expect(value.theme).toBe('dark')
     expect(value.widgets).toHaveLength(DEFAULT_WIDGETS.length)
     expect(value.widgets.find((widget) => widget.id === 'portfolio-summary').visible).toBe(true)
     expect(value.widgets.some((widget) => widget.id === 'market-pulse')).toBe(false)
@@ -74,11 +74,23 @@ describe('interface preferences', () => {
     expect(document.documentElement.style.getPropertyValue('--brand-primary')).toBe('')
   })
 
-  it('defaults to the light theme, and migrates a legacy saved "system" choice to light once', () => {
-    installMatchMedia(true)
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify({ theme: 'system' }))
-    render(<PreferencesProvider><Harness /></PreferencesProvider>)
-    expect(screen.getByTestId('theme')).toHaveTextContent('light')
+  it('moves a pre-redesign device to the new look once, keeping its other choices', () => {
+    const migrated = validatePreferences({
+      version: 6, theme: 'light', lightThemeDefault: true, accentColor: 'valuesignal', density: 'compact', privacyMode: true,
+      widgets: [{ id: 'top-signal', visible: false, order: 0, size: 'full' }],
+    })
+    expect(migrated).toMatchObject({ version: 7, theme: 'dark', palette: 'basin', accentColor: 'palette', density: 'compact', privacyMode: true })
+    expect(migrated.widgets.find((widget) => widget.id === 'top-signal')).toMatchObject({ visible: false, order: 5, size: 'small' })
+
+    // After that, light is a real choice and survives.
+    expect(validatePreferences({ ...migrated, theme: 'light' }).theme).toBe('light')
+  })
+
+  it('caps and cleans saved looks', () => {
+    const savedLooks = [{ name: '' }, { name: ' Mine ', look: { palette: 'ember', glass: 'bogus' } }, ...Array.from({ length: 12 }, (_, index) => ({ name: `Look ${index}`, look: {} }))]
+    const value = validatePreferences({ version: 7, savedLooks })
+    expect(value.savedLooks).toHaveLength(8)
+    expect(value.savedLooks[0]).toMatchObject({ name: 'Mine', look: { palette: 'ember', glass: 'frosted' } })
   })
 
   it('follows live system-theme changes until the user selects an override', () => {

@@ -1,0 +1,79 @@
+/* ============================================================================
+   Quiet HUD: the modules above hard-code dark glass, cyan glow and scan lines from
+   the retired HUD theme. Every look draws its own atmosphere now, so those effects
+   are switched off here for all of them. The doubled :root is only there to outrank
+   the rules it cancels.
+   ============================================================================ */
+
+:root:root .card:hover,
+:root:root .candidate-card:hover,
+:root:root .trend-card:hover,
+:root:root .stock-screen-panel:hover {
+  box-shadow: var(--shadow-2);
+  border-color: var(--border-strong);
+}
+
+:root:root .hero-research,
+:root:root .analysis-layer-card,
+:root:root .candidate-card,
+:root:root .stock-screen-panel,
+:root:root .metric-exception-list > div {
+  backdrop-filter: none;
+  background: var(--surface-card-bg);
+  border-color: var(--border-default);
+}
+
+:root:root .analysis-layer-card:hover,
+:root:root .candidate-card:hover,
+:root:root .stock-screen-panel:hover,
+:root:root .metric-exception-list > div:hover {
+  background: var(--surface-shelf-bg);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-1);
+}
+
+:root:root .stock-screen-panel:hover { transform: none; }
+
+:root:root .hero-research::before,
+:root:root .hero-research::after { display: none; }
+
+:root:root .hero-ticker,
+:root:root .hero-ticker:hover,
+:root:root .trend-direction,
+:root:root .trend-direction:hover { text-shadow: none; }
+
+:root:root .confidence-ring,
+:root:root .confidence-ring:hover,
+:root:root .sparkline path,
+:root:root .sparkline:hover path { filter: none; }
+
+:root:root .rank-badge,
+:root:root .rank-badge:hover,
+:root:root .refresh-progress-fill { box-shadow: none; }
+
+/* Decorative HUD furniture. */
+:root:root .data-stream-overlay,
+:root:root .particle-field,
+:root:root .gallifreyan-overlay,
+:root:root .grid-overlay,
+:root:root .holo-layer::before { display: none; }
+
+/* HUD readouts. */
+:root:root .terminal-label,
+:root:root .terminal-value,
+:root:root .terminal-readout,
+:root:root .coord-label,
+:root:root .arc-stat-value,
+:root:root .radial-gauge .gauge-value,
+:root:root .data-cell-value,
+:root:root .mini-gauge-value { text-shadow: none; }
+
+:root:root .hex-container,
+:root:root .tech-panel,
+:root:root .data-strip,
+:root:root .metric-item,
+:root:root .status-cell {
+  background: var(--surface-card-bg);
+  border-color: var(--border-default);
+  box-shadow: none;
+}
