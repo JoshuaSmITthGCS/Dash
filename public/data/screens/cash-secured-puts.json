@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_version": "cash-secured-put-v1.0.0",
   "config_version": "screens-v1.0.0",
-  "generated_at": "2026-12-26T01:09:16.602160+00:00",
+  "generated_at": "2026-12-29T02:29:40.346132+00:00",
   "status": "success",
   "window": {
     "min_days_to_expiration": 1,
@@ -13,241 +13,45 @@
   "results": [
     {
       "rank": 1,
-      "ticker": "MU",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 95.45,
-      "score": 0.7138,
-      "structural_score": 87.1,
-      "data_coverage": 0.9,
-      "price": 760.1900024414062,
-      "trend_20d": 0.2643,
-      "realized_volatility_20d": 0.85,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 74000.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 740.0,
-          "bid": 10.2,
-          "ask": 10.5,
-          "mid": 10.35,
-          "spread_pct": 0.029,
-          "implied_volatility": 0.49286395812988293,
-          "open_interest": 528,
-          "delta": -0.3101
-        }
-      ],
-      "metrics": {
-        "premium": 10.35,
-        "collateral": 74000.0,
-        "effective_cost_basis": 729.65,
-        "annualized_yield": 1.021,
-        "expected_value_pct": 0.0229,
-        "probability_otm": 0.6692,
-        "probability_assigned": 0.3308,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": 0.0451,
-        "research_confidence": 33.39
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-24",
-        "pnl_dollars": -1039.48,
-        "pnl_pct_of_capital": -1.4
-      }
-    },
-    {
-      "rank": 2,
-      "ticker": "MU",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 100.0,
-      "score": 0.7138,
-      "structural_score": 87.1,
-      "data_coverage": 0.9,
-      "price": 760.1900024414062,
-      "trend_20d": 0.2643,
-      "realized_volatility_20d": 0.85,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 74000.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 740.0,
-          "bid": 10.2,
-          "ask": 10.5,
-          "mid": 10.35,
-          "spread_pct": 0.029,
-          "implied_volatility": 0.49286395812988293,
-          "open_interest": 528,
-          "delta": -0.3101
-        }
-      ],
-      "metrics": {
-        "premium": 10.35,
-        "collateral": 74000.0,
-        "effective_cost_basis": 729.65,
-        "annualized_yield": 1.021,
-        "expected_value_pct": 0.0229,
-        "probability_otm": 0.6692,
-        "probability_assigned": 0.3308,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": 0.0451,
-        "research_confidence": 33.39
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-24",
-        "pnl_dollars": -1039.48,
-        "pnl_pct_of_capital": -1.4
-      }
-    },
-    {
-      "rank": 3,
-      "ticker": "AMD",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 90.91,
-      "score": 0.5006,
-      "structural_score": 63.6,
-      "data_coverage": 0.89,
-      "price": 481.1000061035156,
-      "trend_20d": 0.1849,
-      "realized_volatility_20d": 0.8621,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 47000.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 470.0,
-          "bid": 6.85,
-          "ask": 7.1,
-          "mid": 6.975,
-          "spread_pct": 0.0358,
-          "implied_volatility": 0.4864553308105469,
-          "open_interest": 497,
-          "delta": -0.3305
-        }
-      ],
-      "metrics": {
-        "premium": 6.975,
-        "collateral": 47000.0,
-        "effective_cost_basis": 463.025,
-        "annualized_yield": 1.0834,
-        "expected_value_pct": 0.023,
-        "probability_otm": 0.6486,
-        "probability_assigned": 0.3514,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 12.104
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-24",
-        "pnl_dollars": -36.57,
-        "pnl_pct_of_capital": -0.09
-      }
-    },
-    {
-      "rank": 4,
-      "ticker": "TSM",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 86.36,
-      "score": 0.3424,
-      "structural_score": 95.7,
-      "data_coverage": 0.89,
-      "price": 348.1099853515625,
-      "trend_20d": 0.0169,
-      "realized_volatility_20d": 0.531,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 32000.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 320.0,
-          "bid": 0.23,
-          "ask": 0.28,
-          "mid": 0.255,
-          "spread_pct": 0.1961,
-          "implied_volatility": 0.38086556640624997,
-          "open_interest": 664,
-          "delta": -0.028
-        }
-      ],
-      "metrics": {
-        "premium": 0.255,
-        "collateral": 32000.0,
-        "effective_cost_basis": 319.745,
-        "annualized_yield": 0.0582,
-        "expected_value_pct": 0.0035,
-        "probability_otm": 0.969,
-        "probability_assigned": 0.031,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 40.673
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-23",
-        "pnl_dollars": -81.4,
-        "pnl_pct_of_capital": -0.25
-      }
-    },
-    {
-      "rank": 5,
       "ticker": "NBIS",
       "eligibility": true,
       "sector": "Communication Services",
       "peer_group": "Interactive Media Platform",
-      "percentile": 81.82,
-      "score": 0.2381,
-      "structural_score": 35.8,
+      "percentile": 100.0,
+      "score": 0.8204,
+      "structural_score": 35.9,
       "data_coverage": 0.7,
       "price": 95.16999816894531,
       "trend_20d": 0.1198,
       "realized_volatility_20d": 1.1325,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 9100.0,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 10,
+      "capital_required": 7500.0,
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "strike": 91.0,
-          "bid": 1.93,
-          "ask": 2.01,
-          "mid": 1.97,
-          "spread_pct": 0.0406,
-          "implied_volatility": 0.7744163183593751,
-          "open_interest": 291,
-          "delta": -0.2947
+          "strike": 75.0,
+          "bid": 0.42,
+          "ask": 0.47,
+          "mid": 0.445,
+          "spread_pct": 0.1124,
+          "implied_volatility": 0.901368173828125,
+          "open_interest": 731,
+          "delta": -0.0474
         }
       ],
       "metrics": {
-        "premium": 1.97,
-        "collateral": 9100.0,
-        "effective_cost_basis": 89.03,
-        "annualized_yield": 1.5803,
-        "expected_value_pct": 0.0363,
-        "probability_otm": 0.6733,
-        "probability_assigned": 0.3267,
+        "premium": 0.445,
+        "collateral": 7500.0,
+        "effective_cost_basis": 74.555,
+        "annualized_yield": 0.2166,
+        "expected_value_pct": 0.0229,
+        "probability_otm": 0.936,
+        "probability_assigned": 0.064,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
-        "research_confidence": -9.94
+        "research_confidence": -9.87
       },
       "reason_codes": [],
       "track_record": {
@@ -257,43 +61,239 @@
       }
     },
     {
+      "rank": 2,
+      "ticker": "ASTS",
+      "eligibility": true,
+      "sector": "Technology",
+      "peer_group": "Networking Equipment",
+      "percentile": 85.71,
+      "score": 0.2916,
+      "structural_score": 26.5,
+      "data_coverage": 0.65,
+      "price": 27.829999923706055,
+      "trend_20d": 0.0696,
+      "realized_volatility_20d": 1.0246,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 10,
+      "capital_required": 2300.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 23.0,
+          "bid": 0.3,
+          "ask": 0.39,
+          "mid": 0.345,
+          "spread_pct": 0.2609,
+          "implied_volatility": 0.867188828125,
+          "open_interest": 278,
+          "delta": -0.0808
+        }
+      ],
+      "metrics": {
+        "premium": 0.345,
+        "collateral": 2300.0,
+        "effective_cost_basis": 22.655,
+        "annualized_yield": 0.5475,
+        "expected_value_pct": 0.0357,
+        "probability_otm": 0.8955,
+        "probability_assigned": 0.1045,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": null,
+        "research_confidence": -15.275
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-29",
+        "pnl_dollars": 6.49,
+        "pnl_pct_of_capital": 0.28
+      }
+    },
+    {
+      "rank": 3,
+      "ticker": "XOM",
+      "eligibility": true,
+      "sector": "Energy",
+      "peer_group": "Integrated oil and gas producers",
+      "percentile": 71.43,
+      "score": 0.2727,
+      "structural_score": 81.1,
+      "data_coverage": 0.87,
+      "price": 160.16000366210938,
+      "trend_20d": 0.0132,
+      "realized_volatility_20d": 0.2889,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 10,
+      "capital_required": 15000.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 150.0,
+          "bid": 0.15,
+          "ask": 0.23,
+          "mid": 0.19,
+          "spread_pct": 0.4211,
+          "implied_volatility": 0.28321029296874994,
+          "open_interest": 1326,
+          "delta": -0.0776
+        }
+      ],
+      "metrics": {
+        "premium": 0.19,
+        "collateral": 15000.0,
+        "effective_cost_basis": 149.81,
+        "annualized_yield": 0.0462,
+        "expected_value_pct": 0.0068,
+        "probability_otm": 0.9154,
+        "probability_assigned": 0.0846,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": null,
+        "research_confidence": 27.057
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-29",
+        "pnl_dollars": -9.98,
+        "pnl_pct_of_capital": -0.07
+      }
+    },
+    {
+      "rank": 4,
+      "ticker": "TSM",
+      "eligibility": true,
+      "sector": "Technology",
+      "peer_group": "Semiconductor",
+      "percentile": 57.14,
+      "score": 0.067,
+      "structural_score": 95.6,
+      "data_coverage": 0.89,
+      "price": 348.1099853515625,
+      "trend_20d": 0.0169,
+      "realized_volatility_20d": 0.531,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 10,
+      "capital_required": 31000.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 310.0,
+          "bid": 0.46,
+          "ask": 0.51,
+          "mid": 0.485,
+          "spread_pct": 0.1031,
+          "implied_volatility": 0.40991801025390623,
+          "open_interest": 278,
+          "delta": -0.0407
+        }
+      ],
+      "metrics": {
+        "premium": 0.485,
+        "collateral": 31000.0,
+        "effective_cost_basis": 309.515,
+        "annualized_yield": 0.0571,
+        "expected_value_pct": 0.0073,
+        "probability_otm": 0.953,
+        "probability_assigned": 0.047,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": null,
+        "research_confidence": 40.584
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-23",
+        "pnl_dollars": 38.99,
+        "pnl_pct_of_capital": 0.12
+      }
+    },
+    {
+      "rank": 5,
+      "ticker": "AAPL",
+      "eligibility": true,
+      "sector": "Technology",
+      "peer_group": "Technology",
+      "percentile": 42.86,
+      "score": -0.0897,
+      "structural_score": 70.6,
+      "data_coverage": 0.89,
+      "price": 345.6700134277344,
+      "trend_20d": -0.0279,
+      "realized_volatility_20d": 0.2104,
+      "expiration": "2027-01-04",
+      "days_to_expiration": 6,
+      "capital_required": 33500.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 335.0,
+          "bid": 0.5,
+          "ask": 0.6,
+          "mid": 0.55,
+          "spread_pct": 0.1818,
+          "implied_volatility": 0.17456880126953128,
+          "open_interest": 439,
+          "delta": -0.079
+        }
+      ],
+      "metrics": {
+        "premium": 0.55,
+        "collateral": 33500.0,
+        "effective_cost_basis": 334.45,
+        "annualized_yield": 0.0999,
+        "expected_value_pct": 0.0042,
+        "probability_otm": 0.9177,
+        "probability_assigned": 0.0823,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": null,
+        "research_confidence": 18.334
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-29",
+        "pnl_dollars": -0.61,
+        "pnl_pct_of_capital": -0.0
+      }
+    },
+    {
       "rank": 6,
       "ticker": "META",
       "eligibility": true,
       "sector": "Communication Services",
       "peer_group": "Interactive Media Platform",
-      "percentile": 77.27,
-      "score": 0.2004,
+      "percentile": 28.57,
+      "score": -0.2185,
       "structural_score": 66.4,
       "data_coverage": 0.88,
       "price": 736.8900146484375,
       "trend_20d": 0.2082,
       "realized_volatility_20d": 0.3732,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 72000.0,
+      "expiration": "2027-01-04",
+      "days_to_expiration": 6,
+      "capital_required": 71000.0,
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "strike": 720.0,
+          "strike": 710.0,
           "bid": 3.6,
-          "ask": 3.7,
-          "mid": 3.65,
-          "spread_pct": 0.0274,
-          "implied_volatility": 0.26697510375976563,
-          "open_interest": 1210,
-          "delta": -0.2243
+          "ask": 3.75,
+          "mid": 3.675,
+          "spread_pct": 0.0408,
+          "implied_volatility": 0.2691723474121094,
+          "open_interest": 147,
+          "delta": -0.1369
         }
       ],
       "metrics": {
-        "premium": 3.65,
-        "collateral": 72000.0,
-        "effective_cost_basis": 716.35,
-        "annualized_yield": 0.3701,
-        "expected_value_pct": 0.0105,
-        "probability_otm": 0.7662,
-        "probability_assigned": 0.2338,
+        "premium": 3.675,
+        "collateral": 71000.0,
+        "effective_cost_basis": 706.325,
+        "annualized_yield": 0.3149,
+        "expected_value_pct": 0.0106,
+        "probability_otm": 0.8554,
+        "probability_assigned": 0.1446,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
         "research_confidence": 14.432
@@ -301,57 +301,57 @@
       "reason_codes": [],
       "track_record": {
         "date_predicted": "2026-12-24",
-        "pnl_dollars": -234.48,
-        "pnl_pct_of_capital": -0.33
+        "pnl_dollars": 139.46,
+        "pnl_pct_of_capital": 0.19
       }
     },
     {
       "rank": 7,
-      "ticker": "SCHW",
+      "ticker": "BAC",
       "eligibility": true,
       "sector": "Financial Services",
-      "peer_group": "Capital Markets",
-      "percentile": 72.73,
-      "score": 0.2003,
-      "structural_score": 75.0,
-      "data_coverage": 0.78,
-      "price": 95.54000091552734,
-      "trend_20d": 0.0224,
-      "realized_volatility_20d": 0.2356,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 8900.0,
+      "peer_group": "Large banks",
+      "percentile": 14.29,
+      "score": -0.366,
+      "structural_score": 67.0,
+      "data_coverage": 0.7,
+      "price": 47.45000076293945,
+      "trend_20d": -0.0225,
+      "realized_volatility_20d": 0.2148,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 10,
+      "capital_required": 4700.0,
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "strike": 89.0,
-          "bid": 0.04,
-          "ask": 0.07,
-          "mid": 0.055,
-          "spread_pct": 0.5455,
-          "implied_volatility": 0.3242255078124999,
-          "open_interest": 1430,
-          "delta": -0.0295
+          "strike": 47.0,
+          "bid": 0.56,
+          "ask": 0.62,
+          "mid": 0.59,
+          "spread_pct": 0.1017,
+          "implied_volatility": 0.22364057617187497,
+          "open_interest": 342,
+          "delta": -0.3913
         }
       ],
       "metrics": {
-        "premium": 0.055,
-        "collateral": 8900.0,
-        "effective_cost_basis": 88.945,
-        "annualized_yield": 0.0451,
-        "expected_value_pct": 0.0028,
-        "probability_otm": 0.9678,
-        "probability_assigned": 0.0322,
+        "premium": 0.59,
+        "collateral": 4700.0,
+        "effective_cost_basis": 46.41,
+        "annualized_yield": 0.4582,
+        "expected_value_pct": 0.016,
+        "probability_otm": 0.5944,
+        "probability_assigned": 0.4056,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
-        "research_confidence": 19.5
+        "research_confidence": 11.9
       },
       "reason_codes": [],
       "track_record": {
-        "date_predicted": "2026-12-24",
-        "pnl_dollars": 5.09,
-        "pnl_pct_of_capital": 0.06
+        "date_predicted": "2026-12-29",
+        "pnl_dollars": 12.13,
+        "pnl_pct_of_capital": 0.26
       }
     },
     {
@@ -360,38 +360,38 @@
       "eligibility": true,
       "sector": "Consumer Cyclical",
       "peer_group": "Ecommerce Retail",
-      "percentile": 68.18,
-      "score": 0.1416,
+      "percentile": 0.0,
+      "score": -0.7776,
       "structural_score": 61.2,
       "data_coverage": 0.87,
       "price": 274.2099914550781,
       "trend_20d": 0.1218,
       "realized_volatility_20d": 0.2697,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 26750.0,
+      "expiration": "2027-01-04",
+      "days_to_expiration": 6,
+      "capital_required": 26500.0,
       "legs": [
         {
           "action": "sell",
           "option_type": "put",
-          "strike": 267.5,
-          "bid": 0.9,
-          "ask": 0.96,
-          "mid": 0.93,
-          "spread_pct": 0.0645,
-          "implied_volatility": 0.2368240380859375,
-          "open_interest": 611,
-          "delta": -0.182
+          "strike": 265.0,
+          "bid": 0.53,
+          "ask": 0.61,
+          "mid": 0.57,
+          "spread_pct": 0.1404,
+          "implied_volatility": 0.22583781982421874,
+          "open_interest": 59,
+          "delta": -0.1162
         }
       ],
       "metrics": {
-        "premium": 0.93,
-        "collateral": 26750.0,
-        "effective_cost_basis": 266.57,
-        "annualized_yield": 0.2538,
-        "expected_value_pct": 0.0081,
-        "probability_otm": 0.8106,
-        "probability_assigned": 0.1894,
+        "premium": 0.57,
+        "collateral": 26500.0,
+        "effective_cost_basis": 264.43,
+        "annualized_yield": 0.1308,
+        "expected_value_pct": 0.0063,
+        "probability_otm": 0.8781,
+        "probability_assigned": 0.1219,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
         "research_confidence": 9.744
@@ -399,750 +399,15 @@
       "reason_codes": [],
       "track_record": {
         "date_predicted": "2026-12-24",
-        "pnl_dollars": 36.55,
-        "pnl_pct_of_capital": 0.14
-      }
-    },
-    {
-      "rank": 9,
-      "ticker": "CMG",
-      "eligibility": true,
-      "sector": "Consumer Cyclical",
-      "peer_group": "Restaurants",
-      "percentile": 63.64,
-      "score": 0.1352,
-      "structural_score": 65.6,
-      "data_coverage": 0.89,
-      "price": 37.16999816894531,
-      "trend_20d": -0.0061,
-      "realized_volatility_20d": 0.451,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 3600.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 36.0,
-          "bid": 0.08,
-          "ask": 0.15,
-          "mid": 0.115,
-          "spread_pct": 0.6087,
-          "implied_volatility": 0.2929758203124999,
-          "open_interest": 1677,
-          "delta": -0.1711
-        }
-      ],
-      "metrics": {
-        "premium": 0.115,
-        "collateral": 3600.0,
-        "effective_cost_basis": 35.885,
-        "annualized_yield": 0.2332,
-        "expected_value_pct": 0.0084,
-        "probability_otm": 0.8201,
-        "probability_assigned": 0.1799,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 13.884
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-24",
-        "pnl_dollars": -20.75,
-        "pnl_pct_of_capital": -0.58
-      }
-    },
-    {
-      "rank": 10,
-      "ticker": "RKLB",
-      "eligibility": true,
-      "sector": "Industrials",
-      "peer_group": "Aerospace Defense",
-      "percentile": 59.09,
-      "score": 0.1071,
-      "structural_score": 35.6,
-      "data_coverage": 0.7,
-      "price": 56.439998626708984,
-      "trend_20d": 0.2003,
-      "realized_volatility_20d": 0.739,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 5200.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 52.0,
-          "bid": 0.28,
-          "ask": 0.37,
-          "mid": 0.325,
-          "spread_pct": 0.2769,
-          "implied_volatility": 0.6113320117187502,
-          "open_interest": 215,
-          "delta": -0.1188
-        }
-      ],
-      "metrics": {
-        "premium": 0.325,
-        "collateral": 5200.0,
-        "effective_cost_basis": 51.675,
-        "annualized_yield": 0.4563,
-        "expected_value_pct": 0.0171,
-        "probability_otm": 0.8664,
-        "probability_assigned": 0.1336,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": -10.08
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-26",
-        "pnl_dollars": -10.59,
-        "pnl_pct_of_capital": -0.2
-      }
-    },
-    {
-      "rank": 11,
-      "ticker": "UEC",
-      "eligibility": true,
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "percentile": 54.55,
-      "score": 0.0967,
-      "structural_score": 32.3,
-      "data_coverage": 0.64,
-      "price": 5.949999809265137,
-      "trend_20d": 0.0457,
-      "realized_volatility_20d": 0.8194,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 550.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 5.5,
-          "bid": 0.03,
-          "ask": 0.06,
-          "mid": 0.045,
-          "spread_pct": 0.6667,
-          "implied_volatility": 0.6562534375000001,
-          "open_interest": 472,
-          "delta": -0.1441
-        }
-      ],
-      "metrics": {
-        "premium": 0.045,
-        "collateral": 550.0,
-        "effective_cost_basis": 5.455,
-        "annualized_yield": 0.5973,
-        "expected_value_pct": 0.0189,
-        "probability_otm": 0.8378,
-        "probability_assigned": 0.1622,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": -11.328
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 12,
-      "ticker": "CRM",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "percentile": 50.0,
-      "score": 0.0415,
-      "structural_score": 77.3,
-      "data_coverage": 0.88,
-      "price": 156.6699981689453,
-      "trend_20d": -0.2056,
-      "realized_volatility_20d": 0.3138,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 15250.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 152.5,
-          "bid": 1.01,
-          "ask": 1.08,
-          "mid": 1.045,
-          "spread_pct": 0.067,
-          "implied_volatility": 0.33667655517578127,
-          "open_interest": 177,
-          "delta": -0.2406
-        }
-      ],
-      "metrics": {
-        "premium": 1.045,
-        "collateral": 15250.0,
-        "effective_cost_basis": 151.455,
-        "annualized_yield": 0.5002,
-        "expected_value_pct": 0.0136,
-        "probability_otm": 0.7469,
-        "probability_assigned": 0.2531,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 24.024
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 13,
-      "ticker": "AAPL",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Technology",
-      "percentile": 45.45,
-      "score": -0.0895,
-      "structural_score": 68.6,
-      "data_coverage": 0.89,
-      "price": 345.6700134277344,
-      "trend_20d": -0.0279,
-      "realized_volatility_20d": 0.2104,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 34250.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 342.5,
-          "bid": 1.64,
-          "ask": 1.69,
-          "mid": 1.665,
-          "spread_pct": 0.03,
-          "implied_volatility": 0.17127293579101563,
-          "open_interest": 659,
-          "delta": -0.3193
-        }
-      ],
-      "metrics": {
-        "premium": 1.665,
-        "collateral": 34250.0,
-        "effective_cost_basis": 340.835,
-        "annualized_yield": 0.3549,
-        "expected_value_pct": 0.0078,
-        "probability_otm": 0.6735,
-        "probability_assigned": 0.3265,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 16.554
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 14,
-      "ticker": "ASTS",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Networking Equipment",
-      "percentile": 40.91,
-      "score": -0.0993,
-      "structural_score": 26.5,
-      "data_coverage": 0.65,
-      "price": 27.829999923706055,
-      "trend_20d": 0.0696,
-      "realized_volatility_20d": 1.0246,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 2700.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 27.0,
-          "bid": 0.72,
-          "ask": 0.8,
-          "mid": 0.76,
-          "spread_pct": 0.1053,
-          "implied_volatility": 0.8037129003906249,
-          "open_interest": 161,
-          "delta": -0.3561
-        }
-      ],
-      "metrics": {
-        "premium": 0.76,
-        "collateral": 2700.0,
-        "effective_cost_basis": 26.24,
-        "annualized_yield": 2.0548,
-        "expected_value_pct": 0.0392,
-        "probability_otm": 0.6083,
-        "probability_assigned": 0.3917,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": -15.275
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 15,
-      "ticker": "XOM",
-      "eligibility": true,
-      "sector": "Energy",
-      "peer_group": "Integrated oil and gas producers",
-      "percentile": 36.36,
-      "score": -0.1819,
-      "structural_score": 79.5,
-      "data_coverage": 0.87,
-      "price": 160.16000366210938,
-      "trend_20d": 0.0132,
-      "realized_volatility_20d": 0.2889,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 15500.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 155.0,
-          "bid": 0.25,
-          "ask": 0.31,
-          "mid": 0.28,
-          "spread_pct": 0.2143,
-          "implied_volatility": 0.229499892578125,
-          "open_interest": 157,
-          "delta": -0.1089
-        }
-      ],
-      "metrics": {
-        "premium": 0.28,
-        "collateral": 15500.0,
-        "effective_cost_basis": 154.72,
-        "annualized_yield": 0.1319,
-        "expected_value_pct": 0.0055,
-        "probability_otm": 0.886,
-        "probability_assigned": 0.114,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 25.665
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 16,
-      "ticker": "MSFT",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Saas",
-      "percentile": 31.82,
-      "score": -0.1873,
-      "structural_score": 68.3,
-      "data_coverage": 0.89,
-      "price": 466.6300048828125,
-      "trend_20d": -0.0476,
-      "realized_volatility_20d": 0.3824,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 44250.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 442.5,
-          "bid": 0.37,
-          "ask": 0.44,
-          "mid": 0.405,
-          "spread_pct": 0.1728,
-          "implied_volatility": 0.27197993652343744,
-          "open_interest": 158,
-          "delta": -0.0461
-        }
-      ],
-      "metrics": {
-        "premium": 0.405,
-        "collateral": 44250.0,
-        "effective_cost_basis": 442.095,
-        "annualized_yield": 0.0668,
-        "expected_value_pct": 0.0035,
-        "probability_otm": 0.9507,
-        "probability_assigned": 0.0493,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 16.287
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 17,
-      "ticker": "AVGO",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 27.27,
-      "score": -0.2419,
-      "structural_score": 61.1,
-      "data_coverage": 0.89,
-      "price": 398.3800048828125,
-      "trend_20d": 0.3241,
-      "realized_volatility_20d": 0.5789,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 37000.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 370.0,
-          "bid": 0.48,
-          "ask": 0.55,
-          "mid": 0.515,
-          "spread_pct": 0.1359,
-          "implied_volatility": 0.38355108642578123,
-          "open_interest": 106,
-          "delta": -0.0476
-        }
-      ],
-      "metrics": {
-        "premium": 0.515,
-        "collateral": 37000.0,
-        "effective_cost_basis": 369.485,
-        "annualized_yield": 0.1016,
-        "expected_value_pct": 0.0053,
-        "probability_otm": 0.9478,
-        "probability_assigned": 0.0522,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 9.879
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 18,
-      "ticker": "AAOI",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Networking Equipment",
-      "percentile": 22.73,
-      "score": -0.2765,
-      "structural_score": 49.0,
-      "data_coverage": 0.69,
-      "price": 32.189998626708984,
-      "trend_20d": -0.1305,
-      "realized_volatility_20d": 0.9829,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 2700.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 27.0,
-          "bid": 0.05,
-          "ask": 0.1,
-          "mid": 0.075,
-          "spread_pct": 0.6667,
-          "implied_volatility": 0.8554701953125,
-          "open_interest": 59,
-          "delta": -0.0355
-        }
-      ],
-      "metrics": {
-        "premium": 0.075,
-        "collateral": 2700.0,
-        "effective_cost_basis": 26.925,
-        "annualized_yield": 0.2028,
-        "expected_value_pct": 0.0105,
-        "probability_otm": 0.956,
-        "probability_assigned": 0.044,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": -0.69
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 19,
-      "ticker": "BAC",
-      "eligibility": true,
-      "sector": "Financial Services",
-      "peer_group": "Large banks",
-      "percentile": 18.18,
-      "score": -0.3442,
-      "structural_score": 66.2,
-      "data_coverage": 0.7,
-      "price": 47.45000076293945,
-      "trend_20d": -0.0225,
-      "realized_volatility_20d": 0.2148,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 4700.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 47.0,
-          "bid": 0.25,
-          "ask": 0.29,
-          "mid": 0.27,
-          "spread_pct": 0.1481,
-          "implied_volatility": 0.1992267578125,
-          "open_interest": 329,
-          "delta": -0.3371
-        }
-      ],
-      "metrics": {
-        "premium": 0.27,
-        "collateral": 4700.0,
-        "effective_cost_basis": 46.73,
-        "annualized_yield": 0.4194,
-        "expected_value_pct": 0.0087,
-        "probability_otm": 0.6543,
-        "probability_assigned": 0.3457,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 11.34
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 20,
-      "ticker": "C",
-      "eligibility": true,
-      "sector": "Financial Services",
-      "peer_group": "Banks",
-      "percentile": 13.64,
-      "score": -0.4672,
-      "structural_score": 74.0,
-      "data_coverage": 0.65,
-      "price": 112.22000122070312,
-      "trend_20d": -0.0098,
-      "realized_volatility_20d": 0.2472,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 11200.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 112.0,
-          "bid": 1.12,
-          "ask": 1.21,
-          "mid": 1.165,
-          "spread_pct": 0.0773,
-          "implied_volatility": 0.22974403076171873,
-          "open_interest": 146,
-          "delta": -0.4656
-        }
-      ],
-      "metrics": {
-        "premium": 1.165,
-        "collateral": 11200.0,
-        "effective_cost_basis": 110.835,
-        "annualized_yield": 0.7593,
-        "expected_value_pct": 0.0111,
-        "probability_otm": 0.5237,
-        "probability_assigned": 0.4763,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 15.6
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 21,
-      "ticker": "DELL",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Technology",
-      "percentile": 9.09,
-      "score": -0.4787,
-      "structural_score": 70.8,
-      "data_coverage": 0.85,
-      "price": 369.7099914550781,
-      "trend_20d": 0.2446,
-      "realized_volatility_20d": 0.8015,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 30500.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 305.0,
-          "bid": 0.09,
-          "ask": 0.19,
-          "mid": 0.14,
-          "spread_pct": 0.7143,
-          "implied_volatility": 0.6796907031250001,
-          "open_interest": 181,
-          "delta": -0.007
-        }
-      ],
-      "metrics": {
-        "premium": 0.14,
-        "collateral": 30500.0,
-        "effective_cost_basis": 304.86,
-        "annualized_yield": 0.0335,
-        "expected_value_pct": 0.0022,
-        "probability_otm": 0.9913,
-        "probability_assigned": 0.0087,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 17.68
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 22,
-      "ticker": "OXY",
-      "eligibility": true,
-      "sector": "Energy",
-      "peer_group": "Commodity producers",
-      "percentile": 4.55,
-      "score": -0.5026,
-      "structural_score": 75.6,
-      "data_coverage": 0.87,
-      "price": 52.540000915527344,
-      "trend_20d": -0.0261,
-      "realized_volatility_20d": 0.3147,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 5200.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 52.0,
-          "bid": 0.35,
-          "ask": 0.42,
-          "mid": 0.385,
-          "spread_pct": 0.1818,
-          "implied_volatility": 0.245124736328125,
-          "open_interest": 119,
-          "delta": -0.354
-        }
-      ],
-      "metrics": {
-        "premium": 0.385,
-        "collateral": 5200.0,
-        "effective_cost_basis": 51.615,
-        "annualized_yield": 0.5405,
-        "expected_value_pct": 0.0107,
-        "probability_otm": 0.6352,
-        "probability_assigned": 0.3648,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 22.272
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
-      }
-    },
-    {
-      "rank": 23,
-      "ticker": "PYPL",
-      "eligibility": true,
-      "sector": "Financial Services",
-      "peer_group": "Payment processors & networks",
-      "percentile": 0.0,
-      "score": -0.5625,
-      "structural_score": 75.1,
-      "data_coverage": 0.86,
-      "price": 57.16999816894531,
-      "trend_20d": -0.0111,
-      "realized_volatility_20d": 0.2645,
-      "expiration": "2026-12-31",
-      "days_to_expiration": 5,
-      "capital_required": 5600.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 56.0,
-          "bid": 0.22,
-          "ask": 0.32,
-          "mid": 0.27,
-          "spread_pct": 0.3704,
-          "implied_volatility": 0.2651440673828125,
-          "open_interest": 84,
-          "delta": -0.2477
-        }
-      ],
-      "metrics": {
-        "premium": 0.27,
-        "collateral": 5600.0,
-        "effective_cost_basis": 55.73,
-        "annualized_yield": 0.352,
-        "expected_value_pct": 0.0096,
-        "probability_otm": 0.7424,
-        "probability_assigned": 0.2576,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": null,
-        "research_confidence": 21.586
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": null,
-        "pnl_dollars": null,
-        "pnl_pct_of_capital": null
+        "pnl_dollars": 87.43,
+        "pnl_pct_of_capital": 0.33
       }
     }
   ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "c095192c4f8111b78f26cea20d1825fe9613d0c1",
+    "git_commit_sha": "462c720cc11de34965e50b0c8ca2c2a3946cbe30",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-26T01:09:16.602160+00:00"
+    "generated_at": "2026-12-29T02:29:40.346132+00:00"
   }
 }
