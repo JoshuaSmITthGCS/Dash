@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "signal": {
+    "max_age_hours": 36,
+    "min_buy_score": 80,
+    "buy_actions": ["HOLD"],
+    "sell_actions": ["SELL", "TRIM"],
+    "min_data_coverage": 0.7,
+    "min_price": 5,
+    "max_free_cash_flow_yield": 0.25,
+    "exclude_tickers": []
+  },
+  "sizing": {
+    "buy_order_usd": 100,
+    "max_buy_order_usd": 150,
+    "max_sell_order_usd": 500,
+    "max_new_positions_per_run": 3,
+    "max_positions": 60,
+    "min_order_usd": 5,
+    "cash_reserve_usd": 25
+  },
+  "daily": {
+    "max_buy_usd": 300,
+    "max_orders": 6
+  },
+  "pricing": {
+    "limit_offset_pct": 0.3,
+    "max_drift_from_signal_pct": 5,
+    "max_quote_age_minutes": 20
+  },
+  "cooldown_days": 30,
+  "approval_window_seconds": 180
+}
