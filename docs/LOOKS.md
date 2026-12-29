@@ -2,6 +2,8 @@
 
 How the Classic interface (`/`) is styled, and how a reader changes it. The alternate editions under `/v2` keep their own tokens and are not covered here.
 
+![Six built-in looks](images/looks.jpg)
+
 ## Where things live
 
 | File | Job |
