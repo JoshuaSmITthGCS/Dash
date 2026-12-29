@@ -32,9 +32,6 @@
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/font.css" rel="stylesheet" />
   </head>
   <body>
     <script>
@@ -51,14 +48,18 @@
         const DEFAULT_MEDIUM = 'classic' // flips to 'gallery' at Phase 3 cutover
         try {
           const saved = JSON.parse(localStorage.getItem('valuesignal.ui-preferences.v1') || '{}')
-          // Light is the default; 'system' only counts once the user has chosen it (lightThemeDefault set).
-          const dark = saved.theme === 'dark' || (saved.lightThemeDefault && saved.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+          // Dark is the default since the v7 redesign; light and 'system' only count once chosen.
+          const followsSystem = saved.lightThemeDefault && saved.theme === 'system'
+          const dark = followsSystem ? matchMedia('(prefers-color-scheme: dark)').matches : !(saved.version >= 7 && saved.theme === 'light')
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
           const medium = MEDIUM_PAINT[saved.medium] ? saved.medium : DEFAULT_MEDIUM
           document.documentElement.dataset.medium = medium
           let [colorScheme, themeColor] = MEDIUM_PAINT[medium]
-          if (medium === 'classic' && dark) { colorScheme = 'dark'; themeColor = '#0a0e14' }
+          if (medium === 'classic' && dark) { colorScheme = 'dark'; themeColor = '#07181b' }
           document.documentElement.style.colorScheme = colorScheme
+          // The look's own canvas color, so a reload never flashes the wrong background.
+          const paint = localStorage.getItem('valuesignal.paint')
+          if (medium === 'classic' && /^#[0-9a-f]{6}$/i.test(paint || '')) { document.documentElement.style.background = paint; themeColor = paint }
           document.querySelector('#theme-color-meta').content = themeColor
         } catch {
           document.documentElement.dataset.theme = 'light'

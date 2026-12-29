@@ -114,10 +114,13 @@ function toneForChange(change) {
   return Number(change) > 0 ? 'positive' : 'negative'
 }
 
-function textColorForTone(tone) {
-  if (tone === 'positive') return 'var(--pill-positive-ink)'
-  if (tone === 'negative') return 'var(--pill-negative-ink)'
-  return 'var(--text-primary)'
+const FULL_MOVE_PCT = 3
+
+/** Bigger moves are stronger color. Capped low enough that the label ink stays readable on it. */
+function tileFill(change, tone) {
+  if (tone === 'neutral') return undefined
+  const strength = 14 + Math.min(1, Math.abs(Number(change)) / FULL_MOVE_PCT) * 32
+  return { fill: `color-mix(in srgb, var(--${tone}) ${strength.toFixed(0)}%, var(--surface-raised-bg))` }
 }
 
 function signedChange(change) {
@@ -153,14 +156,14 @@ export default function MarketHeatmap({ positions = [] }) {
         <div className="heatmap-legend" aria-label="Heatmap legend">
           <span><i className="positive" aria-hidden="true" />Gain</span>
           <span><i className="negative" aria-hidden="true" />Loss</span>
-          <small>Tile size = allocation</small>
+          <small>Size: allocation. Color: size of move</small>
         </div>
       </header>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
         aria-label={`Portfolio sector performance heatmap. ${summary}`} className="heatmap-svg">
         {rects.map((rect) => {
           const tone = toneForChange(rect.avgChange)
-          const textColor = textColorForTone(tone)
+          const textColor = 'var(--text-primary)'
           const label = `${rect.sector}: ${rect.allocationPct.toFixed(1)}% allocation, ${signedChange(rect.avgChange)}`
           const showLabel = rect.w > 64 && rect.h > 44
           // ~0.62em per character in the display face, so the cutoff follows the label size
@@ -169,7 +172,7 @@ export default function MarketHeatmap({ positions = [] }) {
           return (
             <g key={rect.sector} data-sector={rect.sector} data-tone={tone} data-allocation-pct={rect.allocationPct.toFixed(1)}>
               <rect className={`heatmap-tile ${tone}`} x={rect.x + 1} y={rect.y + 1}
-                width={Math.max(0, rect.w - 2)} height={Math.max(0, rect.h - 2)} rx="6" />
+                width={Math.max(0, rect.w - 2)} height={Math.max(0, rect.h - 2)} rx="10" style={tileFill(rect.avgChange, tone)} />
               {showLabel && <>
                 <text x={rect.x + rect.w / 2} y={rect.y + rect.h / 2 - 15}
                   textAnchor="middle" fill={textColor} fontSize={fontSize.sector} fontWeight="700" fontFamily="var(--font-display)">

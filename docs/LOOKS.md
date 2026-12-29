@@ -1,0 +1,34 @@
+# Looks, backdrops, and the Home board
+
+How the Classic interface (`/`) is styled, and how a reader changes it. The alternate editions under `/v2` keep their own tokens and are not covered here.
+
+## Where things live
+
+| File | Job |
+|---|---|
+| `src/lib/looks.js` | Palettes, backdrops, typefaces, dial, card, and navigation options; presets; `lookTokens()`, which turns a look into CSS custom properties; look codes |
+| `src/lib/PreferencesContext.jsx` | Stores the look, saved looks, and Home cards on the device, and writes the tokens on `:root` |
+| `src/lib/sceneData.js` | Reduces the published report to the shapes a backdrop is drawn from |
+| `src/lib/sceneRenderer.js` | Draws each backdrop on a canvas |
+| `src/lib/scenePhoto.js` | Resizes and keeps a reader's own photo on the device |
+| `src/components/StudioPanel.jsx` | The Customize panel |
+| `src/styles/modules/atmosphere.css`, `studio.css` | Layout, dock, Home board, and panel styles, loaded after the older modules |
+
+## What the backdrops show
+
+The pictures are drawn from published data and carry no claim about future returns.
+
+- **Mountain range:** each main ridge is one researched company's stored price history, scaled to its own low and high, with the best score in front. Lines between ridges are interpolated for shape. The sun's height is the share of covered stocks that rose on the latest day. The bright front line is the portfolio's own history.
+- **Northern lights:** the same ridges, with lights that strengthen as more stocks rise.
+- **Tide:** each wave line carries one company's price history, plus a decorative swell.
+- **Orbit:** each star is a researched company, grouped by sector. Closer to the center is a higher score; stars are scattered slightly so they do not overlap.
+
+The scene is cached under `valuesignal.scene.v1` so other pages can draw it without downloading the report. It stores shapes scaled 0 to 1 and never a balance.
+
+## Adding a palette
+
+Add an entry to `PALETTES` with dark and light seeds. `looks.test.js` checks every palette for AA contrast in both modes, so a failing seed fails CI.
+
+## Moving a look between devices
+
+Looks are stored per device. "Copy look code" produces a `VS1.` string that another device can paste. Unknown values are dropped on paste. Photos stay on the device and are not part of the code.

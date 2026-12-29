@@ -1,5 +1,9 @@
+import '@fontsource-variable/mona-sans/wdth.css'
+import '@fontsource-variable/newsreader/wght.css'
+import '@fontsource-variable/martian-mono/wght.css'
+import '@fontsource-variable/geist/wght.css'
 import { Suspense, useEffect, useRef, useState, lazy } from 'react'
-import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Dashboard from './pages/Dashboard.jsx'
 import { DataStatus } from './components/DataStatus.jsx'
 import ErrorBoundary from './components/ErrorBoundary.jsx'
@@ -9,7 +13,8 @@ import { AuthProvider as FirebaseAuthProvider, useAuth } from './lib/FirebaseAut
 import { usePreferences } from './lib/PreferencesContext.jsx'
 import ModelVersionFooter from './components/ModelVersionFooter.jsx'
 import AlertBadge from './components/AlertBadge.jsx'
-import { initAdvancedHUD } from './lib/hudAdvanced.jsx'
+import Backdrop from './components/Backdrop.jsx'
+import StudioPanel from './components/StudioPanel.jsx'
 import RouteLoading from './components/RouteLoading.jsx'
 
 // Dashboard is the landing route on a phone opening this cold on cellular, so it ships eager.
@@ -74,7 +79,7 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: 'Figures', icon: 'market',
+    label: 'Figures', icon: 'finances',
     items: [
       { to: '/portfolio/insights', label: 'Portfolio figures', icon: 'market' },
       { to: '/portfolio/diversification', label: 'Diversification', icon: 'portfolio' },
@@ -86,18 +91,18 @@ const NAV_GROUPS = [
   },
 ]
 
-const NAV_AFTER_GROUPS = [
-  { to: '/markets', label: 'Markets', icon: 'market' },
-  // /market is the news reader, not a second markets page. It had no nav entry and
-  // was reachable only from one Dashboard link; the label says what it actually is.
-  { to: '/news', label: 'News', icon: 'method' },
-  { to: '/portfolio', label: 'Portfolio', icon: 'portfolio' },
-  { to: '/watchlist', label: 'Watchlist', icon: 'watchlist' },
-  { to: '/alerts', label: 'Alerts', icon: 'bell' },
-  { to: '/methodology', label: 'Methodology', icon: 'method' },
-  { to: '/glossary', label: 'Glossary', icon: 'glossary' },
-  { to: '/settings', label: 'Settings', icon: 'settings' },
-]
+const NAV_MORE = {
+  label: 'More', icon: 'more',
+  items: [
+    // /market is the news reader, not a second markets page; the label says what it actually is.
+    { to: '/news', label: 'News', icon: 'method' },
+    { to: '/watchlist', label: 'Watchlist', icon: 'watchlist' },
+    { to: '/alerts', label: 'Alerts', icon: 'bell' },
+    { to: '/methodology', label: 'Methodology', icon: 'method' },
+    { to: '/glossary', label: 'Glossary', icon: 'glossary' },
+    { to: '/settings', label: 'Settings', icon: 'settings' },
+  ],
+}
 
 const ROUTE_PRELOADERS = {
   '/research': loadPicks,
@@ -151,13 +156,14 @@ function isMobileTabActive(pathname) {
   return [...MOBILE_TAB_PATHS].some((to) => to !== '/' && (pathname === to || pathname.startsWith(`${to}/`)))
 }
 
-function MobileMoreMenu({ open, onClose }) {
-  const moreGroups = [
-    ...NAV_GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !MOBILE_TAB_PATHS.has(item.to)) })),
-    { label: 'More', icon: 'more', items: NAV_AFTER_GROUPS.filter((item) => !MOBILE_TAB_PATHS.has(item.to)) },
-  ]
+function MobileMoreMenu({ open, onClose, onCustomize }) {
+  const moreGroups = [...NAV_GROUPS, NAV_MORE]
+    .map((group) => ({ ...group, items: group.items.filter((item) => !MOBILE_TAB_PATHS.has(item.to)) }))
   return (
     <MobileSheet open={open} title="More" onClose={onClose} className="mobile-more-sheet">
+      <button type="button" className="primary-button mobile-customize-button" onClick={() => { onClose(); onCustomize() }}>
+        <Icon name="palette" size={17} /> Customize the look
+      </button>
       <nav className="mobile-more-nav" aria-label="More screens">
         {moreGroups.map((group) => (
           <div className="mobile-more-group" key={group.label}>
@@ -176,28 +182,18 @@ function MobileMoreMenu({ open, onClose }) {
   )
 }
 
-function ProfilePanel() {
-  const { currentUser, userProfile } = useAuth()
-  if (!currentUser) return null
-
-  return (
-    <div className="profile-panel">
-      <div className="avatar" aria-hidden="true">
-        {(userProfile?.displayName || 'J').slice(0, 1).toUpperCase()}
-      </div>
-      <div className="profile-copy">
-        <strong>{userProfile?.displayName || 'Josh'}</strong>
-        <span>ValueSignal member</span>
-      </div>
-      <NavLink className="icon-button" to="/settings" aria-label="Interface settings"><Icon name="settings" /></NavLink>
-    </div>
-  )
-}
-
 function NavGroupDropdown({ group, pathname }) {
   const detailsRef = useRef(null)
   const active = group.items.some((item) => pathname === item.to || pathname.startsWith(`${item.to}/`))
   const close = () => { if (detailsRef.current) detailsRef.current.open = false }
+
+  // Escape closes the open menu and hands focus back to the button that opened it.
+  const onKeyDown = (event) => {
+    if (event.key !== 'Escape' || !detailsRef.current?.open) return
+    event.stopPropagation()
+    close()
+    detailsRef.current.querySelector('summary')?.focus()
+  }
 
   useEffect(() => {
     const onDocumentClick = (event) => {
@@ -208,7 +204,7 @@ function NavGroupDropdown({ group, pathname }) {
   }, [])
 
   return (
-    <details className={`nav-group${active ? ' active' : ''}`} ref={detailsRef}>
+    <details className={`nav-group${active ? ' active' : ''}`} ref={detailsRef} onKeyDown={onKeyDown}>
       <summary><Icon name={group.icon} size={17} /><span>{group.label}</span><Icon name="chevron" size={12} className="nav-group-chevron" /></summary>
       <div>{group.items.map((item) => <NavLink key={item.to} to={item.to} onClick={close}
         onPointerEnter={() => preloadRoute(item.to)} onFocus={() => preloadRoute(item.to)}
@@ -217,22 +213,33 @@ function NavGroupDropdown({ group, pathname }) {
   )
 }
 
+const studioTabFor = (search) => ({ 1: 'cards', look: 'look' })[new URLSearchParams(search).get('customize')] || null
+// These live under /portfolio but belong to the Figures menu, which lights up instead.
+const inFigures = (pathname) => NAV_GROUPS[1].items.some((item) => pathname.startsWith(item.to))
+const navClass = ({ isActive }) => `navlink${isActive ? ' active' : ''}`
+
 function AppContent() {
-  const { currentUser, loading, authError, retryAuth, userProfile } = useAuth()
+  const { currentUser, loading, authError, retryAuth } = useAuth()
   const { preferences, updatePreferences } = usePreferences()
   const { pathname, search } = useLocation()
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
+  const [studio, setStudio] = useState(() => studioTabFor(search))
+  const navigate = useNavigate()
+  const isHome = pathname === '/'
+  const closeStudio = () => {
+    setStudio(null)
+    // Otherwise a reload would open the panel again.
+    const params = new URLSearchParams(search)
+    if (params.has('customize')) { params.delete('customize'); navigate({ pathname, search: params.toString() }, { replace: true }) }
+  }
   const portfolioPreview = import.meta.env.DEV && new URLSearchParams(search).get('portfolioPreview') === '1'
 
   useEffect(() => { setMoreMenuOpen(false) }, [pathname])
 
-  // The legacy HUD background overlay (data-stream/grid animation) is Classic-only chrome. This
-  // component (App.jsx's AppContent) only ever mounts for Classic paths now — main.jsx's
-  // bootstrap() picks MediumApp.jsx instead for /v2 and /e2e-harness (Phase 4, NOTES.md), and
-  // MediumApp's own EscapeToClassic hard-reloads rather than soft-navigating here — so there's no
-  // route branch to gate on any more. Classic's stylesheet is likewise guaranteed loaded already
-  // by that same bootstrap before this component ever renders.
-  useEffect(() => { initAdvancedHUD() }, [])
+  // Settings links here with ?customize=1 (cards) or ?customize=look; the same link has to work when Home is already open.
+  useEffect(() => {
+    if (studioTabFor(search)) setStudio(studioTabFor(search))
+  }, [search])
 
   useEffect(() => {
     const preload = () => {
@@ -251,42 +258,43 @@ function AppContent() {
     ? <RouteLoading pathname={pathname} />
     : currentUser || (portfolioPreview && feature.startsWith('Portfolio')) ? page : <CloudDataUnavailable feature={feature} />
 
+  const barActions = <div className="bar-actions">
+    <NavLink className="icon-button" to="/search" aria-label="Search stocks"><Icon name="search" /></NavLink>
+    {currentUser && <AlertBadge />}
+    <button type="button" className="icon-button" onClick={() => updatePreferences({ privacyMode: !preferences.privacyMode })}
+      aria-pressed={preferences.privacyMode} aria-label={preferences.privacyMode ? 'Show balances' : 'Hide balances'}>
+      <Icon name={preferences.privacyMode ? 'eye-off' : 'eye'} />
+    </button>
+    <button type="button" className="icon-button customize-button" onClick={() => (studio ? closeStudio() : setStudio('look'))}
+      aria-expanded={Boolean(studio)} aria-label="Customize the look">
+      <Icon name="palette" /><span aria-hidden="true">Customize</span>
+    </button>
+  </div>
+
   return (
-    <div className="shell" data-auth-resolving={loading ? 'true' : 'false'}>
+    <div className={`shell${isHome ? ' shell--home' : ''}`} data-auth-resolving={loading ? 'true' : 'false'}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <header className="rail" aria-label="Primary navigation">
+      <Backdrop home={isHome} />
+      <header className="app-bar">
         <NavLink to="/" className="brand-lockup" aria-label="ValueSignal overview">
-          <span className="brand-mark">V</span>
+          <svg className="brand-glyph" viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="21.5" cy="9" r="4.5" />
+            <path d="M2 26 11 12l5.5 8 3-4L30 26" />
+          </svg>
           <span className="brand">Value<em>Signal</em></span>
         </NavLink>
-        <nav className="desktop-nav">
-          <NavLink to="/" end className={({ isActive }) => `navlink${isActive ? ' active' : ''}`}><Icon name="overview" size={17} /><span>Home</span></NavLink>
-          {NAV_GROUPS.map((group) => <NavGroupDropdown key={group.label} group={group} pathname={pathname} />)}
-          {NAV_AFTER_GROUPS.map((item) => <NavLink key={item.to} to={item.to} onPointerEnter={() => preloadRoute(item.to)} onFocus={() => preloadRoute(item.to)} className={({ isActive }) => `navlink${isActive ? ' active' : ''}`}><Icon name={item.icon} size={17} /><span>{item.label}</span></NavLink>)}
-        </nav>
-        <div className="rail-right">
-          <ProfilePanel />
-        </div>
+        {barActions}
       </header>
+      <nav className="desktop-nav" aria-label="Primary navigation">
+        <NavLink to="/" end className={navClass}><Icon name="overview" size={18} /><span>Home</span></NavLink>
+        <NavLink to="/portfolio" onPointerEnter={() => preloadRoute('/portfolio')} onFocus={() => preloadRoute('/portfolio')} className={({ isActive }) => navClass({ isActive: isActive && !inFigures(pathname) })}><Icon name="portfolio" size={18} /><span>Portfolio</span></NavLink>
+        <NavGroupDropdown group={NAV_GROUPS[0]} pathname={pathname} />
+        <NavLink to="/markets" className={navClass}><Icon name="market" size={18} /><span>Markets</span></NavLink>
+        <NavGroupDropdown group={NAV_GROUPS[1]} pathname={pathname} />
+        <NavGroupDropdown group={NAV_MORE} pathname={pathname} />
+      </nav>
 
       <main id="main-content" className="content" tabIndex="-1">
-        <header className="mobile-header">
-          <NavLink to="/" className="brand-lockup" aria-label="ValueSignal overview">
-            <span className="brand-mark">V</span>
-            <span className="brand">Value<em>Signal</em></span>
-          </NavLink>
-          <div className="mobile-profile">
-            {currentUser && <AlertBadge />}
-            <button className="icon-button" onClick={() => updatePreferences({ privacyMode: !preferences.privacyMode })}
-              aria-pressed={preferences.privacyMode} aria-label={preferences.privacyMode ? 'Show balances' : 'Hide balances'}>
-              <Icon name={preferences.privacyMode ? 'eye-off' : 'eye'} />
-            </button>
-            <NavLink className="icon-button" to="/settings" aria-label="Settings"><Icon name="settings" /></NavLink>
-            <div className="avatar" aria-label={`Profile: ${userProfile?.displayName || 'Investor'}`}>
-              {(userProfile?.displayName || 'V').slice(0, 1).toUpperCase()}
-            </div>
-          </div>
-        </header>
         {authError && <div className="cloud-session-error" role="alert">
           <span><strong>Cloud data is offline.</strong> Portfolio, finances, and alerts could not connect to Firebase.</span>
           <button type="button" className="text-button" onClick={retryAuth}>Try again</button>
@@ -295,7 +303,7 @@ function AppContent() {
         <ErrorBoundary key={pathname} pageName={pathname.startsWith('/portfolio') ? 'Portfolio' : pathname.startsWith('/research') ? 'Research' : 'This page'}>
         <Suspense fallback={<RouteLoading pathname={pathname} />}>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Dashboard onCustomize={() => setStudio('cards')} />} />
           {import.meta.env.DEV && <Route path="/hud-demo" element={<HUDDemo />} />}
           <Route path="/research" element={<Picks />} />
           <Route path="/search" element={<Search />} />
@@ -367,7 +375,8 @@ function AppContent() {
             </NavLink>
         ))}
       </nav>
-      <MobileMoreMenu open={moreMenuOpen} onClose={() => setMoreMenuOpen(false)} />
+      <MobileMoreMenu open={moreMenuOpen} onClose={() => setMoreMenuOpen(false)} onCustomize={() => setStudio('look')} />
+      {studio && <StudioPanel tab={studio} onTab={setStudio} onClose={closeStudio} />}
     </div>
   )
 }

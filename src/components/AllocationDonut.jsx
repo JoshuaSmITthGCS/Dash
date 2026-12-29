@@ -1,16 +1,4 @@
-const SECTOR_COLORS = [
-  'var(--sector-tech)',
-  'var(--sector-health)',
-  'var(--sector-finance)',
-  'var(--sector-consumer-disc)',
-  'var(--sector-consumer-staples)',
-  'var(--sector-energy)',
-  'var(--sector-industrials)',
-  'var(--sector-materials)',
-  'var(--sector-real-estate)',
-  'var(--sector-utilities)',
-  'var(--sector-comm)',
-]
+import { sectorColor } from '../lib/sectorColors.js'
 
 const SIZE = 200
 const STROKE = 28
@@ -26,7 +14,7 @@ export default function AllocationDonut({ sectors = [], totalLabel = '' }) {
     const gap = CIRCUMFERENCE - dash
     const rotation = (offset / 100) * 360 - 90
     offset += sector.pct
-    return { ...sector, dash, gap, rotation, color: SECTOR_COLORS[index % SECTOR_COLORS.length] }
+    return { ...sector, dash, gap, rotation, color: sectorColor(index) }
   })
 
   return (
