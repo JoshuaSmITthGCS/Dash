@@ -80,6 +80,26 @@ def _action(row):
     return (row.get("recommendation") or {}).get("action")
 
 
+def sell_signal(row):
+    """``(action, percent)`` as the web app shows it, which is softer than the raw file.
+
+    Mirrors ``src/lib/recommendation.js``: thin evidence only earns WATCH, and SELL becomes a
+    33% TRIM unless the consensus price target is at or below the current price. Without this
+    the bot would sell all of a name the app says to trim.
+    """
+    recommendation = row.get("recommendation") or {}
+    action = recommendation.get("action")
+    percent = recommendation.get("suggested_trim_pct") or 0
+    structural = (row.get("analysis_v2") or {}).get("structural") or {}
+    evidence = structural.get("evidence_weight_resolved")
+    if (row.get("data_coverage") or 0) < 0.6 or (evidence is not None and evidence < 0.6):
+        return "WATCH", 0
+    if action == "SELL":
+        upside = row.get("analyst_target_upside")
+        return ("SELL", 100) if upside is not None and upside <= 0 else ("TRIM", 33)
+    return action, percent
+
+
 def _recent(history, ticker, now, days, side=None):
     """Whether the ledger holds an order for this ticker inside the window."""
     cutoff = now - timedelta(days=days)
@@ -145,7 +165,7 @@ def build_plan(advisor, holdings, cash, limits, history, quote_for, now):
 
     for ticker, shares in sorted(holdings.items()):
         row = rows.get(ticker)
-        action = _action(row) if row else None
+        action, percent = sell_signal(row) if row else (None, 0)
         if action not in limits["signal"]["sell_actions"]:
             continue
         recommendation = row["recommendation"]
@@ -154,7 +174,7 @@ def build_plan(advisor, holdings, cash, limits, history, quote_for, now):
             fraction, blocked = Decimal(1), _recent(history, ticker, now, 1, "sell")
         else:
             # Without this a standing TRIM would sell another slice on every run.
-            fraction = Decimal(str(recommendation.get("suggested_trim_pct") or 0)) / 100
+            fraction = Decimal(str(percent)) / 100
             blocked = _recent(history, ticker, now, cooldown)
         if blocked:
             skipped.append((ticker, f"{action}: traded recently"))
@@ -205,6 +225,38 @@ def build_plan(advisor, holdings, cash, limits, history, quote_for, now):
         available -= order.value
         slots -= 1
     return orders, skipped
+
+
+def order_on_request(side, ticker, amount, holdings, cash, limits, quote):
+    """Build the order a person asked for: dollars for a buy, percent of the holding for a sell.
+
+    The signal rules do not apply, because the person chose the name. The size, cash and price
+    rules still do. Raises ``PlanError`` with a message meant for that person.
+    """
+    if not PLAIN_TICKER.match(ticker):
+        raise PlanError(f"{ticker} is a share-class symbol, so place it on Fidelity by hand")
+    if not quote or quote <= 0:
+        raise PlanError(f"no fresh price for {ticker}")
+    sizing, price = limits["sizing"], limit_price(side, quote, limits)
+    if side == "buy":
+        if amount > sizing["max_buy_order_usd"]:
+            raise PlanError(f"${amount} is over your ${sizing['max_buy_order_usd']} buy limit")
+        if Decimal(str(cash)) - Decimal(str(sizing["cash_reserve_usd"])) < amount:
+            raise PlanError("not enough cash after the reserve")
+        quantity = (Decimal(amount) / price).quantize(SHARE_STEP, rounding=ROUND_DOWN)
+    else:
+        held = Decimal(str(holdings.get(ticker, 0)))
+        if held <= 0:
+            raise PlanError(f"you do not hold {ticker} in this Fidelity account")
+        if amount > 100:
+            raise PlanError("cannot sell more than 100% of a holding")
+        quantity = (held * amount / 100).quantize(SHARE_STEP, rounding=ROUND_DOWN)
+    order = Order(side, ticker, quantity, price, "you asked for this in the app")
+    if order.value < Decimal(str(sizing["min_order_usd"])):
+        raise PlanError(f"${order.value} is below the ${sizing['min_order_usd']} minimum")
+    if side == "sell" and order.value > Decimal(str(sizing["max_sell_order_usd"])):
+        raise PlanError(f"${order.value} is over your ${sizing['max_sell_order_usd']} sell limit")
+    return order
 
 
 def daily_blocker(order, history, limits, today, day_of):

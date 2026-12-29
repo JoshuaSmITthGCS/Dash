@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -39,11 +40,32 @@ class Ledger:
     def unresolved(self):
         return [entry for entry in self.orders() if entry["status"] in ("submitting", "unknown")]
 
+    def pairing_code(self) -> str:
+        """The code that proves a button press came from your own device. Made on first use."""
+        path = self.root / "pairing-code"
+        if not path.exists():
+            alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+            code = "-".join("".join(secrets.choice(alphabet) for _ in range(5))
+                            for _ in range(4))
+            self._write(path, code + "\n", os.O_EXCL)
+        return path.read_text(encoding="utf-8").strip()
+
+    def claim_request(self, identifier) -> bool:
+        """False if this web request was already handled, so it can never be replayed."""
+        path = self.root / "web-requests.log"
+        if path.exists() and identifier in path.read_text(encoding="utf-8").split():
+            return False
+        self._write(path, identifier + "\n", os.O_APPEND)
+        return True
+
     def _append(self, entry):
+        self._write(self.path, json.dumps(entry) + "\n", os.O_APPEND)
+
+    def _write(self, path, text, flag):
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
-        descriptor = os.open(self.path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
-        with os.fdopen(descriptor, "a", encoding="utf-8") as handle:
-            handle.write(json.dumps(entry) + "\n")
+        descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | flag, 0o600)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
 

@@ -29,5 +29,10 @@
     "max_quote_age_minutes": 20
   },
   "cooldown_days": 30,
-  "approval_window_seconds": 180
+  "approval_window_seconds": 180,
+  "web": {
+    "request_max_age_seconds": 300,
+    "poll_seconds": 4,
+    "heartbeat_seconds": 30
+  }
 }

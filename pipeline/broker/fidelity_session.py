@@ -95,6 +95,10 @@ class FidelitySession:
               "password.")
         page.wait_for_url(SIGNED_IN, timeout=timeout_minutes * 60 * 1000)
 
+    def signed_out(self):
+        """Fidelity signs an idle session out and sends the page back to its sign-in screen."""
+        return "signin" in self._bot.page.url or "login" in self._bot.page.url
+
     def accounts(self):
         """Account number to position rows. Accounts with no positions are not listed."""
         # The package saves the positions CSV into the working directory, so run it somewhere

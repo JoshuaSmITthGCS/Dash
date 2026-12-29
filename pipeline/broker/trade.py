@@ -3,6 +3,7 @@
     python pipeline/broker/trade.py plan --holdings positions.json --cash 500
     python pipeline/broker/trade.py preview     # sign in, fill in tickets, never place
     python pipeline/broker/trade.py live        # same, then ask you before each order
+    python pipeline/broker/trade.py listen      # serve the Buy and Sell buttons in the web app
 
 Read docs/FIDELITY-TRADING.md first. Run it on your own computer: it needs a visible browser
 for you to sign in, and a keyboard for you to approve.
@@ -160,7 +161,7 @@ def load_json(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("mode", choices=("plan", "preview", "live", "resolve"),
+    parser.add_argument("mode", choices=("plan", "preview", "live", "listen", "resolve"),
                         help="resolve: mark an unknown order as checked by you on Fidelity")
     parser.add_argument("--holdings", help="plan only: JSON with a positions list")
     parser.add_argument("--cash", type=float, default=0, help="plan only: cash to assume")
@@ -188,8 +189,8 @@ def main(argv=None):
                                   signal_prices.get, utc_now()))
             return 0
 
-        live = options.mode == "live"
-        if live and not sys.stdin.isatty():
+        live = options.mode in ("live", "listen")
+        if options.mode == "live" and not sys.stdin.isatty():
             raise FidelityError("live mode needs a person at the keyboard")
         if ledger.stopped():
             raise FidelityError(f"stop file is present ({ledger.stop_file})")
@@ -206,6 +207,15 @@ def main(argv=None):
             account = choose_account(accounts, options.account)
             holdings, cash = split_positions(accounts[account])
             print(f"Account ending {account[-4:]}: {len(holdings)} positions, ${cash} cash.")
+            if options.mode == "listen":
+                from broker.web_orders import FirestoreRequests, OrderDesk
+                desk = OrderDesk(session, account, ledger, limits, FirestoreRequests.connect(),
+                                 yahoo_quote(limits, require_fresh=True), blocker, utc_now)
+                print(f"\nPairing code: {ledger.pairing_code()}\n"
+                      "Type it into the app once on each device. Anyone who has it can trade, "
+                      "so do not share it.\nWaiting for button presses. Press Ctrl-C to stop.")
+                desk.serve()
+                return 0
             orders, skipped = build_plan(advisor, holdings, cash, limits, sent(ledger),
                                          yahoo_quote(limits, require_fresh=live), utc_now())
             show_plan(orders, skipped)
@@ -213,6 +223,9 @@ def main(argv=None):
             print(f"\nDone. {placed} order(s) placed.")
         finally:
             session.close()
+    except KeyboardInterrupt:
+        print("\nStopped.")
+        return 0
     except (PlanError, FidelityError) as error:
         print(f"Nothing further was placed: {error}.", file=sys.stderr)
         return 1

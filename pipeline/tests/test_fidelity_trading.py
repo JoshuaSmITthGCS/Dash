@@ -66,7 +66,7 @@ def test_share_class_symbols_are_left_to_the_person():
 
 
 def test_sells_follow_the_published_action():
-    covered = [row("AAA", 30, "SELL"), row("BBB", 60, "TRIM", trim=33), row("CCC", 60, "WATCH")]
+    covered = [row("AAA", 30, "SELL", analyst_target_upside=-5), row("BBB", 60, "TRIM", trim=33), row("CCC", 60, "WATCH")]
     orders, _ = plan(covered=covered, holdings={"AAA": 2, "BBB": 3, "CCC": 1, "VOO": 1})
     assert [(o.side, o.ticker, o.quantity) for o in orders] == [
         ("sell", "AAA", Decimal("2.000")), ("sell", "BBB", Decimal("0.990"))]

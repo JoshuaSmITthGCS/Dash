@@ -217,3 +217,21 @@
   .trade-bar-estimate { width: 100%; }
   .trade-bar-actions .secondary-button, .trade-bar-actions .trade-confirm { flex: 1; }
 }
+
+/* Buy and Sell on Fidelity: a real order, so it sits in its own box apart from the ledger bar. */
+.fidelity-order { margin-block: var(--sp-4); }
+.fidelity-order-launch { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.fidelity-order-launch > button { flex: 1; min-height: 46px; }
+.fidelity-order-panel { display: grid; gap: var(--sp-2-5); padding: var(--sp-4);
+  border: 1px solid var(--border); border-radius: 12px; }
+.fidelity-order-panel header { display: flex; align-items: center; justify-content: space-between; }
+.fidelity-order-panel h3, .fidelity-order-panel p { margin: 0; }
+.fidelity-order-panel form { display: grid; gap: var(--sp-2-5); }
+.fidelity-order-panel .primary-button { min-height: 46px; }
+.fidelity-order-field { display: grid; gap: var(--sp-1); }
+.fidelity-order-field input { width: 100%; min-height: 46px; padding: 0 var(--sp-3); font-size: 16px;
+  border: 1px solid var(--border); border-radius: 12px; background: transparent; color: inherit; }
+.fidelity-order-note { color: var(--text-secondary); font-size: var(--fs-xs); }
+.fidelity-order-summary { display: grid; gap: var(--sp-1); }
+.fidelity-order-summary strong { font-size: var(--fs-lg); }
+.fidelity-order-error { color: var(--negative); font-size: var(--fs-xs); }
