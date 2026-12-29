@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T02:40:28.570233+00:00",
+  "generated_at": "2026-12-29T04:05:49.440108+00:00",
   "data_integrity": "prospective_point_in_time",
   "reconstructed_history": {
     "included": false,
@@ -11,9 +11,9 @@
     "eligible_periods": 62,
     "minimum_icir_periods": 24,
     "status": "eligible",
-    "mean_rank_ic": -0.0903,
-    "icir": -1.748,
-    "t_stat": -3.972,
+    "mean_rank_ic": -0.0902,
+    "icir": -1.743,
+    "t_stat": -3.962,
     "hit_rate": 0.323,
     "clears_multiple_testing_bar": true
   },
@@ -22,9 +22,9 @@
     "minimum_icir_periods": 24,
     "status": "eligible",
     "composite": {
-      "mean_rank_ic": -0.0903,
-      "icir": -1.747,
-      "t_stat": -3.971,
+      "mean_rank_ic": -0.0902,
+      "icir": -1.743,
+      "t_stat": -3.961,
       "hit_rate": 0.323,
       "clears_multiple_testing_bar": true
     },
@@ -32,16 +32,16 @@
       "revision_agreement": {
         "weight": 0.12,
         "own_eligible_periods": 62,
-        "own_rank_ic": 0.0035,
-        "own_icir": 0.182,
+        "own_rank_ic": 0.0036,
+        "own_icir": 0.184,
         "delta_ic": 0.0075,
         "hurts_composite": false
       },
       "revision_magnitude": {
         "weight": 0.15,
         "own_eligible_periods": 62,
-        "own_rank_ic": 0.0027,
-        "own_icir": 0.14,
+        "own_rank_ic": 0.0028,
+        "own_icir": 0.141,
         "delta_ic": 0.0034,
         "hurts_composite": false
       },
@@ -50,8 +50,8 @@
         "own_eligible_periods": 0,
         "own_rank_ic": null,
         "own_icir": null,
-        "delta_ic": 0.0,
-        "hurts_composite": false
+        "delta_ic": -0.0001,
+        "hurts_composite": true
       },
       "fresh_estimate_delta": {
         "weight": 0.05,
@@ -66,7 +66,7 @@
         "own_eligible_periods": 0,
         "own_rank_ic": null,
         "own_icir": null,
-        "delta_ic": 0.0002,
+        "delta_ic": 0.0001,
         "hurts_composite": false
       },
       "eps_surprise": {
@@ -104,16 +104,16 @@
       "momentum_12_1": {
         "weight": 0.08,
         "own_eligible_periods": 62,
-        "own_rank_ic": -0.1434,
-        "own_icir": -1.345,
+        "own_rank_ic": -0.1433,
+        "own_icir": -1.344,
         "delta_ic": -0.0514,
         "hurts_composite": true
       },
       "momentum_6_1": {
         "weight": 0.04,
         "own_eligible_periods": 62,
-        "own_rank_ic": -0.051,
-        "own_icir": -0.726,
+        "own_rank_ic": -0.0509,
+        "own_icir": -0.725,
         "delta_ic": -0.0013,
         "hurts_composite": true
       },
@@ -122,23 +122,23 @@
         "own_eligible_periods": 62,
         "own_rank_ic": -0.0416,
         "own_icir": -0.661,
-        "delta_ic": 0.0003,
+        "delta_ic": 0.0002,
         "hurts_composite": false
       },
       "industry_relative_momentum": {
         "weight": 0.04,
         "own_eligible_periods": 62,
-        "own_rank_ic": -0.0864,
-        "own_icir": -1.194,
+        "own_rank_ic": -0.0865,
+        "own_icir": -1.196,
         "delta_ic": -0.0138,
         "hurts_composite": true
       },
       "industry_revision_breadth": {
         "weight": 0.1,
         "own_eligible_periods": 62,
-        "own_rank_ic": -0.0439,
-        "own_icir": -0.848,
-        "delta_ic": -0.0233,
+        "own_rank_ic": -0.0437,
+        "own_icir": -0.845,
+        "delta_ic": -0.0232,
         "hurts_composite": true
       },
       "risk_tradability": {
@@ -146,7 +146,7 @@
         "own_eligible_periods": 62,
         "own_rank_ic": 0.0299,
         "own_icir": 0.774,
-        "delta_ic": -0.0016,
+        "delta_ic": -0.0017,
         "hurts_composite": true
       }
     }
@@ -154,8 +154,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "462c720cc11de34965e50b0c8ca2c2a3946cbe30",
+    "git_commit_sha": "7dde86a4cf0e3713f731eee07942aedd7c14f83a",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-29T02:40:28.570233+00:00"
+    "generated_at": "2026-12-29T04:05:49.440108+00:00"
   }
 }
