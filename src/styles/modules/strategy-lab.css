@@ -117,3 +117,12 @@
 .strategy-card dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
 .strategy-card dl > div { padding: 0; border: 0; background: none; }
 .strategy-card > footer { margin-top: var(--sp-3); }
+
+.monthly-select { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; font-weight: 600; }
+.monthly-select select { max-width: 100%; }
+.monthly-rule { margin-bottom: 1rem; padding: 1.25rem; }
+.monthly-rule .board-record-sub, .monthly-changes .board-record-sub { margin: .35rem 0 .75rem; }
+.monthly-rule + .card { padding: 1.25rem; }
+.monthly-rule h2 { margin: 0; font-size: 1.05rem; }
+.monthly-rule .strategy-tickers a { font-weight: 600; }
+.monthly-changes h3 { margin: 1.25rem 0 0; font-size: 1rem; }

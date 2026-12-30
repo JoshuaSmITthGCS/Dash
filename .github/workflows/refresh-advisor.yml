@@ -399,6 +399,13 @@ jobs:
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must precede shadow_portfolios.py, which selects a sleeve from structural-tactical.json.
         run: python pipeline/build_tactical_screens.py || echo "::warning::Tactical screen build failed; keeping previous earnings-timeliness.json and structural-tactical.json"
+      - name: Write this month's picks from the top Strategy lab rules
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Makes a new list on the first run of a month and grades the earlier ones. Must run
+        # before shadow_portfolios.py, which holds the newest list.
+        timeout-minutes: 20
+        continue-on-error: true
+        run: python pipeline/build_monthly_picks.py || echo "::warning::Monthly picks failed; keeping the previous file"
       - name: Append and publish prospective shadow portfolios
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must follow build_swing_screen.py and the congress/institutional screens: the
