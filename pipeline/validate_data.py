@@ -372,6 +372,27 @@ def strategy_filing_errors(filed, panel):
     return errors
 
 
+def monthly_picks_errors(payload=None):
+    """The monthly buys lists. A list must be older than the day it is bought."""
+    if payload is None:
+        path = os.path.join(DATA_DIR, "monthly-picks.json")
+        if not os.path.exists(path):
+            return []
+        payload = load(path)
+    schema = load(os.path.join(SCHEMA_DIR, "monthly-picks.schema.json"))
+    errors = [f"monthly-picks.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+              for problem in Draft202012Validator(schema).iter_errors(payload)]
+    if errors:
+        return errors[:20]
+    months = [entry["month"] for entry in payload["history"]]
+    if months != sorted(set(months)):
+        errors.append("monthly-picks.json: months are repeated or out of order")
+    for entry in payload["history"]:
+        if not entry["signal_date"] < entry["buy_date"] or entry["buy_date"][:7] != entry["month"]:
+            errors.append(f"monthly-picks.json:{entry['month']}: the list reads prices from its own month")
+    return errors
+
+
 def strategy_lab_errors(payload=None):
     """The price panel every backtest on /lab reads. Skipped until it has been built."""
     published = payload is None
@@ -534,6 +555,7 @@ def validate(production=False):
     errors.extend(catalyst_screen_errors())
     errors.extend(track_record_errors())
     errors.extend(strategy_lab_errors())
+    errors.extend(monthly_picks_errors())
 
     # Legacy political fixtures stay explicitly demo while the independent advisor and ETF
     # datasets are live.

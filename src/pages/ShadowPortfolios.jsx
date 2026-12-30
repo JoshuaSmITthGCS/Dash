@@ -8,6 +8,7 @@ import { Loading } from '../components/Bits'
 import DataTable from '../components/DataTable.jsx'
 import AutoOverviewLine from '../components/AutoOverviewLine.jsx'
 import ScatterChart from '../components/ScatterChart.jsx'
+import LabRulesReplay from '../components/LabRulesReplay.jsx'
 import MyPortfolioVsShadow from './portfolio/MyPortfolioVsShadow.jsx'
 
 const NO_LIVE_QUOTES = { quotes: {}, fetchedAt: null }
@@ -147,6 +148,21 @@ export default function ShadowPortfolios() {
         }}
       />
       </>}
+    <LabRulesReplay />
+    {data?.rule_strategies?.length > 0 && <section className="card" aria-label="Monthly buys rules">
+      <h2>Monthly buys rules</h2>
+      <p className="board-record-sub">Each holds its newest monthly list, from January 2027. They are kept out of the shared window above, and their S&amp;P 500 figure covers exactly the same days.</p>
+      <div className="table-scroll"><table className="band-table">
+        <thead><tr><th>Rule</th><th className="num">Net return</th><th className="num">S&amp;P 500</th><th className="num">Max drawdown</th><th className="num">Returns</th></tr></thead>
+        <tbody>{data.rule_strategies.map((row) => <tr key={row.id}>
+          <th scope="row">{row.strategy}<small className="shadow-window">{row.observations ? windowLabel(row) : row.evidence_status}</small></th>
+          <td className="num mono">{metric(row.net_return, '%', row)}</td>
+          <td className="num mono">{row.spy_return == null ? '—' : `${Number(row.spy_return).toFixed(2)}%`}</td>
+          <td className="num mono">{metric(row.max_drawdown, '%', row)}</td>
+          <td className="num mono">{row.observations || 0}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </section>}
     <p className="disclaimer">Signal comparisons use identical weighting and declared costs. A return is recorded only when the price tape advances to a new market session, so a refresh that re-reads the same closes adds no observation. Coverage change reports weight that entered because more of the universe became priced, which is disclosed rather than charged as turnover. Annualized statistics remain gated until {annualizedMinimum} matched returns exist; promotion remains gated until 36 monthly observations. Full-strategy comparisons are labeled separately.</p>
   </>
 }

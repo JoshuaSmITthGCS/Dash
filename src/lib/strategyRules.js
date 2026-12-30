@@ -1,6 +1,16 @@
 // The blocks a rule is built from, and turning a rule into words, into a link, and back again.
 import { BUILDER_RULE, DEFAULT_RULE, NEEDS, POOLS, SORTS } from './strategyLab.js'
 
+export const SAVED_KEY = 'dash:strategy-lab-saved'
+
+/** Rules saved in this browser with “Save to compare”, each as its address query. */
+export function readSaved() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(SAVED_KEY))
+    return Array.isArray(rows) ? rows.filter((query) => typeof query === 'string') : []
+  } catch { return [] }
+}
+
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
   'September', 'October', 'November', 'December']
 
