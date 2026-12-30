@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strategy lab daily lows",
+  "description": "Per company and month index, each new lowest close after the trade day, in hundredths of a percent from the price paid. Loaded only when a rule has a stop.",
+  "type": "object",
+  "required": ["schema_version", "as_of", "months", "tickers"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "as_of": { "type": "string" },
+    "months": { "type": "integer", "minimum": 24 },
+    "tickers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": { "pattern": "^\\d+$" },
+        "additionalProperties": { "type": "array", "items": { "type": "integer", "exclusiveMaximum": 0, "minimum": -10000 } }
+      }
+    }
+  }
+}

@@ -43,6 +43,7 @@ const StrategyScreen = lazy(() => import('./pages/StrategyScreen.jsx'))
 const ThemeExposureScreen = lazy(() => import('./pages/ThemeExposureScreen.jsx'))
 const ShadowPortfolios = lazy(() => import('./pages/ShadowPortfolios.jsx'))
 const BacktestComparison = lazy(() => import('./pages/BacktestComparison.jsx'))
+const StrategyLab = lazy(() => import('./pages/StrategyLab.jsx'))
 const LiveValidation = lazy(() => import('./pages/LiveValidation.jsx'))
 const EarlySessionResearch = lazy(() => import('./pages/EarlySessionResearch.jsx'))
 const PoliticalTrading = lazy(() => import('./pages/PoliticalTrading.jsx'))
@@ -72,6 +73,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/research', label: 'Research overview', icon: 'research' },
       { to: '/search', label: 'Stock search', icon: 'search' },
+      { to: '/lab', label: 'Strategy lab', icon: 'finances' },
       { to: '/screens/swing', label: 'Swing screen', icon: 'market' },
       { to: '/screens/fast-growth', label: 'Growth screens', icon: 'market' },
       { to: '/screens/options', label: 'Options screens', icon: 'market' },
@@ -356,6 +358,7 @@ function AppContent() {
           <Route path="/screens/institutional" element={<InstitutionalActivity />} />
           <Route path="/screens/inside-information" element={<InsideInformation />} />
           <Route path="/screens/themes" element={<ThemeExposureScreen />} />
+          <Route path="/lab" element={<StrategyLab />} />
           <Route path="/screens/backtests" element={<BacktestComparison />} />
           <Route path="/screens/shadow" element={<ShadowPortfolios />} />
           <Route path="/screens/validation" element={<LiveValidation />} />
