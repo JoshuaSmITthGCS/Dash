@@ -335,6 +335,35 @@ def track_record_errors(payloads=None):
     return errors
 
 
+def strategy_lab_errors(payload=None):
+    """The price panel every backtest on /lab reads. Skipped until it has been built."""
+    if payload is None:
+        path = os.path.join(DATA_DIR, "strategy-lab.json")
+        if not os.path.exists(path):
+            return []
+        payload = load(path)
+    schema = load(os.path.join(SCHEMA_DIR, "strategy-lab.schema.json"))
+    errors = [f"strategy-lab.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+              for problem in Draft202012Validator(schema).iter_errors(payload)]
+    if errors:
+        return errors
+    months, trades, market = payload["months"], payload["trade_days"], payload["market"]
+    for name, column in (("trade_days", trades), *((key, market[key]) for key in ("close", "next", "above_200", "golden"))):
+        if len(column) != len(months):
+            errors.append(f"strategy-lab.json:{name}: {len(column)} values for {len(months)} months")
+    if months != sorted(set(months)) or trades != sorted(set(trades)):
+        errors.append("strategy-lab.json: dates are not in order")
+    # Buying on or before the day a signal was read would be hindsight.
+    early = [day for day, trade in zip(months, trades) if trade <= day]
+    if early:
+        errors.append(f"strategy-lab.json: trades on or before their signal: {', '.join(early[:3])}")
+    for ticker, item in payload["tickers"].items():
+        for key, column in item.items():
+            if isinstance(column, list) and column[0] + len(column[1]) > len(months):
+                errors.append(f"strategy-lab.json:tickers.{ticker}.{key}: runs past the last month")
+    return errors
+
+
 def validate(production=False):
     errors = []
     payloads = {}
@@ -460,6 +489,7 @@ def validate(production=False):
     errors.extend(pre_breakout_screen_errors())
     errors.extend(catalyst_screen_errors())
     errors.extend(track_record_errors())
+    errors.extend(strategy_lab_errors())
 
     # Legacy political fixtures stay explicitly demo while the independent advisor and ETF
     # datasets are live.
