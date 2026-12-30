@@ -85,6 +85,27 @@
 .lab-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
 .lab-foot p { flex: 1 1 320px; }
 
+/* Trial weights */
+.screen-clocks th button { min-height: 36px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: var(--fw-semibold); text-align: left; cursor: pointer; }
+.screen-clocks th button[aria-pressed="true"] { color: var(--text-primary); }
+.screen-lab-name { padding-top: var(--sp-4); border-top: 1px solid var(--border-subtle); }
+.weight-slider { display: flex; align-items: center; gap: var(--sp-3); min-width: 170px; }
+.weight-slider input { flex: 1; min-width: 0; min-height: 36px; accent-color: var(--accent); }
+.weight-slider output { width: 5ch; text-align: right; font-size: var(--fs-sm); }
+.trial-picks, .saved-trials { display: grid; gap: var(--sp-2); }
+.trial-picks ul, .saved-trials ul { list-style: none; margin: 0; padding: 0; }
+.trial-picks ul { display: flex; flex-wrap: wrap; gap: var(--sp-1-5); }
+.trial-picks li { padding: var(--sp-1) var(--sp-2); border: 1px solid var(--border-default); border-radius: var(--r-sm); font: var(--fw-medium) var(--fs-xs) var(--font-mono); }
+.trial-picks li.is-new { border-color: var(--accent); color: var(--accent); }
+.trial-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }
+.trial-form label { font-size: var(--fs-sm); font-weight: var(--fw-medium); }
+.trial-form input { flex: 0 1 220px; min-width: 0; }
+.trial-form p { flex-basis: 100%; }
+.trial-notice:empty { display: none; }
+.saved-trials li { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 2fr) auto; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; border-top: 1px solid var(--border-subtle); }
+.saved-trials small { display: block; color: var(--text-tertiary); font-size: var(--fs-xs); }
+.trial-actions { display: flex; gap: var(--sp-2); }
+
 /* Holdings feed */
 .holdings-changes { padding: var(--card-padding); display: grid; align-content: start; gap: var(--sp-3); margin-bottom: var(--section-gap); }
 .holdings-changes header small, .holdings-changes footer small, .change-body small, .change-price small { color: var(--text-tertiary); font-size: var(--fs-xs); }
@@ -103,7 +124,10 @@
   .research-card-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .band-table th, .band-table td { padding-inline: var(--sp-1); }
   .band-table .num { white-space: nowrap; }
-  .list-grades .optional { display: none; }
+  .list-grades .optional, .weight-table .optional, .screen-clocks .optional { display: none; }
+  .weight-slider { min-width: 104px; gap: var(--sp-2); }
+  .saved-trials li { grid-template-columns: 1fr auto; }
+  .saved-trials li p { grid-column: 1 / -1; grid-row: 2; }
   .lab-result { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lab-verdict { grid-column: 1 / -1; }
   .holdings-changes li { grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--sp-3); }

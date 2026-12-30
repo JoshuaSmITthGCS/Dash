@@ -37,7 +37,9 @@ def build_rows(results, *, recorded_at=None):
         if not ticker or tactical_score is None or not price:
             continue
         row = {"ticker": ticker, "recorded_at": recorded_at.isoformat(),
-              "price": price, "tactical_score": tactical_score}
+              "price": price, "tactical_score": tactical_score,
+              # Rows without this read a price history frozen on 2026-08-07.
+              "price_history": "current"}
         row.update(candidate.get("factors") or {})
         rows.append(row)
     return rows

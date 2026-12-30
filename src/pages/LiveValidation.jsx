@@ -9,6 +9,7 @@ import PairedBarChart from '../components/PairedBarChart.jsx'
 import DataTable from '../components/DataTable.jsx'
 import ReportCard from '../components/ReportCard.jsx'
 import AlgorithmClock, { ParallelPortfolios } from '../components/AlgorithmClock.jsx'
+import ScreenLab from '../components/ScreenLab.jsx'
 import IngredientLab from '../components/IngredientLab.jsx'
 
 const HORIZON_ORDER = ['1M', '3M', '6M', '12M']
@@ -216,7 +217,7 @@ const ATTRIBUTION_COLUMNS = [
   {
     key: 'verdict', label: 'Verdict', sortable: false,
     cell: (row) => row.delta_ic == null ? '–'
-      : row.hurts_composite
+      : row.delta_ic === 0 ? 'No effect' : row.hurts_composite
         ? <span className="validation-fail">Hurts composite</span>
         : <span className="validation-pass">Earns its weight</span>,
   },
@@ -340,6 +341,7 @@ export default function LiveValidation() {
     <ReportCard record={trackRecord} error={trackRecordError} />
     <AlgorithmClock clock={lab?.clock} />
     <IngredientLab lab={lab} error={labError} />
+    <ScreenLab />
     <ParallelPortfolios report={shadow} clock={lab?.clock} />
     <SignalMetricsPanel report={signalMetrics} error={signalError} />
     <ResearchEvidence data={evidence} error={evidenceError} />
