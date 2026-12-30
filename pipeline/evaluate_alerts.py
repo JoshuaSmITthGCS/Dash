@@ -14,6 +14,7 @@ import os
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from common import load_json
 
@@ -127,6 +128,26 @@ def should_fire(previous, current):
     return bool(current.get("active")) and (not (previous or {}).get("active") or (previous or {}).get("fingerprint") != current.get("fingerprint"))
 
 
+def plan_event(position_id, position, today):
+    """The one alert for a holding whose countdown has run out, or None before that day.
+
+    The id is fixed per holding and date and matches planAlert() in src/lib/holdingPlans.js, so
+    the app and this job never both add it.
+    """
+    plan, ticker = position.get("plan") or {}, str(position.get("ticker") or "").upper()
+    try:
+        due = dt.date.fromisoformat(str(plan.get("due")))
+    except ValueError:
+        return None
+    if not ticker or due > today:
+        return None
+    return f"plan-{position_id}-{due}", {
+        "title": f"{ticker} is due", "kind": "plan_due", "ticker": ticker, "url": "/portfolio",
+        "message": f"You bought {ticker} for \u201c{plan.get('label')}\u201d. Its time was up on {due:%b} {due.day}: "
+                   "sell it, or keep it and restart the countdown.",
+    }
+
+
 def _deliver(deliveries):
     url = os.getenv("ALERT_DELIVERY_URL")
     secret = os.getenv("ALERT_DELIVERY_SECRET")
@@ -170,6 +191,19 @@ def main():
         event.update({"ruleId": snapshot.id, "createdAt": now.isoformat(), "readAt": None, "pushedAt": None})
         event_ref.set(event)
         deliveries[user_ref.id].append({"id": event_ref.id, **event})
+        fired += 1
+    today = now.astimezone(ZoneInfo("America/New_York")).date()
+    for snapshot in db.collection_group("positions").stream():
+        user_ref = snapshot.reference.parent.parent
+        due = plan_event(snapshot.id, snapshot.to_dict(), today) if user_ref and user_ref.parent.id == "portfolios" else None
+        if not due:
+            continue
+        event_ref = db.collection("alerts").document(user_ref.id).collection("events").document(due[0])
+        if event_ref.get().exists:
+            continue
+        event = {**due[1], "ruleId": None, "createdAt": now.isoformat(), "readAt": None, "pushedAt": None}
+        event_ref.set(event)
+        deliveries[user_ref.id].append({"id": due[0], **event})
         fired += 1
     grouped = [{"uid": uid, "events": events[:ALERT_CONFIG["maximum_grouped_push_events"]]} for uid, events in deliveries.items()]
     _deliver(grouped)

@@ -19,7 +19,8 @@ How the Classic interface (`/`) is styled, and how a reader changes it. The alte
 | `src/styles/modules/newsroom.css` | The S&P 500 comparison, and the newspaper's parts: ear, edition line, front page story, contents box, listings, briefs, page turn |
 | `src/lib/edition.js`, `src/components/Paper.jsx` | Sections and page numbers, issue number, and the sentences and tables those parts are filled with |
 | `src/lib/marketComparison.js`, `src/components/VersusMarket.jsx` | The portfolio beside the S&P 500, used on Home and Portfolio |
-| `src/components/CompanySky.jsx` | A company's price history as land under a small fixed sky, used on Home, Portfolio and the stock panel |
+| `src/components/CompanySky.jsx` | A company's price history as land under a small fixed sky, used on Home. On Portfolio, and in a stock panel opened from it, the picture is colored by today's move |
+| `src/lib/moveTone.js` | The one green-to-red scale: light under 1%, medium from 1% to 3%, dark from 3% |
 | `src/styles/modules/atmosphere.css`, `studio.css` | Layout, dock, Home board, and panel styles, loaded after the older modules |
 
 ## What the backdrops show

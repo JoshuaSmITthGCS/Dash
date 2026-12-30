@@ -119,7 +119,7 @@
 
   /* --- pictures in black and white, printed as dots ---------------------------------------------------- */
   &[data-print="ink"] {
-    .backdrop, .company-sky > :is(svg, .company-sky-land) { filter: grayscale(1) brightness(1.5) contrast(1.15); }
+    .backdrop, .company-sky:not(.is-toned) > :is(svg, .company-sky-land) { filter: grayscale(1) brightness(1.5) contrast(1.15); }
     .backdrop::after { content: ''; display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(circle, #fff 28%, #fff0 60%) 0 0 / 4px 4px, radial-gradient(circle, #000 26%, #0000 58%) 2px 2px / 4px 4px; mix-blend-mode: overlay; }
   }
 }

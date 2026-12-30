@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from './Icons.jsx'
+import PlanPicker, { usePlanPicker } from './PlanPicker.jsx'
 
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)
 
@@ -29,6 +30,7 @@ export default function TradeBar({ ticker, currentPrice, position, onSubmit, clo
   const [date, setDate] = useState(today)
   const [saving, setSaving] = useState(false)
   const [status, setStatus] = useState(null)
+  const picker = usePlanPicker({ ticker, purchaseDate: date })
   const sharesRef = useRef(null)
 
   // The quote can land after the modal opens. Fill the price field from it only while the
@@ -61,7 +63,7 @@ export default function TradeBar({ ticker, currentPrice, position, onSubmit, clo
     if (saving) return
     setSaving(true)
     setStatus(null)
-    const result = await onSubmit({ side, ticker, shares, price, date })
+    const result = await onSubmit({ side, ticker, shares, price, date, ...(side === 'buy' && picker.plan ? { plan: picker.plan } : {}) })
     setSaving(false)
     if (result?.success === false) {
       setStatus({ error: true, message: result.error || 'That trade could not be saved.' })
@@ -110,6 +112,7 @@ export default function TradeBar({ ticker, currentPrice, position, onSubmit, clo
               <span>{side === 'sell' ? 'Sale date' : 'Purchase date'}</span>
               <input type="date" value={date} max={today()} onChange={(event) => setDate(event.target.value)} required />
             </label>
+            {side === 'buy' && <PlanPicker picker={picker} />}
           </div>
           {side === 'sell' && held > 0 && (
             <div className="trade-bar-quick">

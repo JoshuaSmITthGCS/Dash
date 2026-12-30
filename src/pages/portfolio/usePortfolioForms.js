@@ -81,6 +81,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
   const [editingId, setEditingId] = useState(null)
   const [editForm, setEditForm] = useState({ shares: '', costBasis: '', costMode: 'share', purchaseDate: '' })
   const [editSaving, setEditSaving] = useState(false)
+  const [planningId, setPlanningId] = useState(null)
   const [sellingId, setSellingId] = useState(null)
   const [sellForm, setSellForm] = useState({ shares: '', price: '', saleDate: today() })
   const [sellSaving, setSellSaving] = useState(false)
@@ -155,7 +156,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
       alert('Enter a valid share count and cost')
       return
     }
-    const result = await addPosition(entry.ticker, shares, costBasis, entry.purchaseDate, entry.costMode)
+    const result = await addPosition(entry.ticker, shares, costBasis, entry.purchaseDate, entry.costMode, entry.plan)
     if (result?.success === false) {
       setSyncMessage(`Could not sync position: ${result.error}`)
       return
@@ -213,6 +214,13 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
   const handlePurchaseDateChange = async (positionId, purchaseDate) => {
     const result = await updatePosition(positionId, { purchaseDate })
     setSyncMessage(result?.success ? 'Purchase date saved' : `Could not save date: ${result?.error || 'Unknown error'}`)
+  }
+
+  const savePlan = async (position, plan) => {
+    const result = await updatePosition(position.id, { plan })
+    if (result?.success) setPlanningId(null)
+    setSyncMessage(!result?.success ? `Could not save the countdown: ${result?.error || 'Unknown error'}`
+      : plan ? `${position.ticker} countdown set for ${plan.due}. It will be in your alerts that day.` : `${position.ticker} countdown removed.`)
   }
 
   const handleRemove = async (positionId) => {
@@ -390,7 +398,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
   // every lot of the ticker, exactly as the Sell-across-lots sheet does, and record the
   // realized result and (on a full exit) the closed position. `date` is free: a sale entered
   // days after the fact books its realized gain on the day it actually happened.
-  const submitTrade = async ({ side, ticker, shares, price, date }) => {
+  const submitTrade = async ({ side, ticker, shares, price, date, plan: holdingPlan }) => {
     const symbol = String(ticker || '').trim().toUpperCase()
     const quantity = parseFloat(shares)
     const pricePerShare = parseFloat(price)
@@ -400,7 +408,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
     if (!Number.isFinite(pricePerShare) || pricePerShare <= 0) return { success: false, error: 'Enter a valid price per share.' }
 
     if (side === 'buy') {
-      const result = await addPosition(symbol, quantity, pricePerShare, tradeDate, 'share')
+      const result = await addPosition(symbol, quantity, pricePerShare, tradeDate, 'share', holdingPlan)
       if (result?.success === false) return { success: false, error: result.error || 'Could not save this buy.' }
       captureRebalance(tracking, tradeDate, positions, [...positions, { ticker: symbol, shares: quantity, costBasis: pricePerShare }])
       const message = `Bought ${quantity} ${symbol} share${quantity === 1 ? '' : 's'} at $${pricePerShare.toFixed(2)} on ${tradeDate}.`
@@ -503,7 +511,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
     syncMessage, setSyncMessage,
     showAddForm, setShowAddForm, formData, setFormData, handleSubmit,
     handleReferenceSync, handlePurchaseDateChange,
-    removingId, handleRemove,
+    removingId, handleRemove, planningId, setPlanningId, savePlan,
     editingId, editForm, setEditForm, editSaving, startEdit, cancelEdit, saveEdit,
     sellingId, sellForm, setSellForm, sellSaving, startSell, cancelSell, saveSell,
     lotSellTicker, lotSellForm, setLotSellForm, lotSellSaving, lotSellPlan,

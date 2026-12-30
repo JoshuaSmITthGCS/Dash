@@ -26,6 +26,7 @@ function RuleFields({ rule, onChange }) {
 }
 
 function destination(event) {
+  if (event.kind === 'plan_due') return '/portfolio'
   if (!event.ticker) return '/alerts'
   return event.kind === 'pipeline_stale' ? '/' : `/search?q=${encodeURIComponent(event.ticker)}`
 }
