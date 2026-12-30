@@ -117,6 +117,8 @@
 .strategy-card dl { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
 .strategy-card dl > div { padding: 0; border: 0; background: none; }
 .strategy-card > footer { margin-top: var(--sp-3); }
+.strategy-builder > .strategy-link { text-align: start; }
+.strategy-builder > .board-record-sub { margin-top: var(--sp-1); }
 
 .monthly-select { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0; font-weight: 600; }
 .monthly-select select { max-width: 100%; }

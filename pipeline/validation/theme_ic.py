@@ -26,6 +26,7 @@ if PIPELINE_DIR not in sys.path:
     sys.path.insert(0, PIPELINE_DIR)
 
 from common import LOG, load_json, save_json  # noqa: E402
+from composite_attribution import one_per_month  # noqa: E402
 from evaluation import ic_summary, rank_ic  # noqa: E402
 import theme_pit_store  # noqa: E402
 
@@ -50,7 +51,7 @@ def _dated_snapshots(store_dir=None):
 
 
 def _periods(snapshots, metric):
-    """One IC observation per (start, end) snapshot pair whose gap covers the primary horizon.
+    """One IC observation a month, from (start, end) snapshot pairs whose gap covers the primary horizon.
 
     Mirrors ``ic_harness._forward_periods``: every consecutive pair is a candidate start, and
     the first later snapshot far enough out supplies the end price. A metric with no scored
@@ -80,7 +81,7 @@ def _periods(snapshots, metric):
         if ic is not None:
             periods.append({"start_date": start["date"], "end_date": end["date"],
                             "sample_size": len(scores), "rank_ic": ic})
-    return periods
+    return one_per_month(periods)
 
 
 def build_report(store_dir=None):

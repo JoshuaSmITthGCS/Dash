@@ -39,7 +39,7 @@ if PIPELINE_DIR not in sys.path:
     sys.path.insert(0, PIPELINE_DIR)
 
 from common import LOG, load_json, save_json  # noqa: E402
-from composite_attribution import build_attribution_report, periods_from_snapshots  # noqa: E402
+from composite_attribution import build_attribution_report, one_per_month, periods_from_snapshots  # noqa: E402
 from evaluation import ic_summary, rank_ic  # noqa: E402
 import growth_pit_store  # noqa: E402
 
@@ -140,7 +140,7 @@ GRADED_SCREENS = {
 
 
 def _periods(snapshots, score_fn, horizon_days):
-    """One IC observation per (start, end) snapshot pair whose gap covers the horizon."""
+    """One IC observation a month, from (start, end) snapshot pairs whose gap covers the horizon."""
     periods = []
     for index, start in enumerate(snapshots):
         start_date = datetime.fromisoformat(start["date"]).replace(tzinfo=timezone.utc)
@@ -164,7 +164,7 @@ def _periods(snapshots, score_fn, horizon_days):
         if ic is not None:
             periods.append({"start_date": start["date"], "end_date": end["date"],
                             "sample_size": len(scores), "rank_ic": ic})
-    return periods
+    return one_per_month(periods)
 
 
 def _component_snapshots(snapshots, components_fn):

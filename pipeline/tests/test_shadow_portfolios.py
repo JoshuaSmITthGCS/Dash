@@ -364,3 +364,29 @@ def test_a_sixth_concurrent_candidate_is_refused():
 def test_the_cap_can_be_tightened_by_the_caller():
     with pytest.raises(ValueError, match="over the 1-candidate cap"):
         assert_candidate_capacity({"a": "2026-08-01", "b": "2026-08-02"}, limit=1)
+
+
+def test_a_stopped_strategy_does_not_hold_back_the_shared_window(tmp_path):
+    def store(strategy, days):
+        folder = tmp_path / strategy
+        folder.mkdir()
+        for number, day in enumerate(days):
+            payload = snapshot(day, day, [holding("AAA", 100 + number, 1.0)])
+            (folder / f"{day}.json").write_text(json.dumps(payload))
+
+    days = ["2026-08-04", "2026-08-05", "2026-09-01", "2026-09-02"]
+    for strategy in ("production", "eligible_universe_equal_weight", "SPY"):
+        store(strategy, days)
+    store("combined", days[:2])
+    report = build_report(tmp_path)
+    assert report["aligned_window"]["observations"] == 3
+    combined = next(row for row in report["strategies"] if row["strategy"] == "Combined model")
+    assert combined["stalled_since"] == "2026-08-05" and "aligned" not in combined
+
+
+def test_an_impossible_overnight_price_is_carried_and_disclosed():
+    start = snapshot("2026-08-04", "2026-08-04", [holding("BAD", 0.03, .05), holding("AAA", 100, .95)])
+    end = snapshot("2026-08-05", "2026-08-05", [holding("BAD", 3.04, .05), holding("AAA", 110, .95)])
+    result = matched_returns([start, end], [start, end])
+    assert result["returns"][0] == pytest.approx(.095)
+    assert result["periods"][0]["rejected_prices"] == ["BAD"]

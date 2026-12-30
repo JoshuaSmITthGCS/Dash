@@ -1,0 +1,645 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T16:16:03.035339+00:00",
+  "as_of": "2026-12-30",
+  "screens": [
+    {
+      "id": "main",
+      "label": "Main score",
+      "horizon_days": 30,
+      "top_count": 20,
+      "ingredients": [
+        {
+          "id": "valuation",
+          "label": "Valuation",
+          "weight": 0.2184,
+          "group": null
+        },
+        {
+          "id": "profitability",
+          "label": "Profitability",
+          "weight": 0.2028,
+          "group": null
+        },
+        {
+          "id": "financial_health",
+          "label": "Financial health",
+          "weight": 0.117,
+          "group": null
+        },
+        {
+          "id": "growth",
+          "label": "Growth",
+          "weight": 0.0858,
+          "group": null
+        },
+        {
+          "id": "capital_allocation",
+          "label": "Use of cash",
+          "weight": 0.078,
+          "group": null
+        },
+        {
+          "id": "accounting_quality",
+          "label": "Accounting quality",
+          "weight": 0.078,
+          "group": null
+        },
+        {
+          "id": "market_behavior",
+          "label": "Price behavior",
+          "weight": 0.18,
+          "group": null
+        },
+        {
+          "id": "news_sentiment",
+          "label": "News",
+          "weight": 0.04,
+          "group": null
+        }
+      ],
+      "started": "2026-08-24",
+      "windows": 4,
+      "windows_needed": 6,
+      "frozen_windows": 0,
+      "verdict_on": "2027-03-23",
+      "verdict_ready": false,
+      "weights_on": "2028-09-01",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "swing",
+      "label": "Swing (2 weeks)",
+      "horizon_days": 14,
+      "top_count": 20,
+      "ingredients": [
+        {
+          "id": "pead_drift",
+          "label": "Earnings surprise drift",
+          "weight": 0.3,
+          "group": null
+        },
+        {
+          "id": "analyst_revision",
+          "label": "Analyst revisions",
+          "weight": 0.25,
+          "group": null
+        },
+        {
+          "id": "high_volume_premium",
+          "label": "Unusual volume",
+          "weight": 0.2,
+          "group": null
+        },
+        {
+          "id": "high_52w_proximity",
+          "label": "Near its 52-week high",
+          "weight": 0.15,
+          "group": null
+        },
+        {
+          "id": "short_term_reversal",
+          "label": "Last week's reversal",
+          "weight": 0.1,
+          "group": null
+        }
+      ],
+      "started": null,
+      "windows": 0,
+      "windows_needed": 13,
+      "frozen_windows": 8,
+      "verdict_on": null,
+      "verdict_ready": false,
+      "weights_on": null,
+      "months_done": 0,
+      "months_needed": 24
+    },
+    {
+      "id": "breakout",
+      "label": "Fast growth: breakouts",
+      "horizon_days": 30,
+      "top_count": 10,
+      "ingredients": [
+        {
+          "id": "burst",
+          "label": "This week's jump",
+          "weight": 0.4,
+          "group": null
+        },
+        {
+          "id": "accel_score",
+          "label": "Speeding up",
+          "weight": 0.3,
+          "group": null
+        },
+        {
+          "id": "trend",
+          "label": "One-month trend",
+          "weight": 0.2,
+          "group": null
+        },
+        {
+          "id": "volume",
+          "label": "Volume",
+          "weight": 0.1,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 3,
+      "windows_needed": 6,
+      "frozen_windows": 0,
+      "verdict_on": "2027-03-03",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "emerging",
+      "label": "Fast growth: emerging",
+      "horizon_days": 91,
+      "top_count": 10,
+      "ingredients": [
+        {
+          "id": "growth_score",
+          "label": "Sales growth",
+          "weight": 0.35,
+          "group": null
+        },
+        {
+          "id": "margin_score",
+          "label": "Margin trend",
+          "weight": 0.2,
+          "group": null
+        },
+        {
+          "id": "strength_score",
+          "label": "Strength vs the market",
+          "weight": 0.2,
+          "group": null
+        },
+        {
+          "id": "contraction_score",
+          "label": "Calming price swings",
+          "weight": 0.15,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 1,
+      "windows_needed": 6,
+      "frozen_windows": 0,
+      "verdict_on": "2028-03-01",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "pre_breakout",
+      "label": "Pre-breakout",
+      "horizon_days": 91,
+      "top_count": 20,
+      "ingredients": [
+        {
+          "id": "earnings_acceleration",
+          "label": "Earnings speeding up",
+          "weight": 0.1,
+          "group": "fundamental_inflection"
+        },
+        {
+          "id": "revenue_acceleration",
+          "label": "Sales speeding up",
+          "weight": 0.066667,
+          "group": "fundamental_inflection"
+        },
+        {
+          "id": "roa_delta",
+          "label": "Return on assets change",
+          "weight": 0.066667,
+          "group": "fundamental_inflection"
+        },
+        {
+          "id": "margin_turn",
+          "label": "Margins turning up",
+          "weight": 0.05,
+          "group": "fundamental_inflection"
+        },
+        {
+          "id": "standardized_unexpected_earnings",
+          "label": "Earnings surprise",
+          "weight": 0.05,
+          "group": "fundamental_inflection"
+        },
+        {
+          "id": "high_52w_drawdown_sigmas",
+          "label": "Distance from 52-week high",
+          "weight": 0.083333,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "momentum_12_1",
+          "label": "12-month momentum",
+          "weight": 0.083333,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "industry_relative_momentum",
+          "label": "Momentum vs its industry",
+          "weight": 0.05,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "trailing_month_extension",
+          "label": "Not stretched this month",
+          "weight": 0.05,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "volume_ratio_5d_50d",
+          "label": "Volume this week",
+          "weight": 0.033333,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "path_smoothness",
+          "label": "Smooth climb",
+          "weight": 0.023333,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "volatility_contraction",
+          "label": "Tightening price range",
+          "weight": 0.01,
+          "group": "momentum_rs"
+        },
+        {
+          "id": "insider_cluster_score",
+          "label": "Insider buying",
+          "weight": 0.2,
+          "group": "flow_sentiment"
+        },
+        {
+          "id": "short_interest_change",
+          "label": "Short interest change",
+          "weight": 0.133333,
+          "group": "flow_sentiment"
+        }
+      ],
+      "started": null,
+      "windows": 0,
+      "windows_needed": 6,
+      "frozen_windows": 1,
+      "verdict_on": null,
+      "verdict_ready": false,
+      "weights_on": null,
+      "months_done": 0,
+      "months_needed": 24
+    },
+    {
+      "id": "momentum",
+      "label": "Momentum",
+      "horizon_days": 30,
+      "top_count": 10,
+      "ingredients": [
+        {
+          "id": "momentum_12_1",
+          "label": "12-month momentum",
+          "weight": 0.4,
+          "group": null
+        },
+        {
+          "id": "momentum_12_7",
+          "label": "Older momentum (months 7 to 12)",
+          "weight": 0.2,
+          "group": null
+        },
+        {
+          "id": "momentum_6_1",
+          "label": "6-month momentum",
+          "weight": 0.15,
+          "group": null
+        },
+        {
+          "id": "high_52w_proximity",
+          "label": "Near its 52-week high",
+          "weight": 0.15,
+          "group": null
+        },
+        {
+          "id": "industry_relative_momentum",
+          "label": "Momentum vs its industry",
+          "weight": 0.1,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 3,
+      "windows_needed": 6,
+      "frozen_windows": 0,
+      "verdict_on": "2027-03-03",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "quality",
+      "label": "Quality",
+      "horizon_days": 91,
+      "top_count": 20,
+      "ingredients": [
+        {
+          "id": "profitability",
+          "label": "Profitability",
+          "weight": 0.35,
+          "group": null
+        },
+        {
+          "id": "financial_health",
+          "label": "Financial health",
+          "weight": 0.3,
+          "group": null
+        },
+        {
+          "id": "accounting_quality",
+          "label": "Accounting quality",
+          "weight": 0.2,
+          "group": null
+        },
+        {
+          "id": "capital_allocation",
+          "label": "Use of cash",
+          "weight": 0.15,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 1,
+      "windows_needed": 6,
+      "frozen_windows": 0,
+      "verdict_on": "2028-03-01",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "earnings_timeliness",
+      "label": "Earnings timeliness",
+      "horizon_days": 30,
+      "top_count": 20,
+      "ingredients": [
+        {
+          "id": "revision_agreement",
+          "label": "Analysts agreeing",
+          "weight": 0.12,
+          "group": null
+        },
+        {
+          "id": "revision_magnitude",
+          "label": "Size of analyst revisions",
+          "weight": 0.15,
+          "group": null
+        },
+        {
+          "id": "revision_acceleration",
+          "label": "Revisions speeding up",
+          "weight": 0.08,
+          "group": null
+        },
+        {
+          "id": "fresh_estimate_delta",
+          "label": "Fresh estimates",
+          "weight": 0.05,
+          "group": null
+        },
+        {
+          "id": "dispersion_trend",
+          "label": "Estimates converging",
+          "weight": 0.05,
+          "group": null
+        },
+        {
+          "id": "eps_surprise",
+          "label": "Earnings surprise",
+          "weight": 0.08,
+          "group": null
+        },
+        {
+          "id": "surprise_consistency",
+          "label": "Steady surprises",
+          "weight": 0.04,
+          "group": null
+        },
+        {
+          "id": "revenue_surprise",
+          "label": "Sales surprise",
+          "weight": 0.03,
+          "group": null
+        },
+        {
+          "id": "post_earnings_drift",
+          "label": "Drift after earnings",
+          "weight": 0.05,
+          "group": null
+        },
+        {
+          "id": "momentum_12_1",
+          "label": "12-month momentum",
+          "weight": 0.08,
+          "group": null
+        },
+        {
+          "id": "momentum_6_1",
+          "label": "6-month momentum",
+          "weight": 0.04,
+          "group": null
+        },
+        {
+          "id": "high_52w_proximity",
+          "label": "Near its 52-week high",
+          "weight": 0.04,
+          "group": null
+        },
+        {
+          "id": "industry_relative_momentum",
+          "label": "Momentum vs its industry",
+          "weight": 0.04,
+          "group": null
+        },
+        {
+          "id": "industry_revision_breadth",
+          "label": "Industry revisions",
+          "weight": 0.1,
+          "group": null
+        },
+        {
+          "id": "risk_tradability",
+          "label": "Easy to trade",
+          "weight": 0.05,
+          "group": null
+        }
+      ],
+      "started": null,
+      "windows": 0,
+      "windows_needed": 6,
+      "frozen_windows": 3,
+      "verdict_on": null,
+      "verdict_ready": false,
+      "weights_on": null,
+      "months_done": 0,
+      "months_needed": 24
+    },
+    {
+      "id": "options_buy",
+      "label": "Options: buying calls and puts",
+      "horizon_days": 7,
+      "top_count": 3,
+      "ingredients": [
+        {
+          "id": "iv_value",
+          "label": "Iv value",
+          "weight": 0.25,
+          "group": null
+        },
+        {
+          "id": "liquidity",
+          "label": "Liquidity",
+          "weight": 0.35,
+          "group": null
+        },
+        {
+          "id": "trend_strength",
+          "label": "Trend strength",
+          "weight": 0.25,
+          "group": null
+        },
+        {
+          "id": "news_sentiment",
+          "label": "News",
+          "weight": 0.08,
+          "group": null
+        },
+        {
+          "id": "research_confidence",
+          "label": "Research confidence",
+          "weight": 0.07,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 17,
+      "windows_needed": 26,
+      "frozen_windows": 0,
+      "verdict_on": "2027-03-01",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "options_sell_call",
+      "label": "Options: covered calls",
+      "horizon_days": 7,
+      "top_count": 3,
+      "ingredients": [
+        {
+          "id": "expected_value_pct",
+          "label": "Expected value pct",
+          "weight": 0.38,
+          "group": null
+        },
+        {
+          "id": "liquidity",
+          "label": "Liquidity",
+          "weight": 0.25,
+          "group": null
+        },
+        {
+          "id": "cushion",
+          "label": "Cushion",
+          "weight": 0.21,
+          "group": null
+        },
+        {
+          "id": "news_sentiment",
+          "label": "News",
+          "weight": 0.06,
+          "group": null
+        },
+        {
+          "id": "research_confidence",
+          "label": "Research confidence",
+          "weight": 0.1,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 17,
+      "windows_needed": 26,
+      "frozen_windows": 0,
+      "verdict_on": "2027-03-03",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    },
+    {
+      "id": "options_sell_put",
+      "label": "Options: cash-secured puts",
+      "horizon_days": 7,
+      "top_count": 3,
+      "ingredients": [
+        {
+          "id": "expected_value_pct",
+          "label": "Expected value pct",
+          "weight": 0.33,
+          "group": null
+        },
+        {
+          "id": "probability_otm",
+          "label": "Probability otm",
+          "weight": 0.25,
+          "group": null
+        },
+        {
+          "id": "liquidity",
+          "label": "Liquidity",
+          "weight": 0.25,
+          "group": null
+        },
+        {
+          "id": "news_sentiment",
+          "label": "News",
+          "weight": 0.07,
+          "group": null
+        },
+        {
+          "id": "research_confidence",
+          "label": "Research confidence",
+          "weight": 0.1,
+          "group": null
+        }
+      ],
+      "started": "2026-09-02",
+      "windows": 17,
+      "windows_needed": 26,
+      "frozen_windows": 0,
+      "verdict_on": "2027-03-03",
+      "verdict_ready": false,
+      "weights_on": "2028-09-02",
+      "months_done": 3,
+      "months_needed": 24
+    }
+  ],
+  "model_version": "3.2.0",
+  "model_metadata": {
+    "semantic_version": "3.2.0",
+    "git_commit_sha": "ac250368f2a85688358272bb90f0870293df66a0",
+    "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
+    "generated_at": "2026-12-30T16:16:03.035339+00:00"
+  }
+}

@@ -19,7 +19,9 @@ import ImportHoldings from './portfolio/ImportHoldings.jsx'
 import { usePreferences } from '../lib/PreferencesContext.jsx'
 import { usePortfolioTracking } from '../lib/usePortfolioTracking.js'
 import { REFERENCE_PORTFOLIO_LABEL } from '../lib/referencePortfolio.js'
-import { currentHoldingsSeries } from '../lib/portfolioAnalytics.js'
+import { liveTodayPortfolioReturn } from '../lib/afterHoursQuotes.js'
+import { publishDayMove } from '../lib/skyMood.js'
+import { currentHoldingsSeries, latestMarketDayReturn } from '../lib/portfolioAnalytics.js'
 import StockTickerTape from '../components/StockTickerTape.jsx'
 import modelSettings from '../../pipeline/config/settings.json'
 
@@ -107,6 +109,10 @@ export default function Portfolio({ view = 'summary' }) {
     snapshots: { spy: spySnapshot, rsp: rspSnapshot, iwm: iwmSnapshot, ijr: ijrSnapshot, selected: selectedBenchmarkSnapshot },
   })
   const holdingsSeriesFull = currentHoldingsSeries(positions, priceData, benchmarks.analyticsBenchmarkSeries?.dates || [])
+  // The same figure the page prints as today's move, so the sky never disagrees with it.
+  const liveToday = liveTodayPortfolioReturn(positions, priceData)
+  const dayMove = (liveToday.available ? liveToday : latestMarketDayReturn(holdingsSeriesFull))?.returnPct
+  useEffect(() => { if (Number.isFinite(dayMove)) publishDayMove(dayMove) }, [dayMove])
   // The full statistics pass is only rendered by the Data overview, and it is by far the
   // most expensive derivation on this page, so the other two routes skip it entirely.
   const analytics = view === 'data'
@@ -141,7 +147,6 @@ export default function Portfolio({ view = 'summary' }) {
   return (
     <>
       <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={portfolioQuotes.refreshing} settling={pullToRefresh.settling} />
-      <StockTickerTape positions={holdings.portfolioPositions} />
       <div className="page-head">
         <div>
           <span className="eyebrow">Your money</span>
@@ -153,6 +158,7 @@ export default function Portfolio({ view = 'summary' }) {
           <div><strong>{syncState.connected ? 'Firebase live sync on' : 'Firebase sync unavailable'}</strong><small>{syncState.connected ? `${currentUser?.email || 'Solo workspace'} · devices update automatically${syncState.lastSyncedAt ? ` · ${new Date(syncState.lastSyncedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : ''}` : syncState.error || 'Connecting your solo cloud workspace'}</small></div>
         </div>
       </div>
+      <StockTickerTape positions={holdings.portfolioPositions} />
       {view === 'summary' && holdings.actionable.length > 0 && <a className="portfolio-sell-alert" href="#sell-signals"><Icon name="bell" size={17} /><span><strong>{holdings.actionable.length} sell signal{holdings.actionable.length === 1 ? '' : 's'} need review</strong><small>{holdings.actionable.map((position) => position.ticker).join(', ')} · Hold positions are not shown here.</small></span><Icon name="chevron" size={16} /></a>}
       {forms.syncMessage && <div className="sync-message" role="status">{forms.syncMessage}</div>}
       {(portfolioQuotes.message || portfolioQuotes.error) && (

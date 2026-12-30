@@ -463,6 +463,10 @@ jobs:
         # Records what this run published, then grades every earlier day against it. Reads
         # committed files only. Must follow the momentum, swing and pre-breakout builds above.
         run: python pipeline/build_track_record.py || echo "::warning::Track record build failed; keeping the previous files"
+      - name: Update the trial-weights lab for every screen
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Must follow the track record build, whose price history and dates it reads.
+        run: python pipeline/build_screen_lab.py || echo "::warning::Screen lab build failed; keeping the previous files"
       - name: Update the strategy lab prices
         if: steps.refresh_window.outputs.should_run == 'true'
         # Publishes at most once a week. The first run also downloads history for companies

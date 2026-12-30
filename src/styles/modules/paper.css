@@ -1,0 +1,150 @@
+/* ============================================================================
+   paper.css
+   The daily paper layout: a masthead, a framed picture, ink on paper, columns
+   split by rules. It restyles the open layout in horizon.css and loads after it.
+   Every rule is scoped to data-page="paper".
+   ============================================================================ */
+
+:root[data-page="paper"] {
+  --page-pad: clamp(18px, 4vw, 64px); --band-gap: 34px; --rule: 1px solid var(--text-primary); --heavy: 3px solid var(--text-primary);
+  --hair: 1px solid color-mix(in srgb, var(--text-primary) 26%, transparent); --sky-ink: var(--text-primary); --sky-soft: var(--text-secondary);
+  --bar-height: 53px;
+  --fs-2xs: 13px; --fs-xs: 13.5px; --fs-sm: 15px; --fs-base: 16px;
+
+  .shell { display: flex; flex-direction: column; overflow-x: clip; }
+  .app-bar { order: 0; } .desktop-nav { order: 1; } .backdrop { order: 2; } .content { order: 3; }
+
+  /* --- lettering ---------------------------------------------------------------- */
+  /* Bodoni's hairlines vanish on screens at its large cut, so every size uses a sturdier one. */
+  .shell *, .modal * { font-variation-settings: 'opsz' 11 !important; }
+  .shell :is(h1, .brand, .brand em) { font-variation-settings: 'opsz' 20 !important; }
+  :is(h1, h2, h3, .brand, .page-title, .home-hero-figure) { letter-spacing: -.02em !important; text-wrap: balance; }
+  :is(h2, h3) { font-weight: 600; }
+  :where(.content) { line-height: 1.5; }
+  .eyebrow { display: block; margin: 0 0 4px; color: var(--text-secondary); font: 400 14px/1.3 var(--font-body); letter-spacing: 0; text-transform: none; }
+  .eyebrow::before, .eyebrow::after { display: none; }
+  .content table { --fs-2xs: 12px; --fs-xs: 12.5px; --fs-sm: 13.5px; font-variant-numeric: tabular-nums lining-nums; }
+
+  /* --- masthead -------------------------------------------------------------------- */
+  .app-bar { position: relative; z-index: 61; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; width: auto; min-height: 0; margin: 0 var(--page-pad); padding: 18px 0 12px; border-bottom: var(--heavy); background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .dateline { margin: 0; font-size: 15px; line-height: 1.4; }
+  .dateline span { display: block; }
+  .brand-lockup { justify-self: center; }
+  .brand { font: 500 clamp(34px, 3.8vw, 56px)/.95 var(--font-display) !important; }
+  .brand em { font-style: normal; }
+  .bar-actions { justify-self: end; }
+  .shell--home .brand { font-size: clamp(42px, 6vw, 92px) !important; }
+
+  /* --- the picture ------------------------------------------------------------------- */
+  .backdrop, .backdrop--home { position: relative; z-index: 0; inset: auto; flex: none; width: auto; height: 132px; margin: 18px var(--page-pad) 0; opacity: var(--backdrop-strength, 1); -webkit-mask-image: none; mask-image: none; }
+  .backdrop--home { height: clamp(260px, 46vh, 430px); }
+  .backdrop::after { display: none; }
+
+  /* --- page heading --------------------------------------------------------------------- */
+  .shell .content { padding-top: 10px; }
+  .content > .report-empty-state, .markets-header, .page-head { min-height: 0; margin: 0 0 26px; padding: 20px 0 22px; border-bottom: var(--rule); text-shadow: none; }
+  .page-title, .markets-header h1 { font-size: clamp(38px, 5.2vw, 78px); font-weight: 500; line-height: .98; }
+  .page-head .page-sub, .markets-header h1 + p { max-width: 70ch; font-size: 17px; line-height: 1.5; }
+  .data-status, .shell--home .data-status { position: static; margin: 0; padding: 0; min-height: 32px; border: 0; background: none; font-size: 14px; }
+  .data-status-details > div { border: var(--rule); border-radius: 0; }
+  .content .screen-nav:not(.portfolio-sticky-tools *) { margin: 6px 0 0; border-block: var(--hair); }
+
+  /* --- front page -------------------------------------------------------------------------- */
+  .shell--home .home-hero.paper-lead { display: grid; grid-template-columns: 7fr 4fr; gap: 0 48px; min-height: 0; padding: 0 0 30px; border-bottom: var(--rule); }
+  .paper-caption { max-width: none; margin: 0; color: var(--text-secondary); font-size: 14px; }
+  .paper-lead > .paper-caption { grid-column: 1 / -1; padding-bottom: 20px; }
+  .shell--home .paper-lead h1 { max-width: 16ch; margin: 4px 0 0; font-size: clamp(40px, 5.6vw, 86px); font-weight: 500; line-height: .98; }
+  .home-hero-date { font-size: 17px; font-weight: 400; }
+  .paper-lead-side { padding-top: 30px; }
+  .paper-lead-side > p { margin: 0 0 10px; font-size: 17px; }
+  .paper-lead-side .home-hero-figure { font: 500 clamp(36px, 3.9vw, 58px)/1 var(--font-display); }
+  .paper-lead-side strong { font-weight: 600; }
+  .home-hero .secondary-button { border-color: var(--text-primary); }
+
+  .home-board { gap: 34px 57px; margin-top: 28px; overflow-x: clip; }
+  .board-card { position: relative; }
+  .board-card::before { content: ''; position: absolute; left: -29px; top: 0; bottom: 0; border-left: var(--hair); }
+  .board-card::after { content: ''; position: absolute; left: -29px; right: -29px; bottom: -18px; border-bottom: var(--hair); }
+  .board-card:is([data-size="small"], [data-size="medium"], [data-size="large"]) > * { padding-top: 0 !important; border-top: 0; }
+  .board-card h2, .own h2, .horizon h2 { font-size: 29px; line-height: 1.08; }
+  .board-card--top-signal { margin-inline: 0; }
+  .own > header { margin-bottom: 8px; align-items: baseline; }
+  .own li > a { padding: 11px 0; }
+  .own-name strong { font-size: 18px; letter-spacing: 0; }
+  .own :is(.own-value, .own-move) { font-size: 17px; }
+  .own-score strong { font: 500 24px/1 var(--font-display); }
+  .paper-research { display: grid; grid-template-columns: 4fr 3fr; gap: 0 48px; }
+  .paper-research > div { position: relative; }
+  .paper-research > div::before { content: ''; position: absolute; inset: 0 auto 0 -24px; border-left: var(--hair); }
+  .paper-research article > p { margin: 10px 0 14px; font-size: 17px; }
+  .paper-research .company-sky { height: 210px; }
+  .paper-research article > .paper-caption { margin: 8px 0 0; font-size: 14px; }
+  .paper-research ol { margin: 10px 0 6px; padding: 0; list-style: none; border-bottom: var(--hair); }
+  .paper-research li a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: var(--hair); color: inherit; }
+  .paper-research li a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+  .paper-research li small { margin-left: 8px; color: var(--text-secondary); font-size: 14px; }
+  .paper-research li strong { font: 500 22px/1 var(--font-display); }
+
+  /* --- everything printed below the heading --------------------------------------------------- */
+  .content :is(.portfolio-section-heading, .section-heading, .market-chart-card, .settings-card, .portfolio-allocation-section) h2, .content :is(section, div, article, header) > header h2, .content .card > h2, .content > section > h2 { font-size: clamp(26px, 2.3vw, 34px); }
+  .content :is(.data-table, .returns-table-wrap) { border: 0; border-top: var(--heavy); border-radius: 0; background: none; box-shadow: none; }
+  .content :is(thead, th), .content .returns-table :is(th, td) { background: var(--surface-canvas-bg); }
+  .content .data-table :is(th, td) { padding-inline: 8px; }
+  .content .dip-chart-identity > .company-logo-fallback { color: var(--text-primary); }
+  .content thead th { border-bottom: var(--rule); color: var(--text-primary); font-weight: 600; }
+  .content :is(.disclaimer, .auto-overview-line, .info-tag-panel, .sync-message) { border-radius: 0; background: none; }
+  .content :is(.chip, .source-pill) { border-radius: 0; }
+  .secondary-button, .primary-button, .content button:is(.compact, .tab) { border-radius: 0; }
+  .stock-ticker-tape { margin-bottom: 14px; }
+  .portfolio-sticky-tools nav a::after { background: var(--text-primary) !important; }
+  .portfolio-section-number { display: block; color: var(--text-secondary); font: 400 14px/1.3 var(--font-body); }
+  .portfolio-summary-kpis strong { font-family: var(--font-display); }
+
+  /* Company pictures print above their words rather than behind them. */
+  .portfolio-stock-primary, .portfolio-stock-grid.expanded .portfolio-stock-primary { min-height: 0; padding: 0; gap: 8px; color: var(--text-primary); }
+  .portfolio-stock-grid.essential { gap: 28px 24px; }
+  .holding-sky { position: relative; z-index: 0; order: -1; width: 100%; height: 120px; }
+  .portfolio-stock-tile .portfolio-stock-identity > :is(.company-logo, .company-logo-fallback) { display: grid; }
+  .stock-sky.company-sky { min-height: 0; padding-top: 214px; color: var(--text-primary); }
+  .stock-sky.company-sky > svg:first-child { height: 190px; }
+  .stock-sky.company-sky > .company-sky-land { top: 80px; height: 110px; }
+  .stock-sky .stock-detail-head :is(h2, p, small) { color: var(--text-primary); }
+  .stock-sky :is(.icon-button, .secondary-button, button) { border-color: var(--border-strong); background: none; color: var(--text-primary); }
+  .modal { border-radius: 0; }
+
+  .mobile-nav { left: 0; right: 0; bottom: 0; padding-bottom: max(6px, env(safe-area-inset-bottom)); border: 0; border-top: var(--rule); border-radius: 0; background: var(--surface-canvas-bg); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .mobile-nav-item { font-size: 13px; }
+  .mobile-nav-item.active { border-radius: 0; background: none; color: var(--text-primary); box-shadow: inset 0 3px var(--text-primary); }
+}
+
+@media (min-width: 901px) {
+  :root[data-page="paper"][data-nav="top"] {
+    .desktop-nav { position: sticky; z-index: 60; top: 0; left: auto; transform: none; justify-content: center; gap: clamp(4px, 1.4vw, 22px); height: 52px; margin: 0 var(--page-pad); border-bottom: var(--rule); background: var(--surface-canvas-bg); }
+    :is(.navlink, .nav-group > summary) { font-size: 17px; font-weight: 400; }
+    :is(.navlink.active, .nav-group.active > summary)::after { bottom: 7px; }
+    .nav-group > div { border: var(--rule); border-radius: 0; box-shadow: none; }
+  }
+}
+@media (min-width: 901px) {
+  :root[data-page="paper"][data-nav="side"] :is(.app-bar, .backdrop) { margin-left: 124px; padding-left: 0; }
+}
+@media (max-width: 1100px) {
+  :root[data-page="paper"] .paper-research { grid-template-columns: 1fr; gap: 26px; }
+  :root[data-page="paper"] .paper-research > div::before { display: none; }
+}
+@media (max-width: 900px) {
+  :root[data-page="paper"] {
+    --bar-height: 0px;
+    .app-bar { grid-template-columns: 1fr auto; gap: 0 10px; padding: max(10px, env(safe-area-inset-top)) 0 8px; align-items: center; }
+    .dateline { grid-column: 1 / -1; order: 3; display: flex; justify-content: space-between; padding-top: 6px; font-size: 14px; }
+    .brand-lockup { justify-self: start; }
+    .brand, .shell--home .brand { font-size: clamp(30px, 9vw, 52px) !important; }
+    .backdrop { height: 84px; margin-top: 12px; }
+    .backdrop--home { height: 210px; margin-inline: 0; }
+    .shell--home .home-hero.paper-lead { grid-template-columns: 1fr; }
+    .paper-lead-side { padding-top: 18px; }
+    .content > .report-empty-state, .markets-header, .page-head { margin-bottom: 20px; padding: 14px 0 18px; }
+    .home-board { gap: 34px 0; }
+    .board-card::before { display: none; }
+  }
+}

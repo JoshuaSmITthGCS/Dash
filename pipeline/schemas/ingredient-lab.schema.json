@@ -7,7 +7,8 @@
     "as_of",
     "ingredients",
     "top_count",
-    "sources"
+    "sources",
+    "clock"
   ],
   "properties": {
     "schema_version": {
@@ -73,11 +74,64 @@
                   "enum": [
                     "helps",
                     "hurts",
-                    "unclear"
+                    "unclear",
+                    "early"
                   ]
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "required": [
+        "started",
+        "months_done",
+        "months_needed",
+        "weights_on",
+        "verdict_months_needed",
+        "verdict_months_done",
+        "first_verdict_on",
+        "trials",
+        "trial_slots"
+      ],
+      "properties": {
+        "started": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "weights_on": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "first_verdict_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "months_done": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "months_needed": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "trials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "strategy",
+              "started",
+              "months_done",
+              "months_needed",
+              "ready_on"
+            ]
           }
         }
       }
