@@ -40,20 +40,23 @@ export const DEFAULT_WIDGETS = [
   { id: 'portfolio-summary', label: 'Picture and headline', visible: true, order: 0, size: 'full', locked: true },
   { id: 'holdings', label: 'What you own', visible: true, order: 1, size: 'medium', portfolio: true },
   { id: 'top-signal', label: 'Top research', visible: true, order: 2, size: 'medium' },
-  { id: 'performance-chart', label: 'Performance chart', visible: true, order: 3, size: 'large', portfolio: true },
-  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 4, size: 'small', portfolio: true },
-  { id: 'market-summary', label: 'Market strip', visible: true, order: 5, size: 'full' },
-  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 6, size: 'small', portfolio: true },
-  { id: 'allocation', label: 'Sector allocation', visible: true, order: 7, size: 'large', portfolio: true },
-  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 8, size: 'full', portfolio: true },
-  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 9, size: 'medium', portfolio: true },
-  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 10, size: 'medium' },
-  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 11, size: 'full' },
-  { id: 'screens', label: 'Focused screens', visible: true, order: 12, size: 'full' },
-  { id: 'projection', label: 'Long-range projection', visible: true, order: 13, size: 'large', portfolio: true },
-  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 14, size: 'small', portfolio: true },
-  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 15, size: 'small' },
-  { id: 'evidence', label: 'Performance evidence', visible: true, order: 16, size: 'large', portfolio: true },
+  { id: 'versus-market', label: 'You against the S&P 500', visible: true, order: 3, size: 'large', portfolio: true },
+  { id: 'briefs', label: 'In brief', visible: true, order: 4, size: 'small' },
+  { id: 'performance-chart', label: 'Performance chart', visible: true, order: 5, size: 'large', portfolio: true },
+  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 6, size: 'small', portfolio: true },
+  { id: 'market-listings', label: 'Market listings', visible: true, order: 7, size: 'full' },
+  { id: 'market-summary', label: 'Market strip', visible: true, order: 8, size: 'full' },
+  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 9, size: 'small', portfolio: true },
+  { id: 'allocation', label: 'Sector allocation', visible: true, order: 10, size: 'large', portfolio: true },
+  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 11, size: 'full', portfolio: true },
+  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 12, size: 'medium', portfolio: true },
+  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 13, size: 'medium' },
+  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 14, size: 'full' },
+  { id: 'screens', label: 'Focused screens', visible: true, order: 15, size: 'full' },
+  { id: 'projection', label: 'Long-range projection', visible: true, order: 16, size: 'large', portfolio: true },
+  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 17, size: 'small', portfolio: true },
+  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 18, size: 'small' },
+  { id: 'evidence', label: 'Performance evidence', visible: true, order: 19, size: 'large', portfolio: true },
 ]
 
 export const DEFAULT_PREFERENCES = {
@@ -104,15 +107,23 @@ export function validatePreferences(raw) {
     .slice(0, MAX_SAVED_LOOKS)
     .map((item) => ({ name: item.name.trim().slice(0, 28), look: { ...DEFAULT_LOOK, ...sanitizeLook(item.look, Object.keys(ACCENTS)) } }))
   const storedWidgets = Array.isArray(raw.widgets) ? raw.widgets : []
-  const widgets = DEFAULT_WIDGETS.map((fallback, index) => {
-    const stored = storedWidgets.find((item) => item?.id === fallback.id) || {}
+  const restored = DEFAULT_WIDGETS.map((fallback, index) => {
+    const stored = storedWidgets.find((item) => item?.id === fallback.id)
     return {
       ...fallback,
-      visible: fallback.locked ? true : stored.visible !== false,
-      order: !beforeRedesign && Number.isInteger(stored.order) ? stored.order : index,
-      size: beforeRedesign ? fallback.size : pick(stored.size, Object.keys(WIDGET_SIZES), fallback.size),
+      visible: fallback.locked ? true : stored?.visible !== false,
+      order: !beforeRedesign && Number.isInteger(stored?.order) ? stored.order : index,
+      size: beforeRedesign ? fallback.size : pick(stored?.size, Object.keys(WIDGET_SIZES), fallback.size),
     }
-  }).sort((a, b) => a.order - b.order).map((item, order) => ({ ...item, order }))
+  })
+  const isNew = (item) => !storedWidgets.some((stored) => stored?.id === item.id)
+  // A card added since the reader last arranged Home goes after the one it follows by default, so
+  // it never disturbs their order.
+  const arranged = restored.filter((item) => beforeRedesign || !isNew(item)).sort((a, b) => a.order - b.order)
+  if (!beforeRedesign) restored.forEach((item, index) => {
+    if (isNew(item)) arranged.splice(index ? arranged.findIndex((other) => other.id === DEFAULT_WIDGETS[index - 1].id) + 1 : 0, 0, item)
+  })
+  const widgets = arranged.map((item, order) => ({ ...item, order }))
   const birthDate = isValidBirthDate(raw.forecast?.birthDate) ? raw.forecast.birthDate : ''
   const calculatedAge = calculateAge(birthDate)
   const currentAge = calculatedAge ?? Math.max(0, Math.min(120, Number(raw.forecast?.currentAge) || 30))
@@ -201,6 +212,7 @@ export function PreferencesProvider({ children }) {
     root.dataset.density = preferences.density
     root.dataset.glass = preferences.glass
     root.dataset.page = preferences.layout
+    root.dataset.print = preferences.picturePrint
     root.dataset.nav = preferences.navStyle
     root.dataset.typeface = preferences.typeface
     root.dataset.contrast = preferences.higherContrast ? 'high' : 'standard'

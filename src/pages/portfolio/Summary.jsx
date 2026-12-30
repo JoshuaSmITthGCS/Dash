@@ -8,12 +8,15 @@ import AnimatedNumber from '../../components/AnimatedNumber.jsx'
 import AllocationDonut from '../../components/AllocationDonut.jsx'
 import { ActionPill } from '../../components/ActionGuidance'
 import { currentHoldingsPerformanceSeriesForPeriod } from '../../lib/portfolioPerformance'
-import { latestMarketDayReturn, realizedResultSummary, selectPeriod } from '../../lib/portfolioAnalytics.js'
+import { currentHoldingsSeries, latestMarketDayReturn, realizedResultSummary, selectPeriod } from '../../lib/portfolioAnalytics.js'
 import { liveTodayPortfolioReturn } from '../../lib/afterHoursQuotes.js'
 import { money, PERIOD_NAMES, signedPct, SUMMARY_PERIODS } from './format.js'
 import HoldingsChanges from '../../components/HoldingsChanges.jsx'
 import Holdings from './Holdings.jsx'
 import IndexReturnsTable from './IndexReturnsTable.jsx'
+import VersusMarket from '../../components/VersusMarket.jsx'
+import { useData } from '../../lib/useData.js'
+import { marketLineFor, marketSeries, signedPoints, versusMarket } from '../../lib/marketComparison.js'
 
 /** The account value line for the selected range, preferring recorded five-minute snapshots. */
 function summaryChartFor({ trackingSnapshots, positions, priceData, period, holdingsSeriesFull }) {
@@ -121,6 +124,10 @@ export default function Summary({
 }) {
   const { portfolioStats, assetAllocation, sectorAllocation, actionable, exposure } = holdings
   const summary = summaryChartFor({ trackingSnapshots, positions, priceData, period: summaryPeriod, holdingsSeriesFull })
+  const { data: benchmarkReport } = useData(positions.length ? 'benchmark-report.json' : null)
+  const spyHistory = benchmarkReport?.histories?.SPY
+  const market = marketLineFor(summary.chart, spyHistory)
+  const lead = market ? (summary.chart.values.at(-1) / summary.chart.values[0] - 1) * 100 - market.returnPct : null
   // Sold positions leave the holdings, so every figure above is unrealized by construction.
   // This is the other half of the account's result, and without it a sale reads as the money
   // having simply left the page.
@@ -139,6 +146,7 @@ export default function Summary({
           <span><small>Invested value{quotesRefreshing && <Icon name="sync" size={12} className="refresh-spin hero-value-spinner" aria-hidden="true" />}</small><strong>{portfolioStats.totalValue == null ? '–' : <AnimatedNumber value={portfolioStats.totalValue} format={(value) => money(value, 2)} />}</strong></span>
           <span><small>Today · regular session</small><strong className={todayMove?.dollarReturn >= 0 ? 'positive' : 'negative'}>{todayMove?.dollarReturn == null ? 'Unavailable' : `${todayMove.dollarReturn >= 0 ? '+' : '−'}${money(Math.abs(todayMove.dollarReturn), 2)} · ${signedPct(todayMove.returnPct, 2)}`}</strong></span>
           <span><small>Unrealized profit · {PERIOD_NAMES[summaryPeriod]}</small><strong className={summary.profit >= 0 ? 'positive' : 'negative'}>{summary.profit == null ? 'Unavailable' : `${summary.profit >= 0 ? '+' : '−'}${money(Math.abs(summary.profit), 2)} · ${signedPct(summary.returnPct, 2)}`}</strong></span>
+          {lead != null && <span><small>Against the S&P 500 · {PERIOD_NAMES[summaryPeriod]}</small><strong className={lead >= 0 ? 'positive' : 'negative'}>{signedPoints(lead)}</strong></span>}
           <span><small>Realized · {realized.available ? `${realized.count} sale${realized.count === 1 ? '' : 's'}` : 'sold positions'}</small><strong className={!realized.available ? '' : realized.value >= 0 ? 'positive' : 'negative'}>{!realized.available ? 'None recorded' : `${realized.value >= 0 ? '+' : '−'}${money(Math.abs(realized.value), 2)}`}</strong></span>
         </div>
         {realized.available && (
@@ -153,12 +161,14 @@ export default function Summary({
           height={390}
           width={1080}
           dates={summary.chart.dates}
-          series={[{ label: 'Current holdings', values: summary.chart.values, color: 'var(--series-stock)', emphasis: true }]}
+          series={[{ label: 'Current holdings', values: summary.chart.values, color: 'var(--series-stock)', emphasis: true }, ...marketSeries(market)]}
           valueFormatter={(value) => money(value, 2)}
           caption={summary.chart.methodology || 'Current quantities applied to historical prices; only invested holdings are included.'}
           lineStyle="line"
         /> : <div className="unavailable-panel"><strong>{PERIOD_NAMES[summaryPeriod]} history is still building</strong><p>Two five-minute account observations are needed to draw this range.</p></div>}
       </div>
+
+      {spyHistory && <VersusMarket result={versusMarket(currentHoldingsSeries(positions, priceData), spyHistory)} positions={holdings.portfolioPositions} history={spyHistory} money={(value) => money(value)} />}
 
       <Holdings
         holdings={holdings}

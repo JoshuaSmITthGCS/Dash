@@ -26,9 +26,7 @@
   .content table { --fs-2xs: 12px; --fs-xs: 12.5px; --fs-sm: 13.5px; font-variant-numeric: tabular-nums lining-nums; }
 
   /* --- masthead -------------------------------------------------------------------- */
-  .app-bar { position: relative; z-index: 61; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 20px; width: auto; min-height: 0; margin: 0 var(--page-pad); padding: 18px 0 12px; border-bottom: var(--heavy); background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .dateline { margin: 0; font-size: 15px; line-height: 1.4; }
-  .dateline span { display: block; }
+  .app-bar { position: relative; z-index: 61; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; width: auto; min-height: 0; margin: 0 var(--page-pad); padding: 18px 0 12px; border-bottom: var(--rule); background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .brand-lockup { justify-self: center; }
   .brand { font: 500 clamp(34px, 3.8vw, 56px)/.95 var(--font-display) !important; }
   .brand em { font-style: normal; }
@@ -136,15 +134,22 @@
   :root[data-page="paper"] {
     --bar-height: 0px;
     .app-bar { grid-template-columns: 1fr auto; gap: 0 10px; padding: max(10px, env(safe-area-inset-top)) 0 8px; align-items: center; }
-    .dateline { grid-column: 1 / -1; order: 3; display: flex; justify-content: space-between; padding-top: 6px; font-size: 14px; }
-    .brand-lockup { justify-self: start; }
+      .brand-lockup { justify-self: start; }
     .brand, .shell--home .brand { font-size: clamp(30px, 9vw, 52px) !important; }
     .backdrop { height: 84px; margin-top: 12px; }
     .backdrop--home { height: 210px; margin-inline: 0; }
-    .shell--home .home-hero.paper-lead { grid-template-columns: 1fr; }
-    .paper-lead-side { padding-top: 18px; }
     .content > .report-empty-state, .markets-header, .page-head { margin-bottom: 20px; padding: 14px 0 18px; }
     .home-board { gap: 34px 0; }
     .board-card::before { display: none; }
+  }
+}
+@media (max-width: 1100px) {
+  :root[data-page="paper"] {
+    .shell--home .home-hero.paper-lead { display: flex; flex-direction: column; }
+    .paper-lead :is(.paper-lead-story, .paper-lead-side) { display: contents; }
+    .lead-balance { order: 1; padding: 18px 0 0; }
+    .front-story { order: 2; }
+    .report-head-actions { order: 3; }
+    .inside-index { order: 4; }
   }
 }
