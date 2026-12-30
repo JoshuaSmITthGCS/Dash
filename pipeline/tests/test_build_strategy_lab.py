@@ -42,6 +42,19 @@ def test_month_row_is_empty_once_prices_stop():
     assert lab.month_row(days[:60], [10.0] * 60, [1] * 60, days[90], days[91]) is None
 
 
+def test_lows_keep_every_step_down_from_the_price_paid():
+    days = weekdays("2026-01-01", 6)
+    lows = lab.running_lows(days, [90, 100, 95, 94.9, 110, 80], days[1], days[5])
+    assert lows == [-500, -2000]
+    assert lab.running_lows(days, [90, 100, 101, 102, 103, 104], days[1], days[5]) == []
+    assert lab.running_lows(days, [1] * 6, "2025-12-31", days[5]) is None
+
+
+def test_lows_stop_at_the_next_purchase():
+    days = weekdays("2026-01-01", 6)
+    assert lab.running_lows(days, [100, 100, 90, 90, 10, 10], days[1], days[3]) == [-1000]
+
+
 def test_split_is_undone_but_a_crash_is_not():
     days = weekdays("2026-08-10", 6)
     closes, found = lab.repair_splits(days, [100, 100, 50, 51, 52, 52])
@@ -106,6 +119,14 @@ def test_contract_rejects_same_day_trades_and_overlong_columns():
     long = payload()
     long["tickers"]["T1"]["close"][0] = 3
     assert "past the last month" in validate_data.strategy_lab_errors(long)[0]
+
+
+def test_stop_file_must_match_the_panel():
+    panel = payload()
+    stops = {"schema_version": 1, "as_of": panel["as_of"], "months": 24, "tickers": {"T1": {"3": [-100, -900]}}}
+    assert validate_data.strategy_stop_errors(stops, panel) == []
+    assert "out of order" in validate_data.strategy_stop_errors({**stops, "tickers": {"T1": {"3": [-900, -100]}}}, panel)[0]
+    assert "does not match" in validate_data.strategy_stop_errors({**stops, "months": 25}, panel)[0]
 
 
 def test_published_file_meets_the_contract():

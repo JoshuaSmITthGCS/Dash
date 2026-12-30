@@ -20,6 +20,8 @@ export const SORTS = {
   floor: { label: 'Near 52-week low' },
   high: { label: 'Near 52-week high' },
   score: { label: 'Highest score', score: true },
+  steady: { label: 'Most gain per swing', lookback: true },
+  dip: { label: 'Dip in an uptrend', lookback: true },
   calm: { label: 'Smallest price swings' },
   biggest: { label: 'Biggest company' },
   everything: { label: 'Buy all of them' },
@@ -27,8 +29,13 @@ export const SORTS = {
 
 export const DEFAULT_RULE = {
   sort: 'winners', lookback: 12, skip: 0, count: 5, pool: 'traded500', minScore: 0, sectors: 0,
-  hold: 12, start: 1, trend: 'none', stop: 0, from: 2018,
+  hold: 12, start: 1, trend: 'none', stop: 0, trail: 0, take: 0, from: 2018,
 }
+
+export const hasStop = (rule) => Boolean(rule.stop || rule.trail)
+
+/** Add the daily lows, so stops sell at the close that broke them instead of at month-end. */
+export const withStops = (lab, stops) => ({ ...lab, lows: stops.tickers })
 
 const dense = (packed, length) => {
   const output = new Array(length).fill(null)
@@ -83,6 +90,15 @@ const SORT_VALUES = {
   floor: (company, month) => company.low[month] == null ? null : -company.low[month],
   high: (company, month) => company.high[month] == null ? null : -company.high[month],
   score: (company, month) => company.score[month],
+  steady: (company, month, rule) => {
+    const value = gain(company, month, rule.lookback, rule.skip)
+    return value == null || !company.vol[month] ? null : value / company.vol[month]
+  },
+  // Down furthest from its 52-week high, among those still up over the lookback.
+  dip: (company, month, rule) => {
+    const value = gain(company, month, rule.lookback, rule.skip)
+    return value > 0 ? company.high[month] ?? null : null
+  },
   calm: (company, month) => company.vol[month] == null ? null : -company.vol[month],
   biggest: (company, month) => company.size[month] == null ? null : -company.size[month],
   everything: () => 0,
@@ -142,7 +158,7 @@ export function pick(lab, month, rule) {
 export function earliest(lab, rule) {
   let first = lab.poolFrom
   if (SORTS[rule.sort]?.lookback || rule.sectors) first = Math.max(first, rule.lookback || 12)
-  if (['floor', 'high', 'calm'].includes(rule.sort)) first = Math.max(first, 11)
+  if (['floor', 'high', 'calm', 'steady', 'dip'].includes(rule.sort)) first = Math.max(first, 11)
   if (rule.sort === 'score' || rule.minScore) first = Math.max(first, lab.scoreFrom ?? lab.length)
   return first
 }
@@ -156,9 +172,12 @@ export function schedule(lab, rule) {
     const buyMonth = Number(lab.dates[i].slice(5, 7))
     const buyYear = Number(lab.dates[i].slice(0, 4))
     if (rule.from && buyYear < rule.from) continue
-    const cycle = Math.min(rule.hold, 12)
-    if (((buyMonth - rule.start) % cycle + cycle) % cycle !== 0) continue
-    origin ??= i
+    if (origin === null) {
+      // The first buy waits for its month. A hold that fits evenly into a year can start on any of its months.
+      const cycle = 12 % rule.hold === 0 ? rule.hold : 12
+      if (((buyMonth - rule.start) % cycle + cycle) % cycle !== 0) continue
+      origin = i
+    }
     if ((i - origin) % rule.hold === 0) signals.push(i)
   }
   return signals
@@ -175,6 +194,19 @@ const inMarket = (lab, month, rule) => {
 }
 
 /**
+ * Where a stop sells a holding between trade days ``month`` and ``month + 1``, or null. The price
+ * is the first daily close at or under the stop. Without daily prices the month-end stands in.
+ */
+function stopPrice(lab, row, month, level) {
+  const paid = row.company.mark[month]
+  if (paid <= level) return paid
+  const daily = lab.lows?.[row.company.ticker]
+  if (!daily) return row.company.mark[month + 1] <= level ? row.company.mark[month + 1] : null
+  const low = daily[month]?.find((move) => paid * (1 + move / 1e4) <= level)
+  return low === undefined ? null : paid * (1 + low / 1e4)
+}
+
+/**
  * Run a portfolio over a schedule. ``choose(month)`` returns the companies to hold in equal
  * amounts. Returns the value on every trade day from the first buy to today.
  */
@@ -184,7 +216,7 @@ export function simulate(lab, signals, choose, rule = {}) {
   const first = signals[0]
   const values = [START_VALUE]
   const periods = []
-  let holdings = [] // { company, value, entry }
+  let holdings = [] // { company, value, entry, peak }
   let cash = START_VALUE
   let invested = false
   for (let month = first; month < lab.length; month += 1) {
@@ -200,29 +232,35 @@ export function simulate(lab, signals, choose, rule = {}) {
       for (const value of before.values()) traded += value
       const fee = traded * COST
       const share = picks.length ? (total - fee) / picks.length : 0
-      holdings = picks.map((company) => ({ company, value: share, entry: company.mark[month] }))
+      holdings = picks.map((company) => ({ company, value: share, entry: company.mark[month], peak: company.mark[month] }))
       cash = picks.length ? 0 : total - fee
       periods.push({ month, picks: holdings.map((row) => ({ company: row.company, entry: row.entry, exit: null })) })
       invested = active && picks.length > 0
-    } else if (rule.stop && invested) {
-      for (const row of holdings) {
-        // Checked at the month-end close, sold on the next trade day.
-        const close = row.company.close[month]
-        if (close && close / row.entry - 1 <= -rule.stop) {
-          cash += row.value * (1 - COST)
-          const record = periods[periods.length - 1].picks.find((item) => item.company === row.company)
-          record.exit = row.company.mark[month]
-          record.stopped = lab.dates[month]
-          row.sold = true
-        }
-      }
-      holdings = holdings.filter((row) => !row.sold)
     }
     if (active !== invested && holdings.length && !isSignal.has(month)) {
       for (const row of holdings) row.value *= 1 - COST
       invested = active
     }
-    if (active) for (const row of holdings) row.value *= row.company.mark[month + 1] / row.company.mark[month]
+    if (active) {
+      for (const row of holdings) {
+        const paid = row.company.mark[month]
+        const level = Math.max(rule.stop ? row.entry * (1 - rule.stop) : 0, rule.trail ? row.peak * (1 - rule.trail) : 0)
+        let exit = level > 0 ? stopPrice(lab, row, month, level) : null
+        const end = row.company.mark[month + 1]
+        if (exit === null && rule.take && end / row.entry - 1 >= rule.take) exit = end
+        if (exit === null) {
+          row.value *= end / paid
+          row.peak = Math.max(row.peak, end)
+          continue
+        }
+        cash += row.value * (exit / paid) * (1 - COST)
+        const record = periods[periods.length - 1].picks.find((item) => item.company === row.company)
+        record.exit = exit
+        record.stopped = lab.dates[month + 1]
+        row.sold = true
+      }
+      holdings = holdings.filter((row) => !row.sold)
+    }
     values.push(cash + holdings.reduce((sum, row) => sum + row.value, 0))
   }
   periods.forEach((period, index) => {

@@ -23,6 +23,24 @@ function panel(tickers, market = steady(0)) {
 }
 
 describe('strategy lab', () => {
+  it('sells a stop at the first daily close through it', () => {
+    const lab = panel({ FALL: company(steady(0)) })
+    const stopped = { ...lab, lows: { FALL: { 11: [-500, -2500, -4000] } } }
+    const [period] = backtest(stopped, { count: 1, lookback: 6, from: 0, stop: 0.2 }).periods
+    expect(period.picks[0].change).toBeCloseTo(-0.25, 6)
+    expect(period.change).toBeCloseTo((1 - COST) * 0.75 * (1 - COST) - 1, 6)
+  })
+
+  it('trails the best month-end and takes profit at a month-end', () => {
+    const rise = steady(0).map((_, i) => i <= 11 ? 100 : i === 12 ? 160 : 160)
+    const lab = panel({ UP: company(rise) })
+    const trailed = { ...lab, lows: { UP: { 13: [-3000] } } }
+    const trail = backtest(trailed, { count: 1, lookback: 6, from: 0, trail: 0.25 }).periods[0].picks[0]
+    expect(trail.change).toBeCloseTo(1.6 * 0.7 - 1, 6)
+    const take = backtest(lab, { count: 1, lookback: 6, from: 0, take: 0.5 }).periods[0].picks[0]
+    expect(take.change).toBeCloseTo(0.6, 6)
+  })
+
   it('ranks on the signal close and pays the next session price', () => {
     const next = steady(0).map((_, i) => i === 11 ? 1000 : 0) // up 10% before the first buy
     const lab = panel({ UP: company(steady(0.05), { next: [0, next] }), FLAT: company(steady(0)) })
@@ -64,6 +82,11 @@ describe('strategy lab', () => {
     expect(schedule(lab, { sort: 'biggest', hold: 12, start: 1, from: 0 })).toEqual([11, 23, 35])
   })
 
+  it('keeps a five-month hold five months apart', () => {
+    const lab = panel({ FLAT: company(steady(0)) })
+    expect(schedule(lab, { sort: 'biggest', hold: 5, start: 1, from: 0 })).toEqual([11, 16, 21, 26, 31, 36])
+  })
+
   it('gives a rule that picks at random no credit for luck', () => {
     const tickers = Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`T${i}`, company(steady(0.01))]))
     const lab = panel(tickers)
@@ -81,6 +104,7 @@ describe('strategy lab', () => {
     for (const { rule } of FORMULAS.filter((item) => !item.rule.tickers && !item.rule.index)) {
       expect(fromParams(toParams(rule))).toMatchObject(rule)
     }
-    expect(fromParams(new URLSearchParams('count=999&sort=nope'))).toMatchObject({ count: 5, sort: 'winners' })
+    expect(fromParams(new URLSearchParams('count=999&sort=nope&stop=5'))).toMatchObject({ count: 5, sort: 'winners', stop: 0 })
+    expect(fromParams(new URLSearchParams('count=17&stop=0.12&hold=5'))).toMatchObject({ count: 17, stop: 0.12, hold: 5 })
   })
 })

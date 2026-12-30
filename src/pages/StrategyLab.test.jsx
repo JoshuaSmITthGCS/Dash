@@ -10,11 +10,14 @@ vi.mock('../lib/strategyLab.js', async (original) => {
   const actual = await original()
   return { ...actual, againstRandom: (lab, result) => actual.againstRandom(lab, result, 4) }
 })
-const data = JSON.parse(readFileSync('public/data/strategy-lab.json', 'utf8'))
+const read = (file) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
+const data = read('strategy-lab.json')
+const stops = read('strategy-lab-stops.json')
+const files = (file) => ({ data: file === 'strategy-lab-stops.json' ? stops : file ? data : null, loading: false, error: null })
 const open = (path = '/lab') => render(<MemoryRouter initialEntries={[path]}><StrategyLab /></MemoryRouter>)
 
 describe('StrategyLab', () => {
-  beforeEach(() => { localStorage.clear(); useData.mockReturnValue({ data, loading: false, error: null }) })
+  beforeEach(() => { localStorage.clear(); useData.mockReset(); useData.mockImplementation(files) })
 
   it('reruns when the rule changes', async () => {
     open()
@@ -40,8 +43,49 @@ describe('StrategyLab', () => {
   it('saves a rule on this device', () => {
     open('/lab?count=3')
     fireEvent.click(screen.getByRole('button', { name: 'Save to compare' }))
-    expect(screen.getByRole('heading', { name: 'Saved on this device' })).toBeInTheDocument()
+    expect(within(screen.getByRole('region', { name: 'Result' })).getByRole('button', { name: 'Saved' })).toBeDisabled()
     expect(JSON.parse(localStorage.getItem('dash:strategy-lab-saved'))).toEqual(['count=3'])
+  })
+
+  it('keeps the less used blocks folded until asked, unless one is set', () => {
+    open('/lab?sectors=3')
+    expect(screen.getByLabelText('Rising sectors')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Start in')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /More blocks/ }))
+    expect(screen.getByLabelText('Start in')).toBeInTheDocument()
+  })
+
+  it('puts a tapped number on a block', async () => {
+    open()
+    fireEvent.click(screen.getByRole('button', { name: '20' }))
+    expect(screen.getByRole('button', { name: '20' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getAllByRole('button', { name: 'Put 20 here' })[0])
+    await waitFor(() => expect(screen.getByLabelText('How many')).toHaveValue(20))
+  })
+
+  it('downloads daily prices only for rules with a stop', async () => {
+    open()
+    expect(useData).not.toHaveBeenCalledWith('strategy-lab-stops.json')
+    fireEvent.change(screen.getByLabelText('Stop loss'), { target: { value: '15' } })
+    await waitFor(() => expect(useData).toHaveBeenCalledWith('strategy-lab-stops.json'))
+    expect(screen.getByText(/A sudden gap sells well below the stop/)).toBeInTheDocument()
+  })
+
+  it('runs the rule once for each number in the sweep', () => {
+    open()
+    const sweep = screen.getByRole('region', { name: 'Try several numbers' })
+    fireEvent.click(within(sweep).getByRole('button', { name: 'Remove 1' }))
+    expect(within(sweep).queryByRole('button', { name: '1 stock' })).toBeNull()
+    expect(within(sweep).getByRole('button', { name: '10 stocks' })).toBeInTheDocument()
+  })
+
+  it('hides, adds and reorders blocks and remembers it', () => {
+    open()
+    fireEvent.click(screen.getByRole('button', { name: 'Hide Year by year' }))
+    fireEvent.click(screen.getByRole('button', { name: '+ Every purchase' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Move Every purchase up' }))
+    expect(JSON.parse(localStorage.getItem('dash:strategy-lab-layout')).shown)
+      .toEqual(['chart', 'sweep', 'purchases', 'compare'])
   })
 
   it('explains itself when there is no data', () => {

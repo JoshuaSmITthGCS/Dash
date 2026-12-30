@@ -45,6 +45,10 @@ SEED_PATH = os.path.join(STORE_DIR, "strategy_lab", "seed.json.gz")
 GAP_FILL_PATH = os.path.join(STORE_DIR, "strategy_lab", "monthly_gap_fill.json")
 MISSING_PATH = os.path.join(HERE, "config", "strategy_lab_sectors.json")
 OUTPUT = "strategy-lab.json"
+STOPS_OUTPUT = "strategy-lab-stops.json"
+STOPS_VERSION = 1
+# A new low is only kept when it is this much below the last one kept, in hundredths of a percent.
+LOW_STEP = 50
 SCHEMA_VERSION = 1
 FIRST_MONTH = "2016-08"
 SEED_END = "2026-07"
@@ -115,6 +119,25 @@ def month_row(dates, closes, volumes, day, following):
         if len(dollars) >= 40:
             row["dollars"] = statistics.median(dollars)
     return row
+
+
+def running_lows(dates, closes, bought, until):
+    """Each new lowest close after buying on ``bought``, up to ``until``, as hundredths of a
+    percent from the price paid. The first entry at or below any stop level is the close a stop
+    order would have sold at. None when the trade day itself has no price."""
+    start = bisect.bisect_right(dates, bought) - 1
+    if start < 0 or dates[start] != bought:
+        return None
+    paid, lows = closes[start], []
+    stop = bisect.bisect_right(dates, until)
+    for close in closes[start + 1:stop]:
+        move = round((close / paid - 1) * 1e4)
+        if move < 0 and (not lows or move <= lows[-1] - LOW_STEP):
+            lows.append(move)
+    lowest = round((min(closes[start:stop]) / paid - 1) * 1e4)
+    if lows and lowest < lows[-1]:
+        lows.append(lowest)
+    return lows
 
 
 def clean(dates, closes, volumes=None, raw=None):
@@ -269,6 +292,10 @@ def build_seed(trading_days):
             index = _at(dates, day)
             row["cap"] = count * ((raw or closes)[index]) if count else None
         rows[ticker] = series
+        # The last seed month runs past the pinned data, so ``extend`` fills its lows.
+        for index, (row, (_, bought)) in enumerate(zip(series[:-1], months[:-1])):
+            if row:
+                row["lows"] = running_lows(dates, closes, bought, months[index + 1][1])
     gap = gap_fill()
     for ticker, company in gap.items():
         if ticker in rows:
@@ -285,7 +312,7 @@ def build_seed(trading_days):
     for ticker, series in rows.items():
         if ticker in pinned or any(row and row.get("traded") for row in series):
             panel[ticker] = {key: [row.get(key) if row else None for row in series]
-                             for key in FIELDS}
+                             for key in (*FIELDS, "lows")}
             last = series[-1] or {}
             panel[ticker]["last"] = {key: last.get(key) for key in ("dollars", "cap")}
     return {"months": [list(pair) for pair in months], "tickers": panel,
@@ -386,6 +413,9 @@ def extend(seed, trading_days, recorded, series_for=recent_series):
     anchor = seed["months"][-1][0]
     months = [pair for pair in signal_days(trading_days) if pair[0] > anchor]
     sessions, repaired, final, added, gap = set(trading_days), {}, {}, {}, gap_fill()
+    anchor_trade = seed["months"][-1][1]
+    buys = [anchor_trade, *(following for _, following in months)]
+    lows = {}  # {ticker: [lows for the last seed month, then each added month]}
     for ticker, columns in seed["tickers"].items():
         added[ticker] = [None] * len(months)
         dates, closes, volumes, splits = series_for(ticker, recorded, today)
@@ -409,6 +439,8 @@ def extend(seed, trading_days, recorded, series_for=recent_series):
             repaired[ticker] = [[day, factor] for day, factor in splits]
         scale = base / closes[start]
         closes = [value * scale for value in closes]
+        lows[ticker] = [running_lows(dates, closes, bought, until)
+                        for bought, until in zip(buys, [*buys[1:], today])]
         end = _at(dates, today)
         final[ticker] = round_price(closes[end]) if end is not None else None
         last = columns["last"]
@@ -426,7 +458,7 @@ def extend(seed, trading_days, recorded, series_for=recent_series):
             added[ticker][position] = row
     for position, (day, _) in enumerate(months):
         rank_month({ticker: rows[position] for ticker, rows in added.items() if rows[position]}, day)
-    return months, added, final, repaired
+    return months, added, final, repaired, lows
 
 
 def live_scores(months, days):
@@ -479,9 +511,29 @@ def market_rows(index_history, months):
     return output
 
 
+def pack_lows(seed, lows):
+    """{ticker: {month index: lows}}. A ticker in here has daily prices; a month without an
+    entry never closed below the price paid."""
+    anchor = len(seed["months"]) - 1
+    output = {}
+    for ticker, columns in seed["tickers"].items():
+        traded = any(value for value in columns["traded"])
+        if not (traded or ticker in seed["scores"]):
+            continue
+        joined = list(columns.get("lows") or [None] * len(seed["months"]))
+        later = lows.get(ticker)
+        if later:
+            joined[anchor:] = later
+        if all(value is None for value in joined):
+            continue
+        output[ticker] = {str(index): value for index, value in enumerate(joined) if value}
+    return output
+
+
 def build(seed, index_history, days):
+    """(panel, stops): the file the page always reads, and the one stop rules add."""
     trading_days = index_history["dates"]
-    months, added, final, repaired = extend(seed, trading_days, recorded_prices(days))
+    months, added, final, repaired, lows = extend(seed, trading_days, recorded_prices(days))
     scores_added = live_scores(months, days)
     names, sectors = names_and_sectors()
     every = [tuple(pair) for pair in seed["months"]] + months
@@ -500,6 +552,8 @@ def build(seed, index_history, days):
             item["last"] = final[ticker]
         tickers[ticker] = item
     latest = trading_days[-1]
+    stops = {"schema_version": STOPS_VERSION, "as_of": latest, "months": len(every),
+             "tickers": pack_lows(seed, lows)}
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -521,7 +575,7 @@ def build(seed, index_history, days):
             "splits_undone": repaired,
             "not_collected": sum(1 for ticker in wanted_companies() if ticker not in tickers),
         },
-    }
+    }, stops
 
 
 def due(existing, as_of):
@@ -609,8 +663,9 @@ def main(argv=None):
     new_companies = args.collect and collect(today, days)
     if args.seed or new_companies:
         write_seed(build_seed(index_history["dates"]))
-    payload = build(read_seed(), index_history, days)
+    payload, stops = build(read_seed(), index_history, days)
     save_json(OUTPUT, payload)
+    save_json(STOPS_OUTPUT, stops)
     LOG.info(f"strategy lab: {payload['coverage']['companies']} companies, "
              f"{len(payload['months'])} month-ends to {payload['as_of']}")
     return 0

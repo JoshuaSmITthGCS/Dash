@@ -11,6 +11,7 @@ export const GROUPS = {
   winners: 'Buy last year’s winners',
   losers: 'Buy the losers',
   size: 'Buy the biggest',
+  exits: 'Stop losses and exits',
   other: 'Other simple rules',
 }
 
@@ -40,9 +41,9 @@ export const FORMULAS = [
 
   { id: 'top1', group: 'winners', name: 'Last year’s #1 stock', detail: 'One stock, every January', rule: { count: 1 },
     claim: '$100 to $176,114 since 2012; down 77% from 2006 to 2015', source: ASHOKA },
-  { id: 'top1-stop35', group: 'winners', name: 'Last year’s #1, sell if it drops 35%', detail: 'Checked at each month-end here', rule: { count: 1, stop: 0.35 },
+  { id: 'top1-stop35', group: 'winners', name: 'Last year’s #1, sell if it drops 35%', detail: 'Sold at the first daily close through the stop', rule: { count: 1, stop: 0.35 },
     claim: '$100 to about $1.51M over 30 years', source: ASHOKA },
-  { id: 'top1-stop30', group: 'winners', name: 'Last year’s #1, sell if it drops 30%', detail: 'Checked at each month-end here', rule: { count: 1, stop: 0.3 },
+  { id: 'top1-stop30', group: 'winners', name: 'Last year’s #1, sell if it drops 30%', detail: 'Sold at the first daily close through the stop', rule: { count: 1, stop: 0.3 },
     claim: '$1,000 to $1.16M, 2006–2026', source: TRADERS },
   { id: 'top3', group: 'winners', name: 'Last year’s top 3', detail: 'Every January', rule: { count: 3 }, claim: 'About 26% a year', source: TRADERS },
   { id: 'top5', group: 'winners', name: 'Last year’s top 5', detail: 'Every January', rule: { count: 5 },
@@ -62,6 +63,18 @@ export const FORMULAS = [
   { id: 'two-years-5', group: 'winners', name: 'Top 5 of the last two years', detail: 'Every January', rule: { count: 5, lookback: 24 } },
   { id: 'two-years-10', group: 'winners', name: 'Top 10 of the last two years', detail: 'Every January', rule: { count: 10, lookback: 24 },
     claim: 'About even with the market', source: 'https://setup4alpha.substack.com/p/best-momentum-indicator-backtest' },
+
+  { id: 'top5-stop10', group: 'exits', name: 'Top 5 with a 10% stop loss', detail: 'Last year’s winners, sold at the first close 10% under the price paid', rule: { count: 5, stop: 0.1 } },
+  { id: 'top5-stop20', group: 'exits', name: 'Top 5 with a 20% stop loss', detail: 'Same, with a 20% stop', rule: { count: 5, stop: 0.2 } },
+  { id: 'top5-trail25', group: 'exits', name: 'Top 5 with a 25% trailing stop', detail: 'Sold 25% under its best month-end', rule: { count: 5, trail: 0.25 } },
+  { id: 'top10-take50', group: 'exits', name: 'Top 10, take profit at 50%', detail: 'Sold at a month-end once up half', rule: { count: 10, take: 0.5 } },
+  { id: 'sectors-stop20', group: 'exits', name: 'Rising sectors with a 20% stop', detail: 'Your sector rule, with a stop loss', rule: { count: 9, sectors: 3, stop: 0.2 } },
+  { id: 'momentum-stop15', group: 'exits', name: 'Momentum with a 15% stop', detail: '20 winners each month, each with a stop', rule: { count: 20, skip: 1, hold: 1, stop: 0.15 } },
+  { id: 'floor-score-stop20', group: 'exits', name: 'High scores near floor, 20% stop', detail: 'Your floor rule, with a stop loss', rule: { sort: 'floor', count: 10, minScore: 70, stop: 0.2 } },
+
+  { id: 'steady10', group: 'other', name: 'Most gain per swing', detail: '10 stocks with big gains and smaller swings, quarterly', rule: { sort: 'steady', count: 10, hold: 3 } },
+  { id: 'dip10', group: 'other', name: 'Buy the dip in winners', detail: '10 furthest off their high but up over a year, quarterly', rule: { sort: 'dip', count: 10, hold: 3 } },
+  { id: 'top50-6m', group: 'winners', name: 'Top 50 of the last 6 months', detail: 'Re-picked every 6 months', rule: { count: 50, lookback: 6, hold: 6 } },
 
   { id: 'worst1', group: 'losers', name: 'Last year’s worst stock', detail: 'Every January', rule: { sort: 'losers', count: 1 }, claim: 'Lost 22% a year, 1999–2025', source: QUIET },
   { id: 'worst10', group: 'losers', name: 'Last year’s worst 10', detail: 'Every January', rule: { sort: 'losers', count: 10 }, claim: '5.1% a year, against 8.4%', source: QUIET },
