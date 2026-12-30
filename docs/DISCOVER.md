@@ -35,6 +35,10 @@ into `public/data/find-results.json` with the track record's prices.
   times its own error. Each starting week is one reading, because stocks picked together move together.
   Three errors rather than two, because thirteen finds are judged at once.
 
+The bottom of `/screens/validation` lists every find with these results, plus `open`: what each stock
+still in a find has done since it entered, before costs. `open` is not a fair test, because a stock leaves
+once it stops matching, sometimes because it rose, so no verdict uses it.
+
 After changing a rule, rerun the backfill, or old and new matches will be graded together.
 
 ## Annual reports

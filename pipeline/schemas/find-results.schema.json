@@ -46,11 +46,46 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "open",
           "matched",
           "since",
           "horizons"
         ],
         "properties": {
+          "open": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ticker",
+                "since",
+                "return",
+                "sp500"
+              ],
+              "properties": {
+                "ticker": {
+                  "type": "string"
+                },
+                "since": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "return": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "sp500": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
           "matched": {
             "type": "integer",
             "minimum": 0

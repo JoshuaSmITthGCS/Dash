@@ -108,6 +108,22 @@ def verdict(results, sessions):
     return "ahead" if average > 0 else "behind"
 
 
+def open_matches(history, name, found):
+    """Companies in a find now, with what they and SPY did since each entered, before costs.
+    Those that entered in the latest session have nothing to measure yet and carry nulls."""
+    entered = {ticker: index for index, ticker in found}
+    rows = []
+    for ticker in history.days[-1]["finds"].get(name) or []:
+        start = entered[ticker]
+        pair = (history.between(ticker, history.price_at(ticker, start),
+                                history.latest_price(ticker, start))
+                if start < history.now else None)
+        rows.append({"ticker": ticker, "since": history.sessions[start],
+                     "return": track.rounded(pair[0]) if pair else None,
+                     "sp500": track.rounded(pair[1]) if pair else None})
+    return rows
+
+
 def grade(history, name, covered_average):
     found = entries(history, name)
     horizons = {}
@@ -128,7 +144,7 @@ def grade(history, name, covered_average):
                 history.sessions[found[0][0]], MIN_MONTHS * SESSIONS_PER_MONTH + sessions)
             if found else None,
         }
-    return {"matched": len(found), "since": history.sessions[found[0][0]] if found else None,
+    return {"open": open_matches(history, name, found), "matched": len(found), "since": history.sessions[found[0][0]] if found else None,
             "horizons": horizons}
 
 

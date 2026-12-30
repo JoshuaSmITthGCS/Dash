@@ -481,6 +481,9 @@ equal-weight, SPY) tracked as NAV series. **5 daily observations.**
 The record of past picks (report card, list grades, countdowns, ingredient lab) is described in
 `docs/TRACK-RECORD.md`. It is descriptive and does not replace the evidence below.
 
+The Strategy lab at `/lab` tests buying rules on month-end prices in the browser. How it works and
+why its results lean too high are in `docs/STRATEGY-LAB.md`.
+
 ### 9.1 The two backtests
 
 **`backtest_monthly_results.json`** — the credible one. 60 monthly rebalances, 2021-08 → 2026-07,

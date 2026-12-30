@@ -104,6 +104,12 @@
 .map-key .mine::before { background: none; border: 2px solid var(--text-primary); opacity: 1; }
 .figure-flag { color: var(--warning); font-size: var(--fs-xs); }
 
+/* --- on Live validation ------------------------------------------------------------ */
+.discover-record { margin-top: var(--section-gap); }
+.report-card-section.discover-record .discover-record-sum { color: var(--text-primary); font-size: var(--fs-base); }
+.discover-record .band-table { width: 100%; }
+.discover-record .band-table th:first-child { width: 46%; }
+
 /* --- one company ------------------------------------------------------------------ */
 .stock-page-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
 .stock-page-head > div:nth-of-type(1) { flex: 1 1 260px; min-width: 0; }

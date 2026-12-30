@@ -40,11 +40,15 @@ def test_a_company_that_leaves_and_returns_within_a_month_counts_once(monkeypatc
 def test_returns_are_measured_from_the_first_day_after_cost(monkeypatch):
     sessions = weekdays(60)
     benchmark(monkeypatch, sessions)
-    days = published(sessions, {1: ["AAA"], 2: ["AAA", "BBB"], 50: ["AAA"]})
+    days = published(sessions, {1: ["AAA"], 2: ["AAA", "BBB"], 50: ["AAA"], 59: ["AAA", "BBB"]})
     store = {day["date"]: day.pop("finds") for day in days}
     result = finds.build(days, store, None)["finds"]["idea"]
     month = result["horizons"]["1m"]
-    assert result["matched"] == 3 and month["count"] == 2
+    assert result["matched"] == 4 and month["count"] == 2
+    ahead, new = result["open"]
+    assert (ahead["ticker"], ahead["since"], ahead["sp500"]) == ("AAA", sessions[50], 0)
+    assert ahead["return"] == pytest.approx(1.01 ** 9 - 1, abs=1e-3)
+    assert new == {"ticker": "BBB", "since": sessions[59], "return": None, "sp500": None}
     expected = ((1.01 ** 21 - 1) + 0) / 2 - track.COST
     assert month["ahead"] == pytest.approx(expected, abs=1e-3)
     assert month["beat_share"] == 0.5 and month["verdict"] == "early"
@@ -74,7 +78,7 @@ def test_published_checks_catch_a_thin_verdict_and_a_missing_comparison(tmp_path
                "every_company": 0, "unpriced": 0, "replayed": 4, "verdict": "ahead", "verdict_from": None}
     payload = {"schema_version": 1, "generated_at": "2026-12-30T00:00:00Z", "as_of": "2026-12-29",
                "since": "2026-08-24", "written_on": "2026-12-29", "cost": 0.002, "months_needed": 6,
-               "finds": {"idea": {"matched": 4, "since": "2026-08-24", "horizons": {"1m": horizon, "3m": horizon}}}}
+               "finds": {"idea": {"open": [], "matched": 4, "since": "2026-08-24", "horizons": {"1m": horizon, "3m": horizon}}}}
     assert len(find_result_errors(payload)) == 2
     (tmp_path / "filing-changes.json").write_text(json.dumps({
         "schema_version": 1, "generated_at": "2026-12-30T00:00:00Z", "covered": 1, "waiting": 0, "companies": {

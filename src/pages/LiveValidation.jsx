@@ -8,6 +8,7 @@ import AutoOverviewLine from '../components/AutoOverviewLine.jsx'
 import PairedBarChart from '../components/PairedBarChart.jsx'
 import DataTable from '../components/DataTable.jsx'
 import ReportCard from '../components/ReportCard.jsx'
+import DiscoverRecord from '../components/DiscoverRecord.jsx'
 import IngredientLab from '../components/IngredientLab.jsx'
 
 const HORIZON_ORDER = ['1M', '3M', '6M', '12M']
@@ -329,6 +330,7 @@ export default function LiveValidation() {
   const { data: earningsTimelinessData, error: earningsTimelinessError } = useData('validation/earnings_timeliness_metrics.json')
   const { data: trackRecord, error: trackRecordError } = useData('track-record.json')
   const { data: lab, error: labError } = useData('validation/ingredient_lab.json')
+  const { data: findResults, error: findResultsError } = useData('find-results.json')
   if (loading || icLoading || signalLoading) return <><ScreenNavigation /><Loading /></>
   const overview = rankIcOverview(signalMetrics, signalError)
   return <><ScreenNavigation />
@@ -370,5 +372,6 @@ export default function LiveValidation() {
     {error ? <div className="card etf-state" role="alert"><strong>Validation artifact unavailable</strong><span>Run pipeline/live_v2_validation.py. {error.message}</span></div>
       : <><div className="shadow-evidence"><span><b>{data?.summary?.passed || 0}</b> passed</span><span><b>{data?.summary?.failed || 0}</b> failed</span><span>Cutoff {data?.data_cutoff || '–'}</span></div>
         <div className="validation-grid">{(data?.results || []).map((row) => <TickerValidation key={row.ticker} row={row} />)}</div></>}
+    <DiscoverRecord results={findResults} error={findResultsError} />
   </>
 }
