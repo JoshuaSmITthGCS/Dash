@@ -29,7 +29,7 @@
 @media (min-width: 901px) { .portfolio-summary-kpis:has(> span:nth-child(5)) { grid-template-columns: 1.6fr repeat(4, 1fr); } }
 
 /* Page-wide table styling would shrink and tint these cells. */
-.content :is(.versus-score, .listings table) :is(th, td) { border-bottom: 0; background: none; color: var(--text-primary); font-size: inherit; vertical-align: middle; }
+.content :is(.versus-score, .listings table) :is(th, td) { border-bottom: 0; background: none !important; color: var(--text-primary); font-size: inherit; vertical-align: middle; }
 .content :is(.versus-score, .listings table) td.positive { color: var(--pos); }
 .content :is(.versus-score, .listings table) td.negative { color: var(--neg); }
 .content .versus-score { font-size: 16px; }

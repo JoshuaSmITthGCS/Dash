@@ -64,7 +64,9 @@ export function issueNumber(now = new Date()) {
 export const shortName = (name) => {
   const full = String(name || '').trim()
   const short = full.replace(/,\s*I$/, '').replace(/,?\s+(incorporated|inc|corporation|corp|company|co|ltd|limited|plc|holdings?|group|n\.?v|s\.?a)\.?$/i, '').trim()
-  return full.length >= 31 && short === full ? full.replace(/\s+\S*$/, '') : short
+  if (full.length >= 31 && short === full) return full.replace(/\s+\S*$/, '')
+  // "The Cigna Group" is Cigna once its ending is gone; "The Travelers Companies" keeps its article.
+  return short === full ? short : short.replace(/^The (?=\S+$)/, '')
 }
 
 const pct = (value) => `${Math.abs(value).toFixed(2)}%`

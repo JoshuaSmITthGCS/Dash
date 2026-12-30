@@ -53,6 +53,8 @@ describe('front page sentences', () => {
     expect(shortName('Taiwan Semiconductor Manufactur')).toBe('Taiwan Semiconductor')
     expect(shortName('ExxonMobil Holdings Corporation')).toBe('ExxonMobil Holdings')
     expect(shortName('Apple Inc.')).toBe('Apple')
+    expect(shortName('The Cigna Group')).toBe('Cigna')
+    expect(shortName('The Travelers Companies, Inc.')).toBe('The Travelers Companies')
   })
 })
 
