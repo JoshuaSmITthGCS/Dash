@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { Loading } from '../components/Bits.jsx'
+import AnnualReport from '../components/AnnualReport.jsx'
 import CompanyLogo from '../components/CompanyLogo.jsx'
 import Icon from '../components/Icons.jsx'
 import ScoreGauge from '../components/ScoreGauge.jsx'
@@ -120,6 +121,8 @@ function StockResearch({ row, companies, found, discovery }) {
           <div className="move-lists"><MoveList title="Moves together" pairs={history.moves.with} companies={companies} /><MoveList title="Moves opposite" pairs={history.moves.against} companies={companies} /></div></> : <p>Not enough shared price history yet.</p>}
       </section>
     </div>
+
+    <AnnualReport ticker={row.ticker} />
 
     <div className="stock-pair">
       <section className="glass"><h2>Questions to answer first</h2><ul className="question-list">{openQuestions(row).map((question) => <li key={question}>{question}</li>)}</ul></section>

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Loading } from '../components/Bits.jsx'
 import CompanyLogo from '../components/CompanyLogo.jsx'
+import FilingChanges from '../components/FilingChanges.jsx'
 import FindResult from '../components/FindResult.jsx'
 import FindToday from '../components/FindToday.jsx'
 import Icon from '../components/Icons.jsx'
@@ -12,6 +13,7 @@ import { useCompanies, useMyTickers } from '../lib/useCompanies.js'
 import { localDay } from '../lib/deviceStore.js'
 
 const FIRST = 4
+const VIEWS = [[null, 'Finds'], ['explore', 'Map and screens'], ['filings', 'Annual reports']]
 
 function FindCard({ find, matches, result, held, watched }) {
   const [open, setOpen] = useState(false)
@@ -62,10 +64,10 @@ export default function Discover() {
   const { held, watched } = useMyTickers()
   const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
-  const exploring = params.get('view') === 'explore'
-  const show = (view) => setParams((current) => {
+  const view = params.get('view')
+  const show = (id) => setParams((current) => {
     const next = new URLSearchParams(current)
-    if (view) next.set('view', view); else next.delete('view')
+    if (id) next.set('view', id); else next.delete('view')
     return next
   }, { replace: true })
   // Drawn from companies that match an idea, so a surprise always has a reason attached.
@@ -80,9 +82,10 @@ export default function Discover() {
       <p className="page-sub">Companies doing something unusual, and a map for finding your own.</p></div>
       <div className="page-actions"><button type="button" className="secondary-button" onClick={surprise}><Icon name="shuffle" size={17} /> Surprise me</button></div></header>
     <div className="tabs" role="group" aria-label="Discover view">
-      <button type="button" className={`tab${exploring ? '' : ' active'}`} aria-pressed={!exploring} onClick={() => show(null)}>Finds</button>
-      <button type="button" className={`tab${exploring ? ' active' : ''}`} aria-pressed={exploring} onClick={() => show('explore')}>Map and screens</button>
+      {VIEWS.map(([id, label]) => <button key={label} type="button" className={`tab${view === id ? ' active' : ''}`} aria-pressed={view === id} onClick={() => show(id)}>{label}</button>)}
     </div>
-    {exploring ? <StockExplorer companies={companies} held={held} /> : <Finds finds={finds} companies={companies} held={held} watched={watched} />}
+    {view === 'explore' ? <StockExplorer companies={companies} held={held} />
+      : view === 'filings' ? <FilingChanges companies={companies} held={held} watched={watched} />
+        : <Finds finds={finds} companies={companies} held={held} watched={watched} />}
   </div>
 }

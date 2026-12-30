@@ -100,18 +100,11 @@ jobs:
         run: python pipeline/build_filing_changes.py --minutes 50 --tickers "$TICKERS"
       - name: Check the published shape
         run: python pipeline/validate_data.py
-      - name: Keep the output of a trial run
-        if: github.ref != 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: filing-changes
-          retention-days: 3
-          path: |
-            public/data/filing-changes.json
-            public/data/filings/
       - name: Commit the comparisons with retry
-        if: github.ref == 'refs/heads/main'
+        # A trial run from another branch commits to that branch, never to main.
         shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "valuesignal-data-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -121,7 +114,7 @@ jobs:
           # save_json leaves other tracked files alone, but a dirty tree would stop the rebase.
           git checkout -- .
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0
             git rebase --abort 2>/dev/null || true
             sleep $((attempt * 10))
           done

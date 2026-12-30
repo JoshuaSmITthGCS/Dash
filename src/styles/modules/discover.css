@@ -53,6 +53,7 @@
 .find-result dd { margin: var(--sp-0-5) 0 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
 .find-result :is(dt, small, p) { color: var(--text-secondary); font-size: var(--fs-xs); font-weight: var(--fw-regular); }
 .find-result small { display: block; }
+.find-method.find-method { margin: 0; padding: 0; border: 0; }
 .find-method summary { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); font-size: var(--fs-sm); cursor: pointer; }
 .find-method p { max-width: 75ch; margin-bottom: var(--sp-2); color: var(--text-secondary); font-size: var(--fs-sm); line-height: var(--lh-normal); }
 .find-catch strong { color: var(--text-primary); }
@@ -153,6 +154,36 @@
 .stock-notes textarea { width: 100%; min-height: 140px; padding: var(--sp-3); resize: vertical; border: 1px solid var(--border-default); border-radius: var(--control-radius); background: var(--surface-shelf-bg); color: var(--text-primary); }
 .stock-notes textarea::placeholder { color: var(--text-tertiary); opacity: 1; }
 .stock-page .stock-notes > p { color: var(--text-secondary); font-size: var(--fs-xs); }
+
+/* --- annual reports ---------------------------------------------------------------- */
+.wording-list { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-8); }
+.wording-list dd { margin: 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+.risk-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: var(--sp-6); }
+.risk-list { display: grid; align-content: start; gap: var(--sp-2); min-width: 0; }
+.risk-list h3 { margin: 0; font-size: var(--fs-base); }
+.risk-list h3 span { color: var(--text-secondary); font-weight: var(--fw-regular); }
+.risk-list li { padding: var(--sp-3) 0; border-top: 1px solid var(--border-subtle); font-size: var(--fs-sm); line-height: var(--lh-normal); overflow-wrap: anywhere; }
+.risk-list details { margin: 0; padding: 0; border: 0; }
+.risk-list summary { position: relative; padding-right: var(--sp-6); color: var(--text-primary); font-weight: var(--fw-semibold); cursor: pointer; }
+.risk-list summary::after { content: '+'; position: absolute; top: 0; right: var(--sp-1); color: var(--accent); }
+.risk-list details[open] summary::after { content: '−'; }
+.risk-list details p { margin-top: var(--sp-2); color: var(--text-secondary); }
+.topic-card { display: grid; gap: var(--sp-3); }
+.topic-card > p { color: var(--text-secondary); font-size: var(--fs-sm); }
+.topic-card ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 var(--sp-8); margin: 0; padding: 0; list-style: none; }
+.topic-card button { width: 100%; min-height: 44px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 32px; align-items: center; gap: var(--sp-3); padding: 0 var(--sp-2); border: 0; border-radius: var(--r-sm); background: none; color: var(--text-primary); font-size: var(--fs-sm); text-align: left; }
+.topic-card button:is(:hover, :focus-visible, [aria-pressed="true"]) { background: var(--brand-soft); }
+.topic-card button[aria-pressed="true"] span { font-weight: var(--fw-bold); }
+.topic-card i { height: 8px; }
+.topic-card i b { display: block; height: 100%; border-radius: 0 var(--r-sm) var(--r-sm) 0; background: var(--accent); }
+.topic-card strong { text-align: right; font-variant-numeric: tabular-nums; }
+.filing-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); font-size: var(--fs-sm); }
+.filing-controls select { min-height: 44px; margin-left: var(--sp-2); padding: 0 var(--sp-3); border: 1px solid var(--border-default); border-radius: var(--control-radius); background: var(--surface-shelf-bg); color: var(--text-primary); font-size: var(--fs-sm); }
+.filing-list { margin: 0; list-style: none; }
+.filing-list li + li { border-top: 1px solid var(--border-subtle); }
+.filing-list a { display: flex; align-items: flex-start; gap: var(--sp-3); padding: var(--sp-3) 0; color: var(--text-primary); font-size: var(--fs-sm); }
+.filing-list a > span:not(.company-logo-fallback) { min-width: 0; display: grid; gap: var(--sp-1); line-height: var(--lh-snug); }
+.filing-list small { color: var(--text-secondary); font-size: var(--fs-xs); font-weight: var(--fw-regular); }
 
 /* --- side by side ------------------------------------------------------------------ */
 .compare-add { position: relative; max-width: 560px; }

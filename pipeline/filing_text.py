@@ -10,6 +10,7 @@ updating a figure or a year is not a change.
 """
 
 import re
+from collections import Counter
 from html.parser import HTMLParser
 
 RUN = 4
@@ -36,7 +37,9 @@ HIDDEN = re.compile(r"display:\s*none", re.I)
 
 SECTIONS = {
     "business": (r"item\s*1\s*[.:\-–—]*\s*(description\s+of\s+)?business", r"item\s*1a\b"),
-    "risks": (r"item\s*1a\s*[.:\-–—]*\s*risk\s+factors", r"item\s*(1b|1c|2)\b"),
+    # Some large companies drop the item numbers and just title the section.
+    "risks": (r"(item\s*1a\s*[.:\-–—]*\s*risk\s+factors|risk\s+factors\W*$)",
+              r"(item\s*(1b|1c|2)\b|(unresolved\s+staff\s+comments|cybersecurity|properties)\W*$)"),
     "legal": (r"item\s*3\s*[.:\-–—]*\s*legal\s+proceedings", r"item\s*4\b"),
     "discussion": (r"item\s*7\s*[.:\-–—]*\s*management", r"item\s*(7a|8)\b"),
 }
@@ -81,6 +84,9 @@ class _Blocks(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in BLOCKS:
             self.flush()
+            # An open <p> ends where the next block starts, closed or not.
+            if any(open_tag == "p" for open_tag, *_ in self.stack[-6:]):
+                self.handle_endtag("p")
         if tag in VOID:
             return
         style = next((value or "" for name, value in attrs if name == "style"), "")
@@ -123,19 +129,25 @@ def section(blocks, name):
     """The longest stretch from an item's heading to the next item, which skips the table of
     contents and passing mentions. Empty when the filing does not have one."""
     start, end = (re.compile(rf"\W*(part\s+i+\W+)?{pattern}", re.I) for pattern in SECTIONS[name])
+    seen = Counter(text for text, _ in blocks)
     best = []
     opened = None
     for position, (text, _) in enumerate(blocks):
-        if opened is not None and end.match(text) and len(text) < 200:
+        if len(text) >= 200:
+            continue
+        # "Item 1A." and "Risk Factors" often sit in separate table cells.
+        title = text
+        if len(text) < 15 and position + 1 < len(blocks):
+            title = f"{text} {blocks[position + 1][0][:150]}"
+        if opened is not None and end.match(title):
             if position - opened > len(best):
                 best = blocks[opened:position]
             opened = None
-        if start.match(text) and len(text) < 200:
+        # A title repeated down the section is a page header, not a second start.
+        if start.match(title) and (opened is None or seen[text] < 5):
             opened = position + 1
-    # A line repeated on many pages is a running header, and a bare number is a page number.
-    seen = {}
-    for text, _ in best:
-        seen[text] = seen.get(text, 0) + 1
+    seen = Counter(text for text, _ in best)
+    # Lines repeated on many pages and bare page numbers are furniture.
     return [(text, opening) for text, opening in best
             if not re.fullmatch(r"[\W\d]*|table of contents", text, re.I)
             and not (seen[text] > 2 and len(text) < 120)]

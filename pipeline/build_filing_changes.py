@@ -16,6 +16,7 @@ are listed with the reason instead of being left out silently.
 import argparse
 import os
 import time
+from collections import Counter
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from datetime import datetime, timezone
 
@@ -132,7 +133,8 @@ def run(minutes=45, only=None, sec=None):
                "companies": dict(sorted(index.items()))}
     save_json(INDEX, payload)
     LOG.info(f"Filing changes: {compared} compared, {payload['waiting']} still waiting, "
-             f"{len(failures)} failed {failures[:10]}")
+             f"{len(failures)} failed {failures[:10]}; "
+             f"{dict(Counter(row['status'] for row in index.values()))}")
     return payload
 
 

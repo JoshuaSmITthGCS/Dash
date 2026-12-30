@@ -121,3 +121,12 @@ def test_companies_never_compared_go_first():
     index = {"A": {"method": build.METHOD, "checked": "2026-02-02"},
              "B": {"method": build.METHOD, "checked": "2026-01-01"}, "C": {"method": 0, "checked": "2026-01-01"}}
     assert build.queue(["A", "B", "C", "D"], index) == ["C", "D", "B", "A"]
+
+
+def test_reads_a_section_titled_in_table_cells_with_a_header_on_every_page():
+    items = [f"<p>Risk Factors<p>{risk(subject)}" for subject in SUBJECTS]
+    page = filing(items).replace("<div><b>Item 1A.&#160;Risk Factors</b></div>",
+                                 "<table><tr><td><div>Item 1A.</div></td><td><div>Risk Factors</div></td></tr></table>")
+    blocks = filing_text.section(filing_text.read_blocks(page), "risks")
+    assert len(filing_text.split_risks(blocks)) == len(SUBJECTS)
+    assert not any(text == "Risk Factors" for text, _ in blocks)
