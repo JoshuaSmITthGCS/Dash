@@ -1,3 +1,7 @@
+import '@fontsource-variable/bodoni-moda/standard.css'
+import '@fontsource-variable/source-serif-4/wght.css'
+import '@fontsource-variable/source-serif-4/wght-italic.css'
+import '@fontsource-variable/schibsted-grotesk/wght.css'
 import '@fontsource-variable/mona-sans/wdth.css'
 import '@fontsource-variable/newsreader/wght.css'
 import '@fontsource-variable/martian-mono/wght.css'
@@ -13,6 +17,8 @@ import { AuthProvider as FirebaseAuthProvider, useAuth } from './lib/FirebaseAut
 import { usePreferences } from './lib/PreferencesContext.jsx'
 import ModelVersionFooter from './components/ModelVersionFooter.jsx'
 import AlertBadge from './components/AlertBadge.jsx'
+import EditionLine, { MastheadEar } from './components/Dateline.jsx'
+import { PageTurn } from './components/Paper.jsx'
 import Backdrop from './components/Backdrop.jsx'
 import StudioPanel from './components/StudioPanel.jsx'
 import RouteLoading from './components/RouteLoading.jsx'
@@ -40,6 +46,8 @@ const StrategyScreen = lazy(() => import('./pages/StrategyScreen.jsx'))
 const ThemeExposureScreen = lazy(() => import('./pages/ThemeExposureScreen.jsx'))
 const ShadowPortfolios = lazy(() => import('./pages/ShadowPortfolios.jsx'))
 const BacktestComparison = lazy(() => import('./pages/BacktestComparison.jsx'))
+const StrategyLab = lazy(() => import('./pages/StrategyLab.jsx'))
+const MonthlyBuys = lazy(() => import('./pages/MonthlyBuys.jsx'))
 const LiveValidation = lazy(() => import('./pages/LiveValidation.jsx'))
 const EarlySessionResearch = lazy(() => import('./pages/EarlySessionResearch.jsx'))
 const PoliticalTrading = lazy(() => import('./pages/PoliticalTrading.jsx'))
@@ -69,6 +77,8 @@ const NAV_GROUPS = [
     items: [
       { to: '/research', label: 'Research overview', icon: 'research' },
       { to: '/search', label: 'Stock search', icon: 'search' },
+      { to: '/lab', label: 'Strategy lab', icon: 'finances' },
+      { to: '/screens/monthly', label: 'Monthly buys', icon: 'market' },
       { to: '/screens/swing', label: 'Swing screen', icon: 'market' },
       { to: '/screens/fast-growth', label: 'Growth screens', icon: 'market' },
       { to: '/screens/options', label: 'Options screens', icon: 'market' },
@@ -226,6 +236,14 @@ function AppContent() {
 
   useEffect(() => { setMoreMenuOpen(false) }, [pathname])
 
+  // The menu line is clear over the sky and gains a ground of its own once the page moves.
+  useEffect(() => {
+    const onScroll = () => { document.documentElement.toggleAttribute('data-scrolled', window.scrollY > 24) }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   // Settings links here with ?customize=1 (cards) or ?customize=look; the same link has to work when Home is already open.
   useEffect(() => {
     if (studioTabFor(search)) setStudio(studioTabFor(search))
@@ -262,8 +280,9 @@ function AppContent() {
   return (
     <div className={`shell${isHome ? ' shell--home' : ''}`} data-auth-resolving={loading ? 'true' : 'false'}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Backdrop home={isHome} />
+      <Backdrop home={isHome} pathname={pathname} />
       <header className="app-bar">
+        {preferences.layout === 'paper' && <MastheadEar pathname={pathname} weather={preferences.backdrop === 'sky' && preferences.skyWeather} skyTime={preferences.skyTime} />}
         <NavLink to="/" className="brand-lockup" aria-label="ValueSignal overview">
           <svg className="brand-glyph" viewBox="0 0 32 32" aria-hidden="true">
             <circle cx="21.5" cy="9" r="4.5" />
@@ -273,6 +292,7 @@ function AppContent() {
         </NavLink>
         {barActions}
       </header>
+      {preferences.layout === 'paper' && <EditionLine />}
       <nav className="desktop-nav" aria-label="Primary navigation">
         <NavLink to="/" end className={navClass}><Icon name="overview" size={18} /><span>Home</span></NavLink>
         <NavLink to="/portfolio" onPointerEnter={() => preloadRoute('/portfolio')} onFocus={() => preloadRoute('/portfolio')} className={({ isActive }) => navClass({ isActive: isActive && !inFigures(pathname) })}><Icon name="portfolio" size={18} /><span>Portfolio</span></NavLink>
@@ -331,6 +351,8 @@ function AppContent() {
           <Route path="/screens/institutional" element={<InstitutionalActivity />} />
           <Route path="/screens/inside-information" element={<InsideInformation />} />
           <Route path="/screens/themes" element={<ThemeExposureScreen />} />
+          <Route path="/lab" element={<StrategyLab />} />
+          <Route path="/screens/monthly" element={<MonthlyBuys />} />
           <Route path="/screens/backtests" element={<BacktestComparison />} />
           <Route path="/screens/shadow" element={<ShadowPortfolios />} />
           <Route path="/screens/validation" element={<LiveValidation />} />
@@ -344,6 +366,7 @@ function AppContent() {
         </Routes>
         </Suspense>
         </ErrorBoundary>
+        {preferences.layout === 'paper' && <PageTurn pathname={pathname} />}
         <ModelVersionFooter />
       </main>
 

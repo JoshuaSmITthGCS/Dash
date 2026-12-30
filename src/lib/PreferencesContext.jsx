@@ -37,27 +37,30 @@ export const ACCENTS = {
 export const WIDGET_SIZES = { small: 'Third', medium: 'Half', large: 'Two thirds', full: 'Full' }
 
 export const DEFAULT_WIDGETS = [
-  { id: 'portfolio-summary', label: 'Greeting and balance', visible: true, order: 0, size: 'full', locked: true },
-  { id: 'market-summary', label: 'Market strip', visible: true, order: 1, size: 'full' },
-  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 2, size: 'small', portfolio: true },
-  { id: 'performance-chart', label: 'Performance chart', visible: true, order: 3, size: 'large', portfolio: true },
-  { id: 'holdings', label: 'Top holdings', visible: true, order: 4, size: 'small', portfolio: true },
-  { id: 'top-signal', label: 'Research leader', visible: true, order: 5, size: 'small' },
-  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 6, size: 'small', portfolio: true },
-  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 7, size: 'full', portfolio: true },
-  { id: 'allocation', label: 'Sector allocation', visible: true, order: 8, size: 'medium', portfolio: true },
-  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 9, size: 'medium', portfolio: true },
-  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 10, size: 'full' },
-  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 11, size: 'large' },
-  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 12, size: 'small' },
-  { id: 'evidence', label: 'Performance evidence', visible: true, order: 13, size: 'full', portfolio: true },
-  { id: 'projection', label: 'Long-range projection', visible: true, order: 14, size: 'large', portfolio: true },
-  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 15, size: 'small', portfolio: true },
-  { id: 'screens', label: 'Focused screens', visible: true, order: 16, size: 'full' },
+  { id: 'portfolio-summary', label: 'Picture and headline', visible: true, order: 0, size: 'full', locked: true },
+  { id: 'holdings', label: 'What you own', visible: true, order: 1, size: 'medium', portfolio: true },
+  { id: 'top-signal', label: 'Top research', visible: true, order: 2, size: 'medium' },
+  { id: 'versus-market', label: 'You against the S&P 500', visible: true, order: 3, size: 'large', portfolio: true },
+  { id: 'briefs', label: 'In brief', visible: true, order: 4, size: 'small' },
+  { id: 'performance-chart', label: 'Performance chart', visible: true, order: 5, size: 'large', portfolio: true },
+  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 6, size: 'small', portfolio: true },
+  { id: 'market-listings', label: 'Market listings', visible: true, order: 7, size: 'full' },
+  { id: 'market-summary', label: 'Market strip', visible: true, order: 8, size: 'full' },
+  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 9, size: 'small', portfolio: true },
+  { id: 'allocation', label: 'Sector allocation', visible: true, order: 10, size: 'large', portfolio: true },
+  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 11, size: 'full', portfolio: true },
+  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 12, size: 'medium', portfolio: true },
+  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 13, size: 'medium' },
+  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 14, size: 'full' },
+  { id: 'screens', label: 'Focused screens', visible: true, order: 15, size: 'full' },
+  { id: 'projection', label: 'Long-range projection', visible: true, order: 16, size: 'large', portfolio: true },
+  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 17, size: 'small', portfolio: true },
+  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 18, size: 'small' },
+  { id: 'evidence', label: 'Performance evidence', visible: true, order: 19, size: 'large', portfolio: true },
 ]
 
 export const DEFAULT_PREFERENCES = {
-  version: 7,
+  version: 8,
   medium: DEFAULT_MEDIUM_DURING_BUILD,
   entrySkip: {},
   ...DEFAULT_LOOK,
@@ -89,28 +92,38 @@ const PreferencesContext = createContext(null)
 export function validatePreferences(raw) {
   if (!raw || typeof raw !== 'object') return DEFAULT_PREFERENCES
   const pick = (value, allowed, fallback) => allowed.includes(value) ? value : fallback
-  // v6 -> v7 is the redesign. Everyone lands on the new default look once, and card positions
-  // restart because Home is a new board; which cards were hidden carries over. A device set to
-  // follow the system, and every non-appearance preference, is left alone.
-  const beforeRedesign = !(Number(raw.version) >= 7)
+  // v7 -> v8 is the daily paper redesign. Everyone lands on the new default look once, and card positions
+  // restart because Home is a new page; which cards were hidden carries over. A v7 look is kept
+  // under "Your looks" so it is one tap away. A device set to follow the system, and every
+  // non-appearance preference, is left alone.
+  const beforeRedesign = !(Number(raw.version) >= 8)
+  const previousLook = beforeRedesign && Number(raw.version) === 7 ? { ...DEFAULT_LOOK, layout: 'sky', ...sanitizeLook(raw, Object.keys(ACCENTS)) } : null
   const look = beforeRedesign
     ? { ...DEFAULT_LOOK, ...sanitizeLook({ density: raw.density, accentColor: raw.accentColor === 'valuesignal' ? 'palette' : raw.accentColor }, Object.keys(ACCENTS)),
       theme: raw.lightThemeDefault && raw.theme === 'system' ? 'system' : DEFAULT_LOOK.theme }
     : { ...DEFAULT_LOOK, ...sanitizeLook(raw, Object.keys(ACCENTS)) }
-  const savedLooks = (Array.isArray(raw.savedLooks) ? raw.savedLooks : [])
+  const savedLooks = [...(Array.isArray(raw.savedLooks) ? raw.savedLooks : []), ...(previousLook ? [{ name: 'Before the paper', look: previousLook }] : [])]
     .filter((item) => item && typeof item.name === 'string' && item.name.trim())
     .slice(0, MAX_SAVED_LOOKS)
     .map((item) => ({ name: item.name.trim().slice(0, 28), look: { ...DEFAULT_LOOK, ...sanitizeLook(item.look, Object.keys(ACCENTS)) } }))
   const storedWidgets = Array.isArray(raw.widgets) ? raw.widgets : []
-  const widgets = DEFAULT_WIDGETS.map((fallback, index) => {
-    const stored = storedWidgets.find((item) => item?.id === fallback.id) || {}
+  const restored = DEFAULT_WIDGETS.map((fallback, index) => {
+    const stored = storedWidgets.find((item) => item?.id === fallback.id)
     return {
       ...fallback,
-      visible: fallback.locked ? true : stored.visible !== false,
-      order: !beforeRedesign && Number.isInteger(stored.order) ? stored.order : index,
-      size: beforeRedesign ? fallback.size : pick(stored.size, Object.keys(WIDGET_SIZES), fallback.size),
+      visible: fallback.locked ? true : stored?.visible !== false,
+      order: !beforeRedesign && Number.isInteger(stored?.order) ? stored.order : index,
+      size: beforeRedesign ? fallback.size : pick(stored?.size, Object.keys(WIDGET_SIZES), fallback.size),
     }
-  }).sort((a, b) => a.order - b.order).map((item, order) => ({ ...item, order }))
+  })
+  const isNew = (item) => !storedWidgets.some((stored) => stored?.id === item.id)
+  // A card added since the reader last arranged Home goes after the one it follows by default, so
+  // it never disturbs their order.
+  const arranged = restored.filter((item) => beforeRedesign || !isNew(item)).sort((a, b) => a.order - b.order)
+  if (!beforeRedesign) restored.forEach((item, index) => {
+    if (isNew(item)) arranged.splice(index ? arranged.findIndex((other) => other.id === DEFAULT_WIDGETS[index - 1].id) + 1 : 0, 0, item)
+  })
+  const widgets = arranged.map((item, order) => ({ ...item, order }))
   const birthDate = isValidBirthDate(raw.forecast?.birthDate) ? raw.forecast.birthDate : ''
   const calculatedAge = calculateAge(birthDate)
   const currentAge = calculatedAge ?? Math.max(0, Math.min(120, Number(raw.forecast?.currentAge) || 30))
@@ -131,7 +144,7 @@ export function validatePreferences(raw) {
   return {
     ...DEFAULT_PREFERENCES,
     ...raw,
-    version: 7,
+    version: 8,
     // v5 -> v6: no `medium` key existed before. An older stored blob has no field to migrate
     // from, so it just falls back to the same build-time default a first-ever visit gets —
     // this is additive, not lossy: nothing a v5 blob held is dropped.
@@ -198,6 +211,8 @@ export function PreferencesProvider({ children }) {
     root.dataset.corners = preferences.cornerStyle
     root.dataset.density = preferences.density
     root.dataset.glass = preferences.glass
+    root.dataset.page = preferences.layout
+    root.dataset.print = preferences.picturePrint
     root.dataset.nav = preferences.navStyle
     root.dataset.typeface = preferences.typeface
     root.dataset.contrast = preferences.higherContrast ? 'high' : 'standard'

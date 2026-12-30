@@ -15,6 +15,14 @@ export const shortDate = (iso) => iso
   ? new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
   : '–'
 
+export const fullDate = (iso) => new Date(`${iso.slice(0, 10)}T12:00:00`)
+  .toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+
+/** Calendar days from today to a date. Zero once it has passed, or when there is no wait. */
+export const daysUntil = (iso, now = new Date()) => iso
+  ? Math.max(0, Math.round((new Date(`${iso}T12:00:00`) - new Date(now).setHours(12, 0, 0, 0)) / 86400000))
+  : 0
+
 export const monthName = (month) => new Date(`${month}-15T12:00:00`)
   .toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
@@ -69,6 +77,7 @@ export function labResult(source, ingredients, mask) {
 export const LAB_VERDICTS = {
   helps: { label: 'Helps', tone: 'high' },
   hurts: { label: 'Hurts', tone: 'cool' },
+  early: { label: 'Too early', tone: 'neutral' },
   unclear: { label: 'Too close to call', tone: 'neutral' },
 }
 

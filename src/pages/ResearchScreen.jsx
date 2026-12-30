@@ -21,6 +21,7 @@ export const SCREEN_NAV = [
   ['/screens/momentum', 'Momentum'], ['/screens/quality-value', 'Quality at valuation lows'],
   ['/screens/earnings', 'Earnings timeliness'], ['/screens/matrix', 'Structural vs tactical'],
   ['/screens/early-session', 'Early session'],
+  ['/lab', 'Strategy lab'], ['/screens/monthly', 'Monthly buys'],
   ['/screens/backtests', 'Backtest comparison'],
   ['/screens/shadow', 'Shadow portfolios'], ['/screens/validation', 'Live validation'],
   ['/screens/politics', 'Politics trade alert'],

@@ -1,3 +1,4 @@
+import CompanySky from './CompanySky.jsx'
 import { useId, useState } from 'react'
 import { buildStockCopyText } from '../lib/stockCopyText.js'
 import { mergeResearchStock } from '../lib/mergeResearchStock.js'
@@ -295,12 +296,14 @@ export default function StockDetailModal({ stock: suppliedStock, onClose, benchm
         aria-labelledby={titleId}
         tabIndex="-1"
       >
+        <CompanySky company={stock} className="stock-sky">
         <header className="stock-detail-head">
-          <div><span className="eyebrow">Company research</span><h2 id={titleId}>{stock.ticker}</h2><p>{stock.name} · {stock.industry || stock.sector || 'Unclassified'}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}</div>
+          <div><h2 id={titleId}>{stock.name || stock.ticker}</h2><p>{stock.ticker}, {stock.industry || stock.sector || 'Unclassified'}{stock.price ? `, $${stock.price.toFixed(2)}` : ''}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}</div>
           <CopyDataButton stock={stock} insideInfo={insideInformation?.by_ticker?.[stock.ticker]} />
           <WatchlistToggleButton stock={stock} />
           <button className="icon-button" onClick={onClose} aria-label="Close stock research"><Icon name="close" /></button>
         </header>
+        </CompanySky>
 
         <section className="stock-concept-hero" aria-label="Research summary">
           <CoverageScoreDial score={score} dataCoverage={dataCoverage} />

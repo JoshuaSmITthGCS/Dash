@@ -399,6 +399,13 @@ jobs:
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must precede shadow_portfolios.py, which selects a sleeve from structural-tactical.json.
         run: python pipeline/build_tactical_screens.py || echo "::warning::Tactical screen build failed; keeping previous earnings-timeliness.json and structural-tactical.json"
+      - name: Write this month's picks from the top Strategy lab rules
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Makes a new list on the first run of a month and grades the earlier ones. Must run
+        # before shadow_portfolios.py, which holds the newest list.
+        timeout-minutes: 20
+        continue-on-error: true
+        run: python pipeline/build_monthly_picks.py || echo "::warning::Monthly picks failed; keeping the previous file"
       - name: Append and publish prospective shadow portfolios
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must follow build_swing_screen.py and the congress/institutional screens: the
@@ -456,6 +463,17 @@ jobs:
         # Records what this run published, then grades every earlier day against it. Reads
         # committed files only. Must follow the momentum, swing and pre-breakout builds above.
         run: python pipeline/build_track_record.py || echo "::warning::Track record build failed; keeping the previous files"
+      - name: Update the trial-weights lab for every screen
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Must follow the track record build, whose price history and dates it reads.
+        run: python pipeline/build_screen_lab.py || echo "::warning::Screen lab build failed; keeping the previous files"
+      - name: Update the strategy lab prices
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Publishes at most once a week. The first run also downloads history for companies
+        # the daily refresh never covered, which takes a few minutes.
+        timeout-minutes: 15
+        continue-on-error: true
+        run: python pipeline/build_strategy_lab.py --collect || echo "::warning::Strategy lab build failed; keeping the previous file"
       - name: Validate
         if: steps.refresh_window.outputs.should_run == 'true'
         run: python pipeline/validate_data.py

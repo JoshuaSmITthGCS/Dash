@@ -13,7 +13,7 @@ import {
   enrichPortfolio, latestMarketDayReturn, performanceMetrics, portfolioScore,
   resilienceIndex, riskFreeAnnualRate, selectPeriod, sliceSeriesFrom,
 } from '../lib/portfolioAnalytics.js'
-import { Loading, Empty, Move, RefreshProgress, Tier } from '../components/Bits.jsx'
+import { Tier, Loading, Empty, Move, RefreshProgress } from '../components/Bits.jsx'
 import GrowthChart from '../components/GrowthChart.jsx'
 import DotPlot from '../components/DotPlot.jsx'
 import InfoTag from '../components/InfoTag.jsx'
@@ -45,8 +45,16 @@ import MarketHeatmap from '../components/MarketHeatmap.jsx'
 import { sectorColor } from '../lib/sectorColors.js'
 import Sparkline from '../components/Sparkline.jsx'
 import HoldingsChanges from '../components/HoldingsChanges.jsx'
-import { buildSceneData, publishSceneData } from '../lib/sceneData.js'
-import { dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
+import { buildSceneData, publishSceneData, useSceneData } from '../lib/sceneData.js'
+import { publishDayMove, skyHour, weatherFor } from '../lib/skyMood.js'
+import { ridgeClearance, ridgeHeight } from '../lib/skyRenderer.js'
+import { HOME_LAND } from '../components/LivingSky.jsx'
+import CompanySky from '../components/CompanySky.jsx'
+import { FrontStory, InsideIndex, MarketListings, NewsBriefs } from '../components/Paper.jsx'
+import VersusMarket from '../components/VersusMarket.jsx'
+import { dayAgainstMarket, frontStory, shortName } from '../lib/edition.js'
+import { marketLineFor, marketSeries, signedPoints, versusMarket } from '../lib/marketComparison.js'
+import { dailyMove, dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
 
 const PERIODS = ['1H', '1D', '1W', '1M', '3M', '1Y']
 const PERIOD_LABELS = { '1H': 'Last hour', '1D': 'Today', '1W': 'Week', '1M': 'Month', '3M': '3 months', '1Y': 'Year' }
@@ -73,39 +81,120 @@ const COMPONENT_NAMES = {
   concentrationLiquidity: 'Concentration and liquidity', dataCompleteness: 'Data completeness',
 }
 
-const DAY_MARKS = [100, 75, 50, 25, 0]
+/** Hands the day's move to the sky. Its own component so it can sit after the page's early returns. */
+function DayWeather({ pct }) {
+  useEffect(() => { publishDayMove(pct) }, [pct])
+  return null
+}
 
-/** Opens the page: who, how much, and how the day went, over the backdrop. */
-function HomeHero({ name, balance, today, money, session, actions, asOf, backdrop }) {
+const PIN_COUNT = 4
+
+/** The four largest holdings, standing on the front ridge of the living sky. */
+function HoldingPins({ positions }) {
+  const scene = useSceneData()
+  const shape = scene?.portfolio || scene?.ridges?.[0]?.shape
+  if (!shape) return null
+  const seen = new Map()
+  for (const position of positions) if (!seen.has(position.ticker)) seen.set(position.ticker, position)
+  const largest = [...seen.values()].sort((a, b) => (b.allocationPct ?? 0) - (a.allocationPct ?? 0)).slice(0, PIN_COUNT)
+  return <nav className="home-pins" aria-label="Largest holdings">
+    {largest.map((position, index) => {
+      const move = dailyMoveForPosition(position)
+      const wide = 0.47 + index * 0.145
+      const narrow = 0.1 + index * 0.235
+      return <Link key={position.ticker} to="/portfolio" className="home-pin" style={{
+        '--x': `${wide * 100}%`, '--y': `${ridgeHeight(shape, wide, HOME_LAND) * 100}%`, '--clear': `${ridgeClearance(shape, wide, 0.07, HOME_LAND) * 100}%`, '--rise': `${40 + Math.min(40, position.allocationPct || 0) * 2.4}px`,
+        '--x-narrow': `${narrow * 100}%`, '--y-narrow': `${ridgeHeight(shape, narrow, HOME_LAND) * 100}%`, '--clear-narrow': `${ridgeClearance(shape, narrow, 0.2, HOME_LAND) * 100}%`, '--rise-narrow': `${18 + index % 2 * 50}px`,
+      }}>
+        <span><strong>{position.ticker}</strong>{move.pct == null ? 'No quote' : <><i aria-hidden="true">{move.pct >= 0 ? '▲' : '▼'}</i> {Math.abs(move.pct).toFixed(2)}%<span className="sr-only">{move.pct >= 0 ? ' up' : ' down'}</span></>}</span>
+      </Link>
+    })}
+  </nav>
+}
+
+/** One row per company held, best day first; separate purchases of the same stock are added up. */
+function holdingMoves(positions) {
+  const rows = new Map()
+  for (const position of positions) {
+    const { pct, positionDelta } = dailyMoveForPosition(position)
+    if (pct == null) continue
+    const row = rows.get(position.ticker) || { ticker: position.ticker, name: shortName(position.priceInfo?.name) || position.ticker, pct, dollars: 0 }
+    row.dollars += positionDelta ?? 0
+    rows.set(position.ticker, row)
+  }
+  return [...rows.values()].sort((a, b) => b.pct - a.pct)
+}
+
+function headlineFor(today, moves, breadth) {
+  const best = moves[0]
+  const worst = moves.at(-1)
+  if (!today || !best) return breadth == null ? 'Today’s market, in one page' : breadth >= 50 ? 'More stocks rise than fall' : 'More stocks fall than rise'
+  if (today.returnPct >= 1) return `${best.name} leads a day of clear gains`
+  if (today.returnPct >= 0) return best.pct > 0 ? `A calm day, with ${best.name} ahead` : 'A quiet day for your portfolio'
+  if (worst.pct >= 0) return 'A quiet day for your portfolio'
+  return today.returnPct > -1 ? `${worst.name} slips and takes the day with it` : `Heavy weather: ${worst.name} leads the fall`
+}
+
+/** The front page's lead: what happened as a headline and a story, with the balance beside it. */
+function PaperHero({ greeting, balance, today, moves, breadth, money, actions, pictureKey, asOf, story, marketDay }) {
+  const down = today?.dollarReturn < 0
+  return <header className="home-hero paper-lead">
+    <p className="paper-caption">{pictureKey} Prices through {asOf}.</p>
+    <div className="paper-lead-story">
+      <p className="home-hero-date">{greeting}</p>
+      <h1>{headlineFor(balance == null ? null : today, moves, breadth)}</h1>
+      <FrontStory paragraphs={story} />
+      <div className="report-head-actions">{actions}</div>
+    </div>
+    <div className="paper-lead-side">
+      {balance != null && <div className="lead-balance">
+        <p className="home-hero-figure">{money(balance)}</p>
+        <p>{today
+          ? <>Your portfolio is {down ? 'down' : 'up'} <strong className={down ? 'negative' : 'positive'}>{money(Math.abs(today.dollarReturn))}, or {Math.abs(today.returnPct).toFixed(2)}%,</strong> on the latest trading day. {dayAgainstMarket(today.returnPct, marketDay)}</>
+          : 'Today’s change is not available yet.'}</p>
+      </div>}
+      <InsideIndex />
+    </div>
+  </header>
+}
+
+/** Opens the page: the weather is the headline, the holdings stand on the land, the balance sits beneath. */
+function HomeHero({ name, balance, today, positions, money, session, actions, asOf, layout, scene, skyWeather, skyTime, market, versus, marketDay }) {
   const now = new Date()
   const breadth = session.breadthPct == null ? null : Math.round(session.breadthPct)
-  const nearest = breadth == null ? null : DAY_MARKS.reduce((best, mark) => Math.abs(mark - breadth) < Math.abs(best - breadth) ? mark : best)
-  const crowd = nearest === 100 ? 'Nearly every stock we cover rose' : nearest === 75 ? 'Most stocks we cover rose'
-    : nearest === 50 ? 'Stocks we cover were split' : nearest === 25 ? 'Most stocks we cover fell' : 'Nearly every stock we cover fell'
+  const moves = holdingMoves(positions)
+  const down = today?.dollarReturn < 0
+  const standout = down ? moves.at(-1) : moves[0]
+  const weather = scene === 'sky' && skyWeather && today ? weatherFor(today.returnPct, skyHour(skyTime, now)) : null
+  const greeting = `${greetingFor(now.getHours())}${name && `, ${name}`}`
+  const crowd = breadth == null ? null : breadth >= 88 ? 'Nearly every stock we cover rose' : breadth >= 63 ? 'Most stocks we cover rose'
+    : breadth >= 38 ? 'Stocks we cover were split' : breadth >= 13 ? 'Most stocks we cover fell' : 'Nearly every stock we cover fell'
+  const outlook = breadth == null ? null : `${crowd}: ${breadth}% finished higher.`
+  if (layout === 'paper') return <PaperHero greeting={greeting} balance={balance} today={today} moves={moves} breadth={breadth} marketDay={marketDay}
+    story={frontStory({ moves, money, breadth, crowd, versus, ...market })} money={money} actions={actions} pictureKey={BACKDROP_KEYS[scene]} asOf={asOf} />
   return <header className="home-hero">
     <div className="home-hero-copy">
-      <p className="home-hero-date">{now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-      <h1>{greetingFor(now.getHours())}{name && `, ${name}`}</h1>
-      {balance != null
-        ? <>
-          <p className="home-hero-figure">{money(balance)}</p>
-          <p className="home-hero-change">
-            {today
-              ? <><strong className={today.dollarReturn >= 0 ? 'positive' : 'negative'}>{today.dollarReturn >= 0 ? '+' : '−'}{money(Math.abs(today.dollarReturn))} ({signedPct(today.returnPct, 2)})</strong> on the latest trading day</>
-              : 'Today’s change is not available yet'}
-          </p>
-        </>
-        : breadth != null && <p className="home-hero-figure">{breadth}% <small>of stocks rose</small></p>}
-      {breadth != null && <p className="home-hero-note">{crowd}{balance != null && <>: {breadth}% finished higher</>}.</p>}
-    </div>
-    <div className="home-hero-side">
+      <p className="home-hero-date">{weather ? greeting : now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+      <h1>{weather || greeting}</h1>
+      <p className="home-hero-note">
+        {balance != null && (today
+          ? <>You’re {down ? 'down' : 'up'} <strong>{money(Math.abs(today.dollarReturn))} ({Math.abs(today.returnPct).toFixed(2)}%)</strong> on the latest trading day.{standout && moves.length > 1 && ` ${standout.ticker} ${down ? 'fell' : 'rose'} the most.`} </>
+          : 'Today’s change is not available yet. ')}
+        {balance != null && today && `${dayAgainstMarket(today.returnPct, marketDay) || ''} `}
+        {outlook}
+      </p>
       <div className="report-head-actions">{actions}</div>
-      <p className="home-hero-key">{backdrop} <span>Prices through {asOf}.</span></p>
+    </div>
+    {balance != null && scene === 'sky' && <HoldingPins positions={positions} />}
+    <div className="home-ground">
+      {balance != null && <p><span>Your portfolio</span><strong className="home-hero-figure">{money(balance)}</strong></p>}
+      <p className="home-hero-key">{BACKDROP_KEYS[scene]} Prices through {asOf}.</p>
     </div>
   </header>
 }
 
 const BACKDROP_KEYS = {
+  sky: 'The front ridge is your portfolio’s price history. The weather follows your day.',
   range: 'Each ridge is one company’s price history, best score in front. The sun rises with the share of stocks that rose.',
   aurora: 'The ridges are real price histories. The lights burn brighter when more stocks rise.',
   tide: 'Each wave carries a company’s price history. The sun rises with the share of stocks that rose.',
@@ -142,7 +231,9 @@ function PerformanceCard({
   totalProfit,
   today,
   fetchedAt,
+  market,
 }) {
+  const lead = market && chart.values[0] ? (chart.values.at(-1) / chart.values[0] - 1) * 100 - market.returnPct : null
   const resolutionNote = chart?.frequency === 'five-minute'
     ? `Every five-minute interval is shown for ${period === '1H' ? 'the last hour' : period === '1W' ? 'the trailing week' : 'the latest trading day'}.`
     : chart?.frequency === 'hourly-close'
@@ -161,12 +252,15 @@ function PerformanceCard({
           <span><small>Invested value</small><strong>{money(totalValue)}</strong></span>
           <span><small>Today · regular session</small><strong className={today?.dollarReturn >= 0 ? 'positive' : 'negative'}>{today ? `${today.dollarReturn >= 0 ? '+' : '−'}${money(Math.abs(today.dollarReturn))} · ${signedPct(today.returnPct, 2)}` : 'Unavailable'}</strong></span>
           <span><small>Total profit · {PERIOD_LABELS[period]}</small><strong className={totalProfit >= 0 ? 'positive' : 'negative'}>{totalProfit == null ? 'Unavailable' : `${totalProfit >= 0 ? '+' : '−'}${money(Math.abs(totalProfit))}`}</strong></span>
+          {lead != null && <span><small>Against the S&P 500 · {PERIOD_LABELS[period]}</small><strong className={lead >= 0 ? 'positive' : 'negative'}>{signedPoints(lead)}</strong></span>}
         </div>
       </header>
-      {chart ? <GrowthChart className="home-primary-chart" height={360} width={920} dates={chart.dates} series={[{ label: chartLabel, values: chart.values, color: 'var(--series-stock)', emphasis: true }]} valueFormatter={money} caption={chart.methodology} lineStyle="line" /> : <div className="unavailable-panel"><strong>{period} history is still building</strong><p>Two saved portfolio observations are needed to draw this range.</p></div>}
+      {chart ? <GrowthChart className="home-primary-chart" height={360} width={920} dates={chart.dates} series={[{ label: chartLabel, values: chart.values, color: 'var(--series-stock)', emphasis: true }, ...marketSeries(market)]} valueFormatter={money} caption={chart.methodology} lineStyle="line" /> : <div className="unavailable-panel"><strong>{period} history is still building</strong><p>Two saved portfolio observations are needed to draw this range.</p></div>}
       <footer><span><i aria-hidden="true" />{chartLabel}</span><small>{resolutionNote}{fetchedAt ? ` Last quote ${new Date(fetchedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.` : ''}</small></footer>
     </article>
 }
+
+const HOLDINGS_SHOWN = 6
 
 function HoldingsCard({ positions, money }) {
   const [holdingsSort, setHoldingsSort] = useState('day')
@@ -174,15 +268,51 @@ function HoldingsCard({ positions, money }) {
     .sort((left, right) => holdingsSort === 'allocation'
       ? (right.allocationPct ?? -Infinity) - (left.allocationPct ?? -Infinity)
       : (right.move.pct ?? -Infinity) - (left.move.pct ?? -Infinity))
-    .slice(0, 5)
+    .slice(0, HOLDINGS_SHOWN)
 
-  return <section className="home-top-holdings glass" aria-label="Top holdings">
-      <header><div><span className="eyebrow">Your portfolio</span><h2>Top 5 holdings</h2></div><label><span className="sr-only">Rank holdings by</span><select value={holdingsSort} onChange={(event) => setHoldingsSort(event.target.value)}><option value="day">Today’s performance</option><option value="allocation">Biggest allocation</option></select></label></header>
-      <div>{ranked.map((position, index) => <article key={position.id || position.ticker} className={position.move.pct == null ? 'neutral' : position.move.pct >= 0 ? 'positive' : 'negative'}>
-        <span className="holding-rank">{index + 1}</span><CompanyLogo company={position.priceInfo || position} size={36} /><span className="top-holding-name"><strong>{position.ticker}</strong><small>{position.allocationPct == null ? 'Allocation pending' : `${position.allocationPct.toFixed(1)}% allocation`}</small></span><span className="top-holding-move"><strong>{signedPct(position.move.pct, 2)}</strong><small>{position.move.positionDelta == null ? 'Day delta pending' : `${position.move.positionDelta >= 0 ? '+' : '−'}${money(Math.abs(position.move.positionDelta))}`}</small></span>
-      </article>)}</div>
-      <Link to="/portfolio">View all holdings <Icon name="arrow" size={15} /></Link>
-    </section>
+  return <section className="own" aria-label="Top holdings">
+    <header><h2>What you own</h2><label><span className="sr-only">Rank holdings by</span><select value={holdingsSort} onChange={(event) => setHoldingsSort(event.target.value)}><option value="allocation">Biggest first</option><option value="day">Best day first</option></select></label></header>
+    <ol>{ranked.map((position) => {
+      const score = position.priceInfo?.score
+      const closes = position.priceInfo?.history?.closes
+      return <li key={position.id || position.ticker}><Link to="/portfolio">
+        <span className="own-name"><strong>{position.priceInfo?.name || position.name || position.ticker}</strong><small>{position.ticker}{position.allocationPct != null && `, ${position.allocationPct.toFixed(1)}% of your money`}</small></span>
+        <span className="own-line" aria-hidden="true">{closes?.length > 1 && <Sparkline values={closes} height={52} />}</span>
+        <span className="own-value">{money(position.currentValue)}</span>
+        <span className="own-move"><strong className={position.move.pct == null ? '' : position.move.pct >= 0 ? 'positive' : 'negative'}>{signedPct(position.move.pct, 2)}</strong><small>{position.move.positionDelta == null ? 'Day change pending' : `${position.move.positionDelta >= 0 ? '+' : '−'}${money(Math.abs(position.move.positionDelta))}`}</small></span>
+        <span className="own-score"><strong>{Number.isFinite(score) ? Math.round(score) : '–'}</strong><small>score</small></span>
+      </Link></li>
+    })}</ol>
+    <Link className="own-all" to="/portfolio">See all {positions.length} holdings <Icon name="arrow" size={15} /></Link>
+  </section>
+}
+
+/** The research leader as a story, with the next names listed beside it. */
+function TopResearch({ rows }) {
+  const [leader, second] = rows
+  return <section className="paper-research" aria-labelledby="top-research-title">
+    <article>
+      <h2 id="top-research-title">{shortName(leader.name)} tops the research</h2>
+      <p>It scores {Math.round(leader.score)} out of 100{second && <>, ahead of {shortName(second.name)} at {Math.round(second.score)}</>}. {leader.strengths?.[0] || 'It is the highest-scoring published company in the latest evidence run.'}</p>
+      <Link to={`/search?q=${encodeURIComponent(leader.ticker)}`} aria-label={`Open ${leader.name}`}><CompanySky company={leader} /></Link>
+      <p className="paper-caption">{leader.ticker}, {leader.sector || 'Unclassified'}. The land is its price history. <Tier label={leader.stance} /></p>
+    </article>
+    <div>
+      <h2>Also scoring high</h2>
+      <ol>{rows.slice(1, 7).map((row) => <li key={row.ticker}><Link to={`/search?q=${encodeURIComponent(row.ticker)}`}><span>{shortName(row.name)}<small>{row.ticker}</small></span><strong>{Math.round(row.score)}</strong></Link></li>)}</ol>
+      <Link to="/research">Open research <Icon name="arrow" size={15} /></Link>
+    </div>
+  </section>
+}
+
+/** The highest-scoring companies, each drawn as its own small sky. */
+function OnTheHorizon({ rows }) {
+  return <section className="horizon" aria-labelledby="horizon-title">
+    <header><div><h2 id="horizon-title">On the horizon</h2><p>The highest research scores in the latest run. {shortName(rows[0].name)}: {rows[0].strengths?.[0] || 'highest-scoring published company.'}</p></div><Link to="/research">Open research <Icon name="arrow" size={15} /></Link></header>
+    <div className="horizon-row">{rows.slice(0, 4).map((row) => <Link key={row.ticker} to={`/search?q=${encodeURIComponent(row.ticker)}`}>
+      <CompanySky company={row}><div><strong>{Math.round(row.score)}</strong><b>{row.name}</b><span>{row.ticker}, {row.sector || 'Unclassified'}</span></div></CompanySky>
+    </Link>)}</div>
+  </section>
 }
 
 // Congress + institutional 13F, merged and pre-filtered to notable rows by
@@ -290,7 +420,7 @@ export default function Dashboard({ onCustomize }) {
   // One fetch on arrival keeps the visible holding cards current; the production scheduler's
   // five-minute cloud snapshots (not a browser timer) are what carry the day the rest of the
   // time. See usePortfolioQuotes.js.
-  const portfolioQuotes = usePortfolioQuotes(positions.map((position) => position.ticker))
+  const portfolioQuotes = usePortfolioQuotes(positions.length ? [...positions.map((position) => position.ticker), 'SPY'] : [])
   const { preferences, updatePreferences } = usePreferences()
   const { data: benchmarkReport, loading: benchmarkLoading, reload: reloadBenchmarks } = useData(positions.length ? 'benchmark-report.json' : null)
   const [period, setPeriod] = useState('1D')
@@ -444,7 +574,19 @@ export default function Dashboard({ onCustomize }) {
 
   const marketRows = [...rows, ...(data.portfolio_coverage || [])]
   const hasPortfolio = Boolean(hasPortfolioAccess && positions.length)
+  const spyHistory = benchmarkReport?.histories?.SPY
+  const versus = hasPortfolio ? versusMarket(currentHoldingsSeries(positions, prices), spyHistory) : null
+  const spyQuote = quoteRefreshIsNewest ? dailyMove(portfolioQuotes.quotes?.SPY).pct : null
+  const closingDay = versus?.periods.find((row) => row.key === '1D')
+  // Both moves must come from the same session: live beside live, or close beside close.
+  const marketDay = spyQuote ?? (closingDay && heroToday && Math.abs(closingDay.you - heroToday.returnPct) < 0.25 ? closingDay.market : null)
+  const companyNames = new Map(screenRows.concat(data.portfolio_coverage || []).map((row) => [row.ticker, shortName(row.name)]))
+  const movers = rankDailyStocks([...new Map(marketRows.map((row) => [row.ticker, row])).values()])
+    .map((row) => ({ ticker: row.ticker, name: shortName(row.name) || row.ticker, price: Number.isFinite(Number(row.price)) ? Number(row.price) : null, pct: row.dailyMove.pct }))
   const cards = {
+    'versus-market': () => <VersusMarket result={versus} positions={portfolio.positions} history={spyHistory} money={money} />,
+    briefs: () => <NewsBriefs names={companyNames} />,
+    'market-listings': () => <MarketListings movers={movers} />,
     'market-summary': () => <HomeMarketSummary rows={marketRows} macro={data?.market?.macro} researchLeader={leader} />,
     'metric-grid': () => <section className="score-panel glass" aria-labelledby="score-panel-title">
       <header><h2 id="score-panel-title">Portfolio score</h2><Link to="/portfolio/diversification">Details</Link></header>
@@ -464,9 +606,10 @@ export default function Dashboard({ onCustomize }) {
       totalProfit={homePeriodProfit}
       today={heroToday}
       fetchedAt={portfolioQuotes.fetchedAt}
+      market={marketLineFor(homeChart, spyHistory)}
     />,
     holdings: () => <HoldingsCard positions={portfolio.positions} money={money} />,
-    'top-signal': () => <article className="signal-preview tile"><header><div><span className="eyebrow">Top signal</span><h2>Research leader</h2></div><Tier label={leader.stance} /></header><div className="signal-company"><CompanyLogo company={leader} size={48} /><div><strong>{leader.ticker}</strong><span>{leader.name}</span></div><b>{leader.score}/100</b></div>{leader.history?.closes && <Sparkline values={leader.history.closes} height={64} label={`${leader.ticker} price history`} className="signal-sparkline" />}<p>{leader.strengths?.[0] || 'Highest-scoring published company in the latest evidence run.'}</p><Link to="/research">Open research →</Link></article>,
+    'top-signal': () => preferences.layout === 'paper' ? <TopResearch rows={rows} /> : <OnTheHorizon rows={rows} />,
     'action-needed': () => <article className="action-preview"><header><div><span className="eyebrow">Actions</span><h2>Holdings to review</h2></div><Link to="/portfolio">Open portfolio</Link></header><strong>{actionable.length}</strong><p>{actionable.length ? `${actionable.slice(0, 4).map((row) => row.ticker).join(', ')} have evidence-based guidance beyond Hold.` : 'No covered holding has multi-factor guidance beyond Hold.'}</p><small>Research prompts only. Review the underlying evidence before acting.</small></article>,
     'holding-changes': () => <HoldingsChanges compact tickers={portfolio.positions.map((position) => position.ticker)} />,
     allocation: () => <section className="report-section sector-allocation-widget"><header className="section-heading"><div><span className="eyebrow">Allocation</span><h2>Sector allocation
@@ -510,9 +653,11 @@ export default function Dashboard({ onCustomize }) {
   const boardCards = preferences.widgets.filter((widget) => cards[widget.id] && widget.visible && (hasPortfolio || !widget.portfolio))
 
   return <div className="financial-report-page">
+    <DayWeather pct={hasPortfolio ? heroToday?.returnPct : null} />
     <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={pullRefreshing} settling={pullToRefresh.settling} />
-    <HomeHero name={preferences.greetingName.trim() || (isDemo ? '' : 'Josh')} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} money={money}
-      session={session} asOf={fullDate(data.benchmark_history?.dates?.at(-1) || data.generated_at)} backdrop={BACKDROP_KEYS[preferences.backdrop] || ''}
+    <HomeHero name={preferences.greetingName.trim() || (isDemo ? '' : 'Josh')} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} positions={portfolio.positions} money={money}
+      session={session} asOf={fullDate(data.benchmark_history?.dates?.at(-1) || data.generated_at)} layout={preferences.layout} scene={preferences.backdrop} skyWeather={preferences.skyWeather} skyTime={preferences.skyTime}
+      versus={versus} marketDay={marketDay} market={{ movers, sectors: rankDailySectors(marketRows), leaders: rows.slice(0, 3).map((row) => ({ name: shortName(row.name), score: row.score })) }}
       actions={<>
         {currentUser && !isDemo && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
           title="Rebuild research for the complete covered universe">

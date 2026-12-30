@@ -135,6 +135,19 @@ def test_lab_compares_the_same_companies_and_flags_unmeasured_ingredients():
     assert str(everything & ~128) not in source["combos"]
 
 
+def test_lab_gives_no_verdict_before_six_separate_months():
+    assert record._verdict(1.0, 0.1, enough=False) == "early"
+    assert record._verdict(1.0, 0.1) == "hurts"
+
+
+def test_decision_clock_reads_the_registered_dates():
+    clock = record.decision_clock("2026-12-29", 14, 4.2)
+    assert (clock["months_done"], clock["months_needed"]) == (3, 24)
+    assert clock["weights_on"] == "2028-09-01"
+    assert clock["first_verdict_on"] == "2027-03-23"
+    assert record.decision_clock("2027-04-01", 27, 4.2)["first_verdict_on"] is None
+
+
 def test_changes_explain_a_score_move():
     count = 8
     history = make_history({"A": rising(count)}, scores={"A": [70] * 4 + [85] * 4})

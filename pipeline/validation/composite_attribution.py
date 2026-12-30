@@ -25,8 +25,21 @@ from datetime import datetime, timezone
 from evaluation import drop_one_leg_delta_ic, per_leg_ic
 
 
+def one_per_month(periods):
+    """The first period starting in each calendar month.
+
+    The stores record every day, so consecutive periods share almost all of their forward
+    window. Counting each day turned four months of evidence into 78 "monthly periods" and
+    unlocked verdicts that needed two years.
+    """
+    months = {}
+    for period in periods:
+        months.setdefault(period["start_date"][:7], period)
+    return list(months.values())
+
+
 def periods_from_snapshots(snapshots, metric_fields, horizon_days):
-    """One ``{leg_scores, forward_returns}`` period per (start, end) snapshot pair whose gap
+    """One ``{leg_scores, forward_returns}`` period a month, from (start, end) snapshot pairs whose gap
     covers ``horizon_days`` - the same start/end pairing ``theme_ic.py``/``swing_ic.py`` use
     for a single score, generalized to a dict of metric scores per ticker so
     ``evaluation.py``'s leg-shaped functions can read it directly.
@@ -56,7 +69,7 @@ def periods_from_snapshots(snapshots, metric_fields, horizon_days):
         if leg_scores:
             periods.append({"start_date": start["date"], "end_date": end["date"],
                             "leg_scores": leg_scores, "forward_returns": forward_returns})
-    return periods
+    return one_per_month(periods)
 
 
 def build_attribution_report(periods, weights, *, minimum_periods=24, periods_per_year=12):

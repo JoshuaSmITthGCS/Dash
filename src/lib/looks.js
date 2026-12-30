@@ -52,6 +52,21 @@ export function readableOn(color, backgrounds, toward, target = 4.5) {
  * `ridge` its line work, `tile` the one saturated card on Home.
  */
 export const PALETTES = {
+  newsprint: {
+    label: 'Newsprint',
+    dark: { canvas: '#0c1017', ink: '#eef0ee', accent: '#eef0ee', sky: ['#0b1330', '#3b4c78'], glow: '#ffe3b0', glow2: '#ffe9c4', ridge: '#8d9aa6', tile: '#eef0ee' },
+    light: { canvas: '#f5f4f0', ink: '#101418', accent: '#101418', sky: ['#1a4fb0', '#a9d2f0'], glow: '#fff6da', glow2: '#ffe9c4', ridge: '#3c474c', tile: '#101418' },
+  },
+  salmon: {
+    label: 'Salmon',
+    dark: { canvas: '#1c1413', ink: '#f9e9df', accent: '#ffb999', sky: ['#1d2340', '#8a5a5c'], glow: '#ffcfa8', glow2: '#ffe0c8', ridge: '#d3a896', tile: '#ffb999' },
+    light: { canvas: '#fce6d9', ink: '#1f1513', accent: '#7c1d31', sky: ['#2a5aa8', '#f3c9b0'], glow: '#fff0dc', glow2: '#ffd9b8', ridge: '#5b3a35', tile: '#7c1d31' },
+  },
+  horizon: {
+    label: 'Horizon',
+    dark: { canvas: '#0c1a1b', ink: '#f3f7f4', accent: '#ffc58f', sky: ['#1d2f6b', '#e58a5c'], glow: '#ffb36b', glow2: '#ffe0b0', ridge: '#a9c4c0', tile: '#e58a5c' },
+    light: { canvas: '#f1f5f3', ink: '#0d1f20', accent: '#94420f', sky: ['#2f62b5', '#cfe4ee'], glow: '#ffb36b', glow2: '#ffd9a0', ridge: '#2d6a68', tile: '#123b3d' },
+  },
   basin: {
     label: 'Basin',
     dark: { canvas: '#07181b', ink: '#eef3ea', accent: '#ff9d5c', sky: ['#0a2a30', '#0d3a3e'], glow: '#ff8a47', glow2: '#ffd08a', ridge: '#9fc9bd', tile: '#ff9d5c' },
@@ -85,6 +100,7 @@ export const PALETTES = {
 }
 
 export const BACKDROPS = {
+  sky: { label: 'Living sky', note: 'Follows the clock and your day. The front ridge is your portfolio’s price history.' },
   range: { label: 'Mountain range', note: 'Each ridge is one company’s real price history. The sun climbs as more stocks rise.' },
   aurora: { label: 'Northern lights', note: 'Light curtains over the same price ridges. They burn brighter on days when more stocks rise.' },
   tide: { label: 'Tide', note: 'Open water. Each wave line carries one company’s price history.' },
@@ -93,7 +109,11 @@ export const BACKDROPS = {
   plain: { label: 'Plain', note: 'No picture, just color.' },
 }
 
+const SCHIBSTED = "'Schibsted Grotesk Variable', system-ui, sans-serif"
+
 export const TYPEFACES = {
+  press: { label: 'Press', sample: 'Newspaper serif', display: "'Bodoni Moda Variable', 'Bodoni 72', Didot, serif", body: "'Source Serif 4 Variable', Charter, Georgia, serif", stretch: '100%', weight: 500 },
+  open: { label: 'Open', sample: 'Clear and warm', display: SCHIBSTED, body: SCHIBSTED, stretch: '100%', weight: 500 },
   survey: { label: 'Survey', sample: 'Wide and clear', display: "'Mona Sans Variable', system-ui, sans-serif", body: "'Mona Sans Variable', system-ui, sans-serif", stretch: '115%', weight: 560 },
   almanac: { label: 'Almanac', sample: 'Bookish', display: "'Newsreader Variable', Georgia, serif", body: "'Mona Sans Variable', system-ui, sans-serif", stretch: '100%', weight: 480 },
   console: { label: 'Console', sample: 'Technical', display: "'Martian Mono Variable', ui-monospace, monospace", body: "'Geist Variable', system-ui, sans-serif", stretch: '100%', weight: 460 },
@@ -102,21 +122,30 @@ export const TYPEFACES = {
 
 export const GAUGE_STYLES = { ticks: 'Ticks', arc: 'Arc', bar: 'Bar' }
 export const GLASS_STYLES = { solid: 'Solid', frosted: 'Frosted', clear: 'Clear' }
-export const NAV_STYLES = { dock: 'Bottom dock', side: 'Side rail', top: 'Top bar' }
+export const NAV_STYLES = { top: 'Top line', dock: 'Bottom dock', side: 'Side rail' }
+/** How a page is put together, apart from its colors. Both carry the same information. */
+export const LAYOUTS = { paper: 'Daily paper', sky: 'Full-screen sky' }
+/** How the paper prints its pictures. */
+export const PICTURE_PRINTS = { color: 'Color', ink: 'Black and white' }
+export const SKY_TIMES = { now: 'Right now', dawn: 'Dawn', day: 'Midday', dusk: 'Dusk', night: 'Night' }
 
 export const DEFAULT_LOOK = {
-  palette: 'basin',
-  theme: 'dark',
+  layout: 'paper',
+  picturePrint: 'color',
+  palette: 'newsprint',
+  theme: 'light',
   accentColor: 'palette',
   customAccent: '#ff9d5c',
-  backdrop: 'range',
+  backdrop: 'sky',
+  skyWeather: true,
+  skyTime: 'now',
   backdropStrength: 100,
   backdropMotion: true,
   glass: 'frosted',
-  typeface: 'survey',
+  typeface: 'press',
   gaugeStyle: 'ticks',
-  navStyle: 'dock',
-  cornerStyle: 'extra-rounded',
+  navStyle: 'top',
+  cornerStyle: 'compact',
   density: 'comfortable',
   surfaceStyle: 'outlined',
 }
@@ -124,13 +153,21 @@ export const DEFAULT_LOOK = {
 export const LOOK_KEYS = Object.keys(DEFAULT_LOOK)
 
 /** Starting points. Each is a complete look, so choosing one never leaves half of another. */
+const SKY = { layout: 'sky', palette: 'horizon', theme: 'dark', typeface: 'open', cornerStyle: 'rounded' }
+const EARLIER = { layout: 'sky', theme: 'dark', typeface: 'survey', navStyle: 'dock', cornerStyle: 'extra-rounded' }
+
 export const PRESET_LOOKS = [
-  { id: 'basin', label: 'Basin', look: {} },
-  { id: 'aurora', label: 'Aurora', look: { palette: 'aurora', backdrop: 'aurora', gaugeStyle: 'arc', glass: 'clear' } },
-  { id: 'dusk', label: 'Dusk', look: { palette: 'dusk', backdrop: 'tide', typeface: 'plain' } },
-  { id: 'citron', label: 'Citron', look: { palette: 'citron', backdrop: 'orbit', typeface: 'almanac', cornerStyle: 'rounded' } },
-  { id: 'ember', label: 'Ember', look: { palette: 'ember', backdrop: 'range', typeface: 'almanac', navStyle: 'side' } },
-  { id: 'daylight', label: 'Daylight', look: { palette: 'basin', theme: 'light', backdrop: 'range', glass: 'solid' } },
+  { id: 'paper', label: 'Daily paper', look: {} },
+  { id: 'night-paper', label: 'Night edition', look: { theme: 'dark' } },
+  { id: 'ink-paper', label: 'Black and white', look: { picturePrint: 'ink' } },
+  { id: 'salmon-paper', label: 'Salmon pages', look: { palette: 'salmon' } },
+  { id: 'sky', label: 'Full-screen sky', look: SKY },
+  { id: 'basin', label: 'Basin', look: { ...EARLIER, palette: 'basin', backdrop: 'range' } },
+  { id: 'aurora', label: 'Aurora', look: { ...EARLIER, palette: 'aurora', backdrop: 'aurora', gaugeStyle: 'arc', glass: 'clear' } },
+  { id: 'dusk', label: 'Dusk', look: { ...EARLIER, palette: 'dusk', backdrop: 'tide', typeface: 'plain' } },
+  { id: 'citron', label: 'Citron', look: { ...EARLIER, palette: 'citron', backdrop: 'orbit', typeface: 'almanac', cornerStyle: 'rounded' } },
+  { id: 'ember', label: 'Ember', look: { ...EARLIER, palette: 'ember', backdrop: 'range', typeface: 'almanac', navStyle: 'side' } },
+  { id: 'daylight', label: 'Daylight', look: { ...SKY, theme: 'light', skyTime: 'day' } },
 ].map((preset) => ({ ...preset, look: { ...DEFAULT_LOOK, ...preset.look } }))
 
 export function pickLook(preferences) {
@@ -146,17 +183,18 @@ export function matchesLook(preferences, look) {
 export function sanitizeLook(raw, accentIds = []) {
   if (!raw || typeof raw !== 'object') return {}
   const allowed = {
-    palette: Object.keys(PALETTES), theme: ['dark', 'light', 'system'], accentColor: ['palette', 'custom', ...accentIds],
+    layout: Object.keys(LAYOUTS), picturePrint: Object.keys(PICTURE_PRINTS), palette: Object.keys(PALETTES), theme: ['dark', 'light', 'system'], accentColor: ['palette', 'custom', ...accentIds],
     backdrop: Object.keys(BACKDROPS), glass: Object.keys(GLASS_STYLES), typeface: Object.keys(TYPEFACES),
     gaugeStyle: Object.keys(GAUGE_STYLES), navStyle: Object.keys(NAV_STYLES),
     cornerStyle: ['compact', 'rounded', 'extra-rounded'], density: ['compact', 'comfortable', 'spacious'],
-    surfaceStyle: ['outlined', 'soft', 'elevated'],
+    surfaceStyle: ['outlined', 'soft', 'elevated'], skyTime: Object.keys(SKY_TIMES),
   }
   const clean = {}
   for (const [key, values] of Object.entries(allowed)) if (values.includes(raw[key])) clean[key] = raw[key]
   if (isHex(raw.customAccent)) clean.customAccent = raw.customAccent.toLowerCase()
   if (Number.isFinite(raw.backdropStrength)) clean.backdropStrength = Math.round(clamp(raw.backdropStrength, 20, 100))
   if (typeof raw.backdropMotion === 'boolean') clean.backdropMotion = raw.backdropMotion
+  if (typeof raw.skyWeather === 'boolean') clean.skyWeather = raw.skyWeather
   return clean
 }
 
@@ -175,9 +213,9 @@ export function decodeLook(code, accentIds) {
   } catch { return null }
 }
 
-export function lookTokens({ palette = 'basin', mode = 'dark', accent = null, glass = 'frosted', typeface = 'survey' }) {
+export function lookTokens({ palette = 'newsprint', mode = 'dark', accent = null, glass = 'frosted', typeface = 'press' }) {
   const dark = mode === 'dark'
-  const seed = (PALETTES[palette] || PALETTES.basin)[dark ? 'dark' : 'light']
+  const seed = (PALETTES[palette] || PALETTES.newsprint)[dark ? 'dark' : 'light']
   const { canvas, ink } = seed
   const card = dark ? mix(canvas, ink, 0.055) : mix(canvas, '#ffffff', 0.82)
   const shelf = dark ? mix(canvas, ink, 0.095) : mix(canvas, ink, 0.035)
@@ -191,7 +229,7 @@ export function lookTokens({ palette = 'basin', mode = 'dark', accent = null, gl
   const negative = readable(dark ? '#ff7f8c' : '#bf2338')
   const warning = readable(dark ? '#f2c14e' : '#8a5a00')
   const glassAlpha = { solid: 1, frosted: dark ? 0.74 : 0.8, clear: dark ? 0.5 : 0.62 }[glass] ?? 0.74
-  const face = TYPEFACES[typeface] || TYPEFACES.survey
+  const face = TYPEFACES[typeface] || TYPEFACES.press
   // Validated in this order with the dataviz palette checker (adjacent pairs, both modes).
   const series = dark
     ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']

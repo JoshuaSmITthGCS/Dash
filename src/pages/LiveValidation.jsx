@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useData } from '../lib/useData'
 import { Loading } from '../components/Bits'
 import SignalMetricsPanel from '../components/SignalMetricsPanel.jsx'
@@ -8,7 +9,10 @@ import AutoOverviewLine from '../components/AutoOverviewLine.jsx'
 import PairedBarChart from '../components/PairedBarChart.jsx'
 import DataTable from '../components/DataTable.jsx'
 import ReportCard from '../components/ReportCard.jsx'
+import AlgorithmClock, { ParallelPortfolios } from '../components/AlgorithmClock.jsx'
+import ScreenLab from '../components/ScreenLab.jsx'
 import IngredientLab from '../components/IngredientLab.jsx'
+import MonthlyRecord from '../components/MonthlyRecord.jsx'
 
 const HORIZON_ORDER = ['1M', '3M', '6M', '12M']
 
@@ -215,7 +219,7 @@ const ATTRIBUTION_COLUMNS = [
   {
     key: 'verdict', label: 'Verdict', sortable: false,
     cell: (row) => row.delta_ic == null ? '–'
-      : row.hurts_composite
+      : row.delta_ic === 0 ? 'No effect' : row.hurts_composite
         ? <span className="validation-fail">Hurts composite</span>
         : <span className="validation-pass">Earns its weight</span>,
   },
@@ -329,6 +333,8 @@ export default function LiveValidation() {
   const { data: earningsTimelinessData, error: earningsTimelinessError } = useData('validation/earnings_timeliness_metrics.json')
   const { data: trackRecord, error: trackRecordError } = useData('track-record.json')
   const { data: lab, error: labError } = useData('validation/ingredient_lab.json')
+  const { data: monthly } = useData('monthly-picks.json')
+  const { data: shadow } = useData('screens/shadow-portfolios.json')
   if (loading || icLoading || signalLoading) return <><ScreenNavigation /><Loading /></>
   const overview = rankIcOverview(signalMetrics, signalError)
   return <><ScreenNavigation />
@@ -336,7 +342,16 @@ export default function LiveValidation() {
       <p className="page-sub">Provider lineage, applicability, confidence gates, and independent decision layers. This view never replaces production output.</p></div></div>
     <AutoOverviewLine tone={overview.tone}>{overview.text}</AutoOverviewLine>
     <ReportCard record={trackRecord} error={trackRecordError} />
+    <AlgorithmClock clock={lab?.clock} />
+    {monthly?.history && <section className="ic-validation-section">
+      <header className="section-heading"><div><span className="eyebrow">Prospective evidence</span><h2>Monthly buys validation</h2>
+        <p>Each month’s list from the Strategy lab rules, graded from its buy day against the S&amp;P 500. Past lists are never rewritten.</p></div>
+        <Link className="chip" to="/screens/monthly">This month’s list</Link></header>
+      <div className="card"><MonthlyRecord data={monthly} /></div>
+    </section>}
     <IngredientLab lab={lab} error={labError} />
+    <ScreenLab />
+    <ParallelPortfolios report={shadow} clock={lab?.clock} />
     <SignalMetricsPanel report={signalMetrics} error={signalError} />
     <ResearchEvidence data={evidence} error={evidenceError} />
     <ICValidation data={icData} error={icError} />

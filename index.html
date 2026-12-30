@@ -48,18 +48,18 @@
         const DEFAULT_MEDIUM = 'classic' // flips to 'gallery' at Phase 3 cutover
         try {
           const saved = JSON.parse(localStorage.getItem('valuesignal.ui-preferences.v1') || '{}')
-          // Dark is the default since the v7 redesign; light and 'system' only count once chosen.
+          // Light is the default since the v8 redesign; dark and 'system' only count once chosen.
           const followsSystem = saved.lightThemeDefault && saved.theme === 'system'
-          const dark = followsSystem ? matchMedia('(prefers-color-scheme: dark)').matches : !(saved.version >= 7 && saved.theme === 'light')
+          const dark = followsSystem ? matchMedia('(prefers-color-scheme: dark)').matches : saved.version >= 8 && saved.theme === 'dark'
           document.documentElement.dataset.theme = dark ? 'dark' : 'light'
           const medium = MEDIUM_PAINT[saved.medium] ? saved.medium : DEFAULT_MEDIUM
           document.documentElement.dataset.medium = medium
           let [colorScheme, themeColor] = MEDIUM_PAINT[medium]
-          if (medium === 'classic' && dark) { colorScheme = 'dark'; themeColor = '#07181b' }
+          if (medium === 'classic' && dark) { colorScheme = 'dark'; themeColor = '#0c1017' }
           document.documentElement.style.colorScheme = colorScheme
           // The look's own canvas color, so a reload never flashes the wrong background.
           const paint = localStorage.getItem('valuesignal.paint')
-          if (medium === 'classic' && /^#[0-9a-f]{6}$/i.test(paint || '')) { document.documentElement.style.background = paint; themeColor = paint }
+          if (medium === 'classic' && saved.version >= 8 && /^#[0-9a-f]{6}$/i.test(paint || '')) { document.documentElement.style.background = paint; themeColor = paint }
           document.querySelector('#theme-color-meta').content = themeColor
         } catch {
           document.documentElement.dataset.theme = 'light'
