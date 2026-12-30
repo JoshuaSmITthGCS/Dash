@@ -2,6 +2,7 @@ import { RatingBadge } from '../../components/Bits'
 import { ActionPill } from '../../components/ActionGuidance'
 import Sparkline from '../../components/Sparkline'
 import InfoTag from '../../components/InfoTag.jsx'
+import CompanySky from '../../components/CompanySky.jsx'
 import CompanyLogo from '../../components/CompanyLogo.jsx'
 import { MobileSheet } from '../../components/MobileSheet.jsx'
 import { money, signedPct } from './format.js'
@@ -20,6 +21,7 @@ export default function HoldingCard({ pos, essentialOnly, forms, onSelectStock, 
     <article className={`portfolio-stock-tile ${pos.dayMove?.pct == null ? 'tone-flat' : pos.dayMove.pct >= 0 ? 'tone-up' : 'tone-down'}`}>
       <button type="button" className="portfolio-stock-primary" onClick={() => pos.priceInfo && onSelectStock(pos)} disabled={!pos.priceInfo}
         aria-label={`${pos.ticker}, ${signedPct(pos.dayMove?.pct, 2)} today, ${pos.currentPrice == null ? 'price unavailable' : `${money(pos.currentPrice, 2)} per share`}${pos.priceInfo ? '. Open research' : ''}`}>
+        <CompanySky company={pos.priceInfo || pos} className="holding-sky" />
         <span className="portfolio-stock-identity">
           <CompanyLogo company={pos.priceInfo || pos} size={26} />
           <span><strong>{pos.ticker}</strong><small title={pos.priceInfo?.name || 'Coverage pending'}>{pos.priceInfo?.name || 'Coverage pending'}</small></span>

@@ -1,7 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { usePreferences } from '../lib/PreferencesContext.jsx'
 import { useSceneData } from '../lib/sceneData.js'
 import { useScenePhoto } from '../lib/scenePhoto.js'
+import { lookTokens } from '../lib/looks.js'
+import LivingSky from './LivingSky.jsx'
 import { drawScene, drawStillLayer, isAnimated } from '../lib/sceneRenderer.js'
 
 const FRAME_MS = 1000 / 24
@@ -18,17 +20,53 @@ function readColors(dark) {
 }
 
 /**
- * The picture behind the page. Full height on Home, a short quiet band elsewhere. It scrolls
- * away with the page, stops drawing when off screen, and holds still for reduced motion.
+ * On every page but Home the picture ends where the page's heading does, so the title always
+ * sits in the sky and the content always starts on the ground.
  */
-export default function Backdrop({ home = false }) {
+function usePageSkyHeight(ref, home, pathname) {
+  useLayoutEffect(() => {
+    const layer = ref.current
+    const main = document.getElementById('main-content')
+    if (!layer) return undefined
+    layer.style.height = ''
+    if (home || !main || typeof ResizeObserver === 'undefined') return undefined
+    const measure = () => {
+      const head = main.querySelector('.page-head, .markets-header, .report-empty-state')
+      if (!head) return
+      const bottom = head.getBoundingClientRect().bottom - layer.getBoundingClientRect().top
+      const next = `${Math.round(bottom + 150)}px`
+      if (layer.style.height !== next) layer.style.height = next
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(main)
+    measure()
+    return () => observer.disconnect()
+  }, [ref, home, pathname])
+}
+
+/**
+ * The picture behind the page. Full screen on Home, the height of the heading elsewhere. It
+ * scrolls away with the page, stops drawing when off screen, and holds still for reduced motion.
+ */
+export default function Backdrop({ home = false, pathname = '/' }) {
+  const layerRef = useRef(null)
+  const [noSky, setNoSky] = useState(false)
   const { preferences, resolvedTheme } = usePreferences()
   const scene = useSceneData()
   const photo = useScenePhoto()
   const canvasRef = useRef(null)
-  const { backdrop, backdropMotion, backdropStrength, palette, accentColor, customAccent, typeface, reducedMotion } = preferences
-  const kind = backdrop === 'photo' && !photo ? 'range' : backdrop
+  const { backdrop, skyWeather, skyTime, backdropMotion, backdropStrength, palette, accentColor, customAccent, typeface, reducedMotion } = preferences
+  const kind = (backdrop === 'photo' && !photo) || (backdrop === 'sky' && noSky) ? 'range' : backdrop
   const showPhoto = kind === 'photo'
+  const still = !home || !backdropMotion || reducedMotion === 'on'
+    || (reducedMotion === 'system' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches))
+  usePageSkyHeight(layerRef, home, pathname)
+
+  // The heading and menus sit on the picture, so their color depends on which picture it is.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.scene = kind
+    return () => { delete document.documentElement.dataset.scene }
+  }, [kind])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -92,8 +130,11 @@ export default function Backdrop({ home = false }) {
     }
   }, [kind, home, scene, resolvedTheme, palette, accentColor, customAccent, typeface, backdropMotion, reducedMotion])
 
-  return <div className={`backdrop${home ? ' backdrop--home' : ''}`} data-kind={kind} aria-hidden="true"
+  return <div ref={layerRef} className={`backdrop${home ? ' backdrop--home' : ''}`} data-kind={kind} aria-hidden="true"
     style={{ '--backdrop-strength': backdropStrength / 100 }}>
-    {showPhoto ? <img src={photo} alt="" /> : <canvas ref={canvasRef} />}
+    {showPhoto ? <img src={photo} alt="" />
+      : kind === 'sky' ? <LivingSky key={home ? 'home' : 'page'} home={home} scene={scene} ground={lookTokens({ palette, mode: resolvedTheme })['--surface-canvas-bg']}
+        weather={skyWeather} time={skyTime} animate={!still} onUnavailable={() => setNoSky(true)} />
+        : <canvas ref={canvasRef} />}
   </div>
 }

@@ -19,6 +19,8 @@ import ImportHoldings from './portfolio/ImportHoldings.jsx'
 import { usePreferences } from '../lib/PreferencesContext.jsx'
 import { usePortfolioTracking } from '../lib/usePortfolioTracking.js'
 import { REFERENCE_PORTFOLIO_LABEL } from '../lib/referencePortfolio.js'
+import { liveTodayPortfolioReturn } from '../lib/afterHoursQuotes.js'
+import { publishDayMove } from '../lib/skyMood.js'
 import { currentHoldingsSeries } from '../lib/portfolioAnalytics.js'
 import StockTickerTape from '../components/StockTickerTape.jsx'
 import modelSettings from '../../pipeline/config/settings.json'
@@ -101,6 +103,9 @@ export default function Portfolio({ view = 'summary' }) {
   const { priceData, pricesUpdatedAt, benchmarkQuote } = buildPriceModel({
     data, positions, quotes: portfolioQuotes, recordedSnapshots: tracking.snapshots,
   })
+  const liveToday = liveTodayPortfolioReturn(positions, priceData)
+  const dayMove = liveToday.available ? liveToday.returnPct : null
+  useEffect(() => { if (dayMove != null) publishDayMove(dayMove) }, [dayMove])
   const holdings = buildHoldingsModel({ data, positions, priceData, etfData })
   const benchmarks = buildBenchmarkModel({
     data,
@@ -141,7 +146,6 @@ export default function Portfolio({ view = 'summary' }) {
   return (
     <>
       <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={portfolioQuotes.refreshing} settling={pullToRefresh.settling} />
-      <StockTickerTape positions={holdings.portfolioPositions} />
       <div className="page-head">
         <div>
           <span className="eyebrow">Your money</span>
@@ -153,6 +157,7 @@ export default function Portfolio({ view = 'summary' }) {
           <div><strong>{syncState.connected ? 'Firebase live sync on' : 'Firebase sync unavailable'}</strong><small>{syncState.connected ? `${currentUser?.email || 'Solo workspace'} · devices update automatically${syncState.lastSyncedAt ? ` · ${new Date(syncState.lastSyncedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : ''}` : syncState.error || 'Connecting your solo cloud workspace'}</small></div>
         </div>
       </div>
+      <StockTickerTape positions={holdings.portfolioPositions} />
       {view === 'summary' && holdings.actionable.length > 0 && <a className="portfolio-sell-alert" href="#sell-signals"><Icon name="bell" size={17} /><span><strong>{holdings.actionable.length} sell signal{holdings.actionable.length === 1 ? '' : 's'} need review</strong><small>{holdings.actionable.map((position) => position.ticker).join(', ')} · Hold positions are not shown here.</small></span><Icon name="chevron" size={16} /></a>}
       {forms.syncMessage && <div className="sync-message" role="status">{forms.syncMessage}</div>}
       {(portfolioQuotes.message || portfolioQuotes.error) && (

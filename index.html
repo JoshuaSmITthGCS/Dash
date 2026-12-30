@@ -55,7 +55,7 @@
           const medium = MEDIUM_PAINT[saved.medium] ? saved.medium : DEFAULT_MEDIUM
           document.documentElement.dataset.medium = medium
           let [colorScheme, themeColor] = MEDIUM_PAINT[medium]
-          if (medium === 'classic' && dark) { colorScheme = 'dark'; themeColor = '#07181b' }
+          if (medium === 'classic' && dark) { colorScheme = 'dark'; themeColor = '#0c1a1b' }
           document.documentElement.style.colorScheme = colorScheme
           // The look's own canvas color, so a reload never flashes the wrong background.
           const paint = localStorage.getItem('valuesignal.paint')

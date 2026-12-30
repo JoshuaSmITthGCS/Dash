@@ -14,12 +14,15 @@ How the Classic interface (`/`) is styled, and how a reader changes it. The alte
 | `src/lib/sceneRenderer.js` | Draws each backdrop on a canvas |
 | `src/lib/scenePhoto.js` | Resizes and keeps a reader's own photo on the device |
 | `src/components/StudioPanel.jsx` | The Customize panel |
+| `src/styles/modules/horizon.css` | The open-sky page layout: headings in the picture, hairlines instead of boxes. Loaded last |
+| `src/components/CompanySky.jsx` | A company's price history as land under a small fixed sky, used on Home, Portfolio and the stock panel |
 | `src/styles/modules/atmosphere.css`, `studio.css` | Layout, dock, Home board, and panel styles, loaded after the older modules |
 
 ## What the backdrops show
 
 The pictures are drawn from published data and carry no claim about future returns.
 
+- **Living sky:** a WebGL sky (`src/lib/skyRenderer.js`). The clock sets the light. The portfolio's latest daily move sets the weather, from clear to storm (`src/lib/skyMood.js`). The front ridge is the portfolio's own price history, and the holdings stand on it. Customize can turn the weather off (`skyWeather`) or pin the time of day (`skyTime`). It moves only on Home, holds still for reduced motion, and falls back to the mountain range where WebGL is missing.
 - **Mountain range:** each main ridge is one researched company's stored price history, scaled to its own low and high, with the best score in front. Lines between ridges are interpolated for shape. The sun's height is the share of covered stocks that rose on the latest day. The bright front line is the portfolio's own history.
 - **Northern lights:** the same ridges, with lights that strengthen as more stocks rise.
 - **Tide:** each wave line carries one company's price history, plus a decorative swell.

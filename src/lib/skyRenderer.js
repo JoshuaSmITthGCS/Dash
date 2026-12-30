@@ -5,7 +5,7 @@
  */
 const VERT = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'
 const FRAG = `precision highp float;
-uniform vec2 res; uniform float t, hour, mood, land; uniform sampler2D ridge;
+uniform vec2 res; uniform float t, hour, mood, land, aside; uniform vec3 ground; uniform sampler2D ridge;
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);
  return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
@@ -30,8 +30,9 @@ void main(){
  // light source: the sun by day, the moon by night
  float f=clamp((hour-6.)/12.,0.,1.); bool isSun=alt>-.12;
  float nf=fract((hour-18.)/12.);
- vec2 sp=isSun?vec2(mix(.12,.88,f),hz+max(alt,-.12)*(1.-hz)*.74+.02):vec2(mix(.2,.86,nf),hz+(.32+.42*sin(nf*3.14))*(1.-hz));
- if(asp<.8)sp.y=min(sp.y,.70);
+ vec2 sp=isSun?vec2(mix(.12,.88,f),hz+max(alt,-.12)*(1.-hz)*.74+.02):vec2(mix(.6,.92,nf),hz+(.32+.42*sin(nf*3.14))*(1.-hz));
+ sp.x=mix(sp.x,.56+.34*sp.x,aside);                   // clear of the heading on short skies
+ if(asp<.8){sp.y=min(sp.y,.60);sp.x=mix(sp.x,.8,.5);}
  vec2 d=(uv-sp)*vec2(asp,1.); float r=length(d);
  vec3 sunc=mix(vec3(1.,.50,.18),vec3(1.,.96,.86),smoothstep(0.,.5,alt));
  // clouds on a plane overhead, so they flatten toward the horizon
@@ -70,12 +71,14 @@ void main(){
  c+=vec3(.65,.72,.95)*fl*(.25+.7*cl)*exp(-abs(uv.x-h21(vec2(k,5.)))*2.);
  // land: four ridges, near one is the portfolio
  vec3 haze=mix(low,mix(stS,stB,.55),storm*.85);
+ bool pale=dot(ground,vec3(1.))>1.5; if(pale)haze*=vec3(.42,.52,.58);
  for(int i=3;i>=0;i--){float fi=float(i);
   float base=hz-.055+fi*.026, amp=.055+.035*(3.-fi)*.55;
   float hgt=base+(shape(uv.x,fi)-.32)*amp*1.55+ (fi>0.?(fbm(vec2(uv.x*asp*(9.+fi*5.),fi*5.))-.5)*.016:0.);
   vec3 near=mix(vec3(.012,.020,.032),vec3(.055,.115,.12),day); near=mix(near,vec3(.10,.055,.085),gold*.6); near=mix(near,near*.55+.012,storm);
-  vec3 lc=mix(near,haze,fi*.235*(.85+.15*day));
-  float dpt=clamp((hgt-uv.y)/.25,0.,1.); lc*=1.-.25*dpt*(1.-fi*.3);
+  if(pale)near=ground; else near=mix(near,ground,smoothstep(hz*.8,0.,uv.y));
+  vec3 lc=mix(near,haze,pale?(fi>0.?.55+fi*.12:0.):fi*.235*(.85+.15*day));
+  float dpt=clamp((hgt-uv.y)/.25,0.,1.); if(i>0)lc*=1.-.25*dpt*(1.-fi*.3);
   float e=smoothstep(-.8/res.y,.8/res.y,hgt-uv.y);
   c=mix(c,lc,e);
   if(i==0){float ln=smoothstep(2.6/res.y,.6/res.y,abs(hgt-uv.y)); c=mix(c,mix(sunc,vec3(.86,.92,1.),max(night,storm)),ln*.95);}
@@ -91,11 +94,14 @@ void main(){
 const ROWS = 4
 const COLUMNS = 256
 
+// Drawn until this device has seen the published report once. Plain hills, not a price history.
+const PLAIN_LAND = Array.from({ length: 96 }, (_, index) => 0.45 + 0.26 * Math.sin(index / 13) + 0.12 * Math.sin(index / 5 + 2) + 0.05 * Math.sin(index / 2.1))
+
 /** Four rows of COLUMNS bytes: one resampled shape per ridge, repeating when there are fewer. */
 export function ridgePixels(ridges) {
   const pixels = new Uint8Array(COLUMNS * ROWS)
   for (let row = 0; row < ROWS; row += 1) {
-    const shape = ridges.length ? ridges[row % ridges.length] : [0.4, 0.5]
+    const shape = ridges.length ? ridges[row % ridges.length] : PLAIN_LAND
     for (let column = 0; column < COLUMNS; column += 1) {
       const at = column / (COLUMNS - 1) * (shape.length - 1)
       const low = Math.floor(at)
@@ -103,6 +109,20 @@ export function ridgePixels(ridges) {
     }
   }
   return pixels
+}
+
+/** Height of the nearest ridge at `x` (0..1) as a share of the canvas. Mirrors the shader, so labels can stand on the land. */
+export function ridgeHeight(shape, x, land = 0.3) {
+  const at = Math.max(0, Math.min(1, x)) * (shape.length - 1)
+  const low = Math.floor(at)
+  const value = shape[low] + ((shape[low + 1] ?? shape[low]) - shape[low]) * (at - low)
+  return land - 0.055 + (value - 0.32) * (0.055 + 0.035 * 3 * 0.55) * 1.55
+}
+
+/** How far a label `width` (0..1) wide must rise from the ground at `x` to clear the land beside it. */
+export function ridgeClearance(shape, x, width, land = 0.3) {
+  const here = ridgeHeight(shape, x, land)
+  return Math.max(...Array.from({ length: 9 }, (_, step) => ridgeHeight(shape, x + width * step / 8, land))) - here
 }
 
 function compile(gl, type, source) {
@@ -113,7 +133,7 @@ function compile(gl, type, source) {
 }
 
 /** Returns { draw, resize, dispose }, or null where WebGL is missing so the caller can fall back. */
-export function createSky(canvas, ridges, { land = 0.3 } = {}) {
+export function createSky(canvas, ridges, { land = 0.3, ground = [0.05, 0.1, 0.11], aside = false } = {}) {
   const gl = canvas.getContext?.('webgl', { antialias: false })
   if (!gl) return null
   const program = gl.createProgram()
@@ -128,7 +148,7 @@ export function createSky(canvas, ridges, { land = 0.3 } = {}) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
   gl.enableVertexAttribArray(0)
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
-  const at = Object.fromEntries(['res', 't', 'hour', 'mood', 'land'].map((name) => [name, gl.getUniformLocation(program, name)]))
+  const at = Object.fromEntries(['res', 't', 'hour', 'mood', 'land', 'ground', 'aside'].map((name) => [name, gl.getUniformLocation(program, name)]))
   const texture = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, texture)
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1)
@@ -148,6 +168,8 @@ export function createSky(canvas, ridges, { land = 0.3 } = {}) {
       gl.uniform1f(at.hour, hour)
       gl.uniform1f(at.mood, mood)
       gl.uniform1f(at.land, land)
+      gl.uniform3fv(at.ground, ground)
+      gl.uniform1f(at.aside, aside ? 1 : 0)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
     dispose() {

@@ -11,6 +11,11 @@ export function moodFor(pct) {
 }
 
 export const isNight = (hour) => hour < 6.2 || hour > 18.4
+export const SKY_HOURS = { dawn: 7, day: 12.5, dusk: 17.6, night: 22 }
+
+/** The hour the sky is drawn at: the real one, unless the reader pinned a time of day. */
+export const skyHour = (skyTime, now = new Date()) => SKY_HOURS[skyTime] ?? hourOf(now)
+
 export const hourOf = (date) => date.getHours() + date.getMinutes() / 60
 
 export function weatherFor(pct, hour) {

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ACCENTS, DEFAULT_WIDGETS, MAX_SAVED_LOOKS, WIDGET_SIZES, usePreferences } from '../lib/PreferencesContext.jsx'
 import {
   BACKDROPS, decodeLook, encodeLook, GAUGE_STYLES, GLASS_STYLES, matchesLook, NAV_STYLES,
-  PALETTES, pickLook, PRESET_LOOKS, TYPEFACES,
+  PALETTES, pickLook, PRESET_LOOKS, SKY_TIMES, TYPEFACES,
 } from '../lib/looks.js'
 import { clearScenePhoto, saveScenePhoto, useScenePhoto } from '../lib/scenePhoto.js'
 import Icon from './Icons.jsx'
@@ -66,7 +66,7 @@ function LookTab({ announce }) {
     const any = (options) => options[Math.floor(Math.random() * options.length)]
     applyLook({
       palette: any(Object.keys(PALETTES).filter((id) => id !== preferences.palette)),
-      backdrop: any(['range', 'aurora', 'tide', 'orbit']),
+      backdrop: any(['sky', 'range', 'aurora', 'tide', 'orbit']),
       typeface: any(Object.keys(TYPEFACES)),
       gaugeStyle: any(Object.keys(GAUGE_STYLES)),
       accentColor: 'palette',
@@ -167,11 +167,15 @@ function LookTab({ announce }) {
           <span><strong>{item.label}</strong><small>{item.note}</small></span>
         </button>)}
       </div>
+      {preferences.backdrop === 'sky' && <div className="sky-options">
+        <label className="studio-toggle"><span>Weather follows my day<small>{preferences.skyWeather ? 'Clear when you are up, stormy when you are down.' : 'Off. The sky stays fair whatever your day does.'}</small></span><span className="switch"><input type="checkbox" checked={preferences.skyWeather} onChange={(event) => updatePreferences({ skyWeather: event.target.checked })} /><span aria-hidden="true" /></span></label>
+        <Segmented label="Time of day" options={SKY_TIMES} value={preferences.skyTime} onChange={(skyTime) => updatePreferences({ skyTime })} />
+      </div>}
       <input ref={fileRef} type="file" accept="image/*" className="sr-only" tabIndex="-1" aria-label="Choose a backdrop photo" onChange={choosePhoto} />
       {photoError && <p className="studio-error" role="alert">{photoError}</p>}
       {photo && <div className="studio-inline">
         <button type="button" className="secondary-button" onClick={() => fileRef.current?.click()}>Replace photo</button>
-        <button type="button" className="secondary-button" onClick={() => { clearScenePhoto(); if (preferences.backdrop === 'photo') updatePreferences({ backdrop: 'range' }) }}>Remove photo</button>
+        <button type="button" className="secondary-button" onClick={() => { clearScenePhoto(); if (preferences.backdrop === 'photo') updatePreferences({ backdrop: 'sky' }) }}>Remove photo</button>
       </div>}
       <label className="studio-field studio-slider"><span className="studio-label">Strength <output>{preferences.backdropStrength}%</output></span>
         <input type="range" min="20" max="100" step="5" value={preferences.backdropStrength} onChange={(event) => updatePreferences({ backdropStrength: Number(event.target.value) })} />
