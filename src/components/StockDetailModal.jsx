@@ -295,7 +295,7 @@ export default function StockDetailModal({ stock: suppliedStock, onClose, benchm
         tabIndex="-1"
       >
         <header className="stock-detail-head">
-          <div><span className="eyebrow">Company research</span><h2 id={titleId}>{stock.ticker}</h2><p>{stock.name} · {stock.industry || stock.sector || 'Unclassified'}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}</div>
+          <div><span className="eyebrow">Company research</span><h2 id={titleId}>{stock.ticker}</h2><p>{stock.name} · {stock.industry || stock.sector || 'Unclassified'}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}{!stock.is_etf && <Link className="full-page-link" to={`/stock/${stock.ticker}`}>Full research page →</Link>}</div>
           <CopyDataButton stock={stock} insideInfo={insideInformation?.by_ticker?.[stock.ticker]} />
           <WatchlistToggleButton stock={stock} />
           <button className="icon-button" onClick={onClose} aria-label="Close stock research"><Icon name="close" /></button>

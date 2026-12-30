@@ -15,6 +15,8 @@ FILES = ("trades", "prices", "news", "politicians", "signals", "picks", "status"
 CONGRESS_TRADES_SCHEMA = os.path.join(SCHEMA_DIR, "congress-trades.schema.json")
 PRE_BREAKOUT_SCREEN_PATH = os.path.join(DATA_DIR, "screens", "pre-breakout.json")
 PRE_BREAKOUT_LEGS = {"fundamental_inflection", "momentum_rs", "flow_sentiment"}
+DISCOVERY_PATH = os.path.join(DATA_DIR, "discovery.json")
+DISCOVERY_SCHEMA = os.path.join(SCHEMA_DIR, "discovery.schema.json")
 CATALYST_SCREEN_PATH = os.path.join(DATA_DIR, "screens", "catalyst.json")
 
 
@@ -233,6 +235,33 @@ def congress_trades_schema_errors():
             for error in sorted(validator.iter_errors(payload), key=lambda e: list(e.path))]
 
 
+def discovery_errors(path=DISCOVERY_PATH):
+    """Schema plus the two promises build_discovery.py makes that a schema cannot express:
+    every series lines up with the shared week grid, and score changes are never measured
+    across a settings change. Absent until the first build, like the screens above.
+    """
+    if not os.path.exists(path):
+        return []
+    payload = load(path)
+    validator = Draft202012Validator(load(DISCOVERY_SCHEMA), format_checker=FormatChecker())
+    errors = [f"discovery.json:{'.'.join(str(part) for part in error.path) or '$'}: {error.message}"
+              for error in sorted(validator.iter_errors(payload), key=lambda e: list(map(str, e.path)))]
+    if errors:
+        return errors
+    weeks = len(payload["dates"])
+    for ticker, entry in payload["companies"].items():
+        for key in ("scores", "prices"):
+            if len(entry[key]) != weeks:
+                errors.append(f"discovery.json:companies.{ticker}.{key}: {len(entry[key])} values "
+                              f"for {weeks} dates")
+    base = payload.get("changed_from")
+    crossed = [day for day in payload["settings_changes"] if base and day > base]
+    if crossed:
+        errors.append(f"discovery.json: score changes since {base} span a settings change on "
+                      f"{', '.join(crossed)}")
+    return errors
+
+
 def pre_breakout_screen_errors():
     """Enforce the pre-breakout composite's own honesty contract, the same way
     theme_screen_errors enforces the theme screen's.
@@ -424,6 +453,7 @@ def validate(production=False):
     errors.extend(etf_peer_group_errors(payloads.get("etfs", {})))
     errors.extend(congress_trades_schema_errors())
     errors.extend(swing_context_signal_errors())
+    errors.extend(discovery_errors())
     errors.extend(pre_breakout_screen_errors())
     errors.extend(catalyst_screen_errors())
 

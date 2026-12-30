@@ -46,6 +46,9 @@ const InstitutionalActivity = lazy(() => import('./pages/InstitutionalActivity.j
 const InsideInformation = lazy(() => import('./pages/InsideInformation.jsx'))
 const Settings = lazy(() => import('./pages/Settings.jsx'))
 const Search = lazy(() => import('./pages/Search.jsx'))
+const Discover = lazy(() => import('./pages/Discover.jsx'))
+const StockPage = lazy(() => import('./pages/StockPage.jsx'))
+const Compare = lazy(() => import('./pages/Compare.jsx'))
 const Diversification = lazy(() => import('./pages/Diversification.jsx'))
 const Insights = lazy(() => import('./pages/Insights.jsx'))
 const Alerts = lazy(() => import('./pages/Alerts.jsx'))
@@ -66,6 +69,8 @@ const NAV_GROUPS = [
   {
     label: 'Research', icon: 'research',
     items: [
+      { to: '/discover', label: 'Discover', icon: 'shuffle' },
+      { to: '/compare', label: 'Compare companies', icon: 'copy' },
       { to: '/research', label: 'Research overview', icon: 'research' },
       { to: '/search', label: 'Stock search', icon: 'search' },
       { to: '/screens/swing', label: 'Swing screen', icon: 'market' },
@@ -307,6 +312,9 @@ function AppContent() {
           {import.meta.env.DEV && <Route path="/hud-demo" element={<HUDDemo />} />}
           <Route path="/research" element={<Picks />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/discover" element={<Discover />} />
+          <Route path="/stock/:ticker" element={<StockPage />} />
+          <Route path="/compare" element={<Compare />} />
           <Route path="/news" element={<PolicyRadar />} />
           {/* /market (singular) was easily confused with /markets (live index/sector data below) - kept as a redirect for old links */}
           <Route path="/market" element={<Navigate to="/news" replace />} />
