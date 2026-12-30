@@ -74,6 +74,7 @@ describe('StrategyLab', () => {
   })
 
   it('downloads filing numbers only for rules that read them', async () => {
+    localStorage.setItem('dash:strategy-lab-layout', JSON.stringify({ shown: ['chart'] }))
     open('/lab?count=5')
     expect(useData).not.toHaveBeenCalledWith('strategy-lab-filings.json')
     fireEvent.change(screen.getByLabelText('Only companies'), { target: { value: 'profitable' } })
@@ -81,6 +82,7 @@ describe('StrategyLab', () => {
   })
 
   it('downloads daily prices only for rules with a stop', async () => {
+    localStorage.setItem('dash:strategy-lab-layout', JSON.stringify({ shown: ['chart'] }))
     open('/lab?count=5')
     expect(useData).not.toHaveBeenCalledWith('strategy-lab-stops.json')
     fireEvent.change(screen.getByLabelText('Stop loss'), { target: { value: '15' } })

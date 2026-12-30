@@ -333,14 +333,22 @@ export default function StrategyLab() {
   // The daily lows are only downloaded once something on screen has a stop.
   const sweepStops = layout.shown.includes('sweep') && ['stop', 'trail'].includes(layout.sweep.key)
   const group = tab === 'saved' && !saved.length ? 'mine' : tab
-  const tableStops = layout.shown.includes('compare') && groupRows(group, savedRows).some((row) => hasStop(row.rule))
-  const needStops = hasStop(shown) || sweepStops || tableStops
-  const needFiled = usesFilings(shown) || (layout.shown.includes('compare') && groupRows(group, savedRows).some((row) => usesFilings(row.rule)))
+  const ruleStops = hasStop(shown) || sweepStops
+  const ruleFiled = usesFilings(shown)
+  const tableRows = layout.shown.includes('compare') ? groupRows(group, savedRows) : []
+  const tableStops = tableRows.some((row) => hasStop(row.rule))
+  const tableFiled = tableRows.some((row) => usesFilings(row.rule))
+  const needStops = ruleStops || tableStops
+  const needFiled = ruleFiled || tableFiled
   const stops = useData(needStops && panel ? 'strategy-lab-stops.json' : null)
   const filed = useData(needFiled && panel ? 'strategy-lab-filings.json' : null)
   const withFiled = useMemo(() => panel && filed.data?.tickers ? withFilings(panel, filed.data) : panel, [panel, filed.data])
   const lab = useMemo(() => withFiled && stops.data?.tickers ? withStops(withFiled, stops.data) : withFiled, [withFiled, stops.data])
-  const waiting = (needStops && !stops.data?.tickers && !stops.error) || (needFiled && !filed.data?.tickers && !filed.error)
+  const noStops = !stops.data?.tickers && !stops.error
+  const noFiled = !filed.data?.tickers && !filed.error
+  // The rule on screen only waits for what it reads itself; the table waits for what its rows read.
+  const waiting = (ruleStops && noStops) || (ruleFiled && noFiled)
+  const tableWaiting = (tableStops && noStops) || (tableFiled && noFiled)
 
   const update = (next) => { setLayout(next); store(LAYOUT_KEY, next) }
   const change = (next) => setParams(toParams(next), { replace: true })
@@ -388,7 +396,7 @@ export default function StrategyLab() {
   const preset = FORMULAS.find((item) => editable(item.rule) && toParams({ ...DEFAULT_RULE, ...item.rule }).toString() === key)
 
   const body = (id) => {
-    if (waiting && id !== 'picks') return <p className="board-record-sub" role="status">Loading more data for this rule…</p>
+    if ((id === 'compare' ? tableWaiting : waiting) && id !== 'picks') return <p className="board-record-sub" role="status">Loading more data for this rule…</p>
     if (id === 'sweep') return fixed ? <p className="board-record-sub">Build your own rule to try numbers on it.</p>
       : <Sweep lab={lab} rule={shown} sweep={layout.sweep} held={carried} over={drag?.over} onPick={change} onChange={(sweep) => update({ ...layout, sweep })} />
     if (id === 'compare') return <Compare lab={lab} group={group} savedRows={savedRows} onGroup={setTab} onOpen={open} onRemove={(row) => keep(saved.filter((text) => text !== row.text))} />
