@@ -340,6 +340,74 @@ def track_record_errors(payloads=None):
     return errors
 
 
+def strategy_stop_errors(stops, panel):
+    """The daily lows behind stop rules. They must describe the same months as the panel."""
+    schema = load(os.path.join(SCHEMA_DIR, "strategy-lab-stops.schema.json"))
+    errors = [f"strategy-lab-stops.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+              for problem in Draft202012Validator(schema).iter_errors(stops)]
+    if errors:
+        return errors
+    if stops["as_of"] != panel["as_of"] or stops["months"] != len(panel["months"]):
+        return ["strategy-lab-stops.json: does not match strategy-lab.json"]
+    for ticker, months in stops["tickers"].items():
+        if any(int(index) >= stops["months"] or lows != sorted(lows, reverse=True)
+               for index, lows in months.items()):
+            errors.append(f"strategy-lab-stops.json:tickers.{ticker}: lows are out of order or past the last month")
+    return errors
+
+
+def strategy_filing_errors(filed, panel):
+    """The filing numbers behind some rules. They must describe the same months as the panel."""
+    schema = load(os.path.join(SCHEMA_DIR, "strategy-lab-filings.schema.json"))
+    errors = [f"strategy-lab-filings.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+              for problem in Draft202012Validator(schema).iter_errors(filed)]
+    if errors:
+        return errors[:20]
+    if filed["months"] != len(panel["months"]) or filed["as_of"] != panel["as_of"]:
+        return ["strategy-lab-filings.json: does not match strategy-lab.json"]
+    for ticker, item in filed["tickers"].items():
+        for key, (start, values) in item.items():
+            if start + len(values) > filed["months"]:
+                errors.append(f"strategy-lab-filings.json:tickers.{ticker}.{key}: runs past the last month")
+    return errors
+
+
+def strategy_lab_errors(payload=None):
+    """The price panel every backtest on /lab reads. Skipped until it has been built."""
+    published = payload is None
+    if published:
+        path = os.path.join(DATA_DIR, "strategy-lab.json")
+        if not os.path.exists(path):
+            return []
+        payload = load(path)
+    schema = load(os.path.join(SCHEMA_DIR, "strategy-lab.schema.json"))
+    errors = [f"strategy-lab.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+              for problem in Draft202012Validator(schema).iter_errors(payload)]
+    if errors:
+        return errors
+    months, trades, market = payload["months"], payload["trade_days"], payload["market"]
+    for name, column in (("trade_days", trades), *((key, market[key]) for key in ("close", "next", "above_200", "golden"))):
+        if len(column) != len(months):
+            errors.append(f"strategy-lab.json:{name}: {len(column)} values for {len(months)} months")
+    if months != sorted(set(months)) or trades != sorted(set(trades)):
+        errors.append("strategy-lab.json: dates are not in order")
+    # Buying on or before the day a signal was read would be hindsight.
+    early = [day for day, trade in zip(months, trades) if trade <= day]
+    if early:
+        errors.append(f"strategy-lab.json: trades on or before their signal: {', '.join(early[:3])}")
+    for ticker, item in payload["tickers"].items():
+        for key, column in item.items():
+            if isinstance(column, list) and column[0] + len(column[1]) > len(months):
+                errors.append(f"strategy-lab.json:tickers.{ticker}.{key}: runs past the last month")
+    stops_path = os.path.join(DATA_DIR, "strategy-lab-stops.json")
+    if published and os.path.exists(stops_path):
+        errors.extend(strategy_stop_errors(load(stops_path), payload))
+    filed_path = os.path.join(DATA_DIR, "strategy-lab-filings.json")
+    if published and os.path.exists(filed_path):
+        errors.extend(strategy_filing_errors(load(filed_path), payload))
+    return errors
+
+
 def validate(production=False):
     errors = []
     payloads = {}
@@ -465,6 +533,7 @@ def validate(production=False):
     errors.extend(pre_breakout_screen_errors())
     errors.extend(catalyst_screen_errors())
     errors.extend(track_record_errors())
+    errors.extend(strategy_lab_errors())
 
     # Legacy political fixtures stay explicitly demo while the independent advisor and ETF
     # datasets are live.

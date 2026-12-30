@@ -460,6 +460,13 @@ jobs:
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must follow the track record build, whose price history and dates it reads.
         run: python pipeline/build_screen_lab.py || echo "::warning::Screen lab build failed; keeping the previous files"
+      - name: Update the strategy lab prices
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Publishes at most once a week. The first run also downloads history for companies
+        # the daily refresh never covered, which takes a few minutes.
+        timeout-minutes: 15
+        continue-on-error: true
+        run: python pipeline/build_strategy_lab.py --collect || echo "::warning::Strategy lab build failed; keeping the previous file"
       - name: Validate
         if: steps.refresh_window.outputs.should_run == 'true'
         run: python pipeline/validate_data.py

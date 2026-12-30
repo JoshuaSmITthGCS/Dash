@@ -156,7 +156,9 @@ export default function GrowthChart({
   ]
   const min = Math.min(...allValues)
   const max = Math.max(...allValues)
-  const bounds = { min: min - (max - min) * 0.08 || 0, max: max + (max - min) * 0.08 }
+  // A value that was never negative should not get a negative axis label.
+  const paddedMin = min - (max - min) * 0.08
+  const bounds = { min: (min >= 0 ? Math.max(0, paddedMin) : paddedMin) || 0, max: max + (max - min) * 0.08 }
   const ticks = [bounds.max, (bounds.max + bounds.min) / 2, bounds.min]
   // The y-axis gutter has to hold the widest formatted tick. At the old fixed 52 it did
   // not — "$24,178.00" is ~66px of 11px mono, so every chart clipped its axis labels to
