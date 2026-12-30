@@ -33,9 +33,8 @@ from pre_breakout_signals import (DEFAULT_CONFIG, PRE_BREAKOUT_EVIDENCE, PRE_BRE
                                   leg_coverage, legs_resolved_distribution, pre_breakout_scores,
                                   short_interest_change, signed_path_smoothness,
                                   volatility_contraction_score)
-from price_archive import load_series as archive_series_for
 from research_screens_v2 import industry_relative_returns, momentum_factors, momentum_path_smoothness
-from screen_inputs import (backtest_entry, latest_observations,
+from screen_inputs import (is_current, latest_observations, live_entry, live_range,
                            median_dollar_volume, universe_rows, with_current_price)
 from swing_signals import (high_52w_drawdown_sigmas, realized_volatility, trailing_return,
                            volume_surge)
@@ -112,25 +111,31 @@ def build_rows(universe, entry_for=None, observations=None, observation_rows=Non
     _read_observation_rows) -- distinct from ``observations`` because that leg needs more than
     just the latest value.
     """
-    entry_for = entry_for or backtest_entry
-    archive_for = archive_for or archive_series_for
+    entry_for = entry_for or live_entry
+    archive_for = archive_for or live_range
     config = config or DEFAULT_CONFIG
     observation_rows = observation_rows if observation_rows is not None else _read_observation_rows()
     observed_latest = observations if observations is not None else latest_observations()
     as_of = as_of or datetime.now(timezone.utc).date().isoformat()
 
-    prepared = []
+    prepared, stale = [], 0
     for row in universe:
         ticker = row.get("ticker")
         if not ticker or row.get("is_etf"):
             continue
-        entry = with_current_price(entry_for(ticker) or {}, row.get("price"),
+        history = entry_for(ticker) or {}
+        if not is_current(history, row.get("last_polled_at")):
+            stale += 1
+            continue
+        entry = with_current_price(history, row.get("price"),
                                    row.get("last_polled_at")) or {}
         dates, closes = entry.get("dates") or [], entry.get("closes") or []
         volumes = entry.get("volumes") or []
         if not closes or not dates:
             continue
         prepared.append((row, ticker, entry, dates, closes, volumes))
+    if stale:
+        LOG.warn(f"Pre-breakout screen: left out {stale} companies whose price history is out of date")
 
     rows = []
     for row, ticker, entry, dates, closes, volumes in prepared:
@@ -241,6 +246,8 @@ def publishable(scored):
 
 def payload(results, scored, generated_at, config):
     return {
+        # Lists published before this marker read a price history frozen on 2026-08-07.
+        "price_history": "current",
         "schema_version": SCHEMA_VERSION, "model_version": MODEL_VERSION,
         "config_version": CONFIG_VERSION, "generated_at": generated_at,
         "status": "success",

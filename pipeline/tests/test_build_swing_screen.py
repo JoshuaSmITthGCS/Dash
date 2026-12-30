@@ -756,7 +756,7 @@ def test_run_publishes_ranked_rows_with_their_evidence(monkeypatch, tmp_path):
                for row_index, row in enumerate(universe)}
     saved = {}
     monkeypatch.setattr(module, "universe_rows", lambda: universe)
-    monkeypatch.setattr(module, "backtest_entry", lambda ticker, root=None: entries.get(ticker))
+    monkeypatch.setattr(module, "live_entry", lambda ticker, root=None: entries.get(ticker))
     monkeypatch.setattr(module, "latest_observations", lambda: {})
     monkeypatch.setattr(module, "load_json", lambda name: None)
     monkeypatch.setattr(module, "save_json", lambda name, payload: saved.update({name: payload}))
@@ -800,7 +800,7 @@ def test_run_publishes_ranked_rows_with_their_evidence(monkeypatch, tmp_path):
 def test_run_publishes_an_unavailable_file_rather_than_nothing(monkeypatch):
     saved = {}
     monkeypatch.setattr(module, "universe_rows", lambda: [universe_row("AAA")])
-    monkeypatch.setattr(module, "backtest_entry", lambda ticker, root=None: None)
+    monkeypatch.setattr(module, "live_entry", lambda ticker, root=None: None)
     monkeypatch.setattr(module, "latest_observations", lambda: {})
     monkeypatch.setattr(module, "load_json", lambda name: None)
     monkeypatch.setattr(module, "save_json", lambda name, payload: saved.update({name: payload}))
