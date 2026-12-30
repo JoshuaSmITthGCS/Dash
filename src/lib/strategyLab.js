@@ -25,22 +25,68 @@ export const SORTS = {
   calm: { label: 'Smallest price swings' },
   biggest: { label: 'Biggest company' },
   everything: { label: 'Buy all of them' },
+  sales: { label: 'Fastest sales growth', facts: true },
+  profit: { label: 'Fastest profit growth', facts: true },
+  cheap: { label: 'Cheapest on earnings', facts: true },
+  cash: { label: 'Most free cash per dollar', facts: true },
+  quality: { label: 'Best return on capital', facts: true },
+  margin: { label: 'Widest operating margin', facts: true },
+  magic: { label: 'Cheap and high quality', facts: true },
+  fscore: { label: 'Strongest books (F-score)', facts: true },
+  dividend: { label: 'Highest dividend', facts: true },
+  buyback: { label: 'Most shares bought back', facts: true },
+  lowdebt: { label: 'Least debt', facts: true },
+  reaction: { label: 'Jumped on its last report', facts: true },
 }
+
+/** Filters on what a company had filed. A company with no figure does not pass. */
+export const NEEDS = {
+  none: { label: 'Anything' },
+  profitable: { label: 'Profitable', key: 'ey', passes: (value) => value > 0 },
+  growing: { label: 'Sales growing', key: 'sales', passes: (value) => value > 0 },
+  dividend: { label: 'Pays a dividend', key: 'div', passes: (value) => value > 0 },
+  buyback: { label: 'Buying back shares', key: 'shares', passes: (value) => value < 0 },
+  lowdebt: { label: 'Debt under half of equity', key: 'debt', passes: (value) => value < 50 },
+  strong: { label: 'F-score 7 or more', key: 'fscore', passes: (value) => value >= 7 },
+  beat: { label: 'Rose on its last report', key: 'react', passes: (value) => value > 0 },
+}
+
+/** Does a rule read the filing numbers, which are a separate download? */
+export const usesFilings = (rule) => Boolean(SORTS[rule.sort]?.facts) || Boolean(rule.need && rule.need !== 'none')
 
 export const DEFAULT_RULE = {
   sort: 'winners', lookback: 12, skip: 0, count: 5, pool: 'traded500', minScore: 0, sectors: 0,
-  hold: 12, start: 1, trend: 'none', stop: 0, trail: 0, take: 0, from: 2018,
+  hold: 12, start: 1, trend: 'none', stop: 0, trail: 0, take: 0, from: 2018, need: 'none',
 }
+
+// What the builder opens with. The trailing stop and take profit levels come from published tests,
+// see docs/STRATEGY-LAB.md. The listed rules keep their own exits.
+export const BUILDER_RULE = { ...DEFAULT_RULE, trail: 0.2, take: 3 }
 
 export const hasStop = (rule) => Boolean(rule.stop || rule.trail)
 
 /** Add the daily lows, so stops sell at the close that broke them instead of at month-end. */
 export const withStops = (lab, stops) => ({ ...lab, lows: stops.tickers })
 
+const FILING_SORTS = { sales: 'sales', profit: 'profit', cheap: 'ey', cash: 'fcf', quality: 'roic', margin: 'margin',
+  fscore: 'fscore', dividend: 'div', buyback: 'shares', lowdebt: 'debt', reaction: 'react' }
+// Banks, utilities and property companies are left out of "cheap and high quality", as its author does.
+const NO_MAGIC = new Set(['Financial Services', 'Utilities', 'Real Estate'])
+
 const dense = (packed, length) => {
   const output = new Array(length).fill(null)
   if (packed) packed[1].forEach((value, index) => { output[packed[0] + index] = value })
   return output
+}
+
+/** Add the filing numbers some rules read. */
+export function withFilings(lab, filed) {
+  const companies = lab.companies.map((company) => {
+    const item = filed.tickers[company.ticker]
+    const facts = item && Object.fromEntries(Object.entries(item).map(([key, packed]) => [key, dense(packed, lab.length)]))
+    return { ...company, facts }
+  })
+  return { ...lab, filed: true, companies, byTicker: new Map(companies.map((company) => [company.ticker, company])) }
 }
 
 /** Unpack the published file into per-company arrays, one slot per month plus today. */
@@ -102,6 +148,34 @@ const SORT_VALUES = {
   calm: (company, month) => company.vol[month] == null ? null : -company.vol[month],
   biggest: (company, month) => company.size[month] == null ? null : -company.size[month],
   everything: () => 0,
+  ...Object.fromEntries(Object.entries(FILING_SORTS).map(([sort, key]) => [sort, (company, month) => {
+    const value = company.facts?.[key]?.[month]
+    if (value == null) return null
+    // Fewer shares and less debt are better, and only real payers and real buyers count.
+    if (sort === 'buyback') return value < 0 ? -value : null
+    if (sort === 'dividend') return value > 0 ? value : null
+    return sort === 'lowdebt' ? -value : value
+  }])),
+  // Ranked in ``pick``: the value here only says the company can be ranked.
+  magic: (company, month) => NO_MAGIC.has(company.sector) || company.facts?.ebitev?.[month] == null
+    || company.facts?.roic?.[month] == null ? null : 0,
+}
+
+/** Sum of each company's place on earnings yield and on return on capital, lowest sum first. */
+function magicRank(rows, month) {
+  const score = new Map(rows.map((row) => [row, 0]))
+  for (const key of ['ebitev', 'roic']) {
+    [...rows].sort((a, b) => b.company.facts[key][month] - a.company.facts[key][month])
+      .forEach((row, place) => score.set(row, score.get(row) - place))
+  }
+  return rows.map((row) => ({ ...row, value: score.get(row) }))
+}
+
+const passes = (company, month, need) => {
+  const filter = NEEDS[need]
+  if (!filter?.key) return true
+  const value = company.facts?.[filter.key]?.[month]
+  return value != null && filter.passes(value)
 }
 
 const inPool = (company, month, pool) => {
@@ -135,16 +209,17 @@ export function risingSectors(lab, month, rule) {
 function candidates(lab, month, rule) {
   if (rule.tickers) return rule.tickers.map((ticker) => lab.byTicker.get(ticker)).filter((company) => company?.buy[month] != null)
   return lab.companies.filter((company) => inPool(company, month, rule.pool)
-    && (!rule.minScore || company.score[month] >= rule.minScore))
+    && (!rule.minScore || company.score[month] >= rule.minScore) && passes(company, month, rule.need))
 }
 
 /** The companies a rule buys at a month-end, best first. Uses nothing later than that close. */
 export function pick(lab, month, rule) {
   const value = SORT_VALUES[rule.tickers ? 'everything' : rule.sort]
-  const ranked = candidates(lab, month, rule)
+  let rows = candidates(lab, month, rule)
     .map((company) => ({ company, value: value(company, month, rule) }))
     .filter((row) => row.value != null)
-    .sort((a, b) => b.value - a.value || (a.company.traded[month] ?? 999) - (b.company.traded[month] ?? 999))
+  if (rule.sort === 'magic' && !rule.tickers) rows = magicRank(rows, month)
+  const ranked = rows.sort((a, b) => b.value - a.value || (a.company.traded[month] ?? 999) - (b.company.traded[month] ?? 999))
     .map((row) => row.company)
   const count = rule.tickers || rule.sort === 'everything' ? Infinity : rule.count
   if (!rule.sectors) return ranked.slice(0, count)
@@ -358,8 +433,11 @@ export function againstRandom(lab, result, runs = RANDOM_RUNS) {
   const signals = schedule(lab, rule)
   // Only companies that still exist today have scores, so a score rule is judged against scored ones.
   const scored = rule.sort === 'score' || rule.minScore > 0
+  // Likewise a filing rule is judged against companies that had the figure it reads.
+  const figures = [SORTS[rule.sort]?.facts && (FILING_SORTS[rule.sort] ?? 'ebitev'), NEEDS[rule.need]?.key].filter(Boolean)
   const pools = new Map(signals.map((month) => [month,
-    lab.companies.filter((company) => inPool(company, month, rule.pool) && (!scored || company.score[month] != null))]))
+    lab.companies.filter((company) => inPool(company, month, rule.pool) && (!scored || company.score[month] != null)
+      && figures.every((key) => company.facts?.[key]?.[month] != null))]))
   const sizes = new Map(result.periods.map((period) => [period.month, period.picks.length]))
   const random = seeded(20261230)
   const finals = []

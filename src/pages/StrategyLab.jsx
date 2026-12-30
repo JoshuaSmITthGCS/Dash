@@ -7,7 +7,8 @@ import { ScreenNavigation } from './ResearchScreen.jsx'
 import { useData } from '../lib/useData'
 import { useDrag } from '../lib/useDrag.js'
 import {
-  COST, DEFAULT_RULE, POOLS, SORTS, START_VALUE, againstRandom, backtest, hasStop, otherStarts, picksNow, prepare, withStops,
+  BUILDER_RULE, COST, DEFAULT_RULE, POOLS, SORTS, START_VALUE, againstRandom, backtest, hasStop, otherStarts, picksNow, prepare,
+  usesFilings, withFilings, withStops,
 } from '../lib/strategyLab.js'
 import { FORMULAS, GROUPS, NOT_TESTED } from '../lib/strategyFormulas.js'
 import {
@@ -22,8 +23,8 @@ const MODULES = {
 }
 const DEFAULT_LAYOUT = {
   shown: ['chart', 'sweep', 'compare', 'years'],
-  sweep: { key: 'count', values: { count: [1, 3, 5, 10, 20], hold: [1, 3, 6, 12], stop: [0, 10, 20, 30], trail: [0, 15, 25, 35],
-    take: [0, 25, 50, 100], lookback: [3, 6, 12, 24], minScore: [0, 60, 70, 80], sectors: [0, 1, 3, 5] } },
+  sweep: { key: 'count', values: { count: [1, 3, 5, 10, 20], hold: [1, 3, 6, 12], stop: [0, 10, 20, 30], trail: [0, 15, 20, 25],
+    take: [0, 50, 100, 300], lookback: [3, 6, 12, 24], minScore: [0, 60, 70, 80], sectors: [0, 1, 3, 5] } },
 }
 const SWEEPS = Object.keys(DEFAULT_LAYOUT.sweep.values)
 const money = (value) => `$${Math.round(value).toLocaleString('en-US')}`
@@ -87,9 +88,9 @@ function Block({ id, rule, onChange, held, armed, over, onPlace }) {
   </div>
 }
 
-const CORE = ['sort', 'count', 'hold', 'stop', 'trail', 'take']
+const CORE = ['sort', 'count', 'need', 'hold', 'stop', 'trail', 'take']
 
-const blocksFor = (rule, more) => ['sort', 'count', 'hold', 'stop', 'trail', 'take', 'lookback', 'minScore', 'sectors', 'pool', 'start', 'trend', 'from', 'skip']
+const blocksFor = (rule, more) => ['sort', 'count', 'need', 'hold', 'stop', 'trail', 'take', 'lookback', 'minScore', 'sectors', 'pool', 'start', 'trend', 'from', 'skip']
   .filter((id) => {
     if (!CORE.includes(id) && !more && rule[id] === DEFAULT_RULE[id]) return false
     if (id === 'count') return rule.sort !== 'everything'
@@ -150,6 +151,8 @@ function Warnings({ result, lab, noDaily }) {
     ? 'Daily prices could not load, so stops are only checked at month-end.'
     : 'A stop sells at the first daily close through it. A sudden gap sells well below the stop. Twenty companies, including Tesla, only have month-end prices.')
   if (rule.take) notes.push('Take profit is only checked at month-end.')
+  if (usesFilings(rule)) notes.push('Company figures come from SEC filings and only count once filed. Some companies have none that can be read, including Tesla, Exxon and many banks and foreign firms, so this rule could not pick them.')
+  if (rule.sort === 'reaction' || rule.need === 'beat') notes.push('Report dates are missing for nearly every company that later stopped trading, so this result is too kind.')
   if (result.lost) notes.push(`${result.lost} of ${result.picksMade.toLocaleString()} picks stopped having prices on file before they were sold. They are held at their last price.`)
   if (result.years < 3) notes.push('This is under three years of results. Treat it as a story, not evidence.')
   if (!notes.length) return null
@@ -331,10 +334,13 @@ export default function StrategyLab() {
   const sweepStops = layout.shown.includes('sweep') && ['stop', 'trail'].includes(layout.sweep.key)
   const group = tab === 'saved' && !saved.length ? 'mine' : tab
   const tableStops = layout.shown.includes('compare') && groupRows(group, savedRows).some((row) => hasStop(row.rule))
-  const need = hasStop(shown) || sweepStops || tableStops
-  const stops = useData(need && panel ? 'strategy-lab-stops.json' : null)
-  const lab = useMemo(() => panel && stops.data?.tickers ? withStops(panel, stops.data) : panel, [panel, stops.data])
-  const waiting = need && !stops.data?.tickers && !stops.error
+  const needStops = hasStop(shown) || sweepStops || tableStops
+  const needFiled = usesFilings(shown) || (layout.shown.includes('compare') && groupRows(group, savedRows).some((row) => usesFilings(row.rule)))
+  const stops = useData(needStops && panel ? 'strategy-lab-stops.json' : null)
+  const filed = useData(needFiled && panel ? 'strategy-lab-filings.json' : null)
+  const withFiled = useMemo(() => panel && filed.data?.tickers ? withFilings(panel, filed.data) : panel, [panel, filed.data])
+  const lab = useMemo(() => withFiled && stops.data?.tickers ? withStops(withFiled, stops.data) : withFiled, [withFiled, stops.data])
+  const waiting = (needStops && !stops.data?.tickers && !stops.error) || (needFiled && !filed.data?.tickers && !filed.error)
 
   const update = (next) => { setLayout(next); store(LAYOUT_KEY, next) }
   const change = (next) => setParams(toParams(next), { replace: true })
@@ -382,7 +388,7 @@ export default function StrategyLab() {
   const preset = FORMULAS.find((item) => editable(item.rule) && toParams({ ...DEFAULT_RULE, ...item.rule }).toString() === key)
 
   const body = (id) => {
-    if (waiting && id !== 'picks') return <p className="board-record-sub" role="status">Loading daily prices for stops…</p>
+    if (waiting && id !== 'picks') return <p className="board-record-sub" role="status">Loading more data for this rule…</p>
     if (id === 'sweep') return fixed ? <p className="board-record-sub">Build your own rule to try numbers on it.</p>
       : <Sweep lab={lab} rule={shown} sweep={layout.sweep} held={carried} over={drag?.over} onPick={change} onChange={(sweep) => update({ ...layout, sweep })} />
     if (id === 'compare') return <Compare lab={lab} group={group} savedRows={savedRows} onGroup={setTab} onOpen={open} onRemove={(row) => keep(saved.filter((text) => text !== row.text))} />
@@ -408,17 +414,19 @@ export default function StrategyLab() {
     {error || !panel ? <div className="card etf-state" role="alert"><strong>Strategy lab unavailable</strong><span>{error?.message || 'The price history has not been published yet.'}</span></div> : <div className="strategy-lab">
       <section className="card strategy-builder" aria-label="Your rule">
         {fixed ? <div className="strategy-fixed"><p>{fixed.detail}.</p>
-          <button type="button" className="secondary-button" onClick={() => change(DEFAULT_RULE)}>Build your own rule</button></div>
+          <button type="button" className="secondary-button" onClick={() => change(BUILDER_RULE)}>Build your own rule</button></div>
           : <>
             <Tray numbers={[...new Set([...NUMBERS, ...extra])].sort((a, b) => a - b)} held={held} bind={bind}
               onAdd={(number) => { setExtra((list) => [...list, number]); setHeld(number) }} />
             <div className="strategy-blocks">{blocksFor(rule, more).map((id) =>
               <Block key={id} id={id} rule={rule} onChange={setBlock} held={carried} armed={held != null} over={drag?.over} onPlace={(block) => drop(held, `block:${block}`)} />)}</div>
             <button type="button" className="strategy-link" aria-expanded={more} onClick={() => setMore(!more)}>{more ? 'Fewer blocks' : 'More blocks: sectors, score, lookback, month and more'}</button>
+            <p className="board-record-sub">New rules start with a 20% trailing stop and a 300% take profit, taken from published tests. On the data here the trailing stop has cost far more than it saved when holding for a year.</p>
+            {(rule.trail > 0 || rule.take > 0) && <button type="button" className="strategy-link" onClick={() => change({ ...rule, trail: 0, take: 0 })}>Turn both off</button>}
           </>}
       </section>
       <section className="card strategy-result" aria-label="Result" aria-busy={shown !== rule || waiting}>
-        {waiting ? <p role="status">Loading daily prices for stops…</p>
+        {waiting ? <p role="status">Loading more data for this rule…</p>
           : result ? <Summary lab={lab} result={result} title={fixed?.name ?? preset?.name ?? describe(shown)} noDaily={Boolean(stops.error)}
             onSave={fixed ? null : () => keep([key, ...saved])} saved={saved.includes(key)} />
           : <p className="board-record-note">There is no history for this combination. Try an earlier start year.</p>}
@@ -441,6 +449,8 @@ export default function StrategyLab() {
       <details className="card strategy-method"><summary>How the test works and what it cannot tell you</summary><ul>
         <li>Each rule looks at month-end prices and buys the next trading day. Every trade costs {(COST * 100).toFixed(1)}%. Dividends are included and taxes are not. Worst drop is measured month to month, so the real low was deeper.</li>
         <li>Cash earns nothing. A stop or trailing stop sells at the first daily close through it. A trailing stop follows the best month-end. Take profit and the cash switch are only checked at month-end.</li>
+        <li>The 20% trailing stop comes from a Swedish large-company study (1998 to 2009) that found 15% to 20% worked best. Studies disagree on whether stops help returns at all. Tests of take profit levels found little benefit below several hundred percent, so 300% rarely sells anything.</li>
+        <li>Company figures are what SEC filings said on each date. A company with no readable figure is left out of rules that use it.</li>
         <li>The list is the 500 most-traded US stocks at the time, not the S&amp;P 500, because the index’s past members are not on file. Results will differ from claims about the index.</li>
         <li>Prices cover {data.coverage.companies.toLocaleString()} companies since 2016, including {data.coverage.stopped} that have since stopped trading or lost coverage. Some companies that failed or were bought are missing, so results lean too high.</li>
         {data.coverage.not_collected > 0 && <li>{data.coverage.not_collected} large companies that still trade, such as Spotify and Cloudflare, have no history on file yet. No rule could buy them.</li>}

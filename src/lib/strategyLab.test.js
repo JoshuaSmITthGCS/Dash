@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FORMULAS } from './strategyFormulas.js'
-import { COST, againstRandom, backtest, pick, prepare, schedule, worstDrop } from './strategyLab.js'
+import { BUILDER_RULE, COST, againstRandom, backtest, pick, prepare, schedule, usesFilings, withFilings, worstDrop } from './strategyLab.js'
 import { fromParams, toParams } from './strategyRules.js'
 
 const LENGTH = 40 // January 2018 to April 2021
@@ -39,6 +39,33 @@ describe('strategy lab', () => {
     expect(trail.change).toBeCloseTo(1.6 * 0.7 - 1, 6)
     const take = backtest(lab, { count: 1, lookback: 6, from: 0, take: 0.5 }).periods[0].picks[0]
     expect(take.change).toBeCloseTo(0.6, 6)
+  })
+
+  it('ranks and filters on what was filed, and skips companies with no figure', () => {
+    const filled = (value) => [0, Array(LENGTH).fill(value)]
+    const lab = withFilings(panel({ A: company(steady(0)), B: company(steady(0)), C: company(steady(0)), D: company(steady(0)) }), {
+      tickers: {
+        A: { ey: filled(100), ebitev: filled(100), roic: filled(100), shares: filled(-30) },
+        B: { ey: filled(-20), ebitev: filled(300), roic: filled(900), shares: filled(10) },
+        C: { ey: filled(200), ebitev: filled(200), roic: filled(800), shares: filled(-80) },
+      },
+    })
+    const names = (rule) => pick(lab, 20, { sort: 'cheap', count: 9, pool: 'traded500', need: 'none', ...rule }).map((item) => item.ticker)
+    expect(names()).toEqual(['C', 'A', 'B'])
+    expect(names({ sort: 'buyback' })).toEqual(['C', 'A'])
+    expect(names({ sort: 'magic' }).sort()).toEqual(['A', 'B', 'C'])
+    expect(names({ sort: 'magic', count: 2 })[0]).not.toBe('A')
+    expect(names({ sort: 'biggest', need: 'profitable' })).toEqual([])
+    expect(names({ sort: 'everything', need: 'profitable' })).toEqual(['A', 'C'])
+    expect(usesFilings({ sort: 'winners', need: 'none' })).toBe(false)
+    expect(usesFilings({ sort: 'winners', need: 'growing' })).toBe(true)
+  })
+
+  it('opens with a trailing stop and take profit, and remembers when they are turned off', () => {
+    expect(fromParams(new URLSearchParams())).toEqual(BUILDER_RULE)
+    const off = toParams({ ...BUILDER_RULE, trail: 0, take: 0 })
+    expect(fromParams(off)).toMatchObject({ trail: 0, take: 0 })
+    expect(fromParams(new URLSearchParams('count=3'))).toMatchObject({ trail: 0, take: 0 })
   })
 
   it('ranks on the signal close and pays the next session price', () => {

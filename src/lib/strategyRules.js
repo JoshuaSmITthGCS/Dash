@@ -1,5 +1,5 @@
 // The blocks a rule is built from, and turning a rule into words, into a link, and back again.
-import { DEFAULT_RULE, POOLS, SORTS } from './strategyLab.js'
+import { BUILDER_RULE, DEFAULT_RULE, NEEDS, POOLS, SORTS } from './strategyLab.js'
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
   'September', 'October', 'November', 'December']
@@ -31,13 +31,14 @@ export const BLOCKS = {
   take: { label: 'Take profit', min: 0, max: 500, off: 'Off', ...percent },
   minScore: { label: 'Lowest score', min: 0, max: 95, off: 'Any', unit: ' or more' },
   sectors: { label: 'Rising sectors', min: 0, max: 11, off: 'All', unit: ' strongest' },
+  need: { label: 'Only companies', options: Object.keys(NEEDS), show: (key) => NEEDS[key].label },
   pool: { label: 'Choose from', options: Object.keys(POOLS), show: (key) => POOLS[key].short },
   trend: { label: 'Move to cash', options: Object.keys(TRENDS), show: (key) => TRENDS[key] },
   from: { label: 'Start in', min: 2018, max: 2035 },
   skip: { label: 'Latest month', options: [0, 1], show: (value) => value ? 'Ignored' : 'Counted' },
 }
 
-export const NUMBERS = [1, 3, 5, 10, 12, 15, 20, 25, 30, 50, 70]
+export const NUMBERS = [1, 3, 5, 10, 12, 15, 20, 25, 30, 50, 70, 300]
 
 export const toShown = (key, value) => BLOCKS[key].scale ? Math.round(value * BLOCKS[key].scale) : value
 
@@ -61,18 +62,23 @@ export const shownText = (key, value) => {
 /** A rule the blocks can show. Fixed lists and fund rules can only be run from the table. */
 export const editable = (rule) => !rule.tickers && !rule.index
 
-/** Put a rule in the address bar. Only what differs from the default is written. */
+/**
+ * Put a rule in the address bar. Only what differs from the plain rule is written, except the two
+ * exits the builder fills in itself, so turning one off survives a reload.
+ */
 export function toParams(rule) {
   const params = new URLSearchParams()
   for (const key of Object.keys(BLOCKS)) {
-    if (rule[key] !== undefined && rule[key] !== DEFAULT_RULE[key]) params.set(key, rule[key])
+    const always = key === 'trail' || key === 'take'
+    if (rule[key] !== undefined && (always || rule[key] !== DEFAULT_RULE[key])) params.set(key, rule[key])
   }
   return params
 }
 
 /** Read a rule from the address bar. Anything a block cannot hold falls back to the default. */
 export function fromParams(params) {
-  const rule = { ...DEFAULT_RULE }
+  // An address with no settings is a fresh visit.
+  const rule = Object.keys(BLOCKS).some((key) => params.has(key)) ? { ...DEFAULT_RULE } : { ...BUILDER_RULE }
   for (const [key, block] of Object.entries(BLOCKS)) {
     const text = params.get(key)
     if (text === null) continue
@@ -95,11 +101,30 @@ const SORT_WORDS = {
   calm: () => 'with the smallest price swings',
   biggest: () => 'that are the biggest companies',
   everything: () => '',
+  sales: () => 'with the fastest sales growth',
+  profit: () => 'with the fastest profit growth',
+  cheap: () => 'that are cheapest on earnings',
+  cash: () => 'with the most free cash per dollar of price',
+  quality: () => 'with the best return on capital',
+  margin: () => 'with the widest operating margins',
+  magic: () => 'that are cheap and earn well on their capital',
+  fscore: () => 'with the strongest books',
+  dividend: () => 'with the highest dividends',
+  buyback: () => 'that bought back the most shares',
+  lowdebt: () => 'with the least debt',
+  reaction: () => 'that rose most on their last earnings report',
+}
+
+const NEED_WORDS = {
+  profitable: 'that are profitable', growing: 'with growing sales', dividend: 'that pay a dividend',
+  buyback: 'buying back shares', lowdebt: 'with little debt', strong: 'with an F-score of 7 or more',
+  beat: 'that rose on their last report',
 }
 
 export function describe(rule) {
   const what = rule.sort === 'everything' ? 'every stock' : rule.count === 1 ? 'the 1 stock' : `the ${rule.count} stocks`
   const parts = [`Buy ${what} ${SORT_WORDS[rule.sort](rule)}`.trim()]
+  if (NEED_WORDS[rule.need]) parts.push(`only ones ${NEED_WORDS[rule.need]}`)
   if (rule.minScore) parts.push(`scoring ${rule.minScore} or more`)
   if (rule.sectors) parts.push(`from the ${rule.sectors === 1 ? 'strongest sector' : `${rule.sectors} strongest sectors`}`)
   const when = rule.hold === 1 ? 'every month'

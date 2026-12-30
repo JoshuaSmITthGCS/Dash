@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strategy lab filing numbers",
+  "description": "Per company, what its SEC filings and earnings releases said at each month-end, as [first month index, values]. Shares are in tenths of a percent, debt is percent of equity. Loaded only when a rule uses them.",
+  "type": "object",
+  "required": ["schema_version", "as_of", "months", "tickers"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "as_of": { "type": "string" },
+    "months": { "type": "integer", "minimum": 24 },
+    "tickers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "patternProperties": {
+          "^(ey|ebitev|fcf|div|sales|profit|roic|margin|debt|shares|fscore|react)$": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "integer", "minimum": 0 },
+              { "type": "array", "items": { "type": ["integer", "null"] } }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    }
+  }
+}

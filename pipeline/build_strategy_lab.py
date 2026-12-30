@@ -37,6 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import screen_inputs  # noqa: E402
+import strategy_lab_filings as filings  # noqa: E402
 import track_record_store  # noqa: E402
 from common import LOG, STORE_DIR, load_json, save_json  # noqa: E402
 from panel_io import load_panel  # noqa: E402
@@ -47,6 +48,8 @@ MISSING_PATH = os.path.join(HERE, "config", "strategy_lab_sectors.json")
 OUTPUT = "strategy-lab.json"
 STOPS_OUTPUT = "strategy-lab-stops.json"
 STOPS_VERSION = 1
+FILINGS_OUTPUT = "strategy-lab-filings.json"
+FILINGS_VERSION = 1
 # A new low is only kept when it is this much below the last one kept, in hundredths of a percent.
 LOW_STEP = 50
 SCHEMA_VERSION = 1
@@ -264,6 +267,7 @@ def build_seed(trading_days):
     tickers = [ticker for ticker in tickers if not foreign_otc(ticker)]
     first = (date.fromisoformat(months[0][0]) - timedelta(days=400)).isoformat()
     rows, pinned = {}, set()
+    announced = filings.releases()
     for ticker in tickers:
         entry = screen_inputs.backtest_entry(ticker)
         if entry:
@@ -283,6 +287,10 @@ def build_seed(trading_days):
         if len(dates) < 60 or max(closes) > MAX_PLAUSIBLE_CLOSE:
             continue
         series = [month_row(dates, closes, volumes, day, following) for day, following in months]
+        moves = filings.reactions(dates, closes, announced.get(ticker, []))
+        for (day, _), row in zip(months, series):
+            if row:
+                row["react"] = filings.latest_reaction(moves, day)
         counts = shares.get(ticker)
         fallback = SHARES_BY_HAND.get(ticker) or recent_shares(entry)
         for (day, _), row in zip(months, series):
@@ -312,7 +320,8 @@ def build_seed(trading_days):
     for ticker, series in rows.items():
         if ticker in pinned or any(row and row.get("traded") for row in series):
             panel[ticker] = {key: [row.get(key) if row else None for row in series]
-                             for key in (*FIELDS, "lows")}
+                             for key in (*FIELDS, *KEPT)}
+            panel[ticker]["cap"] = [round(value / 1e6) if value else None for value in panel[ticker]["cap"]]
             last = series[-1] or {}
             panel[ticker]["last"] = {key: last.get(key) for key in ("dollars", "cap")}
     return {"months": [list(pair) for pair in months], "tickers": panel,
@@ -344,6 +353,8 @@ def seed_scores(days):
 
 
 FIELDS = ("close", "next", "low", "high", "vol", "traded", "size")
+# In the seed only: the lows go to the stops file, size and report moves to the filings file.
+KEPT = ("lows", "cap", "react")
 
 
 def write_seed(seed):
@@ -407,7 +418,7 @@ def following_session(dates, closes, index, day, limit=5):
     return round((closes[after] / closes[index] - 1) * 1e4)
 
 
-def extend(seed, trading_days, recorded, series_for=recent_series):
+def extend(seed, trading_days, recorded, series_for=recent_series, announced=None):
     """Add every finished month after the seed. Returns (months, tickers, last prices, splits)."""
     today = trading_days[-1]
     anchor = seed["months"][-1][0]
@@ -441,6 +452,7 @@ def extend(seed, trading_days, recorded, series_for=recent_series):
         closes = [value * scale for value in closes]
         lows[ticker] = [running_lows(dates, closes, bought, until)
                         for bought, until in zip(buys, [*buys[1:], today])]
+        moves = filings.reactions(dates, closes, (announced or {}).get(ticker, []))
         end = _at(dates, today)
         final[ticker] = round_price(closes[end]) if end is not None else None
         last = columns["last"]
@@ -455,6 +467,7 @@ def extend(seed, trading_days, recorded, series_for=recent_series):
             grown = row["close"] / base
             row["dollars"] = row["dollars"] or (last["dollars"] and last["dollars"] * grown)
             row["cap"] = last["cap"] and last["cap"] * grown
+            row["react"] = filings.latest_reaction(moves, day)
             added[ticker][position] = row
     for position, (day, _) in enumerate(months):
         rank_month({ticker: rows[position] for ticker, rows in added.items() if rows[position]}, day)
@@ -530,10 +543,33 @@ def pack_lows(seed, lows):
     return output
 
 
+def filing_columns(seed, months, added, companies):
+    """{ticker: {key: [start, values]}} for every company a rule could ever pick."""
+    every = [day for day, _ in seed["months"]] + [day for day, _ in months]
+    output = {}
+    for ticker, columns in sorted(seed["tickers"].items()):
+        if not (any(columns["traded"]) or ticker in seed["scores"]):
+            continue
+        later = [row or {} for row in added[ticker]]
+        caps = [value and value * 1e6 for value in columns.get("cap") or [None] * len(seed["months"])]
+        caps += [row.get("cap") for row in later]
+        company = companies.get(ticker)
+        rows = [filings.values(company, day, cap) if company and close else {}
+                for day, cap, close in zip(every, caps, columns["close"] + [row.get("close") for row in later])]
+        item = {key: trim([row.get(key) for row in rows]) for key in filings.KEYS}
+        item["react"] = trim((columns.get("react") or [None] * len(seed["months"]))
+                             + [row.get("react") for row in later])
+        item = {key: value for key, value in item.items() if value}
+        if item:
+            output[ticker] = item
+    return output
+
+
 def build(seed, index_history, days):
-    """(panel, stops): the file the page always reads, and the one stop rules add."""
+    """(panel, stops, filed): the file the page always reads, and the two that rules add."""
     trading_days = index_history["dates"]
-    months, added, final, repaired, lows = extend(seed, trading_days, recorded_prices(days))
+    months, added, final, repaired, lows = extend(seed, trading_days, recorded_prices(days),
+                                                  announced=filings.releases())
     scores_added = live_scores(months, days)
     names, sectors = names_and_sectors()
     every = [tuple(pair) for pair in seed["months"]] + months
@@ -554,6 +590,8 @@ def build(seed, index_history, days):
     latest = trading_days[-1]
     stops = {"schema_version": STOPS_VERSION, "as_of": latest, "months": len(every),
              "tickers": pack_lows(seed, lows)}
+    filed = {"schema_version": FILINGS_VERSION, "as_of": latest, "months": len(every),
+             "tickers": filing_columns(seed, months, added, filings.load(set(seed["tickers"])))}
     return {
         "schema_version": SCHEMA_VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -575,7 +613,7 @@ def build(seed, index_history, days):
             "splits_undone": repaired,
             "not_collected": sum(1 for ticker in wanted_companies() if ticker not in tickers),
         },
-    }, stops
+    }, stops, filed
 
 
 def due(existing, as_of):
@@ -663,9 +701,10 @@ def main(argv=None):
     new_companies = args.collect and collect(today, days)
     if args.seed or new_companies:
         write_seed(build_seed(index_history["dates"]))
-    payload, stops = build(read_seed(), index_history, days)
+    payload, stops, filed = build(read_seed(), index_history, days)
     save_json(OUTPUT, payload)
     save_json(STOPS_OUTPUT, stops)
+    save_json(FILINGS_OUTPUT, filed)
     LOG.info(f"strategy lab: {payload['coverage']['companies']} companies, "
              f"{len(payload['months'])} month-ends to {payload['as_of']}")
     return 0

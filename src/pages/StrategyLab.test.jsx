@@ -13,14 +13,15 @@ vi.mock('../lib/strategyLab.js', async (original) => {
 const read = (file) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
 const data = read('strategy-lab.json')
 const stops = read('strategy-lab-stops.json')
-const files = (file) => ({ data: file === 'strategy-lab-stops.json' ? stops : file ? data : null, loading: false, error: null })
+const filings = read('strategy-lab-filings.json')
+const files = (file) => ({ data: file === 'strategy-lab-stops.json' ? stops : file === 'strategy-lab-filings.json' ? filings : file ? data : null, loading: false, error: null })
 const open = (path = '/lab') => render(<MemoryRouter initialEntries={[path]}><StrategyLab /></MemoryRouter>)
 
 describe('StrategyLab', () => {
   beforeEach(() => { localStorage.clear(); useData.mockReset(); useData.mockImplementation(files) })
 
   it('reruns when the rule changes', async () => {
-    open()
+    open('/lab?count=5')
     const result = screen.getByRole('region', { name: 'Result' })
     expect(within(result).getByRole('heading', { level: 2 })).toHaveTextContent('Last year’s top 5')
     fireEvent.change(screen.getByLabelText('How many'), { target: { value: '10' } })
@@ -44,7 +45,7 @@ describe('StrategyLab', () => {
     open('/lab?count=3')
     fireEvent.click(screen.getByRole('button', { name: 'Save to compare' }))
     expect(within(screen.getByRole('region', { name: 'Result' })).getByRole('button', { name: 'Saved' })).toBeDisabled()
-    expect(JSON.parse(localStorage.getItem('dash:strategy-lab-saved'))).toEqual(['count=3'])
+    expect(JSON.parse(localStorage.getItem('dash:strategy-lab-saved'))).toEqual(['count=3&trail=0&take=0'])
   })
 
   it('keeps the less used blocks folded until asked, unless one is set', () => {
@@ -63,8 +64,24 @@ describe('StrategyLab', () => {
     await waitFor(() => expect(screen.getByLabelText('How many')).toHaveValue(20))
   })
 
-  it('downloads daily prices only for rules with a stop', async () => {
+  it('opens with the researched exits, and can turn them off', async () => {
     open()
+    expect(screen.getByLabelText('Trailing stop')).toHaveValue(20)
+    expect(screen.getByLabelText('Take profit')).toHaveValue(300)
+    fireEvent.click(screen.getByRole('button', { name: 'Turn both off' }))
+    await waitFor(() => expect(screen.getByLabelText('Trailing stop')).toHaveValue(null))
+    expect(screen.getByLabelText('Take profit')).toHaveValue(null)
+  })
+
+  it('downloads filing numbers only for rules that read them', async () => {
+    open('/lab?count=5')
+    expect(useData).not.toHaveBeenCalledWith('strategy-lab-filings.json')
+    fireEvent.change(screen.getByLabelText('Only companies'), { target: { value: 'profitable' } })
+    await waitFor(() => expect(useData).toHaveBeenCalledWith('strategy-lab-filings.json'))
+  })
+
+  it('downloads daily prices only for rules with a stop', async () => {
+    open('/lab?count=5')
     expect(useData).not.toHaveBeenCalledWith('strategy-lab-stops.json')
     fireEvent.change(screen.getByLabelText('Stop loss'), { target: { value: '15' } })
     await waitFor(() => expect(useData).toHaveBeenCalledWith('strategy-lab-stops.json'))

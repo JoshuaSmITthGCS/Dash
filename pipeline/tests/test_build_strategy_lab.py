@@ -1,7 +1,8 @@
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import build_strategy_lab as lab
+import strategy_lab_filings as filings
 import validate_data
 
 
@@ -138,3 +139,45 @@ def test_every_company_on_the_collect_list_has_a_sector():
         listed = json.load(handle)["collect_history"]
     _, sectors = lab.names_and_sectors()
     assert [ticker for ticker in listed if not sectors.get(ticker)] == []
+
+
+def filing(concept, start, end, filed, value):
+    kind = "instant" if start is None else "annual"
+    return {"concept": concept, "period_start": start, "period_end": end, "filed": filed,
+            "available_at": filed, "value": value, "period_type": kind}
+
+
+def test_a_figure_only_counts_once_filed():
+    rows = [filing("net_income", "2025-01-01", "2025-12-31", "2026-02-20", 50.0),
+            filing("revenue", "2025-01-01", "2025-12-31", "2026-02-20", 500.0)]
+    company = filings.Company(rows, [])
+    assert filings.values(company, "2026-01-30", 1000.0) == {}
+    assert filings.values(company, "2026-02-27", 1000.0)["ey"] == 50
+
+
+def test_a_revenue_tag_that_stopped_does_not_hide_current_profit():
+    rows = [filing("revenue", "2014-01-01", "2014-12-31", "2015-02-20", 500.0),
+            filing("net_income", "2025-01-01", "2025-12-31", "2026-02-20", 50.0)]
+    facts = filings.Company(rows, []).at("2026-03-31")
+    assert facts["net_income"] == 50 and facts["revenue"] is None
+
+
+def test_report_move_runs_from_the_last_close_before_the_news():
+    days = ["2026-04-29", "2026-04-30", "2026-05-01"]
+    closes = [100.0, 110.0, 121.0]
+    before_open = datetime(2026, 4, 30, 7, 0, tzinfo=filings.EASTERN)
+    after_close = datetime(2026, 4, 30, 16, 30, tzinfo=filings.EASTERN)
+    assert filings.reactions(days, closes, [before_open]) == [("2026-04-30", 100)]
+    moves = filings.reactions(days, closes, [after_close])
+    assert moves == [("2026-05-01", 100)]
+    assert filings.latest_reaction(moves, "2026-04-30") is None
+    assert filings.latest_reaction(moves, "2026-05-29") == 100
+    assert filings.latest_reaction(moves, "2026-12-31") is None
+
+
+def test_filing_file_must_match_the_panel():
+    panel = {"months": ["2026-01-30"] * 24, "as_of": "2026-02-01"}
+    filed = {"schema_version": 1, "as_of": "2026-02-01", "months": 24, "tickers": {"A": {"ey": [23, [1]]}}}
+    assert validate_data.strategy_filing_errors(filed, panel) == []
+    filed["tickers"]["A"]["ey"] = [23, [1, 2]]
+    assert "runs past" in validate_data.strategy_filing_errors(filed, panel)[0]

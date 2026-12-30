@@ -351,6 +351,22 @@ def strategy_stop_errors(stops, panel):
     return errors
 
 
+def strategy_filing_errors(filed, panel):
+    """The filing numbers behind some rules. They must describe the same months as the panel."""
+    schema = load(os.path.join(SCHEMA_DIR, "strategy-lab-filings.schema.json"))
+    errors = [f"strategy-lab-filings.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+              for problem in Draft202012Validator(schema).iter_errors(filed)]
+    if errors:
+        return errors[:20]
+    if filed["months"] != len(panel["months"]) or filed["as_of"] != panel["as_of"]:
+        return ["strategy-lab-filings.json: does not match strategy-lab.json"]
+    for ticker, item in filed["tickers"].items():
+        for key, (start, values) in item.items():
+            if start + len(values) > filed["months"]:
+                errors.append(f"strategy-lab-filings.json:tickers.{ticker}.{key}: runs past the last month")
+    return errors
+
+
 def strategy_lab_errors(payload=None):
     """The price panel every backtest on /lab reads. Skipped until it has been built."""
     published = payload is None
@@ -381,6 +397,9 @@ def strategy_lab_errors(payload=None):
     stops_path = os.path.join(DATA_DIR, "strategy-lab-stops.json")
     if published and os.path.exists(stops_path):
         errors.extend(strategy_stop_errors(load(stops_path), payload))
+    filed_path = os.path.join(DATA_DIR, "strategy-lab-filings.json")
+    if published and os.path.exists(filed_path):
+        errors.extend(strategy_filing_errors(load(filed_path), payload))
     return errors
 
 

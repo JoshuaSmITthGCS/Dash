@@ -12,6 +12,8 @@ work". `docs/VALIDATION-METHODOLOGY.md` still decides what changes the score.
 | `pipeline/config/strategy_lab_sectors.json` | Sectors for companies outside today's universe, and the companies still to collect. |
 | `public/data/strategy-lab.json` | The seed plus every month since. All the page reads unless a rule has a stop. |
 | `public/data/strategy-lab-stops.json` | Each new daily low after a purchase date. Downloaded only for stop and trailing-stop rules. |
+| `public/data/strategy-lab-filings.json` | What SEC filings and earnings releases said at each month-end. Downloaded only for rules that use them. |
+| `pipeline/strategy_lab_filings.py` | Builds that file from `pipeline/data/pit/`. |
 | `src/lib/strategyLab.js` | The backtest engine. Runs in the browser. |
 | `src/lib/strategyFormulas.js` | The listed rules, with each source's own claim. Add a rule here. |
 | `src/lib/strategyRules.js` | The blocks, their limits, and the link format. Add a setting here. |
@@ -39,10 +41,43 @@ rebuilds the seed, so past results will shift slightly.
 - **Random check.** 200 portfolios of the same size, bought from the same list on the same days.
   Rules that use scores are compared with scored companies only.
 
+## Company figures
+
+Sales and profit growth, earnings and free cash yield, return on capital, operating margin, debt,
+dividends, buybacks and Piotroski's nine checks come from the point-in-time SEC store. A figure
+counts from the day it was filed. A full-year figure is accepted for up to 460 days after the
+period ended and anything else for 200. "Jumped on its last report" is the move from the last
+close before an 8-K earnings release to the next close, kept for 100 days.
+
+Roughly 450 of the 500 most traded companies have an earnings figure and fewer have the others.
+Tesla, Exxon and many banks and foreign filers have no readable figure, so these rules cannot pick
+them. "Cheap and high quality" leaves out banks, utilities and property companies.
+
+Not testable yet: congress trades, 13F holdings, insider buying, analyst estimates, news sentiment
+and options, because the dated history on file is too short.
+
+## Default exits
+
+The builder opens with a 20% trailing stop and a 300% take profit. Listed rules keep their own.
+
+- Trailing stop: Snorrason and Yusupov (2009) tested 5% to 55% on OMX Stockholm 30 stocks, 1998 to
+  2009, and found 15% to 20% trailing stops did best
+  ([summary](https://www.quant-investing.com/blog/truths-about-stop-losses-that-nobody-wants-to-believe)).
+  Han, Zhou and Zhu found a monthly 15% stop tamed momentum crashes, 1926 to 2013
+  ([paper](https://smallake.kr/wp-content/uploads/2017/03/SSRN-id2407199.pdf)). Both rebalance
+  monthly or quarterly.
+- Take profit: a 2010 to 2025 backtest found no meaningful gain at any level, and mostly extra
+  trading under 200% ([backtest](https://thealphaengineer.substack.com/p/take-profit-rules-backtest)).
+  It is not peer reviewed. 300% rarely sells anything.
+
+On the data here the 20% trailing stop hurts one-year holds badly. Last year's top 5 made 35.7% a
+year from 2018 without it and 1.7% with it, because a stopped holding sits in cash until January.
+
 ## What makes results too good
 
 - Prices of most companies that failed or were bought before 2025 are missing.
 - Scores before August 2026 were replayed for companies that exist today, so score rules never
   meet a failure. They start in August 2021, and the model changed on 2026-08-24.
+- Company figures and especially report dates are thinner for companies that later stopped trading.
 - 2018 to 2026 was one long rise led by large technology companies.
 - Dozens of rules on one decade will produce winners by chance. The page says so beside the table.
