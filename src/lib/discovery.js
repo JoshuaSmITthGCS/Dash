@@ -86,7 +86,7 @@ export function figuresDisagree(row) {
 }
 
 /** "Dec 5" from a published calendar date. */
-export const shortDay = (day) => (day ? new Date(`${String(day).slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '')
+export const shortDay = (day, year = false) => (day ? new Date(`${String(day).slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(year && { year: 'numeric' }) }) : '')
 
 /** One row per covered company, funds left out, with history and disclosures attached. */
 export function buildCompanies(report, discovery, inside) {
@@ -154,8 +154,9 @@ export function disclosedBuyers(row) {
 
 /**
  * The automatic finds. Each is a plain rule, the sentence that says why a company matched, and
- * the reason the pattern can mislead. `warning` finds are things to be careful of. None of
- * these patterns has been tested against later returns by this project, and the page says so.
+ * the reason the pattern can mislead. `warning` finds are things to be careful of. The
+ * pipeline runs these same rules (scripts/run-finds.mjs) to measure what matches did next, so
+ * rerun pipeline/backfill_find_store.py after changing one.
  */
 export const FINDS = [
   {

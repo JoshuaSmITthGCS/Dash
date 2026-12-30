@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "as_of",
+    "since",
+    "written_on",
+    "cost",
+    "months_needed",
+    "finds"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "since": {
+      "type": "string",
+      "format": "date"
+    },
+    "written_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "months_needed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "finds": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "matched",
+          "since",
+          "horizons"
+        ],
+        "properties": {
+          "matched": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "since": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "horizons": {
+            "type": "object",
+            "required": [
+              "1m",
+              "3m"
+            ],
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "average": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "sp500": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "ahead": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "median_ahead": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "beat_share": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "every_company": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "unpriced": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "replayed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "verdict": {
+                  "enum": [
+                    "early",
+                    "unclear",
+                    "ahead",
+                    "behind"
+                  ]
+                },
+                "verdict_from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                }
+              },
+              "required": [
+                "count",
+                "average",
+                "sp500",
+                "ahead",
+                "median_ahead",
+                "beat_share",
+                "every_company",
+                "unpriced",
+                "replayed",
+                "verdict",
+                "verdict_from"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

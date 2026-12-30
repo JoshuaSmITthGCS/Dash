@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "covered",
+    "waiting",
+    "companies"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "covered": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "waiting": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "companies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "status",
+          "checked",
+          "method"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "enum": [
+              "compared",
+              "partial",
+              "unreadable",
+              "first-report",
+              "foreign",
+              "not-found"
+            ]
+          },
+          "checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "method": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "filed": {
+            "type": "string",
+            "format": "date"
+          },
+          "period": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://www\\.sec\\.gov/Archives/"
+          },
+          "accession": {
+            "type": "string"
+          },
+          "share_new": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "new": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "removed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rewritten": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "first": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "const": "compared"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "filed",
+            "url",
+            "share_new",
+            "new",
+            "removed",
+            "rewritten",
+            "topics"
+          ]
+        }
+      }
+    }
+  }
+}

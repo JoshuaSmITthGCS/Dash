@@ -2,16 +2,18 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { Loading } from '../components/Bits.jsx'
 import CompanyLogo from '../components/CompanyLogo.jsx'
+import FindResult from '../components/FindResult.jsx'
 import FindToday from '../components/FindToday.jsx'
 import Icon from '../components/Icons.jsx'
 import StockExplorer from '../components/StockExplorer.jsx'
-import { companyOfTheDay, plural } from '../lib/discovery.js'
+import { companyOfTheDay, plural, shortDay } from '../lib/discovery.js'
+import { useData } from '../lib/useData.js'
 import { useCompanies, useMyTickers } from '../lib/useCompanies.js'
 import { localDay } from '../lib/deviceStore.js'
 
 const FIRST = 4
 
-function FindCard({ find, matches, held, watched }) {
+function FindCard({ find, matches, result, held, watched }) {
   const [open, setOpen] = useState(false)
   const shown = open ? matches.slice(0, 40) : matches.slice(0, FIRST)
   return <section className="find-card glass" aria-labelledby={`find-${find.id}`}>
@@ -24,10 +26,12 @@ function FindCard({ find, matches, held, watched }) {
     {matches.length > FIRST && <button type="button" className="text-button" aria-expanded={open} onClick={() => setOpen(!open)}>
       {open ? 'Show fewer' : `Show ${matches.length > 40 ? 'the top 40' : `all ${matches.length}`}`}</button>}
     <p className="find-catch"><strong>The catch:</strong> {find.catch}</p>
+    {result && <FindResult result={result} />}
   </section>
 }
 
 function Finds({ finds, companies, held, watched }) {
+  const { data: results } = useData('find-results.json')
   const [mine, setMine] = useState(false)
   const pick = useMemo(() => companyOfTheDay(finds, localDay()), [finds])
   const isMine = (ticker) => held.has(ticker) || watched.has(ticker)
@@ -35,13 +39,18 @@ function Finds({ finds, companies, held, watched }) {
     .filter(({ matches }) => matches.length)
   const ideas = shown.filter(({ find }) => !find.warning)
   const warnings = shown.filter(({ find }) => find.warning)
-  const grid = (items) => <div className="find-grid">{items.map((item) => <FindCard key={item.find.id} {...item} held={held} watched={watched} />)}</div>
+  const grid = (items) => <div className="find-grid">{items.map((item) => <FindCard key={item.find.id} {...item} result={results?.finds?.[item.find.id]} held={held} watched={watched} />)}</div>
   return <>
     {pick && !mine && <FindToday pick={pick} className="tile find-today--wide"><Link to={`/stock/${pick.row.ticker}`}>Read the research</Link></FindToday>}
     <div className="find-bar">
-      <p>Patterns checked across {companies.length} companies. They are places to start reading, and have not been tested against later returns.</p>
+      <p>Patterns checked across {companies.length} companies. They are places to start reading, not proven ways to pick stocks.</p>
       {(held.size > 0 || watched.size > 0) && <button type="button" className={`tab${mine ? ' active' : ''}`} aria-pressed={mine} onClick={() => setMine(!mine)}>Only stocks I own or watch</button>}
     </div>
+    {results && <details className="find-method"><summary>How each find is tested</summary>
+      <p>A company counts from the day it enters a find. Its return over the next one and three months, after a {(results.cost * 100).toFixed(1)}% trading cost, is set against the S&P 500 over the same days. History starts on {shortDay(results.since, true)}.</p>
+      <p>The rules were written on {shortDay(results.written_on, true)}. Results that started earlier come from running them over what this site published at the time, so they are a look back and not picks anyone followed. New matches are added after every refresh.</p>
+      <p>Stocks picked in the same weeks rise and fall together, and testing {finds.length} finds at once means one can look good by luck. So a find needs {results.months_needed} months of starting dates and a gap well beyond its normal swings before it gets a verdict.</p>
+    </details>}
     {ideas.length > 0 && <><h2 className="find-heading">Ideas to look into</h2>{grid(ideas)}</>}
     {warnings.length > 0 && <><h2 className="find-heading">Be careful with these</h2>{grid(warnings)}</>}
     {!shown.length && <div className="report-empty-state"><h2>Nothing matches right now</h2><p>None of your stocks fit a pattern in the latest data.</p></div>}

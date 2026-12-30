@@ -61,6 +61,12 @@ def slim(row):
     }
 
 
+def slim_day(day, rows):
+    hashes = [row.get("config_hash") for row in rows.values()]
+    return {"date": day, "config": max(set(hashes), key=hashes.count),
+            "rows": {ticker: slim(row) for ticker, row in rows.items()}}
+
+
 def load_days(store=PIT_STORE, start=HISTORY_START):
     """``(days, latest)``: slim rows per day, plus the newest day's full rows."""
     paths = [path for path in sorted(glob.glob(os.path.join(store, "20??-??-??.jsonl")))
@@ -77,9 +83,7 @@ def load_days(store=PIT_STORE, start=HISTORY_START):
         rows = last_rows(path)
         if not rows:
             continue
-        hashes = [row.get("config_hash") for row in rows.values()]
-        days.append({"date": day, "config": max(set(hashes), key=hashes.count),
-                     "rows": {ticker: slim(row) for ticker, row in rows.items()}})
+        days.append(slim_day(day, rows))
         latest = rows
     return days, latest
 

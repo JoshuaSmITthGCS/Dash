@@ -364,6 +364,53 @@ def track_record_errors(payloads=None):
     return errors
 
 
+def find_result_errors(payload=None):
+    """What each Discover find did next: no verdict on fewer results than the page promises."""
+    path = os.path.join(DATA_DIR, "find-results.json")
+    if payload is None:
+        if not os.path.exists(path):
+            return []
+        payload = load(path)
+    schema = load(os.path.join(SCHEMA_DIR, "find-results.schema.json"))
+    errors = [f"find-results.json:{'.'.join(map(str, error.absolute_path)) or 'root'}: "
+              f"{error.message[:200]}" for error in Draft202012Validator(schema).iter_errors(payload)]
+    if not errors:
+        errors = [f"find-results.json:finds.{name}.{key}: judged on fewer than 20 results"
+                  for name, find in payload["finds"].items()
+                  for key, item in find["horizons"].items()
+                  if item["verdict"] != "early" and item["count"] < 20]
+    return errors
+
+
+def filing_change_errors(data_dir=DATA_DIR):
+    """The annual-report index, each comparison behind it, and that the two agree."""
+    index_path = os.path.join(data_dir, "filing-changes.json")
+    if not os.path.exists(index_path):
+        return []
+    errors = []
+
+    def check(name, schema):
+        payload = load(os.path.join(data_dir, name))
+        found = [f"{name}:{'.'.join(map(str, error.absolute_path)) or 'root'}: "
+                 f"{error.message[:200]}" for error in
+                 Draft202012Validator(load(os.path.join(SCHEMA_DIR, schema))).iter_errors(payload)]
+        errors.extend(found)
+        return None if found else payload
+
+    index = check("filing-changes.json", "filing-changes.schema.json")
+    for ticker, row in (index or {}).get("companies", {}).items():
+        if row["status"] not in ("compared", "partial"):
+            continue
+        name = f"filings/{ticker}.json"
+        if not os.path.exists(os.path.join(data_dir, name)):
+            errors.append(f"filing-changes.json: {ticker} is listed but {name} is missing")
+            continue
+        detail = check(name, "filing-comparison.schema.json")
+        if detail and detail["filing"]["url"] != row["url"]:
+            errors.append(f"{name}: compares a different filing from the one in the index")
+    return errors
+
+
 def validate(production=False):
     errors = []
     payloads = {}
@@ -490,6 +537,8 @@ def validate(production=False):
     errors.extend(pre_breakout_screen_errors())
     errors.extend(catalyst_screen_errors())
     errors.extend(track_record_errors())
+    errors.extend(find_result_errors())
+    errors.extend(filing_change_errors())
 
     # Legacy political fixtures stay explicitly demo while the independent advisor and ETF
     # datasets are live.

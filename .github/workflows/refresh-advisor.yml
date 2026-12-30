@@ -460,6 +460,11 @@ jobs:
         # Records what this run published, then grades every earlier day against it. Reads
         # committed files only. Must follow the momentum, swing and pre-breakout builds above.
         run: python pipeline/build_track_record.py || echo "::warning::Track record build failed; keeping the previous files"
+      - name: Record today's Discover matches and measure what earlier ones did
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Runs the page's own rules in Node over the files built above, then grades earlier
+        # days with the track record's prices. No network calls.
+        run: python pipeline/build_find_results.py || echo "::warning::Find results build failed; keeping the previous file"
       - name: Validate
         if: steps.refresh_window.outputs.should_run == 'true'
         run: python pipeline/validate_data.py
