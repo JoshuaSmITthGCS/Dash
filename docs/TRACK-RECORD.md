@@ -44,6 +44,26 @@ Otherwise it says too close to call. It never changes a published score.
 The older "without this ingredient" table compares different time periods, so the two can
 disagree. Prefer the lab.
 
+An ingredient gets no verdict from live scores until there are six separate months. Before
+that even the error range is a rough guess.
+
+## When the algorithm can change
+
+The countdown reads its dates from rules that already existed, in `ingredient_lab.json` under
+`clock`:
+
+- **Try different weights:** any time, as a shadow portfolio. Up to five trials run at once
+  (`MAX_CONCURRENT_RESEARCH_CANDIDATES`), because each one makes the others harder to prove.
+- **First verdicts:** when the live readings add up to six separate months.
+- **Live weights:** the 24-month test in `pipeline/validation/harness_freeze.json`. Changing
+  the weights sooner restarts it. Update `harness_start_date` there if that happens. The date
+  only ends the wait. The promotion criteria in that file still have to pass.
+- **A trial replacing the live weights:** 36 months, the gate the shadow page publishes.
+
+The shadow comparison skips a strategy that has not recorded for two weeks, so it cannot hold
+back the window the others share, and it carries a holding whose price rises more than
+fivefold overnight as a bad quote.
+
 ## The frozen price fault
 
 Until this shipped, the swing and pre-breakout screens read price history from

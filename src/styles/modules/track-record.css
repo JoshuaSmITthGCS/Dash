@@ -40,7 +40,7 @@
 /* Report card */
 .track-record { display: grid; gap: var(--section-gap); margin-bottom: var(--section-gap); }
 .report-card-section { padding: var(--card-padding); display: grid; gap: var(--sp-4); min-width: 0; }
-.track-record + .report-card-section { margin-bottom: var(--section-gap); }
+.track-record ~ .report-card-section { margin-bottom: var(--section-gap); }
 .report-card-section > h2 + p { margin-top: calc(-1 * var(--sp-3)); }
 .report-card-section details p { margin-top: var(--sp-2); }
 .month-grid, .horizon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--sp-3); }
@@ -54,6 +54,10 @@
 .month-card dd { font: var(--fw-semibold) var(--fs-xs) var(--font-mono); }
 .horizon-grid > article { gap: var(--sp-1-5); }
 .horizon-grid strong { font: var(--fw-semibold) var(--fs-2xl)/1.1 var(--font-mono); letter-spacing: var(--tracking-figure); }
+
+.clock-grid small { color: var(--text-secondary); font-size: var(--fs-xs); }
+.clock-grid p { margin-top: var(--sp-1); }
+.report-card-section a { color: var(--accent); font-weight: var(--fw-semibold); }
 
 .table-scroll { overflow-x: auto; }
 .band-table th, .band-table td { padding: var(--sp-2-5) var(--sp-2); vertical-align: middle; }
