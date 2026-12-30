@@ -132,6 +132,7 @@ def update(published, index_history, today, settings=None, make=make_list, price
     month = month_start.isoformat()[:7]
     published = published or {"rules": [], "history": []}
     history, rules = list(published["history"]), published["rules"]
+    top_rule = published.get("top_rule")
     have = history and history[-1]["month"] == month
     # A list first made after its buying window closed is for reading only.
     in_window = today.isoformat() <= window(month_start, entry_sessions)[-1]
@@ -139,7 +140,7 @@ def update(published, index_history, today, settings=None, make=make_list, price
         made = make(index_history, month_start, rule_ids)
         if made:
             history = history[:-1] if have else history
-            rules = made["rules"]
+            rules, top_rule = made["rules"], made.get("top_rule")
             history.append({
                 "month": month, "signal_date": made["signal_date"],
                 "buy_date": window(month_start, 1)[0],
@@ -179,6 +180,7 @@ def update(published, index_history, today, settings=None, make=make_list, price
         "window": buying,
         "next_window": next_buying,
         "calendar": calendar,
+        "top_rule": top_rule,
         "rules": rules,
         "history": history,
     }

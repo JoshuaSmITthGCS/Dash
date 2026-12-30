@@ -8,6 +8,7 @@ import { Loading } from '../components/Bits'
 import DataTable from '../components/DataTable.jsx'
 import AutoOverviewLine from '../components/AutoOverviewLine.jsx'
 import ScatterChart from '../components/ScatterChart.jsx'
+import LabRulesReplay from '../components/LabRulesReplay.jsx'
 import MyPortfolioVsShadow from './portfolio/MyPortfolioVsShadow.jsx'
 
 const NO_LIVE_QUOTES = { quotes: {}, fetchedAt: null }
@@ -147,6 +148,7 @@ export default function ShadowPortfolios() {
         }}
       />
       </>}
+    <LabRulesReplay />
     {data?.rule_strategies?.length > 0 && <section className="card" aria-label="Monthly buys rules">
       <h2>Monthly buys rules</h2>
       <p className="board-record-sub">Each holds its newest monthly list, from January 2027. They are kept out of the shared window above, and their S&amp;P 500 figure covers exactly the same days.</p>

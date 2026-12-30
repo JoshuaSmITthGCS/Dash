@@ -54,4 +54,8 @@ const rules = ids.map((id) => {
     picks: picksNow(lab, formula.rule).picks.map(({ ticker, name, sector }) => ({ ticker, name, sector: sector ?? null })),
   }
 })
-process.stdout.write(JSON.stringify({ signal_date: lab.months.at(-1), rules }))
+// The listed rule with the best yearly return. Lists of hand-picked names are hindsight, so they are out.
+const top = FORMULAS.filter((item) => !item.rule.tickers && !item.rule.index)
+  .map((item) => ({ item, result: backtest(lab, item.rule) })).filter((row) => row.result)
+  .sort((a, b) => b.result.perYear - a.result.perYear)[0]
+process.stdout.write(JSON.stringify({ signal_date: lab.months.at(-1), top_rule: top.item.id, rules }))
