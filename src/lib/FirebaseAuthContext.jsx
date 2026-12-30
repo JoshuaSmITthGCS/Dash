@@ -1,10 +1,14 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import {
   browserLocalPersistence,
+  getAdditionalUserInfo,
+  isSignInWithEmailLink,
   onAuthStateChanged,
   sendPasswordResetEmail,
+  sendSignInLinkToEmail,
   setPersistence,
   signInWithEmailAndPassword,
+  signInWithEmailLink,
   signOut as firebaseSignOut,
 } from 'firebase/auth'
 import { clearIndexedDbPersistence, terminate } from 'firebase/firestore'
@@ -20,6 +24,32 @@ const authPersistenceReady = setPersistence(auth, browserLocalPersistence).catch
 const signIn = async (email, password) => {
   await authPersistenceReady
   return signInWithEmailAndPassword(auth, email.trim(), password)
+}
+
+const LINK_EMAIL_KEY = 'valuesignal.signInEmail'
+
+const sendSignInLink = async (email) => {
+  await sendSignInLinkToEmail(auth, email.trim(), {
+    url: `${window.location.origin}/sign-in`, handleCodeInApp: true,
+  })
+  try { localStorage.setItem(LINK_EMAIL_KEY, email.trim()) } catch { /* the page asks for it again */ }
+}
+
+/** The email the link on this page was sent to, '' if it was asked for elsewhere, or null for no link. */
+function pendingLinkEmail() {
+  if (!isSignInWithEmailLink(auth, window.location.href)) return null
+  try { return localStorage.getItem(LINK_EMAIL_KEY) || '' } catch { return '' }
+}
+
+const finishSignInLink = async (email) => {
+  await authPersistenceReady
+  const result = await signInWithEmailLink(auth, email.trim(), window.location.href)
+  try { localStorage.removeItem(LINK_EMAIL_KEY) } catch { /* nothing was saved */ }
+  // Firebase opens an account for any address that asks for a link. Only the existing one is wanted.
+  if (getAdditionalUserInfo(result)?.isNewUser) {
+    await result.user.delete()
+    throw Object.assign(new Error('Not the owner'), { code: 'not-owner' })
+  }
 }
 
 const sendPasswordLink = (email) => sendPasswordResetEmail(auth, email.trim())
@@ -75,6 +105,9 @@ export function AuthProvider({ children }) {
     isDemo: Boolean(currentUser?.isDemo),
     loading: !currentUser,
     signIn,
+    sendSignInLink,
+    pendingLinkEmail,
+    finishSignInLink,
     signOut,
     sendPasswordLink,
   }

@@ -2,7 +2,12 @@
 
 Anyone who opens the site without signing in gets the whole app with a made-up portfolio. They can
 add, sell, edit and delete; it all happens in their own tab and a reload resets it. The owner signs
-in at `/sign-in` with a password and sees the real account.
+in at `/sign-in` with a one-time emailed link and sees the real account. The device stays signed in
+until they sign out in Settings. A password works too.
+
+The emailed link needs two settings in Firebase, under Authentication: Sign-in method >
+Email/Password > **Email link (passwordless sign-in)** on, and the site's address in Settings >
+Authorized domains. An address without an account is refused and nothing is kept for it.
 
 ## How it stays separate
 
@@ -25,7 +30,7 @@ and sessions already handed out renew themselves. Do these in order after the ch
    account, put it in `FIREBASE_SERVICE_ACCOUNT_JSON` in Netlify, in the GitHub Actions secrets,
    and in `.env.local` on the computer that runs the order bot. Redeploy the site, check that it
    works, then delete the old key. This is what disables the old copies of the function.
-3. Set a new password from the link on `/sign-in`. This also ends every existing session. Do it
+3. On `/sign-in`, choose "Use a password instead" and set a new password from the emailed link. This also ends every existing session. Do it
    last, because an old session could change the password until the old key is gone. If the link
    says password sign-in is off, turn on Email/Password under Authentication in Firebase.
 4. Open the site in a private window. It should say Demo.
