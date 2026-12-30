@@ -17,8 +17,11 @@ from __future__ import annotations
 import json
 import math
 import os
+from datetime import date
 
 import pit_store
+import price_archive
+from cache import DiskCache
 from common import STORE_DIR, load_json
 
 BACKTEST_CACHE = os.path.join(STORE_DIR, "backtest_cache")
@@ -87,6 +90,75 @@ def latest_observations(path=None):
                 if ticker not in latest or observed >= latest[ticker]["observed_at"]:
                     latest[ticker] = {"observed_at": observed, "values": row.get("values") or {}}
     return {ticker: item["values"] for ticker, item in latest.items()}
+
+
+# A series whose newest close is older than this cannot answer a question about "the last five
+# sessions". Ten calendar days covers a holiday week plus a few missed refreshes.
+MAX_PRICE_GAP_DAYS = 10
+
+
+def fresh_history(ticker, cache=None):
+    """The newest daily history on disk for one ticker, or None.
+
+    Reads the response cache fetch_advisor.py fills in the same run, at any age and without a
+    network call, and the committed price archive. Whichever ends later wins.
+    """
+    entry = (cache or DiskCache()).read_entry("price_history", f"{str(ticker).upper()}:2y")
+    candidates = [series for series in ((entry or {}).get("value"),
+                                        price_archive.load_series(ticker))
+                  if series and series.get("dates") and series.get("closes")]
+    return max(candidates, key=lambda series: series["dates"][-1], default=None)
+
+
+def join_history(entry, fresh):
+    """A pinned entry carried forward with the sessions that happened after it was pinned.
+
+    The backtest cache stopped on 2026-08-07 on purpose, so backtests stay reproducible. The
+    pinned closes are rescaled to meet the fresh series on their last shared session, because
+    the two adjust for dividends and splits differently and an unscaled join would read as a
+    price jump on that day.
+    """
+    dates = (entry or {}).get("dates") or []
+    if not fresh or not fresh.get("dates") or (dates and fresh["dates"][-1] <= dates[-1]):
+        return entry
+    volumes = fresh.get("volumes") or [None] * len(fresh["dates"])
+    if not dates:
+        return {**(entry or {}), "dates": list(fresh["dates"]),
+                "closes": list(fresh["closes"]), "volumes": list(volumes)}
+    positions = {day: index for index, day in enumerate(fresh["dates"])}
+    shared = next((index for index in range(len(dates) - 1, -1, -1)
+                   if dates[index] in positions and entry["closes"][index]), None)
+    if shared is None:
+        return entry
+    start = positions[dates[shared]]
+    scale = fresh["closes"][start] / entry["closes"][shared]
+    joined = {**entry, "dates": [*dates[:shared], *fresh["dates"][start:]],
+              "closes": [None if close is None else close * scale
+                         for close in entry["closes"][:shared]] + list(fresh["closes"][start:])}
+    # Only the pinned series has separately stored raw closes, and nothing reads them here.
+    joined.pop("raw_closes", None)
+    if entry.get("volumes"):
+        joined["volumes"] = [*entry["volumes"][:shared], *volumes[start:]]
+    return joined
+
+
+def live_entry(ticker):
+    """What a screen about *today* should read: the pinned entry carried up to date."""
+    return join_history(backtest_entry(ticker), fresh_history(ticker))
+
+
+def live_range(ticker):
+    """Highs and lows for the contraction readings, from whichever source is newest."""
+    return fresh_history(ticker) or price_archive.load_series(ticker)
+
+
+def is_current(entry, as_of, limit=MAX_PRICE_GAP_DAYS):
+    """Whether a series runs up to ``as_of``. Checked before today's price is appended: one
+    new price on the end of a months-old series makes every short-window measure wrong."""
+    dates = (entry or {}).get("dates") or []
+    if not dates or not as_of:
+        return bool(dates)
+    return (date.fromisoformat(str(as_of)[:10]) - date.fromisoformat(dates[-1][:10])).days <= limit
 
 
 def with_current_price(entry, price, as_of):

@@ -44,6 +44,7 @@ import ScoreGauge from '../components/ScoreGauge.jsx'
 import MarketHeatmap from '../components/MarketHeatmap.jsx'
 import { sectorColor } from '../lib/sectorColors.js'
 import Sparkline from '../components/Sparkline.jsx'
+import HoldingsChanges from '../components/HoldingsChanges.jsx'
 import { buildSceneData, publishSceneData } from '../lib/sceneData.js'
 import { dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
 
@@ -469,6 +470,7 @@ export default function Dashboard({ onCustomize }) {
     'top-signal': () => <article className="signal-preview tile"><header><div><span className="eyebrow">Top signal</span><h2>Research leader</h2></div><Tier label={leader.stance} /></header><div className="signal-company"><CompanyLogo company={leader} size={48} /><div><strong>{leader.ticker}</strong><span>{leader.name}</span></div><b>{leader.score}/100</b></div>{leader.history?.closes && <Sparkline values={leader.history.closes} height={64} label={`${leader.ticker} price history`} className="signal-sparkline" />}<p>{leader.strengths?.[0] || 'Highest-scoring published company in the latest evidence run.'}</p><Link to="/research">Open research →</Link></article>,
     discover: () => <Suspense fallback={<section className="glass find-today" aria-busy="true" />}><DiscoverCard /></Suspense>,
     'action-needed': () => <article className="action-preview"><header><div><span className="eyebrow">Actions</span><h2>Holdings to review</h2></div><Link to="/portfolio">Open portfolio</Link></header><strong>{actionable.length}</strong><p>{actionable.length ? `${actionable.slice(0, 4).map((row) => row.ticker).join(', ')} have evidence-based guidance beyond Hold.` : 'No covered holding has multi-factor guidance beyond Hold.'}</p><small>Research prompts only. Review the underlying evidence before acting.</small></article>,
+    'holding-changes': () => <HoldingsChanges compact tickers={portfolio.positions.map((position) => position.ticker)} />,
     allocation: () => <section className="report-section sector-allocation-widget"><header className="section-heading"><div><span className="eyebrow">Allocation</span><h2>Sector allocation
           <InfoTag label="Sector allocation">
             <strong>Sector allocation</strong>

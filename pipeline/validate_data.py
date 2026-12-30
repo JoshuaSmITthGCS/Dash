@@ -331,6 +331,39 @@ def catalyst_screen_errors():
     return errors
 
 
+TRACK_RECORD_FILES = {"track-record.json": "track-record", "changes.json": "changes",
+                      "validation/ingredient_lab.json": "ingredient-lab"}
+
+
+def track_record_errors(payloads=None):
+    """Results the site quotes about its own picks. ``payloads`` is {file: payload} in tests;
+    a file that has not been built yet is skipped."""
+    if payloads is None:
+        payloads = {name: load(path) for name in TRACK_RECORD_FILES
+                    if os.path.exists(path := os.path.join(DATA_DIR, name))}
+    errors = []
+    for name, payload in payloads.items():
+        schema = load(os.path.join(SCHEMA_DIR, f"{TRACK_RECORD_FILES[name]}.schema.json"))
+        for problem in Draft202012Validator(schema).iter_errors(payload):
+            location = ".".join(str(part) for part in problem.absolute_path) or "root"
+            errors.append(f"{name}:{location}: {problem.message[:200]}")
+    if errors:
+        return errors
+    record = payloads.get("track-record.json") or {}
+    for board, item in (record.get("boards") or {}).items():
+        overdue = [flag["ticker"] for flag in item["open"] if flag["elapsed"] >= item["window"]]
+        if overdue:
+            errors.append(f"track-record.json:boards.{board}: window is over but still open: "
+                          f"{', '.join(overdue[:5])}")
+        both = {flag["ticker"] for flag in item["open"]} & set(item["cleared"])
+        if both:
+            errors.append(f"track-record.json:boards.{board}: both open and cleared: "
+                          f"{', '.join(sorted(both)[:5])}")
+        if item["grade"] and item["finished"]["count"] < 20:
+            errors.append(f"track-record.json:boards.{board}: graded on fewer than 20 results")
+    return errors
+
+
 def validate(production=False):
     errors = []
     payloads = {}
@@ -456,6 +489,7 @@ def validate(production=False):
     errors.extend(discovery_errors())
     errors.extend(pre_breakout_screen_errors())
     errors.extend(catalyst_screen_errors())
+    errors.extend(track_record_errors())
 
     # Legacy political fixtures stay explicitly demo while the independent advisor and ETF
     # datasets are live.

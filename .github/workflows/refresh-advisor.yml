@@ -455,6 +455,11 @@ jobs:
         if: steps.refresh_window.outputs.should_run == 'true' && steps.refresh_window.outputs.is_rescore != 'true'
         # Reads the point-in-time store the scoring step just appended to. No network calls.
         run: python pipeline/build_discovery.py || echo "::warning::Discovery build failed; keeping previous discovery.json"
+      - name: Update the track record, report card, ingredient lab and holdings changes
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Records what this run published, then grades every earlier day against it. Reads
+        # committed files only. Must follow the momentum, swing and pre-breakout builds above.
+        run: python pipeline/build_track_record.py || echo "::warning::Track record build failed; keeping the previous files"
       - name: Validate
         if: steps.refresh_window.outputs.should_run == 'true'
         run: python pipeline/validate_data.py

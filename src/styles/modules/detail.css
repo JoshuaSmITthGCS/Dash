@@ -156,7 +156,7 @@
   border-bottom: 1px solid var(--border, transparent); }
 .evidence-experiments li > div { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
 .evidence-experiments b { font: var(--fw-semibold) var(--fs-xs) var(--font-mono); }
-.evidence-experiments p { margin: 0; font-size: var(--fs-xs); color: var(--text-secondary); }
+.evidence-experiments p { margin: 0; overflow-wrap: anywhere; font-size: var(--fs-xs); color: var(--text-secondary); }
 .evidence-experiments .chip { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .evidence-experiments small { color: var(--text-tertiary); font-size: var(--fs-2xs); line-height: 1.45; overflow-wrap: anywhere; }
 @media (max-width: 800px) {
