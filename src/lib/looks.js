@@ -52,6 +52,11 @@ export function readableOn(color, backgrounds, toward, target = 4.5) {
  * `ridge` its line work, `tile` the one saturated card on Home.
  */
 export const PALETTES = {
+  newsprint: {
+    label: 'Newsprint',
+    dark: { canvas: '#0c1017', ink: '#eef0ee', accent: '#eef0ee', sky: ['#0b1330', '#3b4c78'], glow: '#ffe3b0', glow2: '#ffe9c4', ridge: '#8d9aa6', tile: '#eef0ee' },
+    light: { canvas: '#ffffff', ink: '#101418', accent: '#101418', sky: ['#1a4fb0', '#a9d2f0'], glow: '#fff6da', glow2: '#ffe9c4', ridge: '#3c474c', tile: '#101418' },
+  },
   horizon: {
     label: 'Horizon',
     dark: { canvas: '#0c1a1b', ink: '#f3f7f4', accent: '#ffc58f', sky: ['#1d2f6b', '#e58a5c'], glow: '#ffb36b', glow2: '#ffe0b0', ridge: '#a9c4c0', tile: '#e58a5c' },
@@ -102,6 +107,7 @@ export const BACKDROPS = {
 const SCHIBSTED = "'Schibsted Grotesk Variable', system-ui, sans-serif"
 
 export const TYPEFACES = {
+  press: { label: 'Press', sample: 'Newspaper serif', display: "'Bodoni Moda Variable', 'Bodoni 72', Didot, serif", body: "'Source Serif 4 Variable', Charter, Georgia, serif", stretch: '100%', weight: 500 },
   open: { label: 'Open', sample: 'Clear and warm', display: SCHIBSTED, body: SCHIBSTED, stretch: '100%', weight: 500 },
   survey: { label: 'Survey', sample: 'Wide and clear', display: "'Mona Sans Variable', system-ui, sans-serif", body: "'Mona Sans Variable', system-ui, sans-serif", stretch: '115%', weight: 560 },
   almanac: { label: 'Almanac', sample: 'Bookish', display: "'Newsreader Variable', Georgia, serif", body: "'Mona Sans Variable', system-ui, sans-serif", stretch: '100%', weight: 480 },
@@ -112,11 +118,14 @@ export const TYPEFACES = {
 export const GAUGE_STYLES = { ticks: 'Ticks', arc: 'Arc', bar: 'Bar' }
 export const GLASS_STYLES = { solid: 'Solid', frosted: 'Frosted', clear: 'Clear' }
 export const NAV_STYLES = { top: 'Top line', dock: 'Bottom dock', side: 'Side rail' }
+/** How a page is put together, apart from its colors. Both carry the same information. */
+export const LAYOUTS = { paper: 'Daily paper', sky: 'Full-screen sky' }
 export const SKY_TIMES = { now: 'Right now', dawn: 'Dawn', day: 'Midday', dusk: 'Dusk', night: 'Night' }
 
 export const DEFAULT_LOOK = {
-  palette: 'horizon',
-  theme: 'dark',
+  layout: 'paper',
+  palette: 'newsprint',
+  theme: 'light',
   accentColor: 'palette',
   customAccent: '#ff9d5c',
   backdrop: 'sky',
@@ -125,10 +134,10 @@ export const DEFAULT_LOOK = {
   backdropStrength: 100,
   backdropMotion: true,
   glass: 'frosted',
-  typeface: 'open',
+  typeface: 'press',
   gaugeStyle: 'ticks',
   navStyle: 'top',
-  cornerStyle: 'rounded',
+  cornerStyle: 'compact',
   density: 'comfortable',
   surfaceStyle: 'outlined',
 }
@@ -136,16 +145,19 @@ export const DEFAULT_LOOK = {
 export const LOOK_KEYS = Object.keys(DEFAULT_LOOK)
 
 /** Starting points. Each is a complete look, so choosing one never leaves half of another. */
-const EARLIER = { typeface: 'survey', navStyle: 'dock', cornerStyle: 'extra-rounded' }
+const SKY = { layout: 'sky', palette: 'horizon', theme: 'dark', typeface: 'open', cornerStyle: 'rounded' }
+const EARLIER = { layout: 'sky', theme: 'dark', typeface: 'survey', navStyle: 'dock', cornerStyle: 'extra-rounded' }
 
 export const PRESET_LOOKS = [
-  { id: 'sky', label: 'Living sky', look: {} },
+  { id: 'paper', label: 'Daily paper', look: {} },
+  { id: 'night-paper', label: 'Night edition', look: { theme: 'dark' } },
+  { id: 'sky', label: 'Full-screen sky', look: SKY },
   { id: 'basin', label: 'Basin', look: { ...EARLIER, palette: 'basin', backdrop: 'range' } },
   { id: 'aurora', label: 'Aurora', look: { ...EARLIER, palette: 'aurora', backdrop: 'aurora', gaugeStyle: 'arc', glass: 'clear' } },
   { id: 'dusk', label: 'Dusk', look: { ...EARLIER, palette: 'dusk', backdrop: 'tide', typeface: 'plain' } },
   { id: 'citron', label: 'Citron', look: { ...EARLIER, palette: 'citron', backdrop: 'orbit', typeface: 'almanac', cornerStyle: 'rounded' } },
   { id: 'ember', label: 'Ember', look: { ...EARLIER, palette: 'ember', backdrop: 'range', typeface: 'almanac', navStyle: 'side' } },
-  { id: 'daylight', label: 'Daylight', look: { theme: 'light', skyTime: 'day' } },
+  { id: 'daylight', label: 'Daylight', look: { ...SKY, theme: 'light', skyTime: 'day' } },
 ].map((preset) => ({ ...preset, look: { ...DEFAULT_LOOK, ...preset.look } }))
 
 export function pickLook(preferences) {
@@ -161,7 +173,7 @@ export function matchesLook(preferences, look) {
 export function sanitizeLook(raw, accentIds = []) {
   if (!raw || typeof raw !== 'object') return {}
   const allowed = {
-    palette: Object.keys(PALETTES), theme: ['dark', 'light', 'system'], accentColor: ['palette', 'custom', ...accentIds],
+    layout: Object.keys(LAYOUTS), palette: Object.keys(PALETTES), theme: ['dark', 'light', 'system'], accentColor: ['palette', 'custom', ...accentIds],
     backdrop: Object.keys(BACKDROPS), glass: Object.keys(GLASS_STYLES), typeface: Object.keys(TYPEFACES),
     gaugeStyle: Object.keys(GAUGE_STYLES), navStyle: Object.keys(NAV_STYLES),
     cornerStyle: ['compact', 'rounded', 'extra-rounded'], density: ['compact', 'comfortable', 'spacious'],
@@ -191,9 +203,9 @@ export function decodeLook(code, accentIds) {
   } catch { return null }
 }
 
-export function lookTokens({ palette = 'horizon', mode = 'dark', accent = null, glass = 'frosted', typeface = 'open' }) {
+export function lookTokens({ palette = 'newsprint', mode = 'dark', accent = null, glass = 'frosted', typeface = 'press' }) {
   const dark = mode === 'dark'
-  const seed = (PALETTES[palette] || PALETTES.horizon)[dark ? 'dark' : 'light']
+  const seed = (PALETTES[palette] || PALETTES.newsprint)[dark ? 'dark' : 'light']
   const { canvas, ink } = seed
   const card = dark ? mix(canvas, ink, 0.055) : mix(canvas, '#ffffff', 0.82)
   const shelf = dark ? mix(canvas, ink, 0.095) : mix(canvas, ink, 0.035)
@@ -207,7 +219,7 @@ export function lookTokens({ palette = 'horizon', mode = 'dark', accent = null, 
   const negative = readable(dark ? '#ff7f8c' : '#bf2338')
   const warning = readable(dark ? '#f2c14e' : '#8a5a00')
   const glassAlpha = { solid: 1, frosted: dark ? 0.74 : 0.8, clear: dark ? 0.5 : 0.62 }[glass] ?? 0.74
-  const face = TYPEFACES[typeface] || TYPEFACES.open
+  const face = TYPEFACES[typeface] || TYPEFACES.press
   // Validated in this order with the dataviz palette checker (adjacent pairs, both modes).
   const series = dark
     ? ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']

@@ -8,10 +8,12 @@ const FRAME_MS = 1000 / 24
 // The shader is priced per pixel, so large and high-density screens draw smaller and scale up.
 const MAX_PIXELS = 1_000_000
 
+export const PAPER_LAND = 0.24
+
 const channels = (hex) => [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255)
 
 /** The moving sky. Calls `onUnavailable` where WebGL is missing so the page can draw another backdrop. */
-export default function LivingSky({ home, scene, ground, weather, time, animate, onUnavailable }) {
+export default function LivingSky({ home, framed = false, scene, ground, weather, time, animate, onUnavailable }) {
   const canvasRef = useRef(null)
   const day = useDayMove()
   const settings = useRef({})
@@ -24,7 +26,7 @@ export default function LivingSky({ home, scene, ground, weather, time, animate,
     const canvas = canvasRef.current
     if (!canvas || typeof ResizeObserver === 'undefined') return undefined
     const shapes = [scene?.portfolio, ...(scene?.ridges || []).map((row) => row.shape)].filter(Boolean)
-    const sky = createSky(canvas, shapes, { land: home ? HOME_LAND : PAGE_LAND, ground: channels(ground), aside: !home })
+    const sky = createSky(canvas, shapes, { land: framed ? PAPER_LAND : home ? HOME_LAND : PAGE_LAND, ground: channels(ground), aside: !home && !framed })
     if (!sky) { failed.current?.(); return undefined }
     let frame = 0
     let last = 0
@@ -73,7 +75,7 @@ export default function LivingSky({ home, scene, ground, weather, time, animate,
       redraw.current = null
       sky.dispose()
     }
-  }, [home, scene, ground, animate])
+  }, [home, framed, scene, ground, animate])
 
   useEffect(() => { redraw.current?.() }, [day, weather, time])
 

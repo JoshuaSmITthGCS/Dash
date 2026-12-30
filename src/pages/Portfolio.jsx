@@ -21,7 +21,7 @@ import { usePortfolioTracking } from '../lib/usePortfolioTracking.js'
 import { REFERENCE_PORTFOLIO_LABEL } from '../lib/referencePortfolio.js'
 import { liveTodayPortfolioReturn } from '../lib/afterHoursQuotes.js'
 import { publishDayMove } from '../lib/skyMood.js'
-import { currentHoldingsSeries } from '../lib/portfolioAnalytics.js'
+import { currentHoldingsSeries, latestMarketDayReturn } from '../lib/portfolioAnalytics.js'
 import StockTickerTape from '../components/StockTickerTape.jsx'
 import modelSettings from '../../pipeline/config/settings.json'
 
@@ -103,15 +103,16 @@ export default function Portfolio({ view = 'summary' }) {
   const { priceData, pricesUpdatedAt, benchmarkQuote } = buildPriceModel({
     data, positions, quotes: portfolioQuotes, recordedSnapshots: tracking.snapshots,
   })
-  const liveToday = liveTodayPortfolioReturn(positions, priceData)
-  const dayMove = liveToday.available ? liveToday.returnPct : null
-  useEffect(() => { if (dayMove != null) publishDayMove(dayMove) }, [dayMove])
   const holdings = buildHoldingsModel({ data, positions, priceData, etfData })
   const benchmarks = buildBenchmarkModel({
     data,
     snapshots: { spy: spySnapshot, rsp: rspSnapshot, iwm: iwmSnapshot, ijr: ijrSnapshot, selected: selectedBenchmarkSnapshot },
   })
   const holdingsSeriesFull = currentHoldingsSeries(positions, priceData, benchmarks.analyticsBenchmarkSeries?.dates || [])
+  // The same figure the page prints as today's move, so the sky never disagrees with it.
+  const liveToday = liveTodayPortfolioReturn(positions, priceData)
+  const dayMove = (liveToday.available ? liveToday : latestMarketDayReturn(holdingsSeriesFull))?.returnPct
+  useEffect(() => { if (Number.isFinite(dayMove)) publishDayMove(dayMove) }, [dayMove])
   // The full statistics pass is only rendered by the Data overview, and it is by far the
   // most expensive derivation on this page, so the other two routes skip it entirely.
   const analytics = view === 'data'

@@ -37,15 +37,15 @@ export const ACCENTS = {
 export const WIDGET_SIZES = { small: 'Third', medium: 'Half', large: 'Two thirds', full: 'Full' }
 
 export const DEFAULT_WIDGETS = [
-  { id: 'portfolio-summary', label: 'Sky and balance', visible: true, order: 0, size: 'full', locked: true },
-  { id: 'holdings', label: 'What you own', visible: true, order: 1, size: 'full', portfolio: true },
-  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 2, size: 'small', portfolio: true },
+  { id: 'portfolio-summary', label: 'Picture and headline', visible: true, order: 0, size: 'full', locked: true },
+  { id: 'holdings', label: 'What you own', visible: true, order: 1, size: 'medium', portfolio: true },
+  { id: 'top-signal', label: 'Top research', visible: true, order: 2, size: 'medium' },
   { id: 'performance-chart', label: 'Performance chart', visible: true, order: 3, size: 'large', portfolio: true },
-  { id: 'top-signal', label: 'On the horizon', visible: true, order: 4, size: 'full' },
-  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 5, size: 'small', portfolio: true },
-  { id: 'allocation', label: 'Sector allocation', visible: true, order: 6, size: 'large', portfolio: true },
-  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 7, size: 'full', portfolio: true },
-  { id: 'market-summary', label: 'Market strip', visible: true, order: 8, size: 'full' },
+  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 4, size: 'small', portfolio: true },
+  { id: 'market-summary', label: 'Market strip', visible: true, order: 5, size: 'full' },
+  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 6, size: 'small', portfolio: true },
+  { id: 'allocation', label: 'Sector allocation', visible: true, order: 7, size: 'large', portfolio: true },
+  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 8, size: 'full', portfolio: true },
   { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 9, size: 'medium', portfolio: true },
   { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 10, size: 'medium' },
   { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 11, size: 'full' },
@@ -89,17 +89,17 @@ const PreferencesContext = createContext(null)
 export function validatePreferences(raw) {
   if (!raw || typeof raw !== 'object') return DEFAULT_PREFERENCES
   const pick = (value, allowed, fallback) => allowed.includes(value) ? value : fallback
-  // v7 -> v8 is the sky redesign. Everyone lands on the new default look once, and card positions
+  // v7 -> v8 is the daily paper redesign. Everyone lands on the new default look once, and card positions
   // restart because Home is a new page; which cards were hidden carries over. A v7 look is kept
   // under "Your looks" so it is one tap away. A device set to follow the system, and every
   // non-appearance preference, is left alone.
   const beforeRedesign = !(Number(raw.version) >= 8)
-  const previousLook = beforeRedesign && Number(raw.version) === 7 ? { ...DEFAULT_LOOK, ...sanitizeLook(raw, Object.keys(ACCENTS)) } : null
+  const previousLook = beforeRedesign && Number(raw.version) === 7 ? { ...DEFAULT_LOOK, layout: 'sky', ...sanitizeLook(raw, Object.keys(ACCENTS)) } : null
   const look = beforeRedesign
     ? { ...DEFAULT_LOOK, ...sanitizeLook({ density: raw.density, accentColor: raw.accentColor === 'valuesignal' ? 'palette' : raw.accentColor }, Object.keys(ACCENTS)),
       theme: raw.lightThemeDefault && raw.theme === 'system' ? 'system' : DEFAULT_LOOK.theme }
     : { ...DEFAULT_LOOK, ...sanitizeLook(raw, Object.keys(ACCENTS)) }
-  const savedLooks = [...(Array.isArray(raw.savedLooks) ? raw.savedLooks : []), ...(previousLook ? [{ name: 'Before the sky', look: previousLook }] : [])]
+  const savedLooks = [...(Array.isArray(raw.savedLooks) ? raw.savedLooks : []), ...(previousLook ? [{ name: 'Before the paper', look: previousLook }] : [])]
     .filter((item) => item && typeof item.name === 'string' && item.name.trim())
     .slice(0, MAX_SAVED_LOOKS)
     .map((item) => ({ name: item.name.trim().slice(0, 28), look: { ...DEFAULT_LOOK, ...sanitizeLook(item.look, Object.keys(ACCENTS)) } }))
@@ -200,6 +200,7 @@ export function PreferencesProvider({ children }) {
     root.dataset.corners = preferences.cornerStyle
     root.dataset.density = preferences.density
     root.dataset.glass = preferences.glass
+    root.dataset.page = preferences.layout
     root.dataset.nav = preferences.navStyle
     root.dataset.typeface = preferences.typeface
     root.dataset.contrast = preferences.higherContrast ? 'high' : 'standard'

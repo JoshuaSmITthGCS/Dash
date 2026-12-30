@@ -47,7 +47,7 @@ describe('interface preferences', () => {
     // additive, not lossy: nothing a v5 blob held is dropped by the migration.
     expect(value.version).toBe(8)
     expect(value.medium).toBe('classic')
-    expect(value.theme).toBe('dark')
+    expect(value.theme).toBe('light')
     expect(value.widgets).toHaveLength(DEFAULT_WIDGETS.length)
     expect(value.widgets.find((widget) => widget.id === 'portfolio-summary').visible).toBe(true)
     expect(value.widgets.some((widget) => widget.id === 'market-pulse')).toBe(false)
@@ -79,18 +79,18 @@ describe('interface preferences', () => {
       version: 6, theme: 'light', lightThemeDefault: true, accentColor: 'valuesignal', density: 'compact', privacyMode: true,
       widgets: [{ id: 'top-signal', visible: false, order: 0, size: 'full' }],
     })
-    expect(migrated).toMatchObject({ version: 8, theme: 'dark', palette: 'horizon', backdrop: 'sky', accentColor: 'palette', density: 'compact', privacyMode: true })
-    expect(migrated.widgets.find((widget) => widget.id === 'top-signal')).toMatchObject({ visible: false, order: 4, size: 'full' })
+    expect(migrated).toMatchObject({ version: 8, layout: 'paper', theme: 'light', palette: 'newsprint', backdrop: 'sky', accentColor: 'palette', density: 'compact', privacyMode: true })
+    expect(migrated.widgets.find((widget) => widget.id === 'top-signal')).toMatchObject({ visible: false, order: 2, size: 'medium' })
 
-    // After that, light is a real choice and survives.
-    expect(validatePreferences({ ...migrated, theme: 'light' }).theme).toBe('light')
+    // After that, dark is a real choice and survives.
+    expect(validatePreferences({ ...migrated, theme: 'dark' }).theme).toBe('dark')
   })
 
-  it('keeps the look a device had before the sky as a saved look', () => {
+  it('keeps the look a device had before the paper as a saved look', () => {
     const migrated = validatePreferences({ version: 7, palette: 'dusk', backdrop: 'tide', theme: 'dark' })
-    expect(migrated).toMatchObject({ palette: 'horizon', backdrop: 'sky', skyWeather: true })
+    expect(migrated).toMatchObject({ layout: 'paper', palette: 'newsprint', skyWeather: true })
     expect(migrated.savedLooks).toHaveLength(1)
-    expect(migrated.savedLooks[0]).toMatchObject({ name: 'Before the sky', look: { palette: 'dusk', backdrop: 'tide' } })
+    expect(migrated.savedLooks[0]).toMatchObject({ name: 'Before the paper', look: { layout: 'sky', palette: 'dusk', backdrop: 'tide' } })
 
     // It happens once, and turning the weather off sticks.
     const again = validatePreferences({ ...migrated, skyWeather: false })

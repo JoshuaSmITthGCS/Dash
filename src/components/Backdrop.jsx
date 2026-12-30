@@ -19,17 +19,20 @@ function readColors(dark) {
   }
 }
 
+// The land inside a framed picture is part of the picture, so it does not take the page's color.
+const PICTURE_LAND = '#0c1a1b'
+
 /**
  * On every page but Home the picture ends where the page's heading does, so the title always
  * sits in the sky and the content always starts on the ground.
  */
-function usePageSkyHeight(ref, home, pathname) {
+function usePageSkyHeight(ref, fixed, pathname) {
   useLayoutEffect(() => {
     const layer = ref.current
     const main = document.getElementById('main-content')
     if (!layer) return undefined
     layer.style.height = ''
-    if (home || !main || typeof ResizeObserver === 'undefined') return undefined
+    if (fixed || !main || typeof ResizeObserver === 'undefined') return undefined
     const measure = () => {
       const head = main.querySelector('.page-head, .markets-header, .report-empty-state')
       if (!head) return
@@ -41,7 +44,7 @@ function usePageSkyHeight(ref, home, pathname) {
     observer.observe(main)
     measure()
     return () => observer.disconnect()
-  }, [ref, home, pathname])
+  }, [ref, fixed, pathname])
 }
 
 /**
@@ -55,12 +58,13 @@ export default function Backdrop({ home = false, pathname = '/' }) {
   const scene = useSceneData()
   const photo = useScenePhoto()
   const canvasRef = useRef(null)
-  const { backdrop, skyWeather, skyTime, backdropMotion, backdropStrength, palette, accentColor, customAccent, typeface, reducedMotion } = preferences
+  const { layout, backdrop, skyWeather, skyTime, backdropMotion, backdropStrength, palette, accentColor, customAccent, typeface, reducedMotion } = preferences
   const kind = (backdrop === 'photo' && !photo) || (backdrop === 'sky' && noSky) ? 'range' : backdrop
   const showPhoto = kind === 'photo'
   const still = !home || !backdropMotion || reducedMotion === 'on'
     || (reducedMotion === 'system' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches))
-  usePageSkyHeight(layerRef, home, pathname)
+  const framed = layout === 'paper'
+  usePageSkyHeight(layerRef, home || framed, pathname)
 
   // The heading and menus sit on the picture, so their color depends on which picture it is.
   useLayoutEffect(() => {
@@ -133,7 +137,7 @@ export default function Backdrop({ home = false, pathname = '/' }) {
   return <div ref={layerRef} className={`backdrop${home ? ' backdrop--home' : ''}`} data-kind={kind} aria-hidden="true"
     style={{ '--backdrop-strength': backdropStrength / 100 }}>
     {showPhoto ? <img src={photo} alt="" />
-      : kind === 'sky' ? <LivingSky key={home ? 'home' : 'page'} home={home} scene={scene} ground={lookTokens({ palette, mode: resolvedTheme })['--surface-canvas-bg']}
+      : kind === 'sky' ? <LivingSky key={`${layout}-${home}`} home={home} framed={framed} scene={scene} ground={framed ? PICTURE_LAND : lookTokens({ palette, mode: resolvedTheme })['--surface-canvas-bg']}
         weather={skyWeather} time={skyTime} animate={!still} onUnavailable={() => setNoSky(true)} />
         : <canvas ref={canvasRef} />}
   </div>

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ACCENTS, DEFAULT_WIDGETS, MAX_SAVED_LOOKS, WIDGET_SIZES, usePreferences } from '../lib/PreferencesContext.jsx'
 import {
-  BACKDROPS, decodeLook, encodeLook, GAUGE_STYLES, GLASS_STYLES, matchesLook, NAV_STYLES,
+  BACKDROPS, decodeLook, encodeLook, GAUGE_STYLES, GLASS_STYLES, LAYOUTS, matchesLook, NAV_STYLES,
   PALETTES, pickLook, PRESET_LOOKS, SKY_TIMES, TYPEFACES,
 } from '../lib/looks.js'
 import { clearScenePhoto, saveScenePhoto, useScenePhoto } from '../lib/scenePhoto.js'
@@ -65,6 +65,7 @@ function LookTab({ announce }) {
   const surprise = () => {
     const any = (options) => options[Math.floor(Math.random() * options.length)]
     applyLook({
+      layout: preferences.layout,
       palette: any(Object.keys(PALETTES).filter((id) => id !== preferences.palette)),
       backdrop: any(['sky', 'range', 'aurora', 'tide', 'orbit']),
       typeface: any(Object.keys(TYPEFACES)),
@@ -128,6 +129,7 @@ function LookTab({ announce }) {
         <input id="look-name" value={name} maxLength={28} onChange={(event) => setName(event.target.value)} placeholder={full ? 'Delete a look to save another' : 'Name this look'} disabled={full} />
         <button type="submit" className="secondary-button" disabled={!name.trim() || full}>Save look</button>
       </form>
+      <Segmented label="Page layout" options={LAYOUTS} value={preferences.layout} onChange={(layout) => updatePreferences({ layout })} />
       <button type="button" className="secondary-button studio-wide" onClick={surprise}><Icon name="shuffle" size={16} /> Surprise me</button>
     </section>
 
