@@ -9,6 +9,7 @@ import PairedBarChart from '../components/PairedBarChart.jsx'
 import DataTable from '../components/DataTable.jsx'
 import ReportCard from '../components/ReportCard.jsx'
 import AlgorithmClock, { ParallelPortfolios } from '../components/AlgorithmClock.jsx'
+import ThemeCheck from '../components/ThemeCheck.jsx'
 import ScreenLab from '../components/ScreenLab.jsx'
 import IngredientLab from '../components/IngredientLab.jsx'
 
@@ -342,6 +343,7 @@ export default function LiveValidation() {
     <AlgorithmClock clock={lab?.clock} />
     <IngredientLab lab={lab} error={labError} />
     <ScreenLab />
+    <ThemeCheck />
     <ParallelPortfolios report={shadow} clock={lab?.clock} />
     <SignalMetricsPanel report={signalMetrics} error={signalError} />
     <ResearchEvidence data={evidence} error={evidenceError} />

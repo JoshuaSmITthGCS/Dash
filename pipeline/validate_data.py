@@ -304,7 +304,8 @@ def catalyst_screen_errors():
 
 TRACK_RECORD_FILES = {"track-record.json": "track-record", "changes.json": "changes",
                       "validation/ingredient_lab.json": "ingredient-lab",
-                      "validation/screen_lab.json": "screen-lab"}
+                      "validation/screen_lab.json": "screen-lab",
+                      "validation/theme_check.json": "theme-check"}
 
 
 def track_record_errors(payloads=None):

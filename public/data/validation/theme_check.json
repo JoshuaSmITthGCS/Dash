@@ -1,0 +1,1132 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-30T19:26:40.544057+00:00",
+  "as_of": "2026-12-29",
+  "stretch_sessions": 21,
+  "pick_count": 5,
+  "cost": 0.002,
+  "themes": [
+    {
+      "id": "aerospace_forging_capacity",
+      "name": "Aerospace Forging & Casting Capacity",
+      "eligible": 3,
+      "current_picks": [
+        "ETN",
+        "ITT",
+        "KTOS"
+      ],
+      "breadth": null,
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 3,
+            "return": -0.1056,
+            "sp500": -0.057
+          }
+        ],
+        "ahead": -0.0486,
+        "won": 0,
+        "vs_rest": null,
+        "label": "early"
+      }
+    },
+    {
+      "id": "aging_demographics",
+      "name": "Aging Demographics & Care Capacity",
+      "eligible": 5,
+      "current_picks": [
+        "ALGN",
+        "NVST",
+        "BSX",
+        "ISRG",
+        "AXGN"
+      ],
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 4
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 5
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 2
+          }
+        ],
+        "label": "narrowing"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 4,
+            "return": 0.0531,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": 0.0345,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": -0.0148,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.035,
+        "won": 2,
+        "vs_rest": -0.0325,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "ai_infrastructure",
+      "name": "AI Infrastructure Buildout",
+      "eligible": 22,
+      "current_picks": [
+        "CRUS",
+        "MU",
+        "TEL",
+        "EME",
+        "JBL"
+      ],
+      "breadth": {
+        "members": 22,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 4
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 7
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 12
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.0507,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.0272,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 5,
+            "return": 0.0642,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0062,
+        "won": 2,
+        "vs_rest": 0.0839,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "ai_optical_interconnect",
+      "name": "AI Data-Center Optical Interconnect",
+      "eligible": 5,
+      "current_picks": [
+        "MU",
+        "AAOI",
+        "AVGO",
+        "AMD",
+        "JBL"
+      ],
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 0
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 0
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 4
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.1127,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.2844,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 5,
+            "return": 0.0994,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0885,
+        "won": 1,
+        "vs_rest": null,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "automation_and_robotics",
+      "name": "Automation & Robotics",
+      "eligible": 9,
+      "current_picks": [
+        "ADBE",
+        "CRM",
+        "IDCC",
+        "AAOI",
+        "JBL"
+      ],
+      "breadth": {
+        "members": 9,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 2
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 1
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 3
+          }
+        ],
+        "label": "steady"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.0868,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.127,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": -0.1129,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0403,
+        "won": 1,
+        "vs_rest": 0.007,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "battery_storage",
+      "name": "Grid-Scale Battery Storage",
+      "eligible": 5,
+      "current_picks": [
+        "ENS",
+        "VRT",
+        "ETN",
+        "CEG",
+        "ITT"
+      ],
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 0
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 1
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 4
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.0141,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.1643,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0452,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0337,
+        "won": 1,
+        "vs_rest": null,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "eligible": 11,
+      "current_picks": [
+        "IDCC",
+        "LDOS",
+        "G",
+        "CRM",
+        "ADBE"
+      ],
+      "breadth": {
+        "members": 11,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 9
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 6
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 3
+          }
+        ],
+        "label": "narrowing"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.1899,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": 0.0094,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 5,
+            "return": -0.0312,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0668,
+        "won": 2,
+        "vs_rest": 0.0986,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "data_center_cooling",
+      "name": "Data Center Cooling & Thermal Management",
+      "eligible": 7,
+      "current_picks": [
+        "EME",
+        "ENS",
+        "ETN",
+        "VRT",
+        "ITT"
+      ],
+      "breadth": {
+        "members": 7,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 2
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 3
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 4
+          }
+        ],
+        "label": "steady"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.0141,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.1263,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0234,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0283,
+        "won": 1,
+        "vs_rest": 0.0225,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "defense_rearmament",
+      "name": "Allied Rearmament & Munitions Capacity",
+      "eligible": 7,
+      "current_picks": [
+        "G",
+        "LDOS",
+        "JKHY",
+        "ACN",
+        "RKLB"
+      ],
+      "breadth": {
+        "members": 7,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 4
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 5
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 4
+          }
+        ],
+        "label": "steady"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.2056,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": 0.0605,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": -0.0424,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0853,
+        "won": 2,
+        "vs_rest": 0.1783,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "digital_payments",
+      "name": "Digital Payments & Financial Infrastructure",
+      "eligible": 11,
+      "current_picks": [
+        "G",
+        "ADBE",
+        "IDCC",
+        "LDOS",
+        "CRM"
+      ],
+      "breadth": {
+        "members": 11,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 10
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 6
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 2
+          }
+        ],
+        "label": "narrowing"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.2036,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": 0.0322,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 5,
+            "return": -0.0312,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0789,
+        "won": 2,
+        "vs_rest": 0.0927,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "energy_security",
+      "name": "Energy Security & Firm Power",
+      "eligible": 14,
+      "current_picks": [
+        "APA",
+        "EME",
+        "PSX",
+        "FTI",
+        "CHRD"
+      ],
+      "breadth": {
+        "members": 14,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 7
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 4
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 8
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.0995,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.1284,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0189,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0074,
+        "won": 2,
+        "vs_rest": 0.0652,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "grid_electrification",
+      "name": "Grid & Electrification Buildout",
+      "eligible": 11,
+      "current_picks": [
+        "EME",
+        "ENS",
+        "MLI",
+        "ETN",
+        "VRT"
+      ],
+      "breadth": {
+        "members": 11,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 3
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 6
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 7
+          }
+        ],
+        "label": "steady"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.0278,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": 0.0191,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0083,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0106,
+        "won": 1,
+        "vs_rest": 0.0173,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "grid_power_equipment",
+      "name": "Grid Power Equipment Backlog",
+      "eligible": 6,
+      "current_picks": [
+        "EME",
+        "ENS",
+        "VRT",
+        "ITT",
+        "ETN"
+      ],
+      "breadth": {
+        "members": 6,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 0
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 2
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 5
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.0141,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 4,
+            "return": -0.1395,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0234,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0327,
+        "won": 1,
+        "vs_rest": null,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "nuclear_smr",
+      "name": "Nuclear Power Restart & SMRs",
+      "eligible": 4,
+      "current_picks": [
+        "ETN",
+        "ITT",
+        "CEG",
+        "LEU"
+      ],
+      "breadth": null,
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": -0.0107,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 4,
+            "return": -0.1411,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0415,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.026,
+        "won": 1,
+        "vs_rest": null,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "obesity_care_supply_chain",
+      "name": "Metabolic Care Supply Chain",
+      "eligible": 4,
+      "current_picks": [
+        "NVST",
+        "INSP",
+        "ISRG",
+        "DXCM"
+      ],
+      "breadth": null,
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": 0.0467,
+            "sp500": -0.057
+          }
+        ],
+        "ahead": 0.1037,
+        "won": 1,
+        "vs_rest": null,
+        "label": "early"
+      }
+    },
+    {
+      "id": "reshoring_industrial_capacity",
+      "name": "Reshoring & Industrial Capacity",
+      "eligible": 13,
+      "current_picks": [
+        "MU",
+        "EME",
+        "ENS",
+        "VRT",
+        "MAS"
+      ],
+      "breadth": {
+        "members": 13,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 3
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 4
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 7
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.0141,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.0707,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0178,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0022,
+        "won": 2,
+        "vs_rest": 0.06,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "semicap_equipment",
+      "name": "Semiconductor Cap Equipment & Fab Buildout",
+      "eligible": 5,
+      "current_picks": [
+        "MU",
+        "AVGO",
+        "AMAT",
+        "AMD",
+        "QCOM"
+      ],
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 0
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 1
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 3
+          }
+        ],
+        "label": "broadening"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 4,
+            "return": -0.037,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.1885,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.1001,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.0311,
+        "won": 1,
+        "vs_rest": null,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "shipbuilding_naval",
+      "name": "Shipbuilding & Naval Capacity",
+      "eligible": 2,
+      "current_picks": [
+        "GD",
+        "HII"
+      ],
+      "breadth": null,
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 3,
+            "return": 0.0745,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0603,
+        "won": 1,
+        "vs_rest": null,
+        "label": "early"
+      }
+    },
+    {
+      "id": "space_satellite",
+      "name": "Space & Satellite Infrastructure",
+      "eligible": 2,
+      "current_picks": [
+        "RKLB",
+        "KTOS"
+      ],
+      "breadth": null,
+      "picks": null
+    },
+    {
+      "id": "storage_capacity_shortage",
+      "name": "AI-Driven Storage Capacity Shortage",
+      "eligible": 4,
+      "current_picks": [
+        "MU",
+        "TEL",
+        "AVGO",
+        "AMD"
+      ],
+      "breadth": null,
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 3,
+            "return": -0.0467,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 3,
+            "return": -0.2421,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.1245,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": -0.044,
+        "won": 1,
+        "vs_rest": null,
+        "label": "behind"
+      }
+    },
+    {
+      "id": "surgical_robotics",
+      "name": "Surgical & Medical Robotics",
+      "eligible": 5,
+      "current_picks": [
+        "GMED",
+        "NVST",
+        "BSX",
+        "ISRG",
+        "ICUI"
+      ],
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 4
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 4
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 2
+          }
+        ],
+        "label": "narrowing"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 3,
+            "return": 0.0202,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 5,
+            "return": -0.0075,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 3,
+            "return": 0.0132,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0194,
+        "won": 2,
+        "vs_rest": null,
+        "label": "ahead"
+      }
+    },
+    {
+      "id": "water_infrastructure",
+      "name": "Water Infrastructure & Treatment",
+      "eligible": 5,
+      "current_picks": [
+        "EME",
+        "ETN",
+        "ITT",
+        "ACM",
+        "AMTM"
+      ],
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-28",
+            "ahead": 2
+          },
+          {
+            "end": "2026-11-27",
+            "ahead": 3
+          },
+          {
+            "end": "2026-12-29",
+            "ahead": 3
+          }
+        ],
+        "label": "steady"
+      },
+      "picks": {
+        "stretches": [
+          {
+            "start": "2026-09-29",
+            "end": "2026-10-28",
+            "picks": 5,
+            "return": 0.0058,
+            "sp500": 0.0106
+          },
+          {
+            "start": "2026-10-28",
+            "end": "2026-11-27",
+            "picks": 4,
+            "return": 0.0537,
+            "sp500": -0.057
+          },
+          {
+            "start": "2026-11-27",
+            "end": "2026-12-29",
+            "picks": 4,
+            "return": 0.0316,
+            "sp500": 0.0142
+          }
+        ],
+        "ahead": 0.0411,
+        "won": 2,
+        "vs_rest": null,
+        "label": "ahead"
+      }
+    }
+  ],
+  "model_version": "3.2.0",
+  "model_metadata": {
+    "semantic_version": "3.2.0",
+    "git_commit_sha": "48100c1845360cf65c7929fee49988f6ad91e844",
+    "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
+    "generated_at": "2026-12-30T19:26:40.544057+00:00"
+  }
+}
