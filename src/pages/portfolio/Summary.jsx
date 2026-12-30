@@ -11,6 +11,7 @@ import { currentHoldingsPerformanceSeriesForPeriod } from '../../lib/portfolioPe
 import { latestMarketDayReturn, realizedResultSummary, selectPeriod } from '../../lib/portfolioAnalytics.js'
 import { liveTodayPortfolioReturn } from '../../lib/afterHoursQuotes.js'
 import { money, PERIOD_NAMES, signedPct, SUMMARY_PERIODS } from './format.js'
+import HoldingsChanges from '../../components/HoldingsChanges.jsx'
 import Holdings from './Holdings.jsx'
 import IndexReturnsTable from './IndexReturnsTable.jsx'
 
@@ -165,6 +166,8 @@ export default function Summary({
         onSelectStock={onSelectStock}
         {...holdingsProps}
       />
+
+      {positions.length > 0 && <HoldingsChanges tickers={positions.map((position) => position.ticker)} />}
 
       <SuggestedActions
         actionable={actionable}

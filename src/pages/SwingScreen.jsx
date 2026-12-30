@@ -6,6 +6,8 @@ import DataTable from '../components/DataTable.jsx'
 import { ResponsiveControlPanel } from '../components/MobileSheet.jsx'
 import { usePreferences } from '../lib/PreferencesContext.jsx'
 import InfoTag from '../components/InfoTag.jsx'
+import { BoardRecord, clockColumns, clockFields } from '../components/TrackRecord.jsx'
+import { boardClocks } from '../lib/trackRecord.js'
 
 // Every leg any book can carry, including the announcement return the horizon tiers added and
 // which no single-book weight vector declares.
@@ -202,12 +204,13 @@ function regimeHint(regimeGate, tierKey) {
  * answers "should I be looking at this list at all", which is the first question and the one
  * the numbers only answer once you have combined three of them.
  */
-function TierHeadline({ tier, tierKey, regimeGate }) {
+function TierHeadline({ tier, tierKey, regimeGate, clocks }) {
   if (!tier) return null
   const clears = tier.book_clearing_cost
   const total = tier.book_count
   const none = total > 0 && clears === 0
   const hint = regimeHint(regimeGate, tierKey)
+  const finished = clocks?.cleared.size || 0
   return (
     <p className={`swing-headline${none ? ' is-warning' : ''}`} role="note">
       Hold about <b>{tier.target_hold_sessions} trading {tier.target_hold_sessions === 1 ? 'session' : 'sessions'}</b>.
@@ -215,6 +218,7 @@ function TierHeadline({ tier, tierKey, regimeGate }) {
       {total === 0 ? ' Nothing clears this tier’s gates right now.' : none
         ? ` None of them is expected to earn more than it costs to trade at this speed, so read this as a ranking rather than a shortlist.`
         : ` ${clears} of ${total} are expected to earn more than they cost to trade.`}
+      {finished ? ` ${finished} of them already used up ${tier.target_hold_sessions} days on this list and ${finished === 1 ? 'is' : 'are'} cleared from the table.` : ''}
       {hint ? ` ${hint}` : ''}
     </p>
   )
@@ -265,13 +269,14 @@ function RegimeGatePanel({ regimeGate }) {
  * 3-day book pays its round trip 84 times a year and a 13-week book pays it under 4 times, which is
  * the whole reason they cannot share a cost budget or a liquidity floor.
  */
-function TierSwitcher({ tiers, order, active, onSelect }) {
+function TierSwitcher({ tiers, order, active, onSelect, record }) {
   return (
     <div className="swing-tier-switcher" role="tablist" aria-label="Holding horizon">
       {order.map((key) => {
         const tier = tiers[key]
         if (!tier) return null
         const selected = key === active
+        const board = record?.boards?.[`swing_${key}`]
         return (
           <button key={key} type="button" role="tab" aria-selected={selected}
             className={`swing-tier-tab${selected ? ' is-active' : ''}`}
@@ -279,7 +284,7 @@ function TierSwitcher({ tiers, order, active, onSelect }) {
             <b>{tier.label}</b>
             <span className="swing-tier-horizon">{tier.horizon_label}</span>
             <span className="swing-tier-meta">
-              {tier.book_count} in book · {tier.round_trips_per_year}x/yr
+              {board ? `${board.open.length} running${board.grade ? ` · grade ${board.grade.grade}` : ''}` : `${tier.book_count} in book · ${tier.round_trips_per_year}x/yr`}
             </span>
           </button>
         )
@@ -481,6 +486,8 @@ export default function SwingScreen() {
   })
   const [tierKey, setTierKey] = useState(null)
   const [view, setView] = useState('simple')
+  const [showFinished, setShowFinished] = useState(false)
+  const { data: record } = useData('track-record.json')
 
   // A published snapshot from before the horizon split has no `tiers`, so the single-book path
   // stays live rather than the page breaking on an older file.
@@ -488,6 +495,7 @@ export default function SwingScreen() {
   const tierOrder = (data?.tier_order || []).filter((key) => tiers?.[key])
   const activeKey = tierKey && tiers?.[tierKey] ? tierKey : (data?.default_tier || tierOrder[0])
   const tier = tiers?.[activeKey] || null
+  const clocks = useMemo(() => tier ? boardClocks(record, `swing_${activeKey}`) : null, [record, tier, activeKey])
   const legs = useMemo(
     () => tier ? legsFor(tier.weights) : LEGS,
     [tier],
@@ -499,6 +507,7 @@ export default function SwingScreen() {
     [sourceRows],
   )
   const filtered = sourceRows
+    .filter((row) => showFinished || !clocks?.cleared.has(row.ticker))
     .filter((row) => filters.sector === 'all' || row.sector === filters.sector)
     .filter((row) => filters.cap === 'all' || capBucket(row.market_cap || 0) === filters.cap)
     .filter((row) => (row.median_dollar_volume_60d || 0) >= filters.liquidity * 1e6)
@@ -633,7 +642,7 @@ export default function SwingScreen() {
           )
         },
       },
-      {
+      ...(clocks ? clockColumns(clocks) : [{
         key: 'track_record', label: 'Since flagged', defaultSortDir: 'desc',
         hint: 'date_predicted is the first date this name ever ranked top 10 in any of the '
           + 'three swing books, recorded the day it happened and never moved once set. The '
@@ -657,7 +666,7 @@ export default function SwingScreen() {
             </span>
           )
         },
-      },
+      }]),
     ] : []),
     {
       key: 'trend', label: 'Trend', defaultSortDir: 'desc',
@@ -814,7 +823,7 @@ export default function SwingScreen() {
       sortValue: (row) => (row.reason_codes || []).join(', '), defaultSortDir: 'asc',
       cell: (row) => (row.reason_codes || []).join(', ') || '–',
     },
-  ], [legs, tier])
+  ], [legs, tier, tiers, clocks])
 
   const shown = view === 'full' ? columns : columns.filter((column) => !column.full)
   const rows = filtered
@@ -824,17 +833,18 @@ export default function SwingScreen() {
   // automatically reach a phone. These are the tier-only economics fields, shared by both the
   // 'visual' and 'detailed' card variants below so the two stay in sync.
   const mobileUpsideFields = tier ? [
+    ...clockFields(clocks),
     { label: 'Upside', value: (row) => upside(row.economics_predicted_upside_pct) },
     { label: 'Net edge (bps)', value: (row) => bps(row.economics_net_edge_bps) },
     {
       label: 'Vs. target',
       value: (row) => row.valuation?.predicted_upside_pct == null ? '–' : upside(row.valuation.predicted_upside_pct),
     },
-    {
+    ...(clocks ? [] : [{
       label: 'Since flagged',
       value: (row) => !row.track_record?.date_predicted ? '–'
         : `${upside(row.track_record.upside_since_prediction_pct)} since ${row.track_record.date_predicted}`,
-    },
+    }]),
   ] : []
 
   return <>
@@ -874,8 +884,9 @@ export default function SwingScreen() {
       <div className="card etf-state" role="alert"><strong>Screen snapshot unavailable</strong><span>{error.message}</span></div>
     ) : <>
       {tiers ? <>
-        <TierSwitcher tiers={tiers} order={tierOrder} active={activeKey} onSelect={setTierKey} />
-        <TierHeadline tier={tier} tierKey={activeKey} regimeGate={data?.regime_gate} />
+        <TierSwitcher tiers={tiers} order={tierOrder} active={activeKey} onSelect={setTierKey} record={record} />
+        <TierHeadline tier={tier} tierKey={activeKey} regimeGate={data?.regime_gate} clocks={clocks} />
+        <BoardRecord board={clocks?.board} since={record?.since} />
       </> : null}
 
       {/* Everything that explains the model rather than the names. It was three cards deep
@@ -955,6 +966,11 @@ export default function SwingScreen() {
               ? 'Showing the columns that decide whether a name is worth a look. Nothing is discarded.'
               : 'Every published field, including each leg’s standardized score.'}
           </span>
+          {clocks?.cleared.size > 0 && (
+            <button type="button" className="chip button-chip" aria-pressed={showFinished} onClick={() => setShowFinished(!showFinished)}>
+              {showFinished ? 'Hide' : 'Show'} {clocks.cleared.size} finished
+            </button>
+          )}
         </div>
 
         <DataTable

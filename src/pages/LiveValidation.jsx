@@ -7,6 +7,8 @@ import InfoTag from '../components/InfoTag.jsx'
 import AutoOverviewLine from '../components/AutoOverviewLine.jsx'
 import PairedBarChart from '../components/PairedBarChart.jsx'
 import DataTable from '../components/DataTable.jsx'
+import ReportCard from '../components/ReportCard.jsx'
+import IngredientLab from '../components/IngredientLab.jsx'
 
 const HORIZON_ORDER = ['1M', '3M', '6M', '12M']
 
@@ -325,12 +327,16 @@ export default function LiveValidation() {
   const { data: momentumData, error: momentumError } = useData('validation/momentum_metrics.json')
   const { data: qualityData, error: qualityError } = useData('validation/quality_metrics.json')
   const { data: earningsTimelinessData, error: earningsTimelinessError } = useData('validation/earnings_timeliness_metrics.json')
+  const { data: trackRecord, error: trackRecordError } = useData('track-record.json')
+  const { data: lab, error: labError } = useData('validation/ingredient_lab.json')
   if (loading || icLoading || signalLoading) return <><ScreenNavigation /><Loading /></>
   const overview = rankIcOverview(signalMetrics, signalError)
   return <><ScreenNavigation />
     <div className="page-head"><div><span className="eyebrow">Controlled staging refresh</span><h1 className="page-title">Live v2 validation</h1>
       <p className="page-sub">Provider lineage, applicability, confidence gates, and independent decision layers. This view never replaces production output.</p></div></div>
     <AutoOverviewLine tone={overview.tone}>{overview.text}</AutoOverviewLine>
+    <ReportCard record={trackRecord} error={trackRecordError} />
+    <IngredientLab lab={lab} error={labError} />
     <SignalMetricsPanel report={signalMetrics} error={signalError} />
     <ResearchEvidence data={evidence} error={evidenceError} />
     <ICValidation data={icData} error={icError} />

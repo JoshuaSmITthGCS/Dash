@@ -871,3 +871,42 @@ describe('SwingScreen mobile cards', () => {
     expect(screen.queryByText('Since flagged')).toBeNull()
   })
 })
+
+describe('SwingScreen countdown', () => {
+  const tier = {
+    label: '3-day', horizon_label: '1 to 3 trading days', target_hold_sessions: 3, book_count: 2,
+    book_clearing_cost: 2, round_trips_per_year: 84, weights: { announcement_return: 1 }, leg_coverage: {},
+    results: [row({ ticker: 'RUNS', current_membership: true }), row({ rank: 2, ticker: 'DONE', current_membership: true })],
+  }
+  const board = {
+    label: '3-day swing', window: 3, frozen_prices: true, grade: { grade: 'D', points: 39 },
+    finished: { count: 189, average: -0.003, sp500: 0, ahead: -0.002, median_ahead: 0, beat_share: 0.44 },
+    from_stage: {}, cleared: ['DONE'], recent: [],
+    open: [{ ticker: 'RUNS', since: '2026-12-28', price: 40, elapsed: 1, left: 2, ends: '2026-12-31', return: 0.02, sp500: 0.01, typical: 0.05, stage: 'middle' }],
+  }
+  beforeEach(() => {
+    window.matchMedia = vi.fn().mockImplementation((query) => ({
+      matches: false, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    }))
+  })
+  const serve = () => useData.mockImplementation((file) => ({ loading: false, error: null,
+    data: file === 'track-record.json' ? { since: '2026-08-24', boards: { swing_F: board } }
+      : { ...payload(), tiers: { F: tier }, tier_order: ['F'], default_tier: 'F' } }))
+
+  it('clears a name whose window ended and counts down the rest', () => {
+    serve()
+    renderScreen()
+    expect(screen.getAllByText('RUNS').length).toBeGreaterThan(0)
+    expect(screen.queryByText('DONE')).toBeNull()
+    expect(screen.getByText('2 days')).toBeVisible()
+    expect(screen.getByText('ends Dec 31')).toBeVisible()
+  })
+
+  it('brings finished names back on request', () => {
+    serve()
+    renderScreen()
+    fireEvent.click(screen.getByRole('button', { name: 'Show 1 finished' }))
+    expect(screen.getAllByText('DONE').length).toBeGreaterThan(0)
+    expect(screen.getByText('Finished')).toBeVisible()
+  })
+})

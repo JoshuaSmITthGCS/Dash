@@ -6,6 +6,8 @@ import DataTable from '../components/DataTable.jsx'
 import { usePreferences } from '../lib/PreferencesContext.jsx'
 import { ResponsiveControlPanel } from '../components/MobileSheet.jsx'
 import ScatterChart from '../components/ScatterChart.jsx'
+import { BoardRecord, clockColumns, clockFields } from '../components/TrackRecord.jsx'
+import { boardClocks } from '../lib/trackRecord.js'
 
 // Every options screen collapses into the single "Options" tab below; the individual
 // strategies live on the sub-nav that page renders (OPTIONS_NAV), so the top-level row
@@ -50,7 +52,7 @@ const upside = (value) => value == null ? '–' : `${value > 0 ? '+' : ''}${Numb
 // else. Unlike swing's permanent record, an entry here is dropped the instant a ticker falls
 // out of the top 10 - see momentum_pit_store.py / pre_breakout_pit_store.py's
 // update_first_seen.
-const TRACK_RECORD_FILES = new Set(['screens/momentum.json', 'screens/pre-breakout.json'])
+const TRACK_RECORD_BOARDS = { 'screens/momentum.json': 'momentum', 'screens/pre-breakout.json': 'pre_breakout' }
 
 function sinceFlaggedText(row) {
   const record = row.track_record
@@ -94,7 +96,10 @@ export function OptionsNavigation() {
 export default function ResearchScreen({ file, eyebrow, title, description }) {
   const { data, loading, error } = useData(file)
   const { preferences } = usePreferences()
-  const hasTrackRecord = TRACK_RECORD_FILES.has(file)
+  const boardId = TRACK_RECORD_BOARDS[file]
+  const { data: record } = useData(boardId ? 'track-record.json' : null)
+  const clocks = boardId ? boardClocks(record, boardId) : null
+  const hasTrackRecord = Boolean(boardId) && !clocks
   const [filters, setFilters] = useState({ sector: 'all', cap: 'all', confidence: 0, liquidity: 0,
     structural: 0, tactical: 0, membership: 'all' })
   // Some published screens have carried the same ticker twice at adjacent ranks with
@@ -122,6 +127,7 @@ export default function ResearchScreen({ file, eyebrow, title, description }) {
     <div className="page-head"><div><span className="eyebrow">{eyebrow}</span><h1 className="page-title">{title}</h1>
       <p className="page-sub">{description}</p></div><div className="result-count"><strong>{rows.length}</strong><span>results</span></div></div>
     {loading ? <Loading /> : error ? <div className="card etf-state" role="alert"><strong>Screen snapshot unavailable</strong><span>{error.message}</span></div> : <>
+      <BoardRecord board={clocks?.board} since={record?.since} />
       <ResponsiveControlPanel label="Filter results" title="Filter results"><div className="screen-filters" aria-label="Screen filters">
         <label>Sector<select value={filters.sector} onChange={update('sector')}><option value="all">All</option>{sectors.map((sector) => <option key={sector}>{sector}</option>)}</select></label>
         <label>Market cap<select value={filters.cap} onChange={update('cap')}><option value="all">All</option><option value="large">Large</option><option value="mid">Mid</option><option value="small">Small</option></select></label>
@@ -172,6 +178,7 @@ export default function ResearchScreen({ file, eyebrow, title, description }) {
             cell: (row) => <span className="mono">{number((row.confidence || 0) * 100)}%</span> },
           { key: 'reason_codes', label: 'Warnings', sortable: false,
             cell: (row) => (row.reason_codes || []).join(', ') || 'None' },
+          ...clockColumns(clocks),
           ...(hasTrackRecord ? [{
             key: 'since_flagged', label: 'Since flagged', numeric: true,
             sortValue: (row) => row.track_record?.upside_since_prediction_pct,
@@ -192,11 +199,13 @@ export default function ResearchScreen({ file, eyebrow, title, description }) {
             { label: 'Tactical', value: (row) => number(row.tactical_score) },
             { label: 'Confidence', value: (row) => `${number((row.confidence || 0) * 100)}%` },
             { label: 'Warnings', value: (row) => (row.reason_codes || []).join(', ') || 'None' },
+            ...clockFields(clocks),
             ...(hasTrackRecord ? [{ label: 'Since flagged', value: (row) => sinceFlaggedText(row) || '–' }] : []),
           ] : [
             { label: 'Classification', value: (row) => row.classification || (row.eligibility ? 'Eligible' : 'Ineligible') },
             { label: 'Composite', value: (row) => number(row.percentile) },
             { label: 'Confidence', value: (row) => `${number((row.confidence || 0) * 100)}%` },
+            ...clockFields(clocks),
             ...(hasTrackRecord ? [{ label: 'Since flagged', value: (row) => sinceFlaggedText(row) || '–' }] : []),
           ],
         }}

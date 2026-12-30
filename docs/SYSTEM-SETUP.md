@@ -478,6 +478,9 @@ departed names. Committed to git because runners are ephemeral. **Currently 2 da
 **`pipeline/shadow_portfolios.py`** — 4 strategies (production, momentum, eligible-universe
 equal-weight, SPY) tracked as NAV series. **5 daily observations.**
 
+The record of past picks (report card, list grades, countdowns, ingredient lab) is described in
+`docs/TRACK-RECORD.md`. It is descriptive and does not replace the evidence below.
+
 ### 9.1 The two backtests
 
 **`backtest_monthly_results.json`** — the credible one. 60 monthly rebalances, 2021-08 → 2026-07,
