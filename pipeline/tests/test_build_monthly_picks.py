@@ -79,3 +79,10 @@ def test_shadow_holds_a_tracked_list_from_its_buy_day_only():
     assert [row["ticker"] for row in rows] == ["ABC"] and rows[0]["weight"] == 1
     assert list(shadow_portfolios.rule_strategies(published)) == ["rule_a"]
     assert "rule_a" not in shadow_portfolios.STRATEGIES
+
+
+def test_a_trailing_stop_sells_at_the_first_close_far_enough_under_the_high():
+    series = (["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07"], [10.0, 20.0, 15.0, 30.0])
+    assert picks.change(series, "2027-01-04", "2027-01-07") == 2.0
+    assert picks.change(series, "2027-01-04", "2027-01-07", 0.2) == 0.5
+    assert picks.change(series, "2027-01-04", "2027-01-07", 0.3) == 2.0

@@ -34,6 +34,10 @@ def config():
         return json.load(handle)
 
 
+def rule_id(rule):
+    return rule if isinstance(rule, str) else rule["id"]
+
+
 def window(month_start, entry_sessions):
     return [day.isoformat() for day in market_calendar.sessions_from(month_start, entry_sessions)]
 
@@ -64,7 +68,7 @@ def fill_next(payload):
         item["next"] = [start, values]
 
 
-def make_list(index_history, month_start, rule_ids):
+def make_list(index_history, month_start, wanted):
     cut = history_before(index_history, month_start)
     if cut is None:
         return None
@@ -76,7 +80,8 @@ def make_list(index_history, month_start, rule_ids):
         for name, body in ((lab.OUTPUT, payload), (lab.STOPS_OUTPUT, stops), (lab.FILINGS_OUTPUT, filed)):
             with open(os.path.join(folder, name), "w") as handle:
                 json.dump(body, handle)
-        done = subprocess.run(["node", SCRIPT, folder, *rule_ids], capture_output=True, text=True,
+        arguments = [rule if isinstance(rule, str) else json.dumps(rule) for rule in wanted]
+        done = subprocess.run(["node", SCRIPT, folder, *arguments], capture_output=True, text=True,
                               check=True, timeout=300)
     made = json.loads(done.stdout)
     if made["signal_date"][:7] >= month_start.isoformat()[:7]:
@@ -89,16 +94,27 @@ def months_after(day, count):
     return market_calendar.sessions_from(date(year, month + 1, 1), 1)[0]
 
 
-def change(series, start, end):
-    """Return from the close on ``start`` to the close on ``end``, or None if either is missing."""
+def change(series, start, end, trail=0):
+    """Return from the close on ``start`` to the close on ``end``, or None if either is missing.
+
+    With a trailing stop, it sells at the first close that far under the highest close since buying.
+    """
     dates, closes = series
     first, last = lab._at(dates, start, max_gap=0), lab._at(dates, end)
     if first is None or last is None or last < first:
         return None
+    if trail:
+        peak = closes[first]
+        for close in closes[first + 1:last + 1]:
+            if close is None:
+                continue
+            if close <= peak * (1 - trail):
+                return close / closes[first] - 1
+            peak = max(peak, close)
     return closes[last] / closes[first] - 1
 
 
-def grade(entry, prices, market, today):
+def grade(entry, prices, market, today, trails=None):
     """Returns so far for one month's lists, each against the S&P 500 over the same days."""
     start = entry["buy_date"]
     points = [("now", today)]
@@ -112,7 +128,8 @@ def grade(entry, prices, market, today):
         for label, end in points:
             if label != "now" and label in results:
                 continue
-            moves = [value for value in (change(prices(ticker), start, end) for ticker in tickers)
+            trail = (trails or {}).get(rule, 0)
+            moves = [value for value in (change(prices(ticker), start, end, trail) for ticker in tickers)
                      if value is not None]
             against = change(market, start, end)
             # Most of a list has to be priced, or the figure describes a different list.
@@ -127,7 +144,8 @@ def grade(entry, prices, market, today):
 def update(published, index_history, today, settings=None, make=make_list, prices=None):
     """The next published file. ``today`` is the date in New York."""
     settings = settings or config()
-    rule_ids, entry_sessions = settings["rules"], settings["entry_sessions"]
+    wanted, entry_sessions = settings["rules"], settings["entry_sessions"]
+    rule_ids = [rule_id(rule) for rule in wanted]
     month_start = today.replace(day=1)
     month = month_start.isoformat()[:7]
     published = published or {"rules": [], "history": []}
@@ -137,7 +155,7 @@ def update(published, index_history, today, settings=None, make=make_list, price
     # A list first made after its buying window closed is for reading only.
     in_window = today.isoformat() <= window(month_start, entry_sessions)[-1]
     if not have or [rule["id"] for rule in rules] != rule_ids and not history[-1]["tracked"]:
-        made = make(index_history, month_start, rule_ids)
+        made = make(index_history, month_start, wanted)
         if made:
             history = history[:-1] if have else history
             rules, top_rule = made["rules"], made.get("top_rule")
@@ -160,7 +178,8 @@ def update(published, index_history, today, settings=None, make=make_list, price
             return cache[ticker]
     market = (index_history["dates"], index_history["symbols"]["SPY"]["closes"])
     last = index_history["dates"][-1]
-    history = [{**entry, "results": grade(entry, prices, market, last)} if entry["tracked"] else entry
+    trails = {rule["id"]: rule.get("trail", 0) for rule in rules}
+    history = [{**entry, "results": grade(entry, prices, market, last, trails)} if entry["tracked"] else entry
                for entry in history]
     newest = date.fromisoformat(f"{history[-1]['month']}-01")
     following = market_calendar.next_month(newest)

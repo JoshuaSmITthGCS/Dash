@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T20:13:00.480361+00:00",
+  "generated_at": "2026-12-30T21:48:34.703862+00:00",
   "as_of": "2026-12-29",
   "entry_sessions": 5,
   "tracking_starts": "2027-01-04",
@@ -50,10 +50,124 @@
   "top_rule": "top3-90",
   "rules": [
     {
+      "id": "winners3-6m-trail",
+      "name": "Top 3 of the last 6 months, monthly",
+      "detail": "Every company on file, with a 20% trailing stop",
+      "hold_months": 1,
+      "trail": 0.2,
+      "note": "Much of its past total comes from one trade, GameStop in January 2021. The stop could not check that month because only month-end prices are on file for it.",
+      "tested": {
+        "per_year": 0.9306,
+        "market_per_year": 0.1359,
+        "worst_drop": -0.4012,
+        "since": "2018-01-02",
+        "monthly_per_year": 0.9306,
+        "fair_per_year": 0.6067
+      },
+      "changes": {
+        "plain": {
+          "per_year": 0.9306,
+          "later_per_year": 0.6417,
+          "worst_drop": -0.4012
+        },
+        "later_since": 2022,
+        "rows": [
+          {
+            "label": "No trailing stop",
+            "per_year": 0.9452,
+            "later_per_year": 0.6988,
+            "worst_drop": -0.478,
+            "verdict": "higher"
+          },
+          {
+            "label": "Sell 15% off the high",
+            "per_year": 0.944,
+            "later_per_year": 0.6044,
+            "worst_drop": -0.3546,
+            "verdict": "worse"
+          },
+          {
+            "label": "Sell 30% off the high",
+            "per_year": 0.8661,
+            "later_per_year": 0.602,
+            "worst_drop": -0.4283,
+            "verdict": "worse"
+          },
+          {
+            "label": "Stop loss 10% under cost",
+            "per_year": 0.9112,
+            "later_per_year": 0.5184,
+            "worst_drop": -0.4767,
+            "verdict": "worse"
+          },
+          {
+            "label": "Stop loss 20% under cost",
+            "per_year": 0.9306,
+            "later_per_year": 0.6417,
+            "worst_drop": -0.4012,
+            "verdict": "worse"
+          },
+          {
+            "label": "Take profit at +50%",
+            "per_year": 0.9283,
+            "later_per_year": 0.6397,
+            "worst_drop": -0.4012,
+            "verdict": "worse"
+          },
+          {
+            "label": "Take profit at +100%",
+            "per_year": 0.93,
+            "later_per_year": 0.641,
+            "worst_drop": -0.4012,
+            "verdict": "worse"
+          },
+          {
+            "label": "Take profit at +300%",
+            "per_year": 0.9304,
+            "later_per_year": 0.6417,
+            "worst_drop": -0.4012,
+            "verdict": "worse"
+          },
+          {
+            "label": "20% trailing stop and +300% take profit",
+            "per_year": 0.9304,
+            "later_per_year": 0.6417,
+            "worst_drop": -0.4012,
+            "verdict": "worse"
+          },
+          {
+            "label": "Cash when the S&P is below its 200-day average",
+            "per_year": 0.5228,
+            "later_per_year": 0.2437,
+            "worst_drop": -0.505,
+            "verdict": "worse"
+          }
+        ]
+      },
+      "picks": [
+        {
+          "ticker": "MRNA",
+          "name": "Moderna, Inc.",
+          "sector": "Healthcare"
+        },
+        {
+          "ticker": "GKOS",
+          "name": "Glaukos Corporation",
+          "sector": "Healthcare"
+        },
+        {
+          "ticker": "COTY",
+          "name": "Coty Inc.",
+          "sector": "Consumer Defensive"
+        }
+      ]
+    },
+    {
       "id": "top3-90",
       "name": "Top 3 of the last 3 months, monthly",
       "detail": "Among the 100 most traded",
       "hold_months": 1,
+      "trail": 0,
       "tested": {
         "per_year": 0.3674,
         "market_per_year": 0.1359,
@@ -164,6 +278,7 @@
       "name": "Last year\u2019s top 5",
       "detail": "Every January",
       "hold_months": 12,
+      "trail": 0,
       "tested": {
         "per_year": 0.3626,
         "market_per_year": 0.1359,
@@ -284,6 +399,7 @@
       "name": "Rising sectors, profitable leaders",
       "detail": "3 strongest sectors, top 3 profitable winners in each",
       "hold_months": 12,
+      "trail": 0,
       "tested": {
         "per_year": 0.3386,
         "market_per_year": 0.1359,
@@ -424,6 +540,7 @@
       "name": "Worst 35 of the last three years",
       "detail": "Held three years",
       "hold_months": 36,
+      "trail": 0,
       "tested": {
         "per_year": 0.3298,
         "market_per_year": 0.1405,
@@ -694,6 +811,7 @@
       "name": "Most gain per swing",
       "detail": "10 stocks with big gains and smaller swings, quarterly",
       "hold_months": 3,
+      "trail": 0,
       "tested": {
         "per_year": 0.2771,
         "market_per_year": 0.1359,
@@ -842,6 +960,11 @@
       "buy_date": "2026-12-01",
       "tracked": false,
       "picks": {
+        "winners3-6m-trail": [
+          "MRNA",
+          "GKOS",
+          "COTY"
+        ],
         "top3-90": [
           "MRNA",
           "APP",
@@ -921,8 +1044,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "d2b4d8d16b8253502bfb6f41ff0ea6fba0d3a8a8",
+    "git_commit_sha": "e8353b53b5c1044d05bb4a39a064b4be591eecbd",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-30T20:13:00.480361+00:00"
+    "generated_at": "2026-12-30T21:48:34.703862+00:00"
   }
 }
