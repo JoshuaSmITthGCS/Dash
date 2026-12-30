@@ -55,7 +55,12 @@ export const PALETTES = {
   newsprint: {
     label: 'Newsprint',
     dark: { canvas: '#0c1017', ink: '#eef0ee', accent: '#eef0ee', sky: ['#0b1330', '#3b4c78'], glow: '#ffe3b0', glow2: '#ffe9c4', ridge: '#8d9aa6', tile: '#eef0ee' },
-    light: { canvas: '#ffffff', ink: '#101418', accent: '#101418', sky: ['#1a4fb0', '#a9d2f0'], glow: '#fff6da', glow2: '#ffe9c4', ridge: '#3c474c', tile: '#101418' },
+    light: { canvas: '#f5f4f0', ink: '#101418', accent: '#101418', sky: ['#1a4fb0', '#a9d2f0'], glow: '#fff6da', glow2: '#ffe9c4', ridge: '#3c474c', tile: '#101418' },
+  },
+  salmon: {
+    label: 'Salmon',
+    dark: { canvas: '#1c1413', ink: '#f9e9df', accent: '#ffb999', sky: ['#1d2340', '#8a5a5c'], glow: '#ffcfa8', glow2: '#ffe0c8', ridge: '#d3a896', tile: '#ffb999' },
+    light: { canvas: '#fce6d9', ink: '#1f1513', accent: '#7c1d31', sky: ['#2a5aa8', '#f3c9b0'], glow: '#fff0dc', glow2: '#ffd9b8', ridge: '#5b3a35', tile: '#7c1d31' },
   },
   horizon: {
     label: 'Horizon',
@@ -120,10 +125,13 @@ export const GLASS_STYLES = { solid: 'Solid', frosted: 'Frosted', clear: 'Clear'
 export const NAV_STYLES = { top: 'Top line', dock: 'Bottom dock', side: 'Side rail' }
 /** How a page is put together, apart from its colors. Both carry the same information. */
 export const LAYOUTS = { paper: 'Daily paper', sky: 'Full-screen sky' }
+/** How the paper prints its pictures. */
+export const PICTURE_PRINTS = { color: 'Color', ink: 'Black and white' }
 export const SKY_TIMES = { now: 'Right now', dawn: 'Dawn', day: 'Midday', dusk: 'Dusk', night: 'Night' }
 
 export const DEFAULT_LOOK = {
   layout: 'paper',
+  picturePrint: 'color',
   palette: 'newsprint',
   theme: 'light',
   accentColor: 'palette',
@@ -151,6 +159,8 @@ const EARLIER = { layout: 'sky', theme: 'dark', typeface: 'survey', navStyle: 'd
 export const PRESET_LOOKS = [
   { id: 'paper', label: 'Daily paper', look: {} },
   { id: 'night-paper', label: 'Night edition', look: { theme: 'dark' } },
+  { id: 'ink-paper', label: 'Black and white', look: { picturePrint: 'ink' } },
+  { id: 'salmon-paper', label: 'Salmon pages', look: { palette: 'salmon' } },
   { id: 'sky', label: 'Full-screen sky', look: SKY },
   { id: 'basin', label: 'Basin', look: { ...EARLIER, palette: 'basin', backdrop: 'range' } },
   { id: 'aurora', label: 'Aurora', look: { ...EARLIER, palette: 'aurora', backdrop: 'aurora', gaugeStyle: 'arc', glass: 'clear' } },
@@ -173,7 +183,7 @@ export function matchesLook(preferences, look) {
 export function sanitizeLook(raw, accentIds = []) {
   if (!raw || typeof raw !== 'object') return {}
   const allowed = {
-    layout: Object.keys(LAYOUTS), palette: Object.keys(PALETTES), theme: ['dark', 'light', 'system'], accentColor: ['palette', 'custom', ...accentIds],
+    layout: Object.keys(LAYOUTS), picturePrint: Object.keys(PICTURE_PRINTS), palette: Object.keys(PALETTES), theme: ['dark', 'light', 'system'], accentColor: ['palette', 'custom', ...accentIds],
     backdrop: Object.keys(BACKDROPS), glass: Object.keys(GLASS_STYLES), typeface: Object.keys(TYPEFACES),
     gaugeStyle: Object.keys(GAUGE_STYLES), navStyle: Object.keys(NAV_STYLES),
     cornerStyle: ['compact', 'rounded', 'extra-rounded'], density: ['compact', 'comfortable', 'spacious'],

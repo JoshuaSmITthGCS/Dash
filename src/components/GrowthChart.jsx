@@ -172,6 +172,11 @@ export default function GrowthChart({
 
   const labelIndexes = [...new Set([0, Math.floor((usableDates.length - 1) / 2), usableDates.length - 1])]
   const isSingleDaySeries = new Set(usableDates.map((date) => String(date).slice(0, 10))).size <= 1
+  const valueAt = (line, index) => {
+    let at = index
+    while (line.bridge && at > 0 && line.values[at] == null) at -= 1
+    return line.values[at] == null ? '–' : valueFormatter(line.values[at])
+  }
   const chartSummary = `${title || 'Growth comparison chart'}. ${lines.map((line) => {
     const values = line.values.filter((value) => value != null)
     return `${line.label}: ${valueFormatter(values[values.length - 1])}`
@@ -224,7 +229,7 @@ export default function GrowthChart({
       </div>}
       <div className="chart-scrub-summary" role="status" aria-live="polite">
         <span>{chartDateLabel(usableDates[displayedIndex], isSingleDaySeries)}</span>
-        <div>{lines.map((line) => <strong key={line.label} style={{ color: line.color }}><small>Scrub: {line.label}</small>{line.values[displayedIndex] == null ? '–' : valueFormatter(line.values[displayedIndex])}</strong>)}</div>
+        <div>{lines.map((line) => <strong key={line.label} style={{ color: line.color }}><small>Scrub: {line.label}</small>{valueAt(line, displayedIndex)}</strong>)}</div>
       </div>
       <div className="chart-scroll-region" ref={plotRef}>
         <svg
@@ -268,7 +273,9 @@ export default function GrowthChart({
 
           {lines.map((line, lineIndex) => {
             const gradientId = `area-grad-${lineIndex}`
-            const points = scalePoints(line.values, usableDates, chartWidth, chartHeight, bounds, pad)
+            const plotted = scalePoints(line.values, usableDates, chartWidth, chartHeight, bounds, pad)
+            // `bridge` draws straight across gaps, for a daily series on an intraday axis.
+            const points = line.bridge ? plotted.filter(Boolean) : plotted
             const last = [...points].reverse().find(Boolean)
             const connected = points.filter(Boolean)
             const areaPath = connected.length > 1 ? `${pathFor(points, chartStyle === 'step')} L${connected.at(-1).x.toFixed(1)} ${(chartHeight - pad.bottom).toFixed(1)} L${connected[0].x.toFixed(1)} ${(chartHeight - pad.bottom).toFixed(1)} Z` : ''
@@ -329,7 +336,7 @@ export default function GrowthChart({
             <line x1={activeX} x2={activeX} y1={pad.top} y2={chartHeight - pad.bottom} stroke="var(--text-faint)" strokeDasharray="3 3" />
             <rect x={Math.max(pad.left, Math.min(chartWidth - 174, activeX - 76))} y={8} width="160" height={22 + lines.length * 17} rx="8" fill="var(--surface-primary)" stroke="var(--border-strong)" />
             <text x={Math.max(pad.left + 8, Math.min(chartWidth - 166, activeX - 68))} y="24" fill="var(--text-primary)" fontSize="11" fontFamily="var(--font-mono)">{String(usableDates[activeIndex]).slice(0, 10)}</text>
-            {lines.map((line, index) => <text key={line.label} x={Math.max(pad.left + 8, Math.min(chartWidth - 166, activeX - 68))} y={41 + index * 17} fill={line.color} fontSize="11" fontFamily="var(--font-mono)">{line.label}: {line.values[activeIndex] == null ? '–' : valueFormatter(line.values[activeIndex])}</text>)}
+            {lines.map((line, index) => <text key={line.label} x={Math.max(pad.left + 8, Math.min(chartWidth - 166, activeX - 68))} y={41 + index * 17} fill={line.color} fontSize="11" fontFamily="var(--font-mono)">{line.label}: {valueAt(line, activeIndex)}</text>)}
           </g>}
         </svg>
       </div>

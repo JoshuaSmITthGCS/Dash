@@ -50,7 +50,11 @@ import { publishDayMove, skyHour, weatherFor } from '../lib/skyMood.js'
 import { ridgeClearance, ridgeHeight } from '../lib/skyRenderer.js'
 import { HOME_LAND } from '../components/LivingSky.jsx'
 import CompanySky from '../components/CompanySky.jsx'
-import { dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
+import { FrontStory, InsideIndex, MarketListings, NewsBriefs } from '../components/Paper.jsx'
+import VersusMarket from '../components/VersusMarket.jsx'
+import { dayAgainstMarket, frontStory, shortName } from '../lib/edition.js'
+import { marketLineFor, marketSeries, signedPoints, versusMarket } from '../lib/marketComparison.js'
+import { dailyMove, dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
 
 const PERIODS = ['1H', '1D', '1W', '1M', '3M', '1Y']
 const PERIOD_LABELS = { '1H': 'Last hour', '1D': 'Today', '1W': 'Week', '1M': 'Month', '3M': '3 months', '1Y': 'Year' }
@@ -108,8 +112,18 @@ function HoldingPins({ positions }) {
   </nav>
 }
 
-// Company names carry legal endings that no headline would print.
-const shortName = (name) => String(name || '').replace(/,\s*I$/, '').replace(/,?\s+(incorporated|inc|corporation|corp|company|co|ltd|limited|plc|holdings?|group|n\.?v|s\.?a)\.?$/i, '').trim()
+/** One row per company held, best day first; separate purchases of the same stock are added up. */
+function holdingMoves(positions) {
+  const rows = new Map()
+  for (const position of positions) {
+    const { pct, positionDelta } = dailyMoveForPosition(position)
+    if (pct == null) continue
+    const row = rows.get(position.ticker) || { ticker: position.ticker, name: shortName(position.priceInfo?.name) || position.ticker, pct, dollars: 0 }
+    row.dollars += positionDelta ?? 0
+    rows.set(position.ticker, row)
+  }
+  return [...rows.values()].sort((a, b) => b.pct - a.pct)
+}
 
 function headlineFor(today, moves, breadth) {
   const best = moves[0]
@@ -121,34 +135,34 @@ function headlineFor(today, moves, breadth) {
   return today.returnPct > -1 ? `${worst.name} slips and takes the day with it` : `Heavy weather: ${worst.name} leads the fall`
 }
 
-/** The front page's lead: what happened as a headline, and the balance beside it. */
-function PaperHero({ greeting, balance, today, moves, breadth, crowd, money, actions, pictureKey, asOf }) {
+/** The front page's lead: what happened as a headline and a story, with the balance beside it. */
+function PaperHero({ greeting, balance, today, moves, breadth, money, actions, pictureKey, asOf, story, marketDay }) {
   const down = today?.dollarReturn < 0
   return <header className="home-hero paper-lead">
     <p className="paper-caption">{pictureKey} Prices through {asOf}.</p>
     <div className="paper-lead-story">
       <p className="home-hero-date">{greeting}</p>
       <h1>{headlineFor(balance == null ? null : today, moves, breadth)}</h1>
+      <FrontStory paragraphs={story} />
       <div className="report-head-actions">{actions}</div>
     </div>
     <div className="paper-lead-side">
-      {balance != null && <>
+      {balance != null && <div className="lead-balance">
         <p className="home-hero-figure">{money(balance)}</p>
         <p>{today
-          ? <>Your portfolio is {down ? 'down' : 'up'} <strong className={down ? 'negative' : 'positive'}>{money(Math.abs(today.dollarReturn))}, or {Math.abs(today.returnPct).toFixed(2)}%,</strong> on the latest trading day.{moves.length > 1 && ` ${moves[0].ticker} was the strongest holding and ${moves.at(-1).ticker} the weakest.`}</>
+          ? <>Your portfolio is {down ? 'down' : 'up'} <strong className={down ? 'negative' : 'positive'}>{money(Math.abs(today.dollarReturn))}, or {Math.abs(today.returnPct).toFixed(2)}%,</strong> on the latest trading day. {dayAgainstMarket(today.returnPct, marketDay)}</>
           : 'Today’s change is not available yet.'}</p>
-      </>}
-      {breadth != null && <p>{crowd}: {breadth}% finished higher.</p>}
+      </div>}
+      <InsideIndex />
     </div>
   </header>
 }
 
 /** Opens the page: the weather is the headline, the holdings stand on the land, the balance sits beneath. */
-function HomeHero({ name, balance, today, positions, money, session, actions, asOf, layout, scene, skyWeather, skyTime }) {
+function HomeHero({ name, balance, today, positions, money, session, actions, asOf, layout, scene, skyWeather, skyTime, market, versus, marketDay }) {
   const now = new Date()
   const breadth = session.breadthPct == null ? null : Math.round(session.breadthPct)
-  const moves = positions.map((position) => ({ ticker: position.ticker, name: shortName(position.priceInfo?.name) || position.ticker, pct: dailyMoveForPosition(position).pct })).filter((row) => row.pct != null)
-    .sort((a, b) => b.pct - a.pct)
+  const moves = holdingMoves(positions)
   const down = today?.dollarReturn < 0
   const standout = down ? moves.at(-1) : moves[0]
   const weather = scene === 'sky' && skyWeather && today ? weatherFor(today.returnPct, skyHour(skyTime, now)) : null
@@ -156,8 +170,8 @@ function HomeHero({ name, balance, today, positions, money, session, actions, as
   const crowd = breadth == null ? null : breadth >= 88 ? 'Nearly every stock we cover rose' : breadth >= 63 ? 'Most stocks we cover rose'
     : breadth >= 38 ? 'Stocks we cover were split' : breadth >= 13 ? 'Most stocks we cover fell' : 'Nearly every stock we cover fell'
   const outlook = breadth == null ? null : `${crowd}: ${breadth}% finished higher.`
-  if (layout === 'paper') return <PaperHero greeting={greeting} balance={balance} today={today} moves={moves} breadth={breadth} crowd={crowd}
-    money={money} actions={actions} pictureKey={BACKDROP_KEYS[scene]} asOf={asOf} />
+  if (layout === 'paper') return <PaperHero greeting={greeting} balance={balance} today={today} moves={moves} breadth={breadth} marketDay={marketDay}
+    story={frontStory({ moves, money, breadth, crowd, versus, ...market })} money={money} actions={actions} pictureKey={BACKDROP_KEYS[scene]} asOf={asOf} />
   return <header className="home-hero">
     <div className="home-hero-copy">
       <p className="home-hero-date">{weather ? greeting : now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
@@ -166,6 +180,7 @@ function HomeHero({ name, balance, today, positions, money, session, actions, as
         {balance != null && (today
           ? <>You’re {down ? 'down' : 'up'} <strong>{money(Math.abs(today.dollarReturn))} ({Math.abs(today.returnPct).toFixed(2)}%)</strong> on the latest trading day.{standout && moves.length > 1 && ` ${standout.ticker} ${down ? 'fell' : 'rose'} the most.`} </>
           : 'Today’s change is not available yet. ')}
+        {balance != null && today && `${dayAgainstMarket(today.returnPct, marketDay) || ''} `}
         {outlook}
       </p>
       <div className="report-head-actions">{actions}</div>
@@ -216,7 +231,9 @@ function PerformanceCard({
   totalProfit,
   today,
   fetchedAt,
+  market,
 }) {
+  const lead = market && chart.values[0] ? (chart.values.at(-1) / chart.values[0] - 1) * 100 - market.returnPct : null
   const resolutionNote = chart?.frequency === 'five-minute'
     ? `Every five-minute interval is shown for ${period === '1H' ? 'the last hour' : period === '1W' ? 'the trailing week' : 'the latest trading day'}.`
     : chart?.frequency === 'hourly-close'
@@ -235,9 +252,10 @@ function PerformanceCard({
           <span><small>Invested value</small><strong>{money(totalValue)}</strong></span>
           <span><small>Today · regular session</small><strong className={today?.dollarReturn >= 0 ? 'positive' : 'negative'}>{today ? `${today.dollarReturn >= 0 ? '+' : '−'}${money(Math.abs(today.dollarReturn))} · ${signedPct(today.returnPct, 2)}` : 'Unavailable'}</strong></span>
           <span><small>Total profit · {PERIOD_LABELS[period]}</small><strong className={totalProfit >= 0 ? 'positive' : 'negative'}>{totalProfit == null ? 'Unavailable' : `${totalProfit >= 0 ? '+' : '−'}${money(Math.abs(totalProfit))}`}</strong></span>
+          {lead != null && <span><small>Against the S&P 500 · {PERIOD_LABELS[period]}</small><strong className={lead >= 0 ? 'positive' : 'negative'}>{signedPoints(lead)}</strong></span>}
         </div>
       </header>
-      {chart ? <GrowthChart className="home-primary-chart" height={360} width={920} dates={chart.dates} series={[{ label: chartLabel, values: chart.values, color: 'var(--series-stock)', emphasis: true }]} valueFormatter={money} caption={chart.methodology} lineStyle="line" /> : <div className="unavailable-panel"><strong>{period} history is still building</strong><p>Two saved portfolio observations are needed to draw this range.</p></div>}
+      {chart ? <GrowthChart className="home-primary-chart" height={360} width={920} dates={chart.dates} series={[{ label: chartLabel, values: chart.values, color: 'var(--series-stock)', emphasis: true }, ...marketSeries(market)]} valueFormatter={money} caption={chart.methodology} lineStyle="line" /> : <div className="unavailable-panel"><strong>{period} history is still building</strong><p>Two saved portfolio observations are needed to draw this range.</p></div>}
       <footer><span><i aria-hidden="true" />{chartLabel}</span><small>{resolutionNote}{fetchedAt ? ` Last quote ${new Date(fetchedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.` : ''}</small></footer>
     </article>
 }
@@ -402,7 +420,7 @@ export default function Dashboard({ onCustomize }) {
   // One fetch on arrival keeps the visible holding cards current; the production scheduler's
   // five-minute cloud snapshots (not a browser timer) are what carry the day the rest of the
   // time. See usePortfolioQuotes.js.
-  const portfolioQuotes = usePortfolioQuotes(positions.map((position) => position.ticker))
+  const portfolioQuotes = usePortfolioQuotes(positions.length ? [...positions.map((position) => position.ticker), 'SPY'] : [])
   const { preferences, updatePreferences } = usePreferences()
   const { data: benchmarkReport, loading: benchmarkLoading, reload: reloadBenchmarks } = useData(positions.length ? 'benchmark-report.json' : null)
   const [period, setPeriod] = useState('1D')
@@ -556,7 +574,19 @@ export default function Dashboard({ onCustomize }) {
 
   const marketRows = [...rows, ...(data.portfolio_coverage || [])]
   const hasPortfolio = Boolean(hasPortfolioAccess && positions.length)
+  const spyHistory = benchmarkReport?.histories?.SPY
+  const versus = hasPortfolio ? versusMarket(currentHoldingsSeries(positions, prices), spyHistory) : null
+  const spyQuote = quoteRefreshIsNewest ? dailyMove(portfolioQuotes.quotes?.SPY).pct : null
+  const closingDay = versus?.periods.find((row) => row.key === '1D')
+  // Both moves must come from the same session: live beside live, or close beside close.
+  const marketDay = spyQuote ?? (closingDay && heroToday && Math.abs(closingDay.you - heroToday.returnPct) < 0.25 ? closingDay.market : null)
+  const companyNames = new Map(screenRows.concat(data.portfolio_coverage || []).map((row) => [row.ticker, shortName(row.name)]))
+  const movers = rankDailyStocks([...new Map(marketRows.map((row) => [row.ticker, row])).values()])
+    .map((row) => ({ ticker: row.ticker, name: shortName(row.name) || row.ticker, price: Number.isFinite(Number(row.price)) ? Number(row.price) : null, pct: row.dailyMove.pct }))
   const cards = {
+    'versus-market': () => <VersusMarket result={versus} positions={portfolio.positions} history={spyHistory} money={money} />,
+    briefs: () => <NewsBriefs names={companyNames} />,
+    'market-listings': () => <MarketListings movers={movers} />,
     'market-summary': () => <HomeMarketSummary rows={marketRows} macro={data?.market?.macro} researchLeader={leader} />,
     'metric-grid': () => <section className="score-panel glass" aria-labelledby="score-panel-title">
       <header><h2 id="score-panel-title">Portfolio score</h2><Link to="/portfolio/diversification">Details</Link></header>
@@ -576,6 +606,7 @@ export default function Dashboard({ onCustomize }) {
       totalProfit={homePeriodProfit}
       today={heroToday}
       fetchedAt={portfolioQuotes.fetchedAt}
+      market={marketLineFor(homeChart, spyHistory)}
     />,
     holdings: () => <HoldingsCard positions={portfolio.positions} money={money} />,
     'top-signal': () => preferences.layout === 'paper' ? <TopResearch rows={rows} /> : <OnTheHorizon rows={rows} />,
@@ -626,6 +657,7 @@ export default function Dashboard({ onCustomize }) {
     <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={pullRefreshing} settling={pullToRefresh.settling} />
     <HomeHero name={preferences.greetingName.trim() || 'Josh'} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} positions={portfolio.positions} money={money}
       session={session} asOf={fullDate(data.benchmark_history?.dates?.at(-1) || data.generated_at)} layout={preferences.layout} scene={preferences.backdrop} skyWeather={preferences.skyWeather} skyTime={preferences.skyTime}
+      versus={versus} marketDay={marketDay} market={{ movers, sectors: rankDailySectors(marketRows), leaders: rows.slice(0, 3).map((row) => ({ name: shortName(row.name), score: row.score })) }}
       actions={<>
         {currentUser && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
           title="Rebuild research for the complete covered universe">

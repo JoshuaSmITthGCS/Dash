@@ -1,5 +1,6 @@
 import '@fontsource-variable/bodoni-moda/standard.css'
 import '@fontsource-variable/source-serif-4/wght.css'
+import '@fontsource-variable/source-serif-4/wght-italic.css'
 import '@fontsource-variable/schibsted-grotesk/wght.css'
 import '@fontsource-variable/mona-sans/wdth.css'
 import '@fontsource-variable/newsreader/wght.css'
@@ -16,7 +17,8 @@ import { AuthProvider as FirebaseAuthProvider, useAuth } from './lib/FirebaseAut
 import { usePreferences } from './lib/PreferencesContext.jsx'
 import ModelVersionFooter from './components/ModelVersionFooter.jsx'
 import AlertBadge from './components/AlertBadge.jsx'
-import Dateline from './components/Dateline.jsx'
+import EditionLine, { MastheadEar } from './components/Dateline.jsx'
+import { PageTurn } from './components/Paper.jsx'
 import Backdrop from './components/Backdrop.jsx'
 import StudioPanel from './components/StudioPanel.jsx'
 import RouteLoading from './components/RouteLoading.jsx'
@@ -292,7 +294,7 @@ function AppContent() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Backdrop home={isHome} pathname={pathname} />
       <header className="app-bar">
-        {preferences.layout === 'paper' && <Dateline weather={preferences.backdrop === 'sky' && preferences.skyWeather} skyTime={preferences.skyTime} />}
+        {preferences.layout === 'paper' && <MastheadEar pathname={pathname} weather={preferences.backdrop === 'sky' && preferences.skyWeather} skyTime={preferences.skyTime} />}
         <NavLink to="/" className="brand-lockup" aria-label="ValueSignal overview">
           <svg className="brand-glyph" viewBox="0 0 32 32" aria-hidden="true">
             <circle cx="21.5" cy="9" r="4.5" />
@@ -302,6 +304,7 @@ function AppContent() {
         </NavLink>
         {barActions}
       </header>
+      {preferences.layout === 'paper' && <EditionLine />}
       <nav className="desktop-nav" aria-label="Primary navigation">
         <NavLink to="/" end className={navClass}><Icon name="overview" size={18} /><span>Home</span></NavLink>
         <NavLink to="/portfolio" onPointerEnter={() => preloadRoute('/portfolio')} onFocus={() => preloadRoute('/portfolio')} className={({ isActive }) => navClass({ isActive: isActive && !inFigures(pathname) })}><Icon name="portfolio" size={18} /><span>Portfolio</span></NavLink>
@@ -374,6 +377,7 @@ function AppContent() {
         </Routes>
         </Suspense>
         </ErrorBoundary>
+        {preferences.layout === 'paper' && <PageTurn pathname={pathname} />}
         <ModelVersionFooter />
       </main>
 
