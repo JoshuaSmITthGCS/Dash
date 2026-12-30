@@ -2,9 +2,10 @@
 
 swing_signals.py holds every formula, weight, gate and citation; this script is the part
 that assembles real inputs for it and writes the file. Like the other research screens it
-costs no network call: the price and volume series come from the on-disk backtest cache that
-fetch_advisor.py already maintains, and the revision, surprise and short-interest inputs come
-from the advisor snapshot published moments earlier in the same run.
+costs no network call: the price and volume series come from the on-disk backtest cache,
+carried up to date with the history fetch_advisor.py downloaded in the same run, and the
+revision, surprise and short-interest inputs come from the advisor snapshot published moments
+earlier.
 
 What lands in the file beyond the ranked rows: the declared weights, the citation and
 published (gross, pre-decay) effect size behind each leg, the McLean-Pontiff decay haircut,
@@ -19,10 +20,9 @@ from common import LOG, load_json, save_json
 from edgar_sue import ANNOUNCEMENT_ANCHOR_NOTE, announcement_age_trading_days, sue_for
 from market_regime import regime_gate as compute_market_regime_gate
 from peer_groups import peer_group
-from price_archive import load_series as archive_series_for
 import swing_pit_store
-from screen_inputs import (backtest_entry, latest_observations, median_dollar_volume,
-                           universe_rows, with_current_price)
+from screen_inputs import (is_current, latest_observations, live_entry, live_range,
+                           median_dollar_volume, universe_rows, with_current_price)
 from swing_signals import (BASELINE_VARIANT, CONTEXT_NOTE, CONTEXT_SIGNAL_EVIDENCE,
                            CONTRACTION_NOTE, DECAY_HAIRCUT, DEFAULT_CONFIG, HOLDING_HORIZON,
                            SHORT_INTEREST_EVIDENCE, SWING_EVIDENCE, SWING_SUBFACTORS,
@@ -94,27 +94,33 @@ def build_rows(universe, entry_for=None, observations=None, as_of=None, sue_reso
     scores against it. Nothing here fetches: the market leg is the equal-weighted mean of the
     same cached closes the factors come from, not an index from a provider.
 
-    ``archive_for`` defaults to price_archive.load_series - the separate, younger high/low
+    ``archive_for`` defaults to screen_inputs.live_range - the separate, younger high/low
     series the two range-based contraction context signals read. Injectable for the same
     reason ``entry_for`` and ``sue_resolver`` are: a test builds a row without touching disk.
     """
-    entry_for = entry_for or backtest_entry
-    archive_for = archive_for or archive_series_for
+    entry_for = entry_for or live_entry
+    archive_for = archive_for or live_range
     observations = observations if observations is not None else latest_observations()
     as_of = as_of or datetime.now(timezone.utc).date().isoformat()
-    prepared = []
+    prepared, stale = [], 0
     for row in universe:
         ticker = row.get("ticker")
         if not ticker or row.get("is_etf"):
             continue
         # Dividend-adjusted closes: every factor here is a return or a ratio of returns, and
         # an unadjusted series reads each ex-dividend date as a real decline.
-        entry = with_current_price(entry_for(ticker) or {}, row.get("price"),
+        history = entry_for(ticker) or {}
+        if not is_current(history, row.get("last_polled_at")):
+            stale += 1
+            continue
+        entry = with_current_price(history, row.get("price"),
                                    row.get("last_polled_at")) or {}
         closes, volumes = entry.get("closes") or [], entry.get("volumes") or []
         if not closes:
             continue
         prepared.append((row, ticker, entry, closes, volumes))
+    if stale:
+        LOG.warn(f"Swing screen: left out {stale} companies whose price history is out of date")
 
     market_returns = universe_daily_returns([closes for _, _, _, closes, _ in prepared])
 
@@ -308,6 +314,9 @@ def previous_tier_members(screen):
 
 def payload(results, scored, generated_at, tiers=None, regime_gate=None):
     return {
+        # Boards published before this marker read a price history frozen on 2026-08-07.
+        # track_record_store.py copies it so the two periods can be told apart.
+        "price_history": "current",
         "tiers": tiers or {},
         "tier_order": list(TIER_ORDER),
         "default_tier": "S",
@@ -440,7 +449,7 @@ def run():
             tier_row["track_record"] = track_record_for(tier_row, first_seen.get(tier_row["ticker"]))
     advisor = load_json("advisor.json") or {}
     macro_regime = (advisor.get("market") or {}).get("macro", {}).get("regime") or {}
-    market_regime_gate = compute_market_regime_gate(universe, macro_regime)
+    market_regime_gate = compute_market_regime_gate(universe, macro_regime, live_entry)
     result = payload(results, scored, generated_at, tiers, market_regime_gate)
     save_json(OUTPUT, result)
     # Point-in-time capture of the composite and its leg z-scores, for future per-metric

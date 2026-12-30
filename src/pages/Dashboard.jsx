@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useData } from '../lib/useData.js'
 import { useAuth } from '../lib/FirebaseAuthContext.jsx'
@@ -42,15 +42,74 @@ import { LIVE_TRACKING_START } from '../lib/liveTrackingAvailability.js'
 import AllocationDonut from '../components/AllocationDonut.jsx'
 import ScoreGauge from '../components/ScoreGauge.jsx'
 import MarketHeatmap from '../components/MarketHeatmap.jsx'
+import { sectorColor } from '../lib/sectorColors.js'
 import Sparkline from '../components/Sparkline.jsx'
+import HoldingsChanges from '../components/HoldingsChanges.jsx'
+import { buildSceneData, publishSceneData } from '../lib/sceneData.js'
 import { dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
 
 const PERIODS = ['1H', '1D', '1W', '1M', '3M', '1Y']
 const PERIOD_LABELS = { '1H': 'Last hour', '1D': 'Today', '1W': 'Week', '1M': 'Month', '3M': '3 months', '1Y': 'Year' }
 const interfaceConfig = modelSettings.interface
+const fullDate = (value) => new Date(`${String(value).slice(0, 10)}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 
-function ScoreCard({ label, result, note }) {
-  return <article className="report-score-card"><ScoreGauge score={result?.score || 0} available={result?.available} label={label} provisional={result?.provisional} reason={result?.reason} /><div><h3>{label}</h3><p>{result?.available ? note : result?.reason || 'Not enough portfolio data yet.'}</p></div></article>
+function SubScore({ label, result, note }) {
+  return <article className="sub-score">
+    <div><strong>{label}</strong><b>{result?.available ? result.score : '–'}</b></div>
+    <i aria-hidden="true"><span style={{ width: `${result?.available ? result.score : 0}%` }} /></i>
+    <p>{result?.available ? note : result?.reason || 'Not enough portfolio data yet.'}</p>
+  </article>
+}
+
+function greetingFor(hour) {
+  if (hour < 5) return 'Up late'
+  if (hour < 12) return 'Good morning'
+  if (hour < 18) return 'Good afternoon'
+  return 'Good evening'
+}
+
+const COMPONENT_NAMES = {
+  diversification: 'Diversification', resilience: 'Resilience', performance: 'Performance', benchmarkEfficiency: 'Benchmark efficiency',
+  concentrationLiquidity: 'Concentration and liquidity', dataCompleteness: 'Data completeness',
+}
+
+const DAY_MARKS = [100, 75, 50, 25, 0]
+
+/** Opens the page: who, how much, and how the day went, over the backdrop. */
+function HomeHero({ name, balance, today, money, session, actions, asOf, backdrop }) {
+  const now = new Date()
+  const breadth = session.breadthPct == null ? null : Math.round(session.breadthPct)
+  const nearest = breadth == null ? null : DAY_MARKS.reduce((best, mark) => Math.abs(mark - breadth) < Math.abs(best - breadth) ? mark : best)
+  const crowd = nearest === 100 ? 'Nearly every stock we cover rose' : nearest === 75 ? 'Most stocks we cover rose'
+    : nearest === 50 ? 'Stocks we cover were split' : nearest === 25 ? 'Most stocks we cover fell' : 'Nearly every stock we cover fell'
+  return <header className="home-hero">
+    <div className="home-hero-copy">
+      <p className="home-hero-date">{now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+      <h1>{greetingFor(now.getHours())}, {name}</h1>
+      {balance != null
+        ? <>
+          <p className="home-hero-figure">{money(balance)}</p>
+          <p className="home-hero-change">
+            {today
+              ? <><strong className={today.dollarReturn >= 0 ? 'positive' : 'negative'}>{today.dollarReturn >= 0 ? '+' : '−'}{money(Math.abs(today.dollarReturn))} ({signedPct(today.returnPct, 2)})</strong> on the latest trading day</>
+              : 'Today’s change is not available yet'}
+          </p>
+        </>
+        : breadth != null && <p className="home-hero-figure">{breadth}% <small>of stocks rose</small></p>}
+      {breadth != null && <p className="home-hero-note">{crowd}{balance != null && <>: {breadth}% finished higher</>}.</p>}
+    </div>
+    <div className="home-hero-side">
+      <div className="report-head-actions">{actions}</div>
+      <p className="home-hero-key">{backdrop} <span>Prices through {asOf}.</span></p>
+    </div>
+  </header>
+}
+
+const BACKDROP_KEYS = {
+  range: 'Each ridge is one company’s price history, best score in front. The sun rises with the share of stocks that rose.',
+  aurora: 'The ridges are real price histories. The lights burn brighter when more stocks rise.',
+  tide: 'Each wave carries a company’s price history. The sun rises with the share of stocks that rose.',
+  orbit: 'Every star is a company, grouped by sector. Closer to the center means a higher score.',
 }
 
 // The single market read on this page. It absorbed the old `MarketSentimentStrip`,
@@ -62,7 +121,7 @@ function HomeMarketSummary({ rows, macro, researchLeader }) {
   const sectors = rankDailySectors(rows)
   const session = marketType(rows)
   const leader = ranked[0]
-  return <section className="home-market-summary" aria-label="Market summary">
+  return <section className="home-market-summary glass" aria-label="Market summary">
     <div className={`home-market-type ${session.tone}`}><span aria-hidden="true" /><div><small>Today’s market</small><strong>{session.label}</strong></div></div>
     <div><small>Market breadth</small><strong>{session.breadthPct == null ? 'Pending' : `${session.breadthPct.toFixed(0)}% advancing`}</strong></div>
     <div><small>Hottest sector</small><strong title={sectors[0]?.sector || undefined}>{sectors[0]?.sector || 'Pending'}{sectors[0] && ` · ${signedPct(sectors[0].averagePct)}`}</strong></div>
@@ -73,8 +132,7 @@ function HomeMarketSummary({ rows, macro, researchLeader }) {
   </section>
 }
 
-function HomePortfolioPanel({
-  positions,
+function PerformanceCard({
   chart,
   chartLabel,
   period,
@@ -85,7 +143,6 @@ function HomePortfolioPanel({
   today,
   fetchedAt,
 }) {
-  const [holdingsSort, setHoldingsSort] = useState('day')
   const resolutionNote = chart?.frequency === 'five-minute'
     ? `Every five-minute interval is shown for ${period === '1H' ? 'the last hour' : period === '1W' ? 'the trailing week' : 'the latest trading day'}.`
     : chart?.frequency === 'hourly-close'
@@ -97,14 +154,7 @@ function HomePortfolioPanel({
           : period === '1D'
             ? 'Five-minute cloud history is still accumulating; the latest historical fallback is shown.'
             : 'Historical values use saved closes until enough cloud snapshots accumulate.'
-  const ranked = positions.map((position) => ({ ...position, move: dailyMoveForPosition(position) }))
-    .sort((left, right) => holdingsSort === 'allocation'
-      ? (right.allocationPct ?? -Infinity) - (left.allocationPct ?? -Infinity)
-      : (right.move.pct ?? -Infinity) - (left.move.pct ?? -Infinity))
-    .slice(0, 5)
-
-  return <section className="home-primary-grid" aria-label="Portfolio performance and leading holdings">
-    <article className="home-performance-card">
+  return <article className="home-performance-card glass">
       <header className="home-performance-head">
         <label><span>Portfolio performance</span><select value={period} onChange={(event) => onPeriodChange(event.target.value)}>{PERIODS.map((item) => <option key={item} value={item}>{PERIOD_LABELS[item]}</option>)}</select></label>
         <div className="home-performance-kpis">
@@ -116,28 +166,23 @@ function HomePortfolioPanel({
       {chart ? <GrowthChart className="home-primary-chart" height={360} width={920} dates={chart.dates} series={[{ label: chartLabel, values: chart.values, color: 'var(--series-stock)', emphasis: true }]} valueFormatter={money} caption={chart.methodology} lineStyle="line" /> : <div className="unavailable-panel"><strong>{period} history is still building</strong><p>Two saved portfolio observations are needed to draw this range.</p></div>}
       <footer><span><i aria-hidden="true" />{chartLabel}</span><small>{resolutionNote}{fetchedAt ? ` Last quote ${new Date(fetchedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}.` : ''}</small></footer>
     </article>
+}
 
-    <aside className="home-top-holdings">
+function HoldingsCard({ positions, money }) {
+  const [holdingsSort, setHoldingsSort] = useState('day')
+  const ranked = positions.map((position) => ({ ...position, move: dailyMoveForPosition(position) }))
+    .sort((left, right) => holdingsSort === 'allocation'
+      ? (right.allocationPct ?? -Infinity) - (left.allocationPct ?? -Infinity)
+      : (right.move.pct ?? -Infinity) - (left.move.pct ?? -Infinity))
+    .slice(0, 5)
+
+  return <section className="home-top-holdings glass" aria-label="Top holdings">
       <header><div><span className="eyebrow">Your portfolio</span><h2>Top 5 holdings</h2></div><label><span className="sr-only">Rank holdings by</span><select value={holdingsSort} onChange={(event) => setHoldingsSort(event.target.value)}><option value="day">Today’s performance</option><option value="allocation">Biggest allocation</option></select></label></header>
       <div>{ranked.map((position, index) => <article key={position.id || position.ticker} className={position.move.pct == null ? 'neutral' : position.move.pct >= 0 ? 'positive' : 'negative'}>
         <span className="holding-rank">{index + 1}</span><CompanyLogo company={position.priceInfo || position} size={36} /><span className="top-holding-name"><strong>{position.ticker}</strong><small>{position.allocationPct == null ? 'Allocation pending' : `${position.allocationPct.toFixed(1)}% allocation`}</small></span><span className="top-holding-move"><strong>{signedPct(position.move.pct, 2)}</strong><small>{position.move.positionDelta == null ? 'Day delta pending' : `${position.move.positionDelta >= 0 ? '+' : '−'}${money(Math.abs(position.move.positionDelta))}`}</small></span>
       </article>)}</div>
       <Link to="/portfolio">View all holdings <Icon name="arrow" size={15} /></Link>
-    </aside>
-  </section>
-}
-
-function DashboardWidget({ id, widgets, children }) {
-  const widget = widgets.find((item) => item.id === id)
-  if (!widget?.visible) return null
-  // The reading order is published as a custom property rather than as `order`
-  // directly, so a media query can reorder widgets for mobile with an ordinary
-  // rule. Setting `order` inline meant the mobile override needed !important.
-  return (
-    <div className={`dashboard-widget dashboard-widget-${id}`} style={{ '--widget-order': widget.order }}>
-      {children}
-    </div>
-  )
+    </section>
 }
 
 // Congress + institutional 13F, merged and pre-filtered to notable rows by
@@ -216,16 +261,6 @@ function MarketPulsePreview({ data, loading }) {
   </section>
 }
 
-function Customizer({ widgets, onChange, onDone }) {
-  const move = (index, direction) => {
-    const target = index + direction
-    if (target < 0 || target >= widgets.length) return
-    const next = [...widgets]; [next[index], next[target]] = [next[target], next[index]]
-    onChange(next.map((widget, order) => ({ ...widget, order })))
-  }
-  return <aside className="customizer-panel"><div className="customizer-head"><div><span className="eyebrow">Settings</span><h2>Customize report</h2></div><button className="icon-button" onClick={onDone} aria-label="Close customization"><Icon name="close" /></button></div><p>Choose supporting modules and their reading order. Core financial-report metrics always remain visible.</p><div className="customizer-list">{widgets.map((widget, index) => <div className="customizer-row" key={widget.id}><Icon name="grip" /><div><strong>{widget.label}</strong><small>{widget.locked ? 'Required' : `Position ${index + 1}`}</small></div><label className="switch compact-switch"><span className="sr-only">Show {widget.label}</span><input type="checkbox" checked={widget.visible} disabled={widget.locked} onChange={(event) => onChange(widgets.map((item) => item.id === widget.id ? { ...item, visible: event.target.checked } : item))} /><span /></label><div className="reorder-buttons"><button onClick={() => move(index, -1)} disabled={!index}><Icon name="up" /></button><button onClick={() => move(index, 1)} disabled={index === widgets.length - 1}><Icon name="down" /></button></div></div>)}</div><button className="primary-button" onClick={onDone}>Save report</button></aside>
-}
-
 function ReportProjection({ input, source, money, annualReturnTargetPct, currentAge, retirementAge, contribution, liveStrategyReturn }) {
   const state = useProjectionSimulation(input)
   return <div><ProjectionPanel
@@ -240,7 +275,7 @@ function ReportProjection({ input, source, money, annualReturnTargetPct, current
   /><Link className="primary-button planning-home-link" to="/planning">Open Planning</Link></div>
 }
 
-export default function Dashboard() {
+export default function Dashboard({ onCustomize }) {
   const { data, loading, reload: reloadReport } = useData('report.json')
   const { data: etfData, loading: etfLoading, reload: reloadEtfs } = useData('etfs.json')
   const { data: insideInformation, loading: insideInformationLoading } = useData('screens/inside-information.json')
@@ -256,13 +291,11 @@ export default function Dashboard() {
   // five-minute cloud snapshots (not a browser timer) are what carry the day the rest of the
   // time. See usePortfolioQuotes.js.
   const portfolioQuotes = usePortfolioQuotes(positions.map((position) => position.ticker))
-  const { preferences, setWidgets, updatePreferences } = usePreferences()
+  const { preferences, updatePreferences } = usePreferences()
   const { data: benchmarkReport, loading: benchmarkLoading, reload: reloadBenchmarks } = useData(positions.length ? 'benchmark-report.json' : null)
   const [period, setPeriod] = useState('1D')
-  const [draftWidgets, setDraftWidgets] = useState(preferences.widgets)
   const [pullRefreshing, setPullRefreshing] = useState(false)
   const [sinceLiveTrackingOnly, setSinceLiveTrackingOnly] = useState(true)
-  const customize = new window.URLSearchParams(window.location.search).get('customize') === '1'
   const { items: watchlistItems } = useWatchlist()
   const watchlist = useMemo(() => watchlistItems.map((item) => item.ticker), [watchlistItems])
 
@@ -284,6 +317,14 @@ export default function Dashboard() {
     } finally { setPullRefreshing(false) }
   }, [portfolioQuotes, reloadHomeData])
   const pullToRefresh = usePullToRefresh({ onRefresh: refreshReport, refreshing: pullRefreshing })
+
+  // The backdrop is drawn from this report. Only series shapes leave here, never a balance.
+  useEffect(() => {
+    if (!data?.research?.length) return
+    const prices = buildPortfolioPriceData(data.screen_universe || [], data.portfolio_coverage || [], data.research)
+    const held = positions.length ? currentHoldingsSeries(positions, prices, data.benchmark_history?.dates || []) : null
+    publishSceneData(buildSceneData(data, held?.values, positions.map((position) => position.ticker)))
+  }, [data, positions])
 
   if (loading || (hasPortfolioAccess && !previewPortfolio && (portfolioLoading || finances.loading || (positions.length > 0 && benchmarkLoading)))) return <Loading />
   if (!data?.research?.length) return <Empty note="No advisor dataset is available yet." />
@@ -401,62 +442,34 @@ export default function Dashboard() {
     // full width the way the old odd-count "Top ETFs" card briefly did.
   ]
 
-  const saveCustomization = () => { setWidgets(draftWidgets); window.history.replaceState({}, '', '/'); window.location.reload() }
-
-  return <div className="financial-report-page">
-    <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={pullRefreshing} settling={pullToRefresh.settling} />
-    {customize && <Customizer widgets={draftWidgets} onChange={setDraftWidgets} onDone={saveCustomization} />}
-    <header className="page-head report-head">
-      <div><span className="eyebrow">Latest close · {String(data.generated_at).slice(0, 10)} · {rows.length} names covered</span><h1 className="page-title">Portfolio Overview</h1><p className="page-sub">Traceable daily-close analytics</p></div>
-      <div className="report-head-actions">
-        {currentUser && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
-          title="Rebuild research for the complete covered universe">
-          <Icon name="sync" size={17} className={universeRefresh.refreshing ? 'refresh-spin' : ''} />
-          {universeRefresh.refreshing ? 'Refreshing full universe…' : 'Refresh full universe'}
-        </button>}
-        <button className="icon-button desktop-only" onClick={() => updatePreferences({ privacyMode: !preferences.privacyMode })} aria-label={preferences.privacyMode ? 'Show balances' : 'Hide balances'}><Icon name={preferences.privacyMode ? 'eye-off' : 'eye'} /></button>
-      </div>
-    </header>
-    {(universeRefresh.refreshing || universeRefresh.message) && <div className="home-refresh-feedback">
-      <RefreshProgress active={universeRefresh.refreshing} elapsedLabel={universeRefresh.elapsedLabel}
-        percent={universeRefresh.progress} stage={universeRefresh.stage} />
-      {universeRefresh.message && <div className={`sync-message refresh-message ${universeRefresh.status}`} role="status" aria-live="polite">{universeRefresh.message}</div>}
-    </div>}
-
-    <HomeMarketSummary rows={[...rows, ...(data.portfolio_coverage || [])]} macro={data?.market?.macro} researchLeader={leader} />
-
-    {!hasPortfolioAccess || !positions.length ? <section className="report-empty-state"><span className="eyebrow">Portfolio report</span><h2>{hasPortfolioAccess ? 'Add holdings to unlock your report' : 'Cloud portfolio is offline'}</h2><p>{hasPortfolioAccess ? 'Portfolio analytics appear after holdings and per-share cost basis are available.' : authError || 'Firebase is connecting to your solo workspace.'}</p>{hasPortfolioAccess ? <Link className="primary-button" to="/portfolio">Add holdings</Link> : <button type="button" className="primary-button" onClick={retryAuth}>Reconnect Firebase</button>}</section> : <>
-      {actionable.length > 0 && <Link className="home-sell-notification" to="/portfolio"><Icon name="bell" size={17} /><span><strong>{actionable.length} sell signal{actionable.length === 1 ? '' : 's'} need review</strong><small>{actionable.map((row) => row.ticker).join(', ')} · Hold positions are intentionally excluded.</small></span><Icon name="chevron" size={16} /></Link>}
-      <HomePortfolioPanel
-        positions={portfolio.positions}
-        chart={homeChart}
-        chartLabel={homeChartLabel}
-        period={period}
-        onPeriodChange={(next) => { setPeriod(next); updatePreferences({ defaultChartPeriod: next }) }}
-        money={money}
-        totalValue={trackedAccountValue}
-        totalProfit={homePeriodProfit}
-        today={heroToday}
-        fetchedAt={portfolioQuotes.fetchedAt}
-      />
-      <div className="dashboard-customize-bar"><a className="secondary-button compact" href="/?customize=1"><Icon name="grip" size={15} /> Reorder widgets</a></div>
-      <div className="dashboard-widget-stack">
-      <DashboardWidget id="metric-grid" widgets={preferences.widgets}>
-      {/* The scope switch sits above everything it scopes — it drives the score gauges
-          and the evidence summary alike, and used to sit between them. */}
-      <div className="settings-row live-tracking-setting">
-        <div><strong>Since live tracking started only</strong><span>Excludes the backtested history before {LIVE_TRACKING_START} from the scores and evidence below, instead of applying today's holdings to the full history.</span>{sinceLiveTrackingOnly && <LiveTrackingCountdown dates={liveHoldingsSeries?.dates} />}</div>
-        <label className="switch"><input type="checkbox" checked={sinceLiveTrackingOnly} onChange={(e) => setSinceLiveTrackingOnly(e.target.checked)} /><span aria-hidden="true" /></label>
-      </div>
-      <section className="report-section"><header className="section-heading"><div><span className="eyebrow">Portfolio scores</span><h2>Decision-quality snapshot</h2></div><Link to="/portfolio/diversification">View diversification →</Link></header><div className="report-score-grid"><ScoreCard label="Portfolio score" result={overall} note={`${overall.reason} ${overall.available ? `${overall.strongest} is strongest. ${overall.weakest} has the most room to improve.` : ''}`} /><ScoreCard label="Diversification" result={diversification} note={`${diversification.warnings.length ? diversification.warnings[0] : 'No major concentration warning in covered holdings.'}`} /><ScoreCard label="Resilience" result={resilience} note={resilience.available ? `${Math.abs(resilience.maxDrawdown).toFixed(1)}% maximum drawdown and ${resilience.volatility.toFixed(1)}% annualized volatility.` : ''} /></div>{overall.available && <details className="score-method"><summary>How the portfolio score is built</summary><div>{Object.entries(overall.components).map(([label, value]) => <span key={label}><b>{label.replace(/([A-Z])/g, ' $1')}</b><em>{value == null ? 'Unavailable' : `${Math.round(value)}/100`}</em></span>)}</div><p>The portfolio score remains provisional whenever a component is missing. Standard performance statistics are reported separately and are not converted into a grade.</p></details>}</section>
-
-      {/* The full metric apparatus lives on Portfolio → Data overview. This is the read
-          and its counts, linking through — not a second copy of that page. */}
-      <PerformanceEvidenceSummary metrics={performance} />
-      </DashboardWidget>
-
-      <DashboardWidget id="allocation" widgets={preferences.widgets}>
-        <section className="report-section sector-allocation-widget"><header className="section-heading"><div><span className="eyebrow">Allocation</span><h2>Sector allocation
+  const marketRows = [...rows, ...(data.portfolio_coverage || [])]
+  const hasPortfolio = Boolean(hasPortfolioAccess && positions.length)
+  const cards = {
+    'market-summary': () => <HomeMarketSummary rows={marketRows} macro={data?.market?.macro} researchLeader={leader} />,
+    'metric-grid': () => <section className="score-panel glass" aria-labelledby="score-panel-title">
+      <header><h2 id="score-panel-title">Portfolio score</h2><Link to="/portfolio/diversification">Details</Link></header>
+      <ScoreGauge score={overall?.score || 0} available={overall?.available} label="Portfolio score" provisional={overall?.provisional} reason={overall?.reason} />
+      <p>{overall.reason} {overall.available ? `${COMPONENT_NAMES[overall.strongest] || overall.strongest} is strongest. ${COMPONENT_NAMES[overall.weakest] || overall.weakest} has the most room to improve.` : ''}</p>
+      <SubScore label="Diversification" result={diversification} note={diversification.warnings.length ? diversification.warnings[0] : 'No major concentration warning in covered holdings.'} />
+      <SubScore label="Resilience" result={resilience} note={resilience.available ? `${Math.abs(resilience.maxDrawdown).toFixed(1)}% maximum drawdown and ${resilience.volatility.toFixed(1)}% annualized volatility.` : ''} />
+      {overall.available && <details className="score-method"><summary>How the portfolio score is built</summary><div>{Object.entries(overall.components).map(([label, value]) => <span key={label}><b>{label.replace(/([A-Z])/g, ' $1')}</b><em>{value == null ? 'Unavailable' : `${Math.round(value)}/100`}</em></span>)}</div><p>The portfolio score remains provisional whenever a component is missing. Standard performance statistics are reported separately and are not converted into a grade.</p></details>}
+    </section>,
+    'performance-chart': () => <PerformanceCard
+      chart={homeChart}
+      chartLabel={homeChartLabel}
+      period={period}
+      onPeriodChange={(next) => { setPeriod(next); updatePreferences({ defaultChartPeriod: next }) }}
+      money={money}
+      totalValue={trackedAccountValue}
+      totalProfit={homePeriodProfit}
+      today={heroToday}
+      fetchedAt={portfolioQuotes.fetchedAt}
+    />,
+    holdings: () => <HoldingsCard positions={portfolio.positions} money={money} />,
+    'top-signal': () => <article className="signal-preview tile"><header><div><span className="eyebrow">Top signal</span><h2>Research leader</h2></div><Tier label={leader.stance} /></header><div className="signal-company"><CompanyLogo company={leader} size={48} /><div><strong>{leader.ticker}</strong><span>{leader.name}</span></div><b>{leader.score}/100</b></div>{leader.history?.closes && <Sparkline values={leader.history.closes} height={64} label={`${leader.ticker} price history`} className="signal-sparkline" />}<p>{leader.strengths?.[0] || 'Highest-scoring published company in the latest evidence run.'}</p><Link to="/research">Open research →</Link></article>,
+    'action-needed': () => <article className="action-preview"><header><div><span className="eyebrow">Actions</span><h2>Holdings to review</h2></div><Link to="/portfolio">Open portfolio</Link></header><strong>{actionable.length}</strong><p>{actionable.length ? `${actionable.slice(0, 4).map((row) => row.ticker).join(', ')} have evidence-based guidance beyond Hold.` : 'No covered holding has multi-factor guidance beyond Hold.'}</p><small>Research prompts only. Review the underlying evidence before acting.</small></article>,
+    'holding-changes': () => <HoldingsChanges compact tickers={portfolio.positions.map((position) => position.ticker)} />,
+    allocation: () => <section className="report-section sector-allocation-widget"><header className="section-heading"><div><span className="eyebrow">Allocation</span><h2>Sector allocation
           <InfoTag label="Sector allocation">
             <strong>Sector allocation</strong>
             <p>Share of your covered portfolio value in each GICS sector, by current market value.
@@ -466,35 +479,24 @@ export default function Dashboard() {
         </h2></div><Link to="/portfolio/diversification">Full analysis →</Link></header>
         <div className="allocation-split">
           <AllocationDonut sectors={sectorAllocation} totalLabel={money(portfolio.totalValue)} />
-          <div className="allocation-bars">{sectorAllocation.map((item) => <article key={item.sector}><div><strong>{item.sector}</strong><span>{item.pct.toFixed(1)}%</span></div><i aria-hidden="true"><span style={{ width: `${item.pct}%` }} /></i><small>{money(item.value)}</small></article>)}</div>
-        </div></section>
-      </DashboardWidget>
-
-      <DashboardWidget id="top-signal" widgets={preferences.widgets}>
-        <article className="signal-preview"><header><div><span className="eyebrow">Top signal</span><h2>Research leader</h2></div><Tier label={leader.stance} /></header><div className="signal-company"><CompanyLogo company={leader} size={48} /><div><strong>{leader.ticker}</strong><span>{leader.name}</span></div><b>{leader.score}/100</b></div>{leader.sparkline && <Sparkline values={leader.sparkline} height={48} className="signal-sparkline" />}<p>{leader.strengths?.[0] || 'Highest-scoring published company in the latest evidence run.'}</p><Link to="/research">Open research →</Link></article>
-      </DashboardWidget>
-
-      <DashboardWidget id="action-needed" widgets={preferences.widgets}>
-        <article className="action-preview"><header><div><span className="eyebrow">Actions</span><h2>Holdings to review</h2></div><Link to="/portfolio">Open portfolio</Link></header><strong>{actionable.length}</strong><p>{actionable.length ? `${actionable.slice(0, 4).map((row) => row.ticker).join(', ')} have evidence-based guidance beyond Hold.` : 'No covered holding has multi-factor guidance beyond Hold.'}</p><small>Research prompts only. Review the underlying evidence before acting.</small></article>
-      </DashboardWidget>
-
-      <DashboardWidget id="watchlist-preview" widgets={preferences.widgets}>
-        <article className="watchlist-preview"><header><div><span className="eyebrow">Watchlist</span><h2>Names you follow</h2></div><Link to="/watchlist">View all</Link></header>{watchRows.length ? watchRows.map((row) => <div className="watch-preview-row" key={row.ticker}><CompanyLogo company={row} size={32} /><div><strong>{row.ticker}</strong><span>{row.name}</span></div>{row.sparkline && <Sparkline values={row.sparkline} height={28} className="watch-sparkline" />}<span className="watch-row-stats"><b>{row.score}</b>{row.dayChange != null && <Move pct={row.dayChange} />}</span></div>) : <p>No published watchlist matches yet.</p>}</article>
-      </DashboardWidget>
+          <div className="allocation-bars">{sectorAllocation.map((item, index) => <article key={item.sector}><div><strong>{item.sector}</strong><span>{item.pct.toFixed(1)}%</span></div><i aria-hidden="true"><span style={{ width: `${item.pct}%`, background: sectorColor(index) }} /></i><small>{money(item.value)}</small></article>)}</div>
+        </div></section>,
+    heatmap: () => <MarketHeatmap positions={portfolio.positions} />,
+    'dip-watch': () => <BuyingTheDipChart rows={dipRows} />,
+    'market-backdrop': () => <MarketPulsePreview data={data} loading={loading} />,
+    'watchlist-preview': () => <article className="watchlist-preview"><header><div><span className="eyebrow">Watchlist</span><h2>Names you follow</h2></div><Link to="/watchlist">View all</Link></header>{watchRows.length ? watchRows.map((row) => <div className="watch-preview-row" key={row.ticker}><CompanyLogo company={row} size={32} /><div><strong>{row.ticker}</strong><span>{row.name}</span></div>{row.sparkline && <Sparkline values={row.sparkline} height={28} className="watch-sparkline" />}<span className="watch-row-stats"><b>{row.score}</b>{row.dayChange != null && <Move pct={row.dayChange} />}</span></div>) : <p>No published watchlist matches yet.</p>}</article>,
+    // The full metric apparatus lives on Portfolio → Data overview. This is the read and its
+    // counts, linking through. The scope switch drives the score card above as well.
+    evidence: () => <div className="evidence-card">
+      <div className="settings-row live-tracking-setting">
+        <div><strong>Since live tracking started only</strong><span>Excludes the backtested history before {LIVE_TRACKING_START} from the scores and evidence below, instead of applying today's holdings to the full history.</span>{sinceLiveTrackingOnly && <LiveTrackingCountdown dates={liveHoldingsSeries?.dates} />}</div>
+        <label className="switch"><input type="checkbox" checked={sinceLiveTrackingOnly} onChange={(e) => setSinceLiveTrackingOnly(e.target.checked)} /><span aria-hidden="true" /></label>
       </div>
-
-      <section className="report-two-column">
-        <ReportProjection input={projectionInput} source={projectionSource} money={money} annualReturnTargetPct={annualReturnTargetPct} currentAge={finances.settings.currentAge} retirementAge={finances.settings.retireAge} contribution={finances.settings.monthlyContribution * projectionConfig.months_per_year} liveStrategyReturn={liveStrategyAnnualReturnPct != null} />
-        <article className="opportunity-card"><span className="eyebrow">Opportunity cost</span><h2>Potential earnings by benchmark</h2>{comparison ? <><div className="opportunity-baseline"><span>Shared starting value</span><strong>{money(comparison.startingValue)}</strong><small>{comparison.startDate} to {comparison.endDate}</small></div><div className="opportunity-list"><div className="portfolio-opportunity-row"><span>Current holdings<small>Charted potential earnings</small></span><strong>{chartedPortfolio.dollarReturn >= 0 ? '+' : '−'}{money(Math.abs(chartedPortfolio.dollarReturn))}</strong></div>{comparison.benchmarks.map((item) => <div key={item.symbol}><span>{item.symbol} proxy<small>{item.label} potential earnings</small></span><strong>{item.potentialEarnings >= 0 ? '+' : '−'}{money(Math.abs(item.potentialEarnings))}</strong><em className={tone(item.differenceVsPortfolio)}>{item.differenceVsPortfolio >= 0 ? `Portfolio ahead ${money(item.differenceVsPortfolio)}` : `Benchmark ahead ${money(Math.abs(item.differenceVsPortfolio))}`}</em></div>)}</div><small>{comparison.methodology}</small></> : <p>Comparable history is unavailable for this selection.</p>}</article>
-      </section>
-    </>}
-
-    <BuyingTheDipChart rows={dipRows} />
-
-    <MarketPulsePreview data={data} loading={loading} />
-    <MarketHeatmap positions={portfolio.positions} />
-
-    <section className="report-focused-screens" aria-labelledby="focused-screens-title">
+      <PerformanceEvidenceSummary metrics={performance} />
+    </div>,
+    projection: () => <ReportProjection input={projectionInput} source={projectionSource} money={money} annualReturnTargetPct={annualReturnTargetPct} currentAge={finances.settings.currentAge} retirementAge={finances.settings.retireAge} contribution={finances.settings.monthlyContribution * projectionConfig.months_per_year} liveStrategyReturn={liveStrategyAnnualReturnPct != null} />,
+    opportunity: () => <article className="opportunity-card"><span className="eyebrow">Opportunity cost</span><h2>Potential earnings by benchmark</h2>{comparison ? <><div className="opportunity-baseline"><span>Shared starting value</span><strong>{money(comparison.startingValue)}</strong><small>{comparison.startDate} to {comparison.endDate}</small></div><div className="opportunity-list"><div className="portfolio-opportunity-row"><span>Current holdings<small>Charted potential earnings</small></span><strong>{chartedPortfolio.dollarReturn >= 0 ? '+' : '−'}{money(Math.abs(chartedPortfolio.dollarReturn))}</strong></div>{comparison.benchmarks.map((item) => <div key={item.symbol}><span>{item.symbol} proxy<small>{item.label} potential earnings</small></span><strong>{item.potentialEarnings >= 0 ? '+' : '−'}{money(Math.abs(item.potentialEarnings))}</strong><em className={tone(item.differenceVsPortfolio)}>{item.differenceVsPortfolio >= 0 ? `Portfolio ahead ${money(item.differenceVsPortfolio)}` : `Benchmark ahead ${money(Math.abs(item.differenceVsPortfolio))}`}</em></div>)}</div><small>{comparison.methodology}</small></> : <p>Comparable history is unavailable for this selection.</p>}</article>,
+    screens: () => <section className="report-focused-screens" aria-labelledby="focused-screens-title">
       <header className="section-heading"><div><span className="eyebrow">Focused breakdown</span><h2 id="focused-screens-title">Fast growth, value, momentum, reversals, and ETFs</h2></div><Link to="/research">All research →</Link></header>
       <div className="report-screen-grid">
         {focusedScreens.map((screen, index) => <FocusedScreenCard key={screen.kicker} {...screen} style={{ '--i': index }} />)}
@@ -502,7 +504,37 @@ export default function Dashboard() {
           style={{ '--i': focusedScreens.length }} />
       </div>
       <p className="screen-disclaimer">Research screens, not trade instructions. Confirm current prices, liquidity, news, and your own risk limits before acting.</p>
-    </section>
+    </section>,
+  }
+  const session = marketType(marketRows)
+  const boardCards = preferences.widgets.filter((widget) => cards[widget.id] && widget.visible && (hasPortfolio || !widget.portfolio))
+
+  return <div className="financial-report-page">
+    <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={pullRefreshing} settling={pullToRefresh.settling} />
+    <HomeHero name={preferences.greetingName.trim() || 'Josh'} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} money={money}
+      session={session} asOf={fullDate(data.benchmark_history?.dates?.at(-1) || data.generated_at)} backdrop={BACKDROP_KEYS[preferences.backdrop] || ''}
+      actions={<>
+        {currentUser && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
+          title="Rebuild research for the complete covered universe">
+          <Icon name="sync" size={17} className={universeRefresh.refreshing ? 'refresh-spin' : ''} />
+          {universeRefresh.refreshing ? 'Refreshing full universe…' : 'Refresh full universe'}
+        </button>}
+      </>} />
+    {(universeRefresh.refreshing || universeRefresh.message) && <div className="home-refresh-feedback">
+      <RefreshProgress active={universeRefresh.refreshing} elapsedLabel={universeRefresh.elapsedLabel}
+        percent={universeRefresh.progress} stage={universeRefresh.stage} />
+      {universeRefresh.message && <div className={`sync-message refresh-message ${universeRefresh.status}`} role="status" aria-live="polite">{universeRefresh.message}</div>}
+    </div>}
+    {!hasPortfolio && <section className="report-empty-state"><span className="eyebrow">Portfolio report</span><h2>{hasPortfolioAccess ? 'Add holdings to unlock your report' : 'Cloud portfolio is offline'}</h2><p>{hasPortfolioAccess ? 'Portfolio analytics appear after holdings and per-share cost basis are available.' : authError || 'Firebase is connecting to your solo workspace.'}</p>{hasPortfolioAccess ? <Link className="primary-button" to="/portfolio">Add holdings</Link> : <button type="button" className="primary-button" onClick={retryAuth}>Reconnect Firebase</button>}</section>}
+    {hasPortfolio && actionable.length > 0 && <Link className="home-sell-notification" to="/portfolio"><Icon name="bell" size={17} /><span><strong>{actionable.length} sell signal{actionable.length === 1 ? '' : 's'} need review</strong><small>{actionable.map((row) => row.ticker).join(', ')} · Hold positions are intentionally excluded.</small></span><Icon name="chevron" size={16} /></Link>}
+
+    <div className="home-board">
+      {boardCards.map((widget, index) => <div key={widget.id} className={`board-card board-card--${widget.id}`} data-size={widget.size} style={{ '--i': Math.min(index, 8) }}>
+        {cards[widget.id]()}
+      </div>)}
+    </div>
+
+    <button type="button" className="secondary-button board-arrange" onClick={onCustomize}><Icon name="grip" size={15} /> Arrange these cards</button>
 
     <footer className="report-methodology-note">Balances use the latest stored closes. Historical portfolio lines apply current quantities to past closes and do not reconstruct trades, deposits, withdrawals, taxes, fees, or dividends. General research only.</footer>
   </div>

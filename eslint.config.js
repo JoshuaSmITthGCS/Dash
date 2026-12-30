@@ -5,6 +5,7 @@ const globals = Object.fromEntries([
   'alert', 'Blob', 'caches', 'clients', 'confirm', 'console', 'crypto', 'document', 'fetch', 'FileReader', 'import.meta',
   'localStorage', 'MutationObserver', 'navigator', 'performance', 'requestAnimationFrame', 'Response', 'ResizeObserver',
   'setTimeout', 'clearTimeout', 'setInterval', 'clearInterval',
+  'atob', 'btoa', 'cancelAnimationFrame', 'getComputedStyle', 'HTMLElement', 'Image', 'IntersectionObserver', 'Path2D',
   'Notification', 'TextEncoder', 'URL', 'URLSearchParams', 'window',
   // test runner
   'afterEach', 'beforeEach', 'describe', 'expect', 'it', 'vi',

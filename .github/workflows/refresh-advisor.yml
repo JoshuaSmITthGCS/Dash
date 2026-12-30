@@ -451,6 +451,11 @@ jobs:
         # The script always writes explicit per-ticker failures before returning nonzero.
         # Keep that evidence and publish it rather than aborting before the commit step.
         run: python pipeline/live_v2_validation.py || echo "::warning::One or more controlled Live v2 checks failed; publishing the failure artifact"
+      - name: Update the track record, report card, ingredient lab and holdings changes
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Records what this run published, then grades every earlier day against it. Reads
+        # committed files only. Must follow the momentum, swing and pre-breakout builds above.
+        run: python pipeline/build_track_record.py || echo "::warning::Track record build failed; keeping the previous files"
       - name: Validate
         if: steps.refresh_window.outputs.should_run == 'true'
         run: python pipeline/validate_data.py

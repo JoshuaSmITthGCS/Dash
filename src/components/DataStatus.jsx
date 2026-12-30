@@ -34,6 +34,9 @@ export function DataStatus() {
           ? 'Generated fixtures are active. Do not use them for decisions.'
           : `Last researched ${fmtDate(advisor?.generated_at)} · ${age.label}`}</span>
       </div>
+      <details className="data-status-details">
+        <summary>Details</summary>
+        <div><span>Generated {fmtDate(advisor?.generated_at || status?.generated_at)}</span><button type="button" onClick={() => { reloadAdvisor(); reloadStatus() }}>Refresh status</button>
       {advisor?.source_status && <div className="source-health" aria-label="Provider health">
         {Object.entries(advisor.source_status).map(([key, source]) => <span className={`source-pill ${source.status}`} key={key}><span aria-hidden="true" className="source-dot" />{key.replace(/_/g, ' ')}</span>)}
       </div>}
@@ -48,9 +51,7 @@ export function DataStatus() {
           ))}
         </div>
       )}
-      <details className="data-status-details">
-        <summary>Details</summary>
-        <div><span>Generated {fmtDate(advisor?.generated_at || status?.generated_at)}</span><button type="button" onClick={() => { reloadAdvisor(); reloadStatus() }}>Refresh status</button></div>
+        </div>
       </details>
     </section>
   )

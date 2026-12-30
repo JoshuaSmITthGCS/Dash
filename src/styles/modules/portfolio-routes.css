@@ -43,14 +43,14 @@
 .portfolio-section-heading > div { display: flex; align-items: center; gap: var(--sp-3); }
 .portfolio-section-heading h2 { margin-top: var(--sp-0-5); font: var(--fw-bold) var(--fs-2xl)/1.1 var(--font-display); letter-spacing: -.025em; }
 .portfolio-section-number { min-width: 34px; color: var(--brand-primary); font: var(--fw-bold) var(--fs-2xs) var(--font-mono); }
-.portfolio-section-heading label { display: grid; gap: var(--sp-1); color: var(--text-tertiary); font: var(--fw-bold) var(--fs-2xs) var(--font-mono); text-transform: uppercase; letter-spacing: .07em; }
+.portfolio-section-heading label { display: grid; gap: var(--sp-1); color: var(--text-tertiary); font: var(--fw-bold) var(--fs-2xs) var(--font-mono); }
 .portfolio-section-heading select { min-width: 150px; min-height: 44px; padding: 0 var(--sp-8) 0 var(--sp-2-5); border: 1px solid var(--border-default); border-radius: var(--control-radius); background: var(--surface-primary); color: var(--text-primary); }
 .portfolio-summary-section, .portfolio-performance-section { overflow: hidden; padding: 0 var(--card-padding) var(--card-padding); border: 1px solid var(--border-default); border-radius: var(--card-radius); background: var(--surface-primary); box-shadow: var(--surface-shadow); }
 .portfolio-summary-section > .portfolio-section-heading, .portfolio-performance-section > .portfolio-section-heading { margin: 0 calc(var(--card-padding) * -1) var(--sp-3); padding: 0 var(--card-padding); border-bottom: 1px solid var(--border-subtle); }
 .portfolio-summary-kpis, .portfolio-benchmark-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; margin-bottom: var(--sp-2); border: 1px solid var(--border-subtle); border-radius: var(--control-radius); background: var(--border-subtle); gap: var(--sp-px); }
 .portfolio-summary-kpis > span, .portfolio-benchmark-kpis > span { min-width: 0; display: grid; gap: var(--sp-1); padding: var(--sp-3) var(--sp-3); background: var(--surface-secondary); }
-.portfolio-summary-kpis small, .portfolio-benchmark-kpis small { display: flex; align-items: center; gap: var(--sp-1); color: var(--text-tertiary); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .05em; }
-.portfolio-summary-kpis strong, .portfolio-benchmark-kpis strong { overflow: hidden; font: var(--fw-bold) var(--fs-lg) var(--font-mono); font-variant-numeric: tabular-nums; text-overflow: ellipsis; white-space: nowrap; }
+.portfolio-summary-kpis small, .portfolio-benchmark-kpis small { display: flex; align-items: center; gap: var(--sp-1); color: var(--text-tertiary); font-size: var(--fs-2xs); }
+.portfolio-summary-kpis strong, .portfolio-benchmark-kpis strong { overflow: hidden; font: var(--fw-bold) var(--fs-lg) var(--font-mono); font-variant-numeric: var(--numerals); text-overflow: ellipsis; white-space: nowrap; }
 /* Four tiles: value, today, unrealized, realized — the last is the result of sold positions,
    which by construction cannot appear in any of the other three. */
 .portfolio-summary-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -147,7 +147,7 @@
 .gauge-fill-arc { transition: stroke-dasharray var(--duration-slow) var(--ease-out); }
 .gauge-readout { margin-top: calc(-1 * var(--sp-4)); text-align: center; }
 .gauge-readout strong { display: block; font: var(--fw-bold) var(--fs-2xl)/1 var(--font-mono); }
-.gauge-readout > span { display: block; margin-top: var(--sp-0-5); color: var(--text-tertiary); font: var(--fw-bold) var(--fs-2xs) var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+.gauge-readout > span { display: block; margin-top: var(--sp-0-5); color: var(--text-tertiary); font: var(--fw-bold) var(--fs-2xs) var(--font-mono); }
 .gauge-readout .provisional-badge { margin-top: var(--sp-1); }
 .report-score-card { display: grid; gap: var(--sp-2); justify-items: center; text-align: center; }
 .report-score-card h3 { font-size: var(--fs-sm); }
@@ -259,11 +259,11 @@
 .import-preview { display: grid; gap: var(--sp-4); }
 .import-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--sp-2-5); }
 .import-summary div { padding: var(--sp-2-5) var(--sp-3); border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--bg-elev); }
-.import-summary span { display: block; margin-bottom: var(--sp-1); color: var(--text-faint); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .07em; }
+.import-summary span { display: block; margin-bottom: var(--sp-1); color: var(--text-faint); font-size: var(--fs-2xs); }
 .import-summary strong { font: var(--fw-bold) var(--fs-lg) var(--font-display); }
 
 .import-mode { display: grid; gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--border); border-radius: var(--control-radius); }
-.import-mode legend { padding: 0 var(--sp-1); color: var(--text-dim); font-size: var(--fs-2xs); text-transform: uppercase; letter-spacing: .07em; }
+.import-mode legend { padding: 0 var(--sp-1); color: var(--text-dim); font-size: var(--fs-2xs); }
 .import-mode label { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2-5); align-items: start; color: var(--text-dim); font-size: var(--fs-xs); line-height: 1.5; cursor: pointer; }
 .import-mode input { margin-top: 3px; accent-color: var(--accent); }
 .import-mode strong { color: var(--text); }
@@ -274,7 +274,7 @@
 .import-changes ul { display: grid; gap: var(--sp-1); max-height: 40dvh; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
 .import-changes li { display: grid; grid-template-columns: 68px 62px 1fr; gap: var(--sp-2); align-items: baseline; padding: var(--sp-1-5) 0; border-bottom: 1px solid var(--border); color: var(--text-dim); font-size: var(--fs-2xs); }
 .import-changes li > span:nth-child(2) { font: var(--fw-bold) var(--fs-xs) var(--font-mono); color: var(--text); }
-.import-action { padding: 2px var(--sp-1-5); border-radius: 6px; font: var(--fs-2xs) var(--font-mono); text-align: center; text-transform: uppercase; letter-spacing: .05em; }
+.import-action { padding: 2px var(--sp-1-5); border-radius: 6px; font: var(--fs-2xs) var(--font-mono); text-align: center; }
 .import-action-add { background: color-mix(in srgb, var(--up) 14%, transparent); color: var(--up); }
 .import-action-update { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
 .import-action-remove { background: color-mix(in srgb, var(--down) 14%, transparent); color: var(--down); }
@@ -291,7 +291,7 @@
 .returns-controls label { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
 .returns-custom input { min-height: 36px; }
 .returns-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: var(--control-radius); }
-.returns-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.returns-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: var(--numerals); }
 .returns-table th, .returns-table td { padding: var(--sp-3); border-bottom: 1px solid var(--border-subtle); text-align: right; white-space: nowrap; }
 .returns-table thead th { background: var(--surface-secondary); font-size: var(--fs-xs); font-weight: 600; }
 .returns-table th:first-child { position: sticky; left: 0; z-index: 1; min-width: 180px; max-width: 280px; background: var(--surface-primary); text-align: left; white-space: normal; font-weight: 500; }
@@ -344,7 +344,7 @@
 .overview-card-sub { display: grid; margin: 0; }
 .overview-card-sub small { color: var(--text-tertiary); }
 .overview-rows { display: grid; gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
-.overview-rows li { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.overview-rows li { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-sm); font-variant-numeric: var(--numerals); }
 .overview-rows-strong { font-weight: 700; }
 .overview-income-bars { display: flex; align-items: flex-end; gap: var(--sp-3); height: 120px; }
 .overview-income-bars > div { flex: 1; display: grid; grid-template-rows: 1fr auto; justify-items: center; height: 100%; }

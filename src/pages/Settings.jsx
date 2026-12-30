@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { ACCENTS, DEFAULT_PREFERENCES, DEFAULT_WIDGETS, PREFERENCES_KEY, usePreferences, validatePreferences } from '../lib/PreferencesContext.jsx'
+import { Link } from 'react-router-dom'
+import { DEFAULT_PREFERENCES, DEFAULT_WIDGETS, PREFERENCES_KEY, usePreferences, validatePreferences } from '../lib/PreferencesContext.jsx'
 import Icon from '../components/Icons.jsx'
 import { BENCHMARKS } from '../lib/portfolioAnalytics.js'
 import { calculateAge, RETIREMENT_AGES } from '../lib/age.js'
@@ -60,7 +61,7 @@ export default function Settings() {
 
   const resetDashboard = () => {
     setWidgets(DEFAULT_WIDGETS)
-    setAnnouncement('Financial Report reset to defaults.')
+    setAnnouncement('Home cards reset to defaults.')
   }
 
   // Writes the medium preference to localStorage directly, then hard-navigates — never through
@@ -86,26 +87,19 @@ export default function Settings() {
     <p className="sr-only" aria-live="polite">{announcement}</p>
 
     <section className="settings-card" aria-labelledby="appearance-heading">
-      <header><div><span className="settings-icon"><Icon name="sun" /></span><div><h2 id="appearance-heading">Appearance</h2><p>Theme, accent, surfaces, and spacing.</p></div></div></header>
+      <header><div><span className="settings-icon"><Icon name="palette" /></span><div><h2 id="appearance-heading">Appearance</h2><p>Color, backdrop, glass, lettering, dials, and where the menu sits.</p></div></div></header>
+      <div className="settings-row"><div><strong>Customize the look</strong><span>Changes show on the page as you make them. You can save looks and switch between them.</span></div><Link className="primary-button" to="/?customize=look">Open customize</Link></div>
       <div className="settings-block">
-        <span className="settings-label">Theme mode</span>
+        <span className="settings-label">Brightness</span>
         <div className="theme-options">
-          {['system', 'light', 'dark'].map((theme) => <Choice key={theme} active={preferences.theme === theme} preview={theme} onClick={() => updatePreferences({ theme })}>{theme[0].toUpperCase() + theme.slice(1)}</Choice>)}
+          {['system', 'light', 'dark'].map((theme) => <Choice key={theme} active={preferences.theme === theme} preview={theme} onClick={() => updatePreferences({ theme })}>{theme === 'system' ? 'Match device' : theme[0].toUpperCase() + theme.slice(1)}</Choice>)}
         </div>
       </div>
-      <div className="settings-block">
-        <span className="settings-label">Accent color</span>
-        <div className="accent-options">
-          {Object.entries(ACCENTS).map(([id, accent]) => <button key={id} type="button" className={preferences.accentColor === id ? 'active' : ''} aria-pressed={preferences.accentColor === id} onClick={() => updatePreferences({ accentColor: id })}><i style={{ background: accent.value }} />{accent.label}</button>)}
-        </div>
-      </div>
-      <SelectRow id="surface-style" label="Surface style" description="Outlined is the default wireframe treatment." value={preferences.surfaceStyle} onChange={(surfaceStyle) => updatePreferences({ surfaceStyle })}><option value="outlined">Outlined</option><option value="soft">Soft</option><option value="elevated">Elevated</option></SelectRow>
-      <SelectRow id="corner-style" label="Corner style" value={preferences.cornerStyle} onChange={(cornerStyle) => updatePreferences({ cornerStyle })}><option value="compact">Compact</option><option value="rounded">Rounded</option><option value="extra-rounded">Extra rounded</option></SelectRow>
-      <SelectRow id="density" label="Interface density" description="Touch targets always remain at least 44px." value={preferences.density} onChange={(density) => updatePreferences({ density })}><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="spacious">Spacious</option></SelectRow>
+      <SelectRow id="density" label="Spacing" description="Touch targets always remain at least 44px." value={preferences.density} onChange={(density) => updatePreferences({ density })}><option value="compact">Compact</option><option value="comfortable">Comfortable</option><option value="spacious">Spacious</option></SelectRow>
     </section>
 
     <section className="settings-card" aria-labelledby="medium-heading">
-      <header><div><span className="settings-icon"><Icon name="sync" /></span><div><h2 id="medium-heading">Try a new look</h2><p>Preview ValueSignal's data in a different visual medium. Every medium shows the same data — only the presentation changes. You can switch back at any time.</p></div></div></header>
+      <header><div><span className="settings-icon"><Icon name="sync" /></span><div><h2 id="medium-heading">Alternate editions</h2><p>Preview ValueSignal's data in a different visual medium. Every medium shows the same data — only the presentation changes. You can switch back at any time.</p></div></div></header>
       <div className="settings-block">
         <div className="theme-options">
           {previewMediums.map((medium) => (
@@ -116,10 +110,10 @@ export default function Settings() {
     </section>
 
     <section className="settings-card" aria-labelledby="dashboard-heading">
-      <header><div><span className="settings-icon"><Icon name="overview" /></span><div><h2 id="dashboard-heading">Financial Report</h2><p>Report modules are managed here, away from the daily reading view.</p></div></div></header>
-      <div className="settings-row"><div><strong>Visible report widgets</strong><span>{preferences.widgets.filter((widget) => widget.visible).length} of {preferences.widgets.length} shown</span></div><a className="secondary-button compact" href="/?customize=1">Customize report</a></div>
-      <div className="settings-row"><div><strong>Default landing page</strong><span>Cold starts and invalid destinations return to the Financial Report.</span></div><b className="settings-value">Report</b></div>
-      <div className="settings-row"><div><strong>Reset report layout</strong><span>Restore widget visibility, order, and sizes.</span></div><button className="ghost-button" type="button" onClick={resetDashboard}>Reset report</button></div>
+      <header><div><span className="settings-icon"><Icon name="overview" /></span><div><h2 id="dashboard-heading">Home</h2><p>Which cards show, and what they compare against.</p></div></div></header>
+      <div className="settings-row"><div><strong>Home cards</strong><span>{preferences.widgets.filter((widget) => widget.visible).length} of {preferences.widgets.length} shown</span></div><Link className="secondary-button compact" to="/?customize=1">Arrange cards</Link></div>
+      <div className="settings-row"><div><strong>Default landing page</strong><span>Cold starts and invalid destinations return to Home.</span></div><b className="settings-value">Home</b></div>
+      <div className="settings-row"><div><strong>Reset Home</strong><span>Restore which cards show, their order, and their widths.</span></div><button className="ghost-button" type="button" onClick={resetDashboard}>Reset cards</button></div>
       <fieldset className="settings-row benchmark-settings"><legend><strong>Default benchmarks</strong><span>Select up to three ETF proxies. The first selected benchmark is primary for portfolio scoring.</span></legend><div className="benchmark-choice-grid">{BENCHMARKS.map((item) => { const selected = preferences.defaultBenchmarks.includes(item.symbol); const primary = preferences.defaultBenchmarks[0] === item.symbol; const atLimit = preferences.defaultBenchmarks.length >= 3; return <label key={item.symbol} className={selected ? 'selected' : ''}><input type="checkbox" checked={selected} disabled={!selected && atLimit} onChange={() => toggleBenchmark(item.symbol)} /><span><b>{item.symbol}</b><small>{item.label}{primary ? ' · Primary' : ''}</small></span></label> })}</div></fieldset>
       <SelectRow id="holding-sort" label="Default holdings order" value={preferences.holdingSort.key} onChange={(key) => updatePreferences({ holdingSort: { key, direction: key === 'ticker' ? 'asc' : 'desc' } })}><option value="allocation">Allocation, largest first</option><option value="ticker">Ticker, A–Z</option><option value="value">Value, largest first</option><option value="gain">Dollar gain, largest first</option><option value="return">Percent gain, largest first</option></SelectRow>
       <SelectRow id="actions-default" label="Suggested actions" value={preferences.suggestedActionsDefault} onChange={(suggestedActionsDefault) => updatePreferences({ suggestedActionsDefault })}><option value="collapsed">Collapsed by default</option><option value="expanded">Expanded by default</option></SelectRow>

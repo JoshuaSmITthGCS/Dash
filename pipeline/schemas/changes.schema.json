@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "as_of",
+    "since",
+    "companies"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "since": {
+      "type": "object",
+      "required": [
+        "week",
+        "month"
+      ],
+      "additionalProperties": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "companies": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "score",
+          "stance",
+          "events"
+        ],
+        "properties": {
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "date",
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "crossed_80",
+                    "rating",
+                    "flagged",
+                    "finished"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,13 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { calculateAge, isValidBirthDate, RETIREMENT_AGES } from './age.js'
 import modelSettings from '../../pipeline/config/settings.json'
 import { isKnownMedium, getMediumMeta, DEFAULT_MEDIUM_DURING_BUILD } from '../mediums/registry.js'
+import { DEFAULT_LOOK, LOOK_KEYS, LOOK_TOKEN_NAMES, lookTokens, sanitizeLook } from './looks.js'
 
 export const PREFERENCES_KEY = 'valuesignal.ui-preferences.v1'
+// The canvas color of the current look, read by index.html before first paint.
+export const PAINT_KEY = 'valuesignal.paint'
+export const MAX_SAVED_LOOKS = 8
 
 /**
  * Accent palette. `value` is the light-theme accent, `dark` the dark-theme one.
@@ -28,25 +32,37 @@ export const ACCENTS = {
   monochrome: { label: 'Monochrome', value: '#3f4942', dark: '#c7cec9', ink: '#ffffff', inkDark: '#10130f' },
 }
 
+// Home is a twelve-column board. `size` is the card's width on a desktop screen; phones stack
+// everything in the same order. `portfolio` cards need holdings and stay off the board without them.
+export const WIDGET_SIZES = { small: 'Third', medium: 'Half', large: 'Two thirds', full: 'Full' }
+
 export const DEFAULT_WIDGETS = [
-  { id: 'portfolio-summary', label: 'Portfolio summary', visible: true, order: 0, size: 'full', locked: true },
-  { id: 'performance-chart', label: 'Performance chart', visible: true, order: 1, size: 'full' },
-  { id: 'metric-grid', label: 'Key metrics', visible: true, order: 2, size: 'full' },
-  { id: 'top-signal', label: 'Top research signal', visible: true, order: 3, size: 'medium' },
-  { id: 'action-needed', label: 'Action-needed summary', visible: true, order: 4, size: 'medium' },
-  { id: 'allocation', label: 'Sector allocation', visible: true, order: 5, size: 'medium' },
-  { id: 'watchlist-preview', label: 'Watchlist preview', visible: true, order: 6, size: 'medium' },
+  { id: 'portfolio-summary', label: 'Greeting and balance', visible: true, order: 0, size: 'full', locked: true },
+  { id: 'market-summary', label: 'Market strip', visible: true, order: 1, size: 'full' },
+  { id: 'metric-grid', label: 'Portfolio score', visible: true, order: 2, size: 'small', portfolio: true },
+  { id: 'performance-chart', label: 'Performance chart', visible: true, order: 3, size: 'large', portfolio: true },
+  { id: 'holdings', label: 'Top holdings', visible: true, order: 4, size: 'small', portfolio: true },
+  { id: 'top-signal', label: 'Research leader', visible: true, order: 5, size: 'small' },
+  { id: 'action-needed', label: 'Holdings to review', visible: true, order: 6, size: 'small', portfolio: true },
+  { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 7, size: 'full', portfolio: true },
+  { id: 'allocation', label: 'Sector allocation', visible: true, order: 8, size: 'medium', portfolio: true },
+  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 9, size: 'medium', portfolio: true },
+  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 10, size: 'full' },
+  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 11, size: 'large' },
+  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 12, size: 'small' },
+  { id: 'evidence', label: 'Performance evidence', visible: true, order: 13, size: 'full', portfolio: true },
+  { id: 'projection', label: 'Long-range projection', visible: true, order: 14, size: 'large', portfolio: true },
+  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 15, size: 'small', portfolio: true },
+  { id: 'screens', label: 'Focused screens', visible: true, order: 16, size: 'full' },
 ]
 
 export const DEFAULT_PREFERENCES = {
-  version: 6,
+  version: 7,
   medium: DEFAULT_MEDIUM_DURING_BUILD,
   entrySkip: {},
-  theme: 'light',
-  accentColor: 'valuesignal',
-  surfaceStyle: 'outlined',
-  cornerStyle: 'rounded',
-  density: 'comfortable',
+  ...DEFAULT_LOOK,
+  savedLooks: [],
+  greetingName: '',
   numberFormat: 'automatic',
   privacyMode: false,
   chartStyle: 'area',
@@ -73,14 +89,26 @@ const PreferencesContext = createContext(null)
 export function validatePreferences(raw) {
   if (!raw || typeof raw !== 'object') return DEFAULT_PREFERENCES
   const pick = (value, allowed, fallback) => allowed.includes(value) ? value : fallback
+  // v6 -> v7 is the redesign. Everyone lands on the new default look once, and card positions
+  // restart because Home is a new board; which cards were hidden carries over. A device set to
+  // follow the system, and every non-appearance preference, is left alone.
+  const beforeRedesign = !(Number(raw.version) >= 7)
+  const look = beforeRedesign
+    ? { ...DEFAULT_LOOK, ...sanitizeLook({ density: raw.density, accentColor: raw.accentColor === 'valuesignal' ? 'palette' : raw.accentColor }, Object.keys(ACCENTS)),
+      theme: raw.lightThemeDefault && raw.theme === 'system' ? 'system' : DEFAULT_LOOK.theme }
+    : { ...DEFAULT_LOOK, ...sanitizeLook(raw, Object.keys(ACCENTS)) }
+  const savedLooks = (Array.isArray(raw.savedLooks) ? raw.savedLooks : [])
+    .filter((item) => item && typeof item.name === 'string' && item.name.trim())
+    .slice(0, MAX_SAVED_LOOKS)
+    .map((item) => ({ name: item.name.trim().slice(0, 28), look: { ...DEFAULT_LOOK, ...sanitizeLook(item.look, Object.keys(ACCENTS)) } }))
   const storedWidgets = Array.isArray(raw.widgets) ? raw.widgets : []
   const widgets = DEFAULT_WIDGETS.map((fallback, index) => {
     const stored = storedWidgets.find((item) => item?.id === fallback.id) || {}
     return {
       ...fallback,
       visible: fallback.locked ? true : stored.visible !== false,
-      order: Number.isInteger(stored.order) ? stored.order : index,
-      size: pick(stored.size, ['small', 'medium', 'large', 'full'], fallback.size),
+      order: !beforeRedesign && Number.isInteger(stored.order) ? stored.order : index,
+      size: beforeRedesign ? fallback.size : pick(stored.size, Object.keys(WIDGET_SIZES), fallback.size),
     }
   }).sort((a, b) => a.order - b.order).map((item, order) => ({ ...item, order }))
   const birthDate = isValidBirthDate(raw.forecast?.birthDate) ? raw.forecast.birthDate : ''
@@ -103,21 +131,16 @@ export function validatePreferences(raw) {
   return {
     ...DEFAULT_PREFERENCES,
     ...raw,
-    version: 6,
+    version: 7,
     // v5 -> v6: no `medium` key existed before. An older stored blob has no field to migrate
     // from, so it just falls back to the same build-time default a first-ever visit gets —
     // this is additive, not lossy: nothing a v5 blob held is dropped.
     medium: isKnownMedium(raw.medium) ? raw.medium : DEFAULT_MEDIUM_DURING_BUILD,
     entrySkip,
-    // Light is the default. Blobs saved before the white theme existed hold 'system', which on a
-    // dark-mode OS rendered the old HUD theme; they migrate once to 'light' (flag below), after
-    // which 'system' is an explicit choice the user made and is kept.
-    theme: raw.lightThemeDefault ? pick(raw.theme, ['system', 'light', 'dark'], 'light') : (raw.theme === 'dark' ? 'dark' : 'light'),
+    ...look,
     lightThemeDefault: true,
-    accentColor: ACCENTS[raw.accentColor] ? raw.accentColor : 'valuesignal',
-    surfaceStyle: pick(raw.surfaceStyle, ['outlined', 'soft', 'elevated'], 'outlined'),
-    cornerStyle: pick(raw.cornerStyle, ['compact', 'rounded', 'extra-rounded'], 'rounded'),
-    density: pick(raw.density, ['compact', 'comfortable', 'spacious'], 'comfortable'),
+    savedLooks,
+    greetingName: typeof raw.greetingName === 'string' ? raw.greetingName.slice(0, 24) : '',
     numberFormat: pick(raw.numberFormat, ['full', 'compact', 'automatic'], 'automatic'),
     chartStyle: pick(raw.chartStyle, ['line', 'area', 'step'], 'area'),
     chartLineWeight: pick(raw.chartLineWeight, ['thin', 'standard', 'bold'], 'standard'),
@@ -168,13 +191,15 @@ export function PreferencesProvider({ children }) {
 
   const resolvedTheme = preferences.theme === 'system' ? (systemDark ? 'dark' : 'light') : preferences.theme
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement
-    const accent = ACCENTS[preferences.accentColor]
     root.dataset.theme = resolvedTheme
     root.dataset.surface = preferences.surfaceStyle
     root.dataset.corners = preferences.cornerStyle
     root.dataset.density = preferences.density
+    root.dataset.glass = preferences.glass
+    root.dataset.nav = preferences.navStyle
+    root.dataset.typeface = preferences.typeface
     root.dataset.contrast = preferences.higherContrast ? 'high' : 'standard'
     root.dataset.motion = preferences.reducedMotion
     root.dataset.chartGrid = preferences.chartGrid
@@ -189,19 +214,23 @@ export function PreferencesProvider({ children }) {
     // palette from its own tokens.css alone; publishing here would silently repaint it.
     const mediumMeta = getMediumMeta(preferences.medium)
     if (mediumMeta?.acceptsAccent) {
-      // Only the primary is published. --brand-secondary, --accent-dim and
-      // --series-stock derive from it in variables.css, so they stay in step with
-      // whichever accent is active without three more inline writes.
-      root.style.setProperty('--brand-primary', isDark ? accent.dark : accent.value)
-      root.style.setProperty('--accent', isDark ? accent.dark : accent.value)
-      root.style.setProperty('--accent-ink', isDark ? accent.inkDark : accent.ink)
+      const fixedAccent = ACCENTS[preferences.accentColor]
+      const tokens = lookTokens({
+        palette: preferences.palette,
+        mode: resolvedTheme,
+        accent: preferences.accentColor === 'custom' ? preferences.customAccent : fixedAccent && (isDark ? fixedAccent.dark : fixedAccent.value),
+        glass: preferences.glass,
+        typeface: preferences.typeface,
+      })
+      for (const [name, tokenValue] of Object.entries(tokens)) root.style.setProperty(name, tokenValue)
+      const canvas = tokens['--surface-canvas-bg']
+      document.getElementById('theme-color-meta')?.setAttribute('content', canvas)
+      try { localStorage.setItem(PAINT_KEY, canvas) } catch { /* storage can be unavailable */ }
     } else {
-      root.style.removeProperty('--brand-primary')
-      root.style.removeProperty('--accent')
-      root.style.removeProperty('--accent-ink')
+      for (const name of LOOK_TOKEN_NAMES) root.style.removeProperty(name)
+      document.getElementById('theme-color-meta')?.setAttribute('content', mediumMeta?.themeColor || (isDark ? '#0b100e' : '#eceff0'))
     }
-    const themeMeta = document.getElementById('theme-color-meta')
-    themeMeta?.setAttribute('content', mediumMeta?.acceptsAccent ? (isDark ? '#0a0e14' : mediumMeta.themeColor) : (mediumMeta?.themeColor || (isDark ? '#0b100e' : '#eceff0')))
+    root.style.removeProperty('background')
     if (mediumMeta?.acceptsAccent) root.style.colorScheme = isDark ? 'dark' : 'light'
     try { localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences)) } catch { /* storage can be unavailable */ }
   }, [preferences, resolvedTheme])
@@ -211,14 +240,10 @@ export function PreferencesProvider({ children }) {
     resolvedTheme,
     updatePreferences: (patch) => setPreferences((current) => validatePreferences({ ...current, ...patch })),
     setWidgets: (widgets) => setPreferences((current) => validatePreferences({ ...current, widgets })),
-    resetAppearance: () => setPreferences((current) => validatePreferences({
-      ...current,
-      theme: DEFAULT_PREFERENCES.theme,
-      accentColor: DEFAULT_PREFERENCES.accentColor,
-      surfaceStyle: DEFAULT_PREFERENCES.surfaceStyle,
-      cornerStyle: DEFAULT_PREFERENCES.cornerStyle,
-      density: DEFAULT_PREFERENCES.density,
+    applyLook: (look) => setPreferences((current) => validatePreferences({
+      ...current, ...Object.fromEntries(LOOK_KEYS.filter((key) => key in look).map((key) => [key, look[key]])),
     })),
+    resetAppearance: () => setPreferences((current) => validatePreferences({ ...current, ...DEFAULT_LOOK })),
     resetAll: () => setPreferences(DEFAULT_PREFERENCES),
   }), [preferences, resolvedTheme])
 
@@ -229,6 +254,11 @@ export function usePreferences() {
   const value = useContext(PreferencesContext)
   if (!value) throw new Error('usePreferences must be used within PreferencesProvider')
   return value
+}
+
+/** Safe outside the provider: a dial rendered by another medium just gets the default style. */
+export function useGaugeStyle() {
+  return useContext(PreferencesContext)?.preferences.gaugeStyle || DEFAULT_LOOK.gaugeStyle
 }
 
 export function formatPreferenceMoney(value, mode = 'automatic') {

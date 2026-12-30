@@ -1,22 +1,16 @@
+import { useGaugeStyle } from '../lib/PreferencesContext.jsx'
+
 const SIZE = 200
-const STROKE = 16
-const RADIUS = (SIZE - STROKE) / 2
 const CENTER = SIZE / 2
+const SWEEP = 280
+const START = -SWEEP / 2
+const TICKS = 100
+const ARC_RADIUS = 86
+const ARC_LENGTH = (SWEEP / 360) * 2 * Math.PI * ARC_RADIUS
 
-// Semi-circle arc from 180deg to 0deg (bottom-left to bottom-right through top)
-const ARC_SWEEP = 260 // total arc sweep in degrees
-const ARC_LENGTH = (ARC_SWEEP / 360) * 2 * Math.PI * RADIUS
-
-function polarToCartesian(cx, cy, r, angleDeg) {
-  const rad = ((angleDeg - 90) * Math.PI) / 180
-  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) }
-}
-
-function describeArc(cx, cy, r, startAngle, endAngle) {
-  const start = polarToCartesian(cx, cy, r, endAngle)
-  const end = polarToCartesian(cx, cy, r, startAngle)
-  const large = endAngle - startAngle > 180 ? 1 : 0
-  return `M ${start.x} ${start.y} A ${r} ${r} 0 ${large} 0 ${end.x} ${end.y}`
+function polar(radius, angle) {
+  const radians = ((angle - 90) * Math.PI) / 180
+  return { x: CENTER + radius * Math.cos(radians), y: CENTER + radius * Math.sin(radians) }
 }
 
 function scoreLabel(score) {
@@ -27,39 +21,45 @@ function scoreLabel(score) {
   return 'Weak'
 }
 
-export default function ScoreGauge({ score = 0, available = true, label = '', provisional = false, reason = '' }) {
-  const clampedScore = Math.max(0, Math.min(100, score))
-  const fillLength = available ? (clampedScore / 100) * ARC_LENGTH : 0
-  const trackPath = describeArc(CENTER, CENTER, RADIUS, -ARC_SWEEP / 2 + 180, ARC_SWEEP / 2 + 180)
-  const needleAngle = -ARC_SWEEP / 2 + 180 + (clampedScore / 100) * ARC_SWEEP
-  const needleTip = polarToCartesian(CENTER, CENTER, RADIUS - STROKE / 2 - 4, needleAngle)
+/** One tick per point: a score of 72 lights 72 of them, and the long tick marks the reading. */
+function TickDial({ score, available }) {
+  const reading = Math.round(score)
+  return Array.from({ length: TICKS + 1 }, (_, index) => {
+    const angle = START + (index / TICKS) * SWEEP
+    const isReading = available && index === reading
+    const lit = available && index <= reading
+    const inner = polar(isReading ? 66 : 76, angle)
+    const outer = polar(isReading ? 98 : index % 10 ? 92 : 95, angle)
+    return <line key={index} className={isReading ? 'dial-reading' : lit ? 'dial-lit' : 'dial-tick'}
+      x1={inner.x} y1={inner.y} x2={outer.x} y2={outer.y}
+      style={lit && !isReading ? { opacity: 0.4 + 0.6 * (index / Math.max(1, reading)) } : undefined} />
+  })
+}
 
+function ArcDial({ score, available }) {
+  const from = polar(ARC_RADIUS, START)
+  const to = polar(ARC_RADIUS, -START)
+  const path = `M ${from.x} ${from.y} A ${ARC_RADIUS} ${ARC_RADIUS} 0 1 1 ${to.x} ${to.y}`
+  const tip = polar(ARC_RADIUS, START + (score / 100) * SWEEP)
+  return <>
+    <path className="dial-track" d={path} />
+    {available && <>
+      <path className="dial-fill gauge-fill-arc" d={path} strokeDasharray={`${(score / 100) * ARC_LENGTH} ${ARC_LENGTH}`} />
+      <circle className="dial-tip" cx={tip.x} cy={tip.y} r="5" />
+    </>}
+  </>
+}
+
+export default function ScoreGauge({ score = 0, available = true, label = '', provisional = false, reason = '' }) {
+  const style = useGaugeStyle()
+  const value = Math.max(0, Math.min(100, Number(score) || 0))
   return (
-    <div className="score-gauge" role="img" aria-label={`${label}: ${available ? `${score} out of 100, ${scoreLabel(score)}` : 'unavailable'}`}>
-      <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} className="score-gauge-svg">
-        <defs>
-          <linearGradient id="gauge-gradient" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--negative)" />
-            <stop offset="45%" stopColor="var(--warning)" />
-            <stop offset="100%" stopColor="var(--positive)" />
-          </linearGradient>
-        </defs>
-        <path d={trackPath} fill="none" stroke="var(--surface-tertiary)" strokeWidth={STROKE} strokeLinecap="round" />
-        {available && (
-          <path
-            className="gauge-fill-arc"
-            d={trackPath}
-            fill="none"
-            stroke="url(#gauge-gradient)"
-            strokeWidth={STROKE}
-            strokeLinecap="round"
-            strokeDasharray={`${fillLength} ${ARC_LENGTH}`}
-          />
-        )}
-        {available && (
-          <circle cx={needleTip.x} cy={needleTip.y} r="6" fill="var(--surface-primary)" stroke="var(--text-primary)" strokeWidth="2.5" className="gauge-needle" />
-        )}
-      </svg>
+    <div className="score-gauge" data-gauge={style} role="img" aria-label={`${label}: ${available ? `${score} out of 100, ${scoreLabel(score)}` : 'unavailable'}`}>
+      {style === 'bar'
+        ? <div className="dial-bar" aria-hidden="true"><i style={{ width: `${available ? value : 0}%` }} /></div>
+        : <svg viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} className="score-gauge-svg" aria-hidden="true">
+          {style === 'arc' ? <ArcDial score={value} available={available} /> : <TickDial score={value} available={available} />}
+        </svg>}
       <div className="gauge-readout">
         <strong>{available ? score : '–'}</strong>
         <span>{available ? scoreLabel(score) : reason || 'Unavailable'}</span>
