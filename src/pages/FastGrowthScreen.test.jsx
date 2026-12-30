@@ -25,69 +25,67 @@ const emergingQualifyingRow = (overrides = {}) => ({
 
 const renderScreen = () => render(<MemoryRouter><FastGrowthScreen /></MemoryRouter>)
 
-describe('FastGrowthScreen since-flagged track record', () => {
-  it('shows the plain return since a name first entered the breakout top 10', () => {
-    useData.mockReturnValue({
-      data: {
-        research: [breakoutQualifyingRow()],
-        fast_growth_track_record: {
-          breakout: { UP: { date_predicted: '2026-09-10', price_at_prediction: 100.0 } },
-          emerging: {},
-        },
-      },
-      loading: false, error: null,
-    })
-    renderScreen()
-    expect(screen.getByRole('columnheader', { name: 'Since flagged' })).toBeVisible()
-    expect(screen.getByText('since 2026-09-10')).toBeInTheDocument()
-    // (110/100 - 1) * 100 = +10.0%
-    expect(screen.getByText('+10.0%')).toBeInTheDocument()
-  })
+const flag = (ticker, overrides = {}) => ({
+  ticker, since: '2026-09-10', price: 100, elapsed: 4, left: 17, ends: '2026-10-05',
+  return: 0.1, sp500: 0.02, typical: 0.2, stage: 'early', ...overrides,
+})
+const board = (overrides = {}) => ({
+  label: 'Fast growth: breakouts', window: 21, frozen_prices: false,
+  finished: { count: 220, average: -0.046, sp500: -0.017, ahead: -0.029, median_ahead: -0.03, beat_share: 0.42 },
+  grade: { grade: 'F', points: 22 }, from_stage: { early: { count: 220, ahead: -0.02, beat_share: 0.46 } },
+  open: [], cleared: [], recent: [], ...overrides,
+})
+const serve = (report, boards = {}) => useData.mockImplementation((file) => ({
+  data: file === 'track-record.json'
+    ? { since: '2026-08-24', boards: { breakout: board(), emerging: board(), ...boards } } : report,
+  loading: false, error: null,
+}))
 
-  it('shows a dash when a name is not currently in the top 10', () => {
-    useData.mockReturnValue({
-      data: { research: [breakoutQualifyingRow()], fast_growth_track_record: { breakout: {}, emerging: {} } },
-      loading: false, error: null,
-    })
+describe('FastGrowthScreen track record', () => {
+  it('shows the countdown, the return since flagged and how past flags did from here', () => {
+    serve({ research: [breakoutQualifyingRow()] }, { breakout: board({ open: [flag('UP')] }) })
     renderScreen()
     const row = screen.getByText('UP', { selector: 'b' }).closest('tr')
-    expect(within(row).getByTitle("Not currently in this screen's top 10.")).toHaveTextContent('–')
+    expect(within(row).getByText('17 days')).toBeVisible()
+    expect(within(row).getByText('ends Oct 5')).toBeVisible()
+    expect(within(row).getByText('+10.0%')).toBeVisible()
+    expect(within(row).getByText('S&P +2.0%, since Sep 10')).toBeVisible()
+    expect(within(row).getByText('Early')).toBeVisible()
+    expect(within(row).getByText('from here: −2.0 pts')).toBeVisible()
   })
 
-  it('shows the return since flagged on the emerging-growth tab too', () => {
-    useData.mockReturnValue({
-      data: {
-        research: [emergingQualifyingRow()],
-        fast_growth_track_record: {
-          breakout: {},
-          emerging: { EARLY: { date_predicted: '2026-09-01', price_at_prediction: 50.0 } },
-        },
-      },
-      loading: false, error: null,
-    })
+  it('leads with how finished picks turned out', () => {
+    serve({ research: [breakoutQualifyingRow()] })
+    renderScreen()
+    const record = screen.getByRole('region', { name: /breakouts track record/ })
+    expect(within(record).getByLabelText('Grade F, 22 out of 100')).toBeVisible()
+    expect(record).toHaveTextContent('220 picks finished their 21-day window since Aug 24')
+    expect(record).toHaveTextContent('Is it still a good time to get in?')
+  })
+
+  it('shows a dash for a name outside the tracked picks', () => {
+    serve({ research: [breakoutQualifyingRow()] })
+    renderScreen()
+    const row = screen.getByText('UP', { selector: 'b' }).closest('tr')
+    expect(within(row).getByTitle(/no clock is running/)).toHaveTextContent('–')
+  })
+
+  it('reads the emerging list on its own tab', () => {
+    serve({ research: [emergingQualifyingRow()] },
+      { emerging: board({ open: [flag('EARLY', { left: 1, return: null, sp500: null })] }) })
     renderScreen()
     fireEvent.change(screen.getByRole('combobox', { name: /screen/i }), { target: { value: 'emerging' } })
-    expect(screen.getByText('since 2026-09-01')).toBeInTheDocument()
-    // (55/50 - 1) * 100 = +10.0%
-    expect(screen.getByText('+10.0%')).toBeInTheDocument()
+    expect(screen.getByText('1 day')).toBeVisible()
+    expect(screen.getByText('No new price')).toBeVisible()
   })
 
-  it('shows the same field on the mobile card', () => {
+  it('shows the same facts on the mobile card', () => {
     window.matchMedia = vi.fn().mockImplementation((query) => ({
       matches: true, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn(),
     }))
-    useData.mockReturnValue({
-      data: {
-        research: [breakoutQualifyingRow()],
-        fast_growth_track_record: {
-          breakout: { UP: { date_predicted: '2026-09-10', price_at_prediction: 100.0 } },
-          emerging: {},
-        },
-      },
-      loading: false, error: null,
-    })
+    serve({ research: [breakoutQualifyingRow()] }, { breakout: board({ open: [flag('UP')] }) })
     renderScreen()
     expect(screen.queryByRole('table')).toBeNull()
-    expect(screen.getByText('since 2026-09-10')).toBeInTheDocument()
+    expect(screen.getByText('17 days')).toBeInTheDocument()
   })
 })
