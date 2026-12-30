@@ -117,7 +117,7 @@ function HomeHero({ name, balance, today, positions, money, session, actions, as
   const down = today?.dollarReturn < 0
   const standout = down ? moves.at(-1) : moves[0]
   const weather = scene === 'sky' && skyWeather && today ? weatherFor(today.returnPct, skyHour(skyTime, now)) : null
-  const greeting = `${greetingFor(now.getHours())}, ${name}`
+  const greeting = `${greetingFor(now.getHours())}${name && `, ${name}`}`
   const outlook = breadth == null ? null : `${breadth}% of the stocks we cover rose.`
   return <header className="home-hero">
     <div className="home-hero-copy">
