@@ -33,7 +33,8 @@ export default function IngredientLab({ lab, error }) {
       : !result ? 'Leave at least one measured ingredient on.'
         : result.verdict === 'hurts' ? `The ranking worked better without ${names}, by more than chance would explain.`
           : result.verdict === 'helps' ? `The ranking worked worse without ${names}, by more than chance would explain.`
-            : `The change without ${names} is small enough to be chance.`
+            : result.verdict === 'early' ? `Too early to say what ${names} does. This source needs ${lab.clock.verdict_months_needed} separate months and has ${data.independent_months}.`
+              : `The change without ${names} is small enough to be chance.`
   return (
     <section className="card report-card-section ingredient-lab" aria-labelledby="ingredient-lab-title">
       <header className="ingredient-lab-head">

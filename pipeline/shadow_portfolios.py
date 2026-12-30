@@ -23,7 +23,7 @@ import math
 import os
 import subprocess
 from collections import OrderedDict
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from validation_framework import append_immutable_snapshot, performance_metrics
@@ -110,6 +110,13 @@ MINIMUM_ANNUALIZED_OBSERVATIONS = 20
 # Portfolio weight that may be carried at a stale price for one session before the period
 # is treated as unpriced rather than merely incomplete.
 MAXIMUM_CARRIED_WEIGHT = 0.10
+# A holding quoted at more than this multiple of its last price is a bad quote, not a gain:
+# PARA, a retired ticker, went from $0.03 to $3.04 overnight and added 11 points to the
+# equal-weight baseline on its own. It is carried like a missing price and disclosed.
+MAXIMUM_PRICE_RATIO = 5.0
+# A strategy this many days behind the newest snapshot has stopped, and no longer holds back
+# the window the others share.
+STALLED_AFTER_DAYS = 14
 
 STRATEGIES = OrderedDict([
     ("production", "Existing production model"),
@@ -489,6 +496,9 @@ def matched_returns(snapshots, market_snapshots, maximum_carried_weight=MAXIMUM_
             skipped.append({"start": start["as_of"], "end": end["as_of"],
                             "reason": "PRICE_SESSION_DID_NOT_ADVANCE"})
             continue
+        rejected = sorted(row["ticker"] for row in holdings
+                          if next_prices.get(row["ticker"], 0) > MAXIMUM_PRICE_RATIO * float(row["price"]))
+        next_prices = {ticker: price for ticker, price in next_prices.items() if ticker not in rejected}
         carried = [row for row in holdings if row["ticker"] not in next_prices]
         carried_weight = sum(float(row["weight"]) for row in carried)
         if carried_weight > maximum_carried_weight:
@@ -516,7 +526,8 @@ def matched_returns(snapshots, market_snapshots, maximum_carried_weight=MAXIMUM_
                       "session_start": snapshot_session(start), "session_end": snapshot_session(end),
                       "sessions_elapsed": sessions_between(snapshot_session(start), snapshot_session(end)),
                       "composition_change": round(composition, 6),
-                      "carried_weight": round(carried_weight, 6)})
+                      "carried_weight": round(carried_weight, 6),
+                      **({"rejected_prices": rejected} if rejected else {})})
     return {"returns": returns, "turnover": turnovers, "periods": dates,
             "composition_change": compositions,
             "skipped": len(skipped), "skipped_detail": skipped}
@@ -571,7 +582,20 @@ def _strategy_matched(strategy, store_root):
     return snapshots, matched_returns(snapshots, market)
 
 
-def _strategy_report(strategy, store_root, defaults, aligned_keys=None):
+def stalled_strategies(store_root):
+    """Strategies that stopped recording while the others carried on, with their last date."""
+    last = {}
+    for strategy in STRATEGIES:
+        snapshots = _load_snapshots(store_root, strategy)
+        if snapshots:
+            last[strategy] = snapshots[-1]["as_of"]
+    if not last:
+        return {}
+    cutoff = (date.fromisoformat(max(last.values())) - timedelta(days=STALLED_AFTER_DAYS)).isoformat()
+    return {strategy: day for strategy, day in last.items() if day < cutoff}
+
+
+def _strategy_report(strategy, store_root, defaults, aligned_keys=None, stalled=None):
     snapshots, matched = _strategy_matched(strategy, store_root)
     if strategy == "external" and not snapshots:
         return {"strategy": STRATEGIES[strategy], "snapshots": 0, "observations": 0,
@@ -602,7 +626,14 @@ def _strategy_report(strategy, store_root, defaults, aligned_keys=None):
         "annualized_metrics_minimum_observations": MINIMUM_ANNUALIZED_OBSERVATIONS,
         "evidence_status": f"Accumulating · {block['observations']} immutable net-of-cost return{'s' if block['observations'] != 1 else ''}",
     }
-    if aligned_keys:
+    rejected = [{"date": period["end"], "tickers": period["rejected_prices"]}
+                for period in matched["periods"] if period.get("rejected_prices")]
+    if rejected:
+        report["rejected_prices"] = rejected
+    if strategy in (stalled or {}):
+        report["stalled_since"] = stalled[strategy]
+        report["evidence_status"] = f"Stopped recording after {stalled[strategy]}"
+    elif aligned_keys:
         selected = [index for index, period in enumerate(matched["periods"])
                     if _period_key(period) in aligned_keys]
         if selected:
@@ -630,7 +661,10 @@ def aligned_period_keys(store_root, strategies=None):
     sessions later, was never in a position to earn. This is the intersection they all share.
     """
     shared = None
+    stalled = stalled_strategies(store_root)
     for strategy in (strategies or STRATEGIES):
+        if strategy in stalled:
+            continue
         _, matched = _strategy_matched(strategy, store_root)
         if not matched or not matched["returns"]:
             continue
@@ -643,7 +677,8 @@ def build_report(store_root=DEFAULT_STORE):
     config = _read_json(PIPELINE_DIR / "config" / "shadow_strategies.json", {})
     defaults = config.get("construction_defaults", {})
     aligned_keys = aligned_period_keys(store_root)
-    strategies = [_strategy_report(strategy, store_root, defaults, aligned_keys)
+    stalled = stalled_strategies(store_root)
+    strategies = [_strategy_report(strategy, store_root, defaults, aligned_keys, stalled)
                   for strategy in STRATEGIES]
     aligned = sorted(aligned_keys)
     return {
@@ -659,7 +694,7 @@ def build_report(store_root=DEFAULT_STORE):
             "observations": len(aligned),
             "window_start": aligned[0][0] if aligned else None,
             "window_end": aligned[-1][1] if aligned else None,
-            "basis": "session periods observed by every reporting strategy",
+            "basis": "session periods observed by every strategy still recording",
         },
         "strategies": strategies,
     }

@@ -39,8 +39,8 @@ from estimate_snapshots import estimate_revision_diagnostics, snapshots_at_or_be
 from peer_groups import peer_group
 from research_screens_v2 import (TACTICAL_WEIGHTS, industry_relative_returns, momentum_factors,
                                  tactical_score)
-from screen_inputs import (backtest_entry, cross_sectional_percentiles, latest_observations,
-                           median_dollar_volume, universe_rows, with_current_price)
+from screen_inputs import (cross_sectional_percentiles, is_current, latest_observations,
+                           live_entry, median_dollar_volume, universe_rows, with_current_price)
 
 ESTIMATES_DIR = os.path.join(STORE_DIR, "estimates")
 MINIMUM_HISTORY_SESSIONS = 253
@@ -93,7 +93,7 @@ def estimate_diagnostics(ticker, as_of, root=None):
             "dispersion_trend": trend}
 
 
-def build_rows(universe, as_of, entry_for=backtest_entry, estimates_root=None, observations=None):
+def build_rows(universe, as_of, entry_for=live_entry, estimates_root=None, observations=None):
     """One row per ticker carrying raw (un-ranked) tactical factors and its context."""
     observations = observations if observations is not None else latest_observations()
     rows = []
@@ -102,8 +102,11 @@ def build_rows(universe, as_of, entry_for=backtest_entry, estimates_root=None, o
         if not ticker or row.get("is_etf"):
             continue
         observed = observations.get(ticker) or {}
-        entry = with_current_price(entry_for(ticker) or {}, row.get("price"),
-                                   row.get("last_polled_at")) or {}
+        history = entry_for(ticker) or {}
+        # Without current prices the row keeps its revision factors and leaves the price ones out.
+        if not is_current(history, row.get("last_polled_at")):
+            history = {}
+        entry = with_current_price(history, row.get("price"), row.get("last_polled_at")) or {}
         # Dividend-adjusted closes here: these factors are returns, and an unadjusted series
         # would read every ex-dividend date as a real drop in the stock.
         dates, closes = entry.get("dates") or [], entry.get("closes") or []
