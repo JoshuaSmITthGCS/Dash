@@ -1,94 +1,82 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 import {
   browserLocalPersistence,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   setPersistence,
-  signInWithCustomToken,
+  signInWithEmailAndPassword,
+  signOut as firebaseSignOut,
 } from 'firebase/auth'
-import { auth } from './firebase'
+import { clearIndexedDbPersistence, terminate } from 'firebase/firestore'
+import { auth, db } from './firebase'
+import { DEMO_USER } from './demo/demoAccount.js'
 
 const AuthContext = createContext(null)
-const JOSH_PROFILE = { displayName: 'Josh', email: 'jbmsmusic05@gmail.com' }
-const SOLO_SESSION_URL = '/.netlify/functions/solo-session'
-const AUTH_REQUEST_TIMEOUT_MS = 15000
 
-// Firebase still owns the session and every Firestore request. This solo workspace receives
-// its owner token silently instead of asking for a password, then keeps it on the device.
 const authPersistenceReady = setPersistence(auth, browserLocalPersistence).catch((error) => {
   console.warn('Persistent authentication is unavailable on this device:', error)
 })
 
-function withTimeout(promise, ms) {
-  return Promise.race([
-    promise,
-    new Promise((_resolve, reject) => {
-      window.setTimeout(() => reject(new Error('Cloud session timed out')), ms)
-    }),
-  ])
+const signIn = async (email, password) => {
+  await authPersistenceReady
+  return signInWithEmailAndPassword(auth, email.trim(), password)
 }
 
-async function requestSoloSession() {
-  const response = await withTimeout(fetch(SOLO_SESSION_URL, {
-    method: 'POST',
-    cache: 'no-store',
-    headers: { Accept: 'application/json' },
-  }), AUTH_REQUEST_TIMEOUT_MS)
-  const payload = await response.json().catch(() => ({}))
-  if (!response.ok || !payload.token) throw new Error(payload.error || 'Cloud session was unavailable')
-  return payload.token
+const sendPasswordLink = (email) => sendPasswordResetEmail(auth, email.trim())
+
+/** Signs out and removes the copy of the account's data that Firestore keeps on this device. */
+async function signOut() {
+  const uid = auth.currentUser?.uid
+  await firebaseSignOut(auth)
+  try {
+    localStorage.removeItem(`valuesignal.portfolioQuotes.${uid}`)
+    await terminate(db)
+    await clearIndexedDbPersistence(db)
+  } catch (error) {
+    // Another open tab can hold the cache. It is cleared the next time someone signs out.
+    console.warn('The saved copy of this account could not be cleared:', error)
+  }
+  // Firestore cannot be used again after `terminate`, so start the page over.
+  window.location.assign('/')
 }
 
+/**
+ * Before the public demo existed, the site signed every visitor in as its owner with a custom
+ * token, and those sessions renew themselves. Only a password sign-in is the owner now.
+ */
+async function isOldVisitorSession(user) {
+  try {
+    return (await user.getIdTokenResult()).signInProvider === 'custom'
+  } catch {
+    return false // Offline. The Firestore rules refuse these sessions whatever this answers.
+  }
+}
+
+/** `currentUser` is the signed-in owner, or the demo account (`isDemo`) for everyone else. */
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [authError, setAuthError] = useState('')
-  const sessionRequest = useRef(null)
-
-  const connectCloudData = useCallback(async () => {
-    if (sessionRequest.current) return sessionRequest.current
-    setLoading(true)
-    setAuthError('')
-    sessionRequest.current = (async () => {
-      await authPersistenceReady
-      const token = await requestSoloSession()
-      const result = await withTimeout(signInWithCustomToken(auth, token), AUTH_REQUEST_TIMEOUT_MS)
-      setCurrentUser(result.user)
-      setLoading(false)
-      return result.user
-    })()
-
-    try {
-      return await sessionRequest.current
-    } catch (error) {
-      console.error('Cloud session error:', error)
-      setAuthError('Cloud portfolio data is temporarily unavailable.')
-      setLoading(false)
-      return null
-    } finally {
-      sessionRequest.current = null
-    }
-  }, [])
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setCurrentUser(user)
-      if (user) {
-        setAuthError('')
-        setLoading(false)
-      } else {
-        connectCloudData()
-      }
-    })
-
-    return unsubscribe
-  }, [connectCloudData])
+    let latest = 0
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      latest += 1
+      const change = latest
+      if (!user) { setCurrentUser(DEMO_USER); return }
+      const old = await isOldVisitorSession(user)
+      if (change !== latest) return
+      if (old) signOut()
+      else setCurrentUser(user)
+    }, () => setCurrentUser(DEMO_USER))
+    return () => { latest = -1; unsubscribe() }
+  }, [])
 
   const value = {
     currentUser,
-    userProfile: JOSH_PROFILE,
-    loading,
-    authError,
-    retryAuth: connectCloudData,
+    isDemo: Boolean(currentUser?.isDemo),
+    loading: !currentUser,
+    signIn,
+    signOut,
+    sendPasswordLink,
   }
 
   return (

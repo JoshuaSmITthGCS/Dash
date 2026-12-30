@@ -37,7 +37,7 @@ function PairingForm({ onPaired }) {
 }
 
 export default function FidelityOrderPanel({ ticker, side, suggestedPercent, onClose }) {
-  const { currentUser } = useAuth()
+  const { currentUser, isDemo } = useAuth()
   const userId = currentUser?.uid
   const [paired, setPaired] = useState(() => Boolean(readPairingCode()))
   const [online, setOnline] = useState(null)
@@ -74,7 +74,14 @@ export default function FidelityOrderPanel({ ticker, side, suggestedPercent, onC
   const order = request?.order
 
   let body
-  if (!paired) {
+  if (isDemo) {
+    body = (
+      <p role="status">
+        Orders are switched off in the demo. For the owner, this asks a bot on their own computer for the exact
+        order, shows the price and share count here, and places it only after they approve it.
+      </p>
+    )
+  } else if (!paired) {
     body = <PairingForm onPaired={() => setPaired(true)} />
   } else if (!requestId) {
     body = (

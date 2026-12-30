@@ -62,9 +62,9 @@ You choose the stock here, so the buy and sell rules below do not apply. The siz
 caps, market hours, stop file and preview check still do. The computer must stay awake, and
 Fidelity signs idle sessions out, so expect to restart `listen` and sign in again.
 
-**Why there is a pairing code.** The web app gives every visitor your signed-in account without a
-password (`netlify/functions/solo-session.mjs`). Without the code, anyone who opened the site
-could trade. Each request and approval is signed with it, and it is never sent to the site or the
+**Why there is a pairing code.** Signing in to the web app is not enough to move real money.
+Someone who got hold of your password or an unlocked device still could not trade without it. In
+the public demo the order buttons only explain what they would do. Each request and approval is signed with it, and it is never sent to the site or the
 database. Keep it private. To replace it, delete `~/.valuesignal/pairing-code` and restart
 `listen`.
 

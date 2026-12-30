@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from './FirebaseAuthContext'
+import { DEMO_REFRESH_MESSAGE } from './demo/demoAccount.js'
 import { formatElapsed } from './useData'
 
 // The two screen collectors run on their own slow schedules - monthly for the 13F sweep,
@@ -91,6 +92,7 @@ export function useScreenRefresh(screen, reload) {
 
   const requestRefresh = async () => {
     if (!currentUser || state.status === 'starting' || state.status === 'pending') return
+    if (currentUser.isDemo) { setState({ status: 'success', message: DEMO_REFRESH_MESSAGE }); return }
     startedAt.current = Date.now()
     runId.current = null
     setElapsedMs(0)

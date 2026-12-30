@@ -232,7 +232,7 @@ function PortfolioScreenContent() {
   const { data: alternateBenchmarkSnapshot } = useData(
     view === 'insights' && preferences.defaultBenchmark !== 'SPY' ? `etf/${preferences.defaultBenchmark}.json` : null,
   )
-  const { currentUser } = useAuth()
+  const { currentUser, isDemo } = useAuth()
   const { positions, loading: portfolioLoading, exportPortfolio, syncState } = useFirebasePortfolio()
   const tracking = usePortfolioTracking()
   const finances = useFirebaseFinances()
@@ -272,7 +272,7 @@ function PortfolioScreenContent() {
         ))}
       </nav>
       <div {...cap('disclosure.portfolio.firebase-sync-pill')}>
-        {syncState?.connected ? 'Firebase live sync on' : syncState?.error ? `Firebase live sync unavailable: ${syncState.error}` : 'Firebase live sync unavailable'}
+        {isDemo ? 'Sample portfolio. Changes stay in this tab.' : syncState?.connected ? 'Firebase live sync on' : syncState?.error ? `Firebase live sync unavailable: ${syncState.error}` : 'Firebase live sync unavailable'}
       </div>
       <p {...cap('disclosure.portfolio.hold-not-shown')}>Hold positions are not shown here.</p>
 

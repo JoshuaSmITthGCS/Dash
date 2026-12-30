@@ -1,12 +1,12 @@
-import { collection, doc, onSnapshot, setDoc } from 'firebase/firestore'
+import { collection, doc, onSnapshot, setDoc } from './cloudStore.js'
 import { db } from './firebase'
 
 /**
  * Requests to the order bot running on the owner's computer (`pipeline/broker/web_orders.py`).
  *
- * Every visitor to this site shares one signed-in account, so a Firestore write proves nothing
- * about who pressed the button. Each request and approval is therefore signed with a pairing
- * code that the owner types in by hand. It stays in this browser and is never sent anywhere.
+ * A signed-in session is not enough to move real money. Each request and approval is also signed
+ * with a pairing code that the owner types in by hand. It stays in this browser and is never sent
+ * anywhere.
  */
 
 const PAIRING_KEY = 'valuesignal.fidelity.pairing'

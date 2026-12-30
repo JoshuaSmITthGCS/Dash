@@ -215,7 +215,7 @@ export default function Performance({
       <header className="portfolio-section-heading">
         <div><span className="portfolio-section-number">02</span><div><span className="eyebrow">Benchmark</span><h2 id="portfolio-performance-title">Performance</h2></div></div>
       </header>
-      <PerformanceOverview holdings={holdings} holdingsSeriesFull={holdingsSeriesFull} tracking={tracking} period={performancePeriod} onPeriodChange={onPerformancePeriodChange} />
+      <PerformanceOverview holdings={{ ...holdings, totalValue: holdings.portfolioStats?.totalValue, totalGain: holdings.portfolioStats?.totalGain }} holdingsSeriesFull={holdingsSeriesFull} tracking={tracking} period={performancePeriod} onPeriodChange={onPerformancePeriodChange} />
       <IndexReturnsTable
         portfolioSeries={holdingsSeriesFull}
         moneyWeighted={returnSummary?.moneyWeighted?.available ? returnSummary.moneyWeighted : null}

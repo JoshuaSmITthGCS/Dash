@@ -35,7 +35,7 @@ import DataOverview from './portfolio/DataOverview.jsx'
 export { PORTFOLIO_NAV, PortfolioNavigation } from './portfolio/PortfolioBits.jsx'
 
 export default function Portfolio({ view = 'summary' }) {
-  const { currentUser } = useAuth()
+  const { currentUser, isDemo } = useAuth()
   const { data, loading: dataLoading, reload } = useData('report.json')
   const { data: etfData, loading: etfLoading, reload: reloadEtf } = useData('etfs.json')
   const { data: factorData, loading: factorLoading, reload: reloadFactor } = useData('factors/french.json')
@@ -150,7 +150,7 @@ export default function Portfolio({ view = 'summary' }) {
         </div>
         <div className={`cloud-sync-state ${syncState.connected ? 'connected' : 'disconnected'}`} role="status">
           <span aria-hidden="true" />
-          <div><strong>{syncState.connected ? 'Firebase live sync on' : 'Firebase sync unavailable'}</strong><small>{syncState.connected ? `${currentUser?.email || 'Solo workspace'} · devices update automatically${syncState.lastSyncedAt ? ` · ${new Date(syncState.lastSyncedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : ''}` : syncState.error || 'Connecting your solo cloud workspace'}</small></div>
+          <div>{isDemo ? <><strong>Sample portfolio</strong><small>Invented holdings at published prices</small></> : <><strong>{syncState.connected ? 'Firebase live sync on' : 'Firebase sync unavailable'}</strong><small>{syncState.connected ? `${currentUser?.email || 'Your account'} · devices update automatically${syncState.lastSyncedAt ? ` · ${new Date(syncState.lastSyncedAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}` : ''}` : syncState.error || 'Connecting to your account'}</small></>}</div>
         </div>
       </div>
       {view === 'summary' && holdings.actionable.length > 0 && <a className="portfolio-sell-alert" href="#sell-signals"><Icon name="bell" size={17} /><span><strong>{holdings.actionable.length} sell signal{holdings.actionable.length === 1 ? '' : 's'} need review</strong><small>{holdings.actionable.map((position) => position.ticker).join(', ')} · Hold positions are not shown here.</small></span><Icon name="chevron" size={16} /></a>}
@@ -184,10 +184,10 @@ export default function Portfolio({ view = 'summary' }) {
               </div>
               <button className="secondary-button" onClick={refresh.requestRefresh} disabled={refresh.refreshing}><Icon name="sync" size={17} className={refresh.refreshing && refresh.activeMode === 'data' ? 'refresh-spin' : ''} />{refresh.refreshing && refresh.activeMode === 'data' ? 'Refreshing all data…' : 'Refresh all research'}</button>
               <button className="secondary-button" onClick={refresh.requestReanalyze} disabled={refresh.refreshing}><Icon name="research" size={17} className={refresh.refreshing && refresh.activeMode === 'rescore' ? 'refresh-spin' : ''} />{refresh.refreshing && refresh.activeMode === 'rescore' ? 'Reanalyzing…' : 'Reanalyze portfolio'}</button>
-              <button className="secondary-button" onClick={forms.handleReferenceSync}
+              {!isDemo && <button className="secondary-button" onClick={forms.handleReferenceSync}
                 title={`Adds holdings from the ${REFERENCE_PORTFOLIO_LABEL} Fidelity export that this account has never been given, and records that export's prices as a dated observation. It cannot change or remove anything already in your portfolio.`}>
                 Add missing holdings from {REFERENCE_PORTFOLIO_LABEL} snapshot
-              </button>
+              </button>}
               <button className="secondary-button" onClick={exportPortfolio}><Icon name="download" size={17} />Export portfolio</button>
               <ImportHoldings positions={positions} applyPortfolioImport={applyPortfolioImport}
                 onDone={forms.setSyncMessage} />

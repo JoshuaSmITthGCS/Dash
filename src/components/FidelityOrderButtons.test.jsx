@@ -8,7 +8,7 @@ const orders = vi.hoisted(() => ({
   requestOrder: vi.fn().mockResolvedValue('request-1'), forgetPairingCode: vi.fn(),
   savePairingCode: vi.fn(() => true),
 }))
-vi.mock('../lib/FirebaseAuthContext', () => ({ useAuth: () => ({ currentUser: { uid: 'me' } }) }))
+vi.mock('../lib/FirebaseAuthContext', () => ({ useAuth: () => ({ currentUser: { uid: 'me' }, isDemo: bot.demo }) }))
 vi.mock('../lib/fidelityOrders', () => ({
   ...orders,
   readPairingCode: () => bot.paired,
@@ -28,7 +28,7 @@ async function pressSell() {
 
 describe('FidelityOrderButtons', () => {
   beforeEach(() => {
-    Object.assign(bot, { online: true, onRequest: null, paired: 'CODE' })
+    Object.assign(bot, { demo: false, online: true, onRequest: null, paired: 'CODE' })
     vi.clearAllMocks()
   })
 
@@ -73,5 +73,13 @@ describe('FidelityOrderButtons', () => {
     render(<FidelityOrderButtons ticker="LULU" held suggestion={trim} />)
     fireEvent.click(screen.getByRole('button', { name: 'Buy on Fidelity' }))
     expect(await screen.findByLabelText('Pairing code')).toBeInTheDocument()
+  })
+
+  it('only explains itself to a demo visitor', async () => {
+    bot.demo = true
+    render(<FidelityOrderButtons ticker="LULU" held suggestion={trim} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Buy on Fidelity' }))
+    expect(await screen.findByText(/switched off in the demo/)).toBeVisible()
+    expect(screen.queryByRole('button', { name: /Preview|Pair/ })).toBeNull()
   })
 })

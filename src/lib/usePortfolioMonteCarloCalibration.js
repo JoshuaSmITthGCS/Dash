@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { doc, onSnapshot, setDoc } from 'firebase/firestore'
+import { doc, onSnapshot, setDoc } from './cloudStore.js'
 import { db } from './firebase.js'
 import { useAuth } from './FirebaseAuthContext.jsx'
 import { projectionConfig } from './projectionEngine.js'

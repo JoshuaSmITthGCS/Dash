@@ -85,7 +85,7 @@ function HomeHero({ name, balance, today, money, session, actions, asOf, backdro
   return <header className="home-hero">
     <div className="home-hero-copy">
       <p className="home-hero-date">{now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-      <h1>{greetingFor(now.getHours())}, {name}</h1>
+      <h1>{greetingFor(now.getHours())}{name && `, ${name}`}</h1>
       {balance != null
         ? <>
           <p className="home-hero-figure">{money(balance)}</p>
@@ -279,7 +279,7 @@ export default function Dashboard({ onCustomize }) {
   const { data, loading, reload: reloadReport } = useData('report.json')
   const { data: etfData, loading: etfLoading, reload: reloadEtfs } = useData('etfs.json')
   const { data: insideInformation, loading: insideInformationLoading } = useData('screens/inside-information.json')
-  const { currentUser, authError, retryAuth } = useAuth()
+  const { currentUser, isDemo } = useAuth()
   const { positions: storedPositions, loading: portfolioLoading } = useFirebasePortfolio()
   const previewPortfolio = import.meta.env.DEV
     && new window.URLSearchParams(window.location.search).get('portfolioPreview') === '1'
@@ -511,10 +511,10 @@ export default function Dashboard({ onCustomize }) {
 
   return <div className="financial-report-page">
     <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={pullRefreshing} settling={pullToRefresh.settling} />
-    <HomeHero name={preferences.greetingName.trim() || 'Josh'} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} money={money}
+    <HomeHero name={preferences.greetingName.trim() || (isDemo ? '' : 'Josh')} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} money={money}
       session={session} asOf={fullDate(data.benchmark_history?.dates?.at(-1) || data.generated_at)} backdrop={BACKDROP_KEYS[preferences.backdrop] || ''}
       actions={<>
-        {currentUser && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
+        {currentUser && !isDemo && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
           title="Rebuild research for the complete covered universe">
           <Icon name="sync" size={17} className={universeRefresh.refreshing ? 'refresh-spin' : ''} />
           {universeRefresh.refreshing ? 'Refreshing full universe…' : 'Refresh full universe'}
@@ -525,7 +525,7 @@ export default function Dashboard({ onCustomize }) {
         percent={universeRefresh.progress} stage={universeRefresh.stage} />
       {universeRefresh.message && <div className={`sync-message refresh-message ${universeRefresh.status}`} role="status" aria-live="polite">{universeRefresh.message}</div>}
     </div>}
-    {!hasPortfolio && <section className="report-empty-state"><span className="eyebrow">Portfolio report</span><h2>{hasPortfolioAccess ? 'Add holdings to unlock your report' : 'Cloud portfolio is offline'}</h2><p>{hasPortfolioAccess ? 'Portfolio analytics appear after holdings and per-share cost basis are available.' : authError || 'Firebase is connecting to your solo workspace.'}</p>{hasPortfolioAccess ? <Link className="primary-button" to="/portfolio">Add holdings</Link> : <button type="button" className="primary-button" onClick={retryAuth}>Reconnect Firebase</button>}</section>}
+    {hasPortfolioAccess && !hasPortfolio && <section className="report-empty-state"><span className="eyebrow">Portfolio report</span><h2>Add holdings to unlock your report</h2><p>Portfolio analytics appear after holdings and per-share cost basis are available.</p><Link className="primary-button" to="/portfolio">Add holdings</Link></section>}
     {hasPortfolio && actionable.length > 0 && <Link className="home-sell-notification" to="/portfolio"><Icon name="bell" size={17} /><span><strong>{actionable.length} sell signal{actionable.length === 1 ? '' : 's'} need review</strong><small>{actionable.map((row) => row.ticker).join(', ')} · Hold positions are intentionally excluded.</small></span><Icon name="chevron" size={16} /></Link>}
 
     <div className="home-board">

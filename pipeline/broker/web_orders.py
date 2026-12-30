@@ -3,9 +3,9 @@
 The app writes a request to Firestore, this process previews it on Fidelity and writes the exact
 order back, and the app writes an approval once the person taps Place order.
 
-Being able to write to Firestore is deliberately **not** enough to trade. The web app signs every
-visitor in as the owner without a password (``netlify/functions/solo-session.mjs``), so each
-request and approval must also carry an HMAC made with the pairing code. That code is created on
+Being able to write to Firestore is deliberately **not** enough to trade. A stolen or shared sign-in
+must not be able to move money, so each request and approval must also carry an HMAC made with the
+pairing code. That code is created on
 this computer and typed into the app by hand; it is never sent to Firestore or the website.
 The approval signs the quantity and limit price the person saw, so a tampered preview cannot be
 approved into a different order.

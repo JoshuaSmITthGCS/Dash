@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DEFAULT_PREFERENCES, DEFAULT_WIDGETS, PREFERENCES_KEY, usePreferences, validatePreferences } from '../lib/PreferencesContext.jsx'
 import Icon from '../components/Icons.jsx'
+import { useAuth } from '../lib/FirebaseAuthContext.jsx'
 import { BENCHMARKS } from '../lib/portfolioAnalytics.js'
 import { calculateAge, RETIREMENT_AGES } from '../lib/age.js'
 import { getAllMediumMeta } from '../mediums/registry.js'
@@ -35,6 +36,7 @@ function SwitchRow({ id, label, description, checked, onChange }) {
 }
 
 export default function Settings() {
+  const { currentUser, isDemo, signOut } = useAuth()
   const { preferences, updatePreferences, resetAppearance, resetAll, setWidgets } = usePreferences()
   const [announcement, setAnnouncement] = useState('')
   const calculatedAge = calculateAge(preferences.forecast.birthDate)
@@ -85,6 +87,13 @@ export default function Settings() {
       <div><span className="eyebrow">Personalize ValueSignal</span><h1 className="page-title">Settings</h1><p className="page-sub">Appearance and data presentation stay on this device.</p></div>
     </header>
     <p className="sr-only" aria-live="polite">{announcement}</p>
+
+    <section className="settings-card" aria-labelledby="account-heading">
+      <header><div><span className="settings-icon"><Icon name="portfolio" /></span><div><h2 id="account-heading">Account</h2><p>{isDemo ? 'You are looking at the demo.' : 'Signed in on this device.'}</p></div></div></header>
+      {isDemo
+        ? <div className="settings-row"><div><strong>Demo visitor</strong><span>The portfolio is a sample, and changes to it are never saved.</span></div><Link className="secondary-button compact" to="/sign-in">Owner sign-in</Link></div>
+        : <div className="settings-row"><div><strong>{currentUser?.email || 'Owner'}</strong><span>Signing out also clears the saved copy of your data from this device.</span></div><button className="secondary-button compact" type="button" onClick={signOut}>Sign out</button></div>}
+    </section>
 
     <section className="settings-card" aria-labelledby="appearance-heading">
       <header><div><span className="settings-icon"><Icon name="palette" /></span><div><h2 id="appearance-heading">Appearance</h2><p>Color, backdrop, glass, lettering, dials, and where the menu sits.</p></div></div></header>
