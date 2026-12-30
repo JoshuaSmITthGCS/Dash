@@ -23,10 +23,10 @@ describe('StudioPanel', () => {
     open('look')
     fireEvent.change(screen.getByLabelText('Name this look'), { target: { value: 'Late night' } })
     fireEvent.click(screen.getByRole('button', { name: 'Save look' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Light' }))
-    expect(saved().theme).toBe('light')
-    fireEvent.click(screen.getByRole('button', { name: 'Late night' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Dark' }))
     expect(saved().theme).toBe('dark')
+    fireEvent.click(screen.getByRole('button', { name: 'Late night' }))
+    expect(saved().theme).toBe('light')
     fireEvent.click(screen.getByRole('button', { name: 'Delete Late night' }))
     expect(saved().savedLooks).toEqual([])
   })
@@ -48,9 +48,18 @@ describe('StudioPanel', () => {
     expect(saved().widgets.find((widget) => widget.id === 'heatmap').visible).toBe(false)
     fireEvent.change(screen.getByLabelText('Portfolio score width'), { target: { value: 'full' } })
     expect(saved().widgets.find((widget) => widget.id === 'metric-grid').size).toBe('full')
-    fireEvent.click(screen.getByRole('button', { name: 'Move Portfolio score up' }))
+    const steps = saved().widgets.findIndex((widget) => widget.id === 'metric-grid') - 1
+    for (let step = 0; step < steps; step += 1) fireEvent.click(screen.getByRole('button', { name: 'Move Portfolio score up' }))
     expect(saved().widgets.slice(0, 2).map((widget) => widget.id)).toEqual(['portfolio-summary', 'metric-grid'])
     expect(screen.getByRole('button', { name: 'Move Portfolio score up' }).disabled).toBe(true)
+  })
+
+  it('turns the reactive weather off and pins the time of day', () => {
+    open('look')
+    fireEvent.click(screen.getByLabelText(/Weather follows my day/))
+    expect(saved().skyWeather).toBe(false)
+    fireEvent.click(screen.getByText('Night'))
+    expect(saved().skyTime).toBe('night')
   })
 
   it('closes on Escape', () => {

@@ -111,7 +111,7 @@
 .discover-record .band-table th:first-child { width: 46%; }
 
 /* --- one company ------------------------------------------------------------------ */
-.stock-page-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
+.stock-page-head { margin-top: var(--sp-3); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4); }
 .stock-page-head > div:nth-of-type(1) { flex: 1 1 260px; min-width: 0; }
 .stock-page-head .page-title { margin: 0; }
 .stock-page-price { display: grid; text-align: right; font-variant-numeric: tabular-nums; }

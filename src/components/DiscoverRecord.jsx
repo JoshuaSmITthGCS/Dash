@@ -36,7 +36,7 @@ function FindRow({ find, result }) {
 
 function FindTable({ label, finds, results }) {
   return <div className="table-scroll"><table className="band-table">
-    <thead><tr><th>{label}</th><th className="num">So far</th><th className="num">After 1 month</th><th className="num">After 3 months</th></tr></thead>
+    <thead><tr><th>{label}</th><th className="num">So far</th><th className="num">1 month</th><th className="num">3 months</th></tr></thead>
     <tbody>{finds.map((find) => <FindRow key={find.id} find={find} result={results.finds[find.id]} />)}</tbody>
   </table></div>
 }

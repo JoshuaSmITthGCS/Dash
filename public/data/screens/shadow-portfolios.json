@@ -2,16 +2,16 @@
   "schema_version": "1.2.0",
   "model_version": "shadow-validation-v1.2.0",
   "config_version": "shadow-construction-v1.0.0",
-  "generated_at": "2026-12-30T02:44:25.615015+00:00",
+  "generated_at": "2026-12-30T15:51:59.014555+00:00",
   "comparison_type": "prospective",
   "comparison_mode": "signal_only",
   "metric_unit": "percent",
   "promotion_gate": "No strategy is promotion-eligible until the configured 36 monthly observations are complete.",
   "aligned_window": {
-    "observations": 30,
-    "window_start": "2026-10-07",
-    "window_end": "2026-11-20",
-    "basis": "session periods observed by every reporting strategy"
+    "observations": 79,
+    "window_start": "2026-08-21",
+    "window_end": "2026-12-29",
+    "basis": "session periods observed by every strategy still recording"
   },
   "strategies": [
     {
@@ -54,18 +54,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 90 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -4.077,
-        "gross_return": -3.2883,
-        "cagr": -27.9485,
-        "sharpe": -1.6688,
-        "sortino": -2.0072,
-        "max_drawdown": -9.895,
-        "turnover": 410.0,
-        "transaction_costs": 0.82,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "net_return": -5.6529,
+        "gross_return": -3.4469,
+        "cagr": -15.1904,
+        "sharpe": -0.9808,
+        "sortino": -1.2499,
+        "max_drawdown": -11.11,
+        "turnover": 1155.0,
+        "transaction_costs": 2.31,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -92,18 +92,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 86 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -7.6029,
-        "gross_return": -6.6731,
-        "cagr": -46.3511,
-        "sharpe": -2.9209,
-        "sortino": -3.3399,
-        "max_drawdown": -11.2118,
-        "turnover": 500.0,
-        "transaction_costs": 1.0,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "net_return": -3.3585,
+        "gross_return": -1.188,
+        "cagr": -9.2197,
+        "sharpe": -0.4983,
+        "sortino": -0.6302,
+        "max_drawdown": -11.9361,
+        "turnover": 1110.0,
+        "transaction_costs": 2.22,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -141,18 +141,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 89 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -25.1822,
-        "gross_return": -24.9708,
-        "cagr": -89.8191,
-        "sharpe": -5.2606,
-        "sortino": -5.7122,
-        "max_drawdown": -25.1822,
-        "turnover": 140.0,
-        "transaction_costs": 0.28,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "net_return": -11.4291,
+        "gross_return": -10.7445,
+        "cagr": -29.0819,
+        "sharpe": -0.8141,
+        "sortino": -1.1085,
+        "max_drawdown": -26.6399,
+        "turnover": 385.0,
+        "transaction_costs": 0.77,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -179,18 +179,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 86 immutable net-of-cost returns",
       "aligned": {
-        "net_return": 1.8285,
-        "gross_return": 2.8288,
-        "cagr": 15.3374,
-        "sharpe": 0.626,
-        "sortino": 0.8843,
+        "net_return": -0.9604,
+        "gross_return": 1.2866,
+        "cagr": -2.6955,
+        "sharpe": -0.0202,
+        "sortino": -0.0274,
         "max_drawdown": -10.1803,
-        "turnover": 490.0,
-        "transaction_costs": 0.98,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "turnover": 1120.0,
+        "transaction_costs": 2.24,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -217,18 +217,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 83 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -12.8107,
-        "gross_return": -11.6514,
-        "cagr": -66.0258,
-        "sharpe": -3.8828,
-        "sortino": -4.4425,
+        "net_return": -5.2044,
+        "gross_return": -2.3408,
+        "cagr": -14.0439,
+        "sharpe": -0.5733,
+        "sortino": -0.7696,
         "max_drawdown": -16.0138,
-        "turnover": 660.0,
-        "transaction_costs": 1.32,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "turnover": 1485.0,
+        "transaction_costs": 2.97,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -255,18 +255,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 83 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -14.444,
-        "gross_return": -14.16,
-        "cagr": -70.7266,
-        "sharpe": -4.5003,
-        "sortino": -4.8593,
+        "net_return": -9.0495,
+        "gross_return": -8.23,
+        "cagr": -23.5533,
+        "sharpe": -1.2468,
+        "sortino": -1.5164,
         "max_drawdown": -14.7352,
-        "turnover": 165.0,
-        "transaction_costs": 0.33,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "turnover": 450.0,
+        "transaction_costs": 0.9,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -291,21 +291,8 @@
       "cost_bps": 20.0,
       "promotion_eligible": false,
       "annualized_metrics_minimum_observations": 20,
-      "evidence_status": "Accumulating \u00b7 32 immutable net-of-cost returns",
-      "aligned": {
-        "net_return": -35.6929,
-        "gross_return": -35.5602,
-        "cagr": -96.9094,
-        "sharpe": -3.4037,
-        "sortino": -3.9097,
-        "max_drawdown": -35.6929,
-        "turnover": 100.0,
-        "transaction_costs": 0.2,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
-      }
+      "evidence_status": "Stopped recording after 2026-11-21",
+      "stalled_since": "2026-11-21"
     },
     {
       "strategy": "Reweighted composite A (Round 7 proposal)",
@@ -331,18 +318,18 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 79 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -6.0992,
-        "gross_return": -5.4985,
-        "cagr": -39.0784,
-        "sharpe": -2.5861,
-        "sortino": -3.0156,
-        "max_drawdown": -10.1973,
-        "turnover": 320.0,
-        "transaction_costs": 0.64,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "net_return": -9.3858,
+        "gross_return": -8.0881,
+        "cagr": -24.3511,
+        "sharpe": -1.6835,
+        "sortino": -2.1405,
+        "max_drawdown": -13.6807,
+        "turnover": 710.0,
+        "transaction_costs": 1.42,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
@@ -385,28 +372,28 @@
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 90 immutable net-of-cost returns",
       "aligned": {
-        "net_return": -11.4277,
-        "gross_return": -11.2493,
-        "cagr": -61.5435,
-        "sharpe": -4.1695,
-        "sortino": -4.5184,
-        "max_drawdown": -11.4618,
+        "net_return": -4.064,
+        "gross_return": -3.8712,
+        "cagr": -11.0837,
+        "sharpe": -0.5324,
+        "sortino": -0.7095,
+        "max_drawdown": -11.5651,
         "turnover": 100.0,
         "transaction_costs": 0.2,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {
       "strategy": "Equal-weight eligible universe",
-      "net_return": 7.8926,
-      "gross_return": 8.1165,
-      "cagr": 20.2103,
-      "sharpe": 0.8513,
-      "sortino": 1.905,
-      "max_drawdown": -8.215,
+      "net_return": -3.5432,
+      "gross_return": -3.343,
+      "cagr": -8.37,
+      "sharpe": -0.5493,
+      "sortino": -0.691,
+      "max_drawdown": -8.8762,
       "turnover": 104.0503,
       "transaction_costs": 0.2081,
       "observations": 90,
@@ -438,19 +425,33 @@
       "promotion_eligible": false,
       "annualized_metrics_minimum_observations": 20,
       "evidence_status": "Accumulating \u00b7 90 immutable net-of-cost returns",
+      "rejected_prices": [
+        {
+          "date": "2026-10-27",
+          "tickers": [
+            "PARA"
+          ]
+        },
+        {
+          "date": "2026-11-25",
+          "tickers": [
+            "PARA"
+          ]
+        }
+      ],
       "aligned": {
-        "net_return": -1.6587,
-        "gross_return": -1.4599,
-        "cagr": -12.3414,
-        "sharpe": -0.5875,
-        "sortino": -0.7441,
-        "max_drawdown": -7.6861,
-        "turnover": 101.2357,
-        "transaction_costs": 0.2025,
-        "observations": 30,
-        "sessions_elapsed": 32,
-        "window_start": "2026-10-07",
-        "window_end": "2026-11-20"
+        "net_return": -4.437,
+        "gross_return": -4.237,
+        "cagr": -12.059,
+        "sharpe": -0.7982,
+        "sortino": -0.9981,
+        "max_drawdown": -8.1986,
+        "turnover": 104.0503,
+        "transaction_costs": 0.2081,
+        "observations": 79,
+        "sessions_elapsed": 89,
+        "window_start": "2026-08-21",
+        "window_end": "2026-12-29"
       }
     },
     {

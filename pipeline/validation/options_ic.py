@@ -114,10 +114,14 @@ def realized_return(row, settle_price):
     return None
 
 
-def _resolved_rows(as_of=None, store_dir=None):
-    """Every recorded position whose expiration has passed, paired with its realized return."""
+def _resolved_rows(as_of=None, store_dir=None, price_history=None):
+    """Every recorded position whose expiration has passed, paired with its realized return.
+
+    ``price_history`` maps a ticker to its observations; tickers it lacks are read from
+    ``pit_store``, which is slow.
+    """
     as_of_date = (as_of or datetime.now(timezone.utc)).date().isoformat()
-    price_history = {}
+    price_history = {} if price_history is None else price_history
     resolved = []
     for row in options_pit_store.all_rows(store_dir):
         expiration = row.get("expiration")

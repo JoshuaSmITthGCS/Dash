@@ -332,7 +332,8 @@ def catalyst_screen_errors():
 
 
 TRACK_RECORD_FILES = {"track-record.json": "track-record", "changes.json": "changes",
-                      "validation/ingredient_lab.json": "ingredient-lab"}
+                      "validation/ingredient_lab.json": "ingredient-lab",
+                      "validation/screen_lab.json": "screen-lab"}
 
 
 def track_record_errors(payloads=None):
@@ -349,6 +350,10 @@ def track_record_errors(payloads=None):
             errors.append(f"{name}:{location}: {problem.message[:200]}")
     if errors:
         return errors
+    for screen in (payloads.get("validation/screen_lab.json") or {}).get("screens") or []:
+        if screen["verdict_ready"] and screen["windows"] < screen["windows_needed"]:
+            errors.append(f"validation/screen_lab.json:{screen['id']}: verdicts opened on "
+                          f"{screen['windows']} of {screen['windows_needed']} windows")
     record = payloads.get("track-record.json") or {}
     for board, item in (record.get("boards") or {}).items():
         overdue = [flag["ticker"] for flag in item["open"] if flag["elapsed"] >= item["window"]]

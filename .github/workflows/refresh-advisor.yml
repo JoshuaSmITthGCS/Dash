@@ -465,6 +465,10 @@ jobs:
         # Runs the page's own rules in Node over the files built above, then grades earlier
         # days with the track record's prices. No network calls.
         run: python pipeline/build_find_results.py || echo "::warning::Find results build failed; keeping the previous file"
+      - name: Update the trial-weights lab for every screen
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Must follow the track record build, whose price history and dates it reads.
+        run: python pipeline/build_screen_lab.py || echo "::warning::Screen lab build failed; keeping the previous files"
       - name: Update the strategy lab prices
         if: steps.refresh_window.outputs.should_run == 'true'
         # Publishes at most once a week. The first run also downloads history for companies

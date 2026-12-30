@@ -23,19 +23,23 @@ Rules that keep the numbers honest:
     more often than a real move. Results that span one are left out and counted.
   * A list gets a grade only after ``MIN_FINISHED`` flags have finished across
     ``MIN_START_WEEKS`` different weeks. Names flagged together move together.
+  * The lab calls an ingredient only after ``MIN_VERDICT_MONTHS`` separate months.
 """
 
+import json
 import math
 import statistics
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 import numpy as np
 from pandas.tseries.holiday import (AbstractHolidayCalendar, GoodFriday, Holiday, USLaborDay,
                                     USMartinLutherKingJr, USMemorialDay, USPresidentsDay,
                                     USThanksgivingDay, nearest_workday, sunday_to_monday)
 
+import shadow_portfolios
 import track_record_store
 from common import LOG, load_json, save_json
 from evaluation import rank_ic
@@ -64,6 +68,11 @@ PRICE_SLACK = 3
 SPLIT_RATIO = 1.7
 MIN_FINISHED = 20
 MIN_START_WEEKS = 4
+# Below six separate months the error range itself is too rough to call an ingredient on.
+MIN_VERDICT_MONTHS = 6
+# The gate shadow_portfolios.py publishes for replacing the live weights with a candidate.
+TRIAL_MONTHS = 36
+FREEZE_PATH = Path(__file__).resolve().parent / "validation" / "harness_freeze.json"
 # Lists that read a price history frozen on 2026-08-07 until their builders were fixed.
 FROZEN_BOARDS = ("swing_F", "swing_M", "swing_S", "pre_breakout")
 MIN_VOL_DAYS = 15
@@ -548,8 +557,10 @@ def _blend(legs, weights):
         return np.where(total > 0, np.nan_to_num(legs) @ weights / total, np.nan)
 
 
-def _verdict(difference, error):
+def _verdict(difference, error, enough=True):
     """What switching ingredients off did, only when it clears twice its own noise."""
+    if not enough:
+        return "early"
     if difference is None or error is None or abs(difference) <= 2 * error:
         return "unclear"
     return "hurts" if difference > 0 else "helps"
@@ -579,6 +590,7 @@ def lab_source(periods, weights, overlap):
         return (statistics.stdev(differences) / math.sqrt(len(differences)) * math.sqrt(overlap)
                 if len(differences) > 1 else None)
 
+    enough = len(periods) / overlap >= MIN_VERDICT_MONTHS
     combos = {}
     for mask in range(1, 1 << len(LEGS)):
         # Combinations that differ only by an ingredient nobody measured give the same answer.
@@ -606,7 +618,7 @@ def lab_source(periods, weights, overlap):
             "ordering_error": rounded(error(ordering_change)),
             "top": rounded(mean(top)), "top_change": rounded(mean(top_change)),
             "top_error": rounded(error(top_change)),
-            "verdict": _verdict(mean(ordering_change), error(ordering_change)),
+            "verdict": _verdict(mean(ordering_change), error(ordering_change), enough),
         }
     return {"readings": len(periods), "from": periods[0]["date"], "to": periods[-1]["date"],
             "independent_months": max(1, round(len(periods) / overlap)),
@@ -614,16 +626,55 @@ def lab_source(periods, weights, overlap):
             "coverage": coverage, "combos": combos}
 
 
+def whole_months(start, end):
+    return (end.year - start.year) * 12 + end.month - start.month - (end.day < start.day)
+
+
+def add_months(start, months):
+    years, month = divmod(start.month - 1 + months, 12)
+    return start.replace(year=start.year + years, month=month + 1)
+
+
+def decision_clock(as_of, live_readings, overlap):
+    """When the evidence is enough to act on, from rules written down before it existed.
+
+    The weights date is the registered end of the frozen test in ``harness_freeze.json``.
+    The first-verdict date is when the lab will hold ``MIN_VERDICT_MONTHS`` separate months.
+    """
+    with open(FREEZE_PATH, encoding="utf-8") as handle:
+        freeze = json.load(handle)
+    today, start = date.fromisoformat(as_of), date.fromisoformat(freeze["harness_start_date"])
+    needed = freeze["promotion_criteria_champion_or_challenger"]["minimum_periods"]
+    missing = max(0, math.ceil(MIN_VERDICT_MONTHS * overlap) - live_readings)
+    candidates = shadow_portfolios.research_candidate_strategies()
+    return {
+        "started": start.isoformat(), "months_done": max(0, min(needed, whole_months(start, today))),
+        "months_needed": needed, "weights_on": add_months(start, needed).isoformat(),
+        "verdict_months_needed": MIN_VERDICT_MONTHS,
+        "verdict_months_done": rounded(min(live_readings / overlap, MIN_VERDICT_MONTHS), 1),
+        "first_verdict_on": (today + timedelta(weeks=missing)).isoformat() if missing else None,
+        "trials": [{"strategy": shadow_portfolios.STRATEGIES[key], "started": day,
+                    "months_done": max(0, whole_months(date.fromisoformat(day), today)),
+                    "months_needed": TRIAL_MONTHS,
+                    "ready_on": add_months(date.fromisoformat(day), TRIAL_MONTHS).isoformat()}
+                   for key, day in candidates.items()],
+        "trial_slots": shadow_portfolios.MAX_CONCURRENT_RESEARCH_CANDIDATES,
+    }
+
+
 def ingredient_lab(history, panel, spy_dates, spy_closes):
     weights = (panel or {}).get("leg_weights")
     if not weights:
         return None
     # Five sessions between weekly readings of a 21-session return.
-    live = lab_source(lab_live_periods(history), weights, HORIZONS["1m"] / 5)
+    overlap = HORIZONS["1m"] / 5
+    live = lab_source(lab_live_periods(history), weights, overlap)
     backtest = lab_source(lab_backtest_periods(panel, spy_dates, spy_closes), weights, 1)
     return {"ingredients": [{"id": leg, "label": LEG_LABELS[leg], "weight": weights[leg],
                              "bit": 1 << position} for position, leg in enumerate(LEGS)],
-            "top_count": LAB_TOP, "sources": {"live": live, "backtest": backtest}}
+            "top_count": LAB_TOP,
+            "clock": decision_clock(history.sessions[history.now], live["readings"] if live else 0, overlap),
+            "sources": {"live": live, "backtest": backtest}}
 
 
 # --- what changed ---------------------------------------------------------------------------
@@ -752,7 +803,6 @@ def run():
 
 def load_panel():
     """The backtest panel lives beside the pipeline source, not in the public data folder."""
-    import json
     import os
     path = os.path.join(track_record_store.HERE, "backtest_signal_panel.json")
     if not os.path.exists(path):

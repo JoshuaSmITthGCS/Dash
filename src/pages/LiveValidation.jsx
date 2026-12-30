@@ -9,6 +9,8 @@ import PairedBarChart from '../components/PairedBarChart.jsx'
 import DataTable from '../components/DataTable.jsx'
 import ReportCard from '../components/ReportCard.jsx'
 import DiscoverRecord from '../components/DiscoverRecord.jsx'
+import AlgorithmClock, { ParallelPortfolios } from '../components/AlgorithmClock.jsx'
+import ScreenLab from '../components/ScreenLab.jsx'
 import IngredientLab from '../components/IngredientLab.jsx'
 
 const HORIZON_ORDER = ['1M', '3M', '6M', '12M']
@@ -216,7 +218,7 @@ const ATTRIBUTION_COLUMNS = [
   {
     key: 'verdict', label: 'Verdict', sortable: false,
     cell: (row) => row.delta_ic == null ? '–'
-      : row.hurts_composite
+      : row.delta_ic === 0 ? 'No effect' : row.hurts_composite
         ? <span className="validation-fail">Hurts composite</span>
         : <span className="validation-pass">Earns its weight</span>,
   },
@@ -331,6 +333,7 @@ export default function LiveValidation() {
   const { data: trackRecord, error: trackRecordError } = useData('track-record.json')
   const { data: lab, error: labError } = useData('validation/ingredient_lab.json')
   const { data: findResults, error: findResultsError } = useData('find-results.json')
+  const { data: shadow } = useData('screens/shadow-portfolios.json')
   if (loading || icLoading || signalLoading) return <><ScreenNavigation /><Loading /></>
   const overview = rankIcOverview(signalMetrics, signalError)
   return <><ScreenNavigation />
@@ -338,7 +341,10 @@ export default function LiveValidation() {
       <p className="page-sub">Provider lineage, applicability, confidence gates, and independent decision layers. This view never replaces production output.</p></div></div>
     <AutoOverviewLine tone={overview.tone}>{overview.text}</AutoOverviewLine>
     <ReportCard record={trackRecord} error={trackRecordError} />
+    <AlgorithmClock clock={lab?.clock} />
     <IngredientLab lab={lab} error={labError} />
+    <ScreenLab />
+    <ParallelPortfolios report={shadow} clock={lab?.clock} />
     <SignalMetricsPanel report={signalMetrics} error={signalError} />
     <ResearchEvidence data={evidence} error={evidenceError} />
     <ICValidation data={icData} error={icError} />
