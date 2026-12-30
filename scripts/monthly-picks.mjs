@@ -14,6 +14,7 @@ const round = (value) => Math.round(value * 10000) / 10000
 // years only, so a change that just got lucky once does not read as an improvement.
 const LATER = 2022
 const CHANGES = [
+  ['No trailing stop', { trail: 0 }],
   ['Sell 15% off the high', { trail: 0.15 }], ['Sell 20% off the high', { trail: 0.2 }], ['Sell 30% off the high', { trail: 0.3 }],
   ['Stop loss 10% under cost', { stop: 0.1 }], ['Stop loss 20% under cost', { stop: 0.2 }],
   ['Take profit at +50%', { take: 0.5 }], ['Take profit at +100%', { take: 1 }], ['Take profit at +300%', { take: 3 }],
@@ -39,16 +40,22 @@ function changes(lab, rule) {
   return { plain, later_since: LATER, rows }
 }
 
-const rules = ids.map((id) => {
-  const formula = FORMULAS.find((item) => item.id === id && !item.rule.tickers)
-  if (!formula) throw new Error(`Unknown rule ${id}`)
+const rules = ids.map((arg) => {
+  // A rule is either the id of a listed one or a whole rule written out in the config.
+  const formula = arg.startsWith('{') ? JSON.parse(arg) : FORMULAS.find((item) => item.id === arg && !item.rule.tickers)
+  if (!formula) throw new Error(`Unknown rule ${arg}`)
+  const { id } = formula
+  // Picking from today's companies knows which ones survived, so show the same rule without that.
+  const fair = formula.rule.pool === 'today' ? backtest(lab, { ...formula.rule, pool: 'traded500' }) : null
   const tested = backtest(lab, formula.rule)
   const monthly = backtest(lab, { ...formula.rule, hold: 1 })
   return {
     id, name: formula.name, detail: formula.detail, hold_months: formula.rule.hold ?? DEFAULT_RULE.hold,
+    trail: formula.rule.trail ?? 0, ...(formula.note ? { note: formula.note } : {}),
     tested: {
       per_year: round(tested.perYear), market_per_year: round(tested.marketPerYear), worst_drop: round(tested.drop),
       since: tested.dates[0], monthly_per_year: round(monthly.perYear),
+      ...(fair ? { fair_per_year: round(fair.perYear) } : {}),
     },
     changes: changes(lab, formula.rule),
     picks: picksNow(lab, formula.rule).picks.map(({ ticker, name, sector }) => ({ ticker, name, sector: sector ?? null })),

@@ -151,7 +151,7 @@ export default function ShadowPortfolios() {
     <LabRulesReplay />
     {data?.rule_strategies?.length > 0 && <section className="card" aria-label="Monthly buys rules">
       <h2>Monthly buys rules</h2>
-      <p className="board-record-sub">Each holds its newest monthly list, from January 2027. They are kept out of the shared window above, and their S&amp;P 500 figure covers exactly the same days.</p>
+      <p className="board-record-sub">Each holds its newest monthly list, from January 2027, without stop losses. They are kept out of the shared window above, and their S&amp;P 500 figure covers exactly the same days.</p>
       <div className="table-scroll"><table className="band-table">
         <thead><tr><th>Rule</th><th className="num">Net return</th><th className="num">S&amp;P 500</th><th className="num">Max drawdown</th><th className="num">Returns</th></tr></thead>
         <tbody>{data.rule_strategies.map((row) => <tr key={row.id}>

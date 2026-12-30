@@ -38,7 +38,7 @@ function Changes({ changes }) {
   return <section className="monthly-changes" aria-label="Would a stop loss help?">
     <h3>Would a stop loss or profit target help?</h3>
     <p className="board-record-sub">{best
-      ? <>Yes, in the test. The strongest change was “{best.label}”: {percent(best.per_year)} a year with a worst drop of {Math.round(best.worst_drop * 100)}%, against {percent(changes.plain.per_year)} and {Math.round(changes.plain.worst_drop * 100)}% as it is.</>
+      ? <>{best.label === 'No trailing stop' ? 'Not adding one. Dropping the stop did a little better. ' : 'Yes, in the test. '}The strongest change was “{best.label}”: {percent(best.per_year)} a year with a worst drop of {Math.round(best.worst_drop * 100)}%, against {percent(changes.plain.per_year)} and {Math.round(changes.plain.worst_drop * 100)}% as it is.</>
       : <>No. None of the changes below beat the idea as it is. Some fell less, but earned much less.</>}</p>
     <div className="table-scroll"><table className="band-table">
       <thead><tr><th>Change</th><th className="num">A year</th><th className="num">Since {changes.later_since}</th><th className="num">Worst drop</th><th>Result</th></tr></thead>
@@ -48,7 +48,7 @@ function Changes({ changes }) {
         <td className={row.verdict && row.verdict !== 'worse' ? 'pos' : ''}>{VERDICTS[row.verdict] ?? '–'}</td>
       </tr>)}</tbody>
     </table></div>
-    <p className="board-record-sub">“Higher return” means it won over the whole test and again since {changes.later_since}. Picking the best of ten tries flatters it, so the graded lists follow the idea as it is.</p>
+    <p className="board-record-sub">“Higher return” means it won over the whole test and again since {changes.later_since}. Picking the best of many tries flatters it, so the graded lists follow the idea as it is.</p>
   </section>
 }
 
@@ -68,6 +68,8 @@ function Rule({ rule }) {
       <div><dt>S&amp;P 500</dt><dd>{percent(tested.market_per_year)}</dd></div>
       <div><dt>Worst drop</dt><dd>{Math.round(tested.worst_drop * 100)}%</dd></div>
     </dl>
+    {tested.fair_per_year != null && <p className="board-record-note">These figures are flattered: the rule picks only from companies that still exist today. Picking from the 500 most-traded stocks of each time, it made {percent(tested.fair_per_year)} a year.{rule.note ? ` ${rule.note}` : ''}</p>}
+    {rule.trail > 0 && <p className="board-record-sub">Sell any of these that closes {Math.round(rule.trail * 100)}% under its highest close since you bought.</p>}
     {rule.hold_months > 1 && <p className="board-record-sub">The test held each list {rule.hold_months === 12 ? 'a year' : `${rule.hold_months} months`}{rule.hold_months === 12 ? ', starting in January' : ''}. “Bought monthly” re-picks every month.</p>}
     <Changes changes={rule.changes} />
   </article>
@@ -97,7 +99,7 @@ export default function MonthlyBuys() {
         </select></label>
       <Rule key={rule.id} rule={rule} />
       <section className="card"><h2>How earlier lists did</h2><MonthlyRecord data={{ ...data, rules: [rule] }} /></section>
-      <p className="disclaimer">The five rules were picked for having the best past returns out of 86, so expect less from them than the figures show. Returns since 2018 lean too high because many failed companies are missing. <Link to="/lab">Open the Strategy lab</Link>.</p>
+      <p className="disclaimer">These rules were picked for their high past returns, so expect less from them than the figures show. Returns since 2018 lean too high because many failed companies are missing. <Link to="/lab">Open the Strategy lab</Link>.</p>
     </>}
   </>
 }

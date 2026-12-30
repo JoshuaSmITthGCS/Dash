@@ -345,7 +345,7 @@ export default function LiveValidation() {
     <AlgorithmClock clock={lab?.clock} />
     {monthly?.history && <section className="ic-validation-section">
       <header className="section-heading"><div><span className="eyebrow">Prospective evidence</span><h2>Monthly buys validation</h2>
-        <p>Each month’s list from the five Strategy lab rules, graded from its buy day against the S&amp;P 500. Past lists are never rewritten.</p></div>
+        <p>Each month’s list from the Strategy lab rules, graded from its buy day against the S&amp;P 500. Past lists are never rewritten.</p></div>
         <Link className="chip" to="/screens/monthly">This month’s list</Link></header>
       <div className="card"><MonthlyRecord data={monthly} /></div>
     </section>}

@@ -84,7 +84,7 @@ year from 2018 without it and 1.7% with it, because a stopped holding sits in ca
 
 ## Monthly buys
 
-`/screens/monthly` follows five of the listed rules (`pipeline/config/monthly_picks.json`).
+`/screens/monthly` follows the rules in `pipeline/config/monthly_picks.json`; the first is the default.
 `pipeline/build_monthly_picks.py` makes a list on the first refresh of a month from prices up to the
 month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and never rewrites it.
 
@@ -96,4 +96,7 @@ month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and
   outside the shared comparison window and take no research-candidate slot.
 - Stop loss, trailing stop, take profit and market filter variants are shown beside each rule. They
   are for information: graded lists follow the rule as written.
-- The five were chosen for their past returns among 86 rules, so those returns overstate what to expect.
+- The rules were chosen for their past returns, so those returns overstate what to expect.
+- The default rule (top 3 by 6-month gain, 20% trailing stop) picks from companies that still exist,
+  so its past is flattered, and one GameStop trade in January 2021 is much of its total. Its graded
+  lists apply the trailing stop to daily closes; the shadow record does not.
