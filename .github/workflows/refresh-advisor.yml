@@ -458,11 +458,20 @@ jobs:
         # The script always writes explicit per-ticker failures before returning nonzero.
         # Keep that evidence and publish it rather than aborting before the commit step.
         run: python pipeline/live_v2_validation.py || echo "::warning::One or more controlled Live v2 checks failed; publishing the failure artifact"
+      - name: Build the Discover page's score history, look-alikes, and priced-in growth
+        if: steps.refresh_window.outputs.should_run == 'true' && steps.refresh_window.outputs.is_rescore != 'true'
+        # Reads the point-in-time store the scoring step just appended to. No network calls.
+        run: python pipeline/build_discovery.py || echo "::warning::Discovery build failed; keeping previous discovery.json"
       - name: Update the track record, report card, ingredient lab and holdings changes
         if: steps.refresh_window.outputs.should_run == 'true'
         # Records what this run published, then grades every earlier day against it. Reads
         # committed files only. Must follow the momentum, swing and pre-breakout builds above.
         run: python pipeline/build_track_record.py || echo "::warning::Track record build failed; keeping the previous files"
+      - name: Record today's Discover matches and measure what earlier ones did
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Runs the page's own rules in Node over the files built above, then grades earlier
+        # days with the track record's prices. No network calls.
+        run: python pipeline/build_find_results.py || echo "::warning::Find results build failed; keeping the previous file"
       - name: Update the trial-weights lab for every screen
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must follow the track record build, whose price history and dates it reads.

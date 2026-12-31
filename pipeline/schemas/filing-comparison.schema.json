@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "ticker",
+    "filing",
+    "previous",
+    "sections",
+    "passages",
+    "risks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ticker": {
+      "type": "string"
+    },
+    "filing": {
+      "type": "object",
+      "required": [
+        "filed",
+        "period",
+        "url"
+      ],
+      "properties": {
+        "filed": {
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://www\\.sec\\.gov/Archives/"
+        }
+      }
+    },
+    "previous": {
+      "type": "object",
+      "required": [
+        "filed",
+        "period",
+        "url"
+      ],
+      "properties": {
+        "filed": {
+          "type": "string",
+          "format": "date"
+        },
+        "period": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://www\\.sec\\.gov/Archives/"
+        }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "business",
+          "risks",
+          "legal",
+          "discussion"
+        ]
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "share_new",
+          "words",
+          "words_before"
+        ],
+        "properties": {
+          "share_new": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "words": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "words_before": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "passages": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "business",
+          "legal"
+        ]
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "risks": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "count",
+        "count_before",
+        "new",
+        "removed",
+        "rewritten"
+      ],
+      "properties": {
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "count_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "new": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "heading",
+              "text",
+              "topics"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string",
+                "minLength": 1
+              },
+              "text": {
+                "type": "string"
+              },
+              "topics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "removed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "heading"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "rewritten": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "heading",
+              "share_new",
+              "text"
+            ],
+            "properties": {
+              "heading": {
+                "type": "string",
+                "minLength": 1
+              },
+              "share_new": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "text": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

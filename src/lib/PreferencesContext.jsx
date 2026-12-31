@@ -50,14 +50,15 @@ export const DEFAULT_WIDGETS = [
   { id: 'action-needed', label: 'Holdings to review', visible: true, order: 10, size: 'small', portfolio: true },
   { id: 'allocation', label: 'Sector allocation', visible: true, order: 11, size: 'large', portfolio: true },
   { id: 'holding-changes', label: 'What changed in your holdings', visible: true, order: 12, size: 'full', portfolio: true },
-  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 13, size: 'medium', portfolio: true },
-  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 14, size: 'medium' },
-  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 15, size: 'full' },
-  { id: 'screens', label: 'Focused screens', visible: true, order: 16, size: 'full' },
-  { id: 'projection', label: 'Long-range projection', visible: true, order: 17, size: 'large', portfolio: true },
-  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 18, size: 'small', portfolio: true },
-  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 19, size: 'small' },
-  { id: 'evidence', label: 'Performance evidence', visible: true, order: 20, size: 'large', portfolio: true },
+  { id: 'discover', label: 'Worth a look today', visible: true, order: 13, size: 'full' },
+  { id: 'heatmap', label: 'Sector heatmap', visible: true, order: 14, size: 'medium', portfolio: true },
+  { id: 'market-backdrop', label: 'Economic backdrop', visible: true, order: 15, size: 'medium' },
+  { id: 'dip-watch', label: 'Buying the dip', visible: true, order: 16, size: 'full' },
+  { id: 'screens', label: 'Focused screens', visible: true, order: 17, size: 'full' },
+  { id: 'projection', label: 'Long-range projection', visible: true, order: 18, size: 'large', portfolio: true },
+  { id: 'opportunity', label: 'Versus benchmarks', visible: true, order: 19, size: 'small', portfolio: true },
+  { id: 'watchlist-preview', label: 'Watchlist', visible: true, order: 20, size: 'small' },
+  { id: 'evidence', label: 'Performance evidence', visible: true, order: 21, size: 'large', portfolio: true },
 ]
 
 export const DEFAULT_PREFERENCES = {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useData } from '../lib/useData.js'
 import { useAuth } from '../lib/FirebaseAuthContext.jsx'
@@ -58,6 +58,7 @@ import { dayAgainstMarket, frontStory, shortName } from '../lib/edition.js'
 import { marketLineFor, marketSeries, signedPoints, versusMarket } from '../lib/marketComparison.js'
 import { dailyMove, dailyMoveForPosition, marketType, rankDailySectors, rankDailyStocks } from '../lib/marketPresentation.js'
 
+const DiscoverCard = lazy(() => import('../components/DiscoverCard.jsx'))
 const PERIODS = ['1H', '1D', '1W', '1M', '3M', '1Y']
 const PERIOD_LABELS = { '1H': 'Last hour', '1D': 'Today', '1W': 'Week', '1M': 'Month', '3M': '3 months', '1Y': 'Year' }
 const interfaceConfig = modelSettings.interface
@@ -614,6 +615,7 @@ export default function Dashboard({ onCustomize }) {
     />,
     holdings: () => <HoldingsCard positions={portfolio.positions} money={money} />,
     'top-signal': () => preferences.layout === 'paper' ? <TopResearch rows={rows} /> : <OnTheHorizon rows={rows} />,
+    discover: () => <Suspense fallback={<section className="glass find-today" aria-busy="true" />}><DiscoverCard /></Suspense>,
     'action-needed': () => <article className="action-preview"><header><div><span className="eyebrow">Actions</span><h2>Holdings to review</h2></div><Link to="/portfolio">Open portfolio</Link></header><strong>{actionable.length}</strong><p>{actionable.length ? `${actionable.slice(0, 4).map((row) => row.ticker).join(', ')} have evidence-based guidance beyond Hold.` : 'No covered holding has multi-factor guidance beyond Hold.'}</p><small>Research prompts only. Review the underlying evidence before acting.</small></article>,
     'holding-changes': () => <HoldingsChanges compact tickers={portfolio.positions.map((position) => position.ticker)} />,
     allocation: () => <section className="report-section sector-allocation-widget"><header className="section-heading"><div><span className="eyebrow">Allocation</span><h2>Sector allocation

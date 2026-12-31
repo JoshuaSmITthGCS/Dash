@@ -298,7 +298,7 @@ export default function StockDetailModal({ stock: suppliedStock, onClose, benchm
       >
         <CompanySky company={stock} move={move} className="stock-sky">
         <header className="stock-detail-head">
-          <div><h2 id={titleId}>{stock.name || stock.ticker}</h2><p>{stock.ticker}, {stock.industry || stock.sector || 'Unclassified'}{stock.price ? `, $${stock.price.toFixed(2)}` : ''}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}</div>
+          <div><h2 id={titleId}>{stock.name || stock.ticker}</h2><p>{stock.ticker}, {stock.industry || stock.sector || 'Unclassified'}{stock.price ? `, $${stock.price.toFixed(2)}` : ''}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}{!stock.is_etf && <Link className="full-page-link" to={`/stock/${stock.ticker}`}>Full research page</Link>}</div>
           <CopyDataButton stock={stock} insideInfo={insideInformation?.by_ticker?.[stock.ticker]} />
           <WatchlistToggleButton stock={stock} />
           <button className="icon-button" onClick={onClose} aria-label="Close stock research"><Icon name="close" /></button>

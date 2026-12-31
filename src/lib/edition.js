@@ -16,7 +16,7 @@ const LISTED = {
     ['/planning', 'Planning'], ['/watchlist', 'Watchlist'], ['/alerts', 'Alerts'],
   ],
   C: [
-    ['/research', 'Company research'], ['/search', 'Stock search'], ['/lab', 'Strategy lab'], ['/screens/monthly', 'Monthly buys'], ['/screens/swing', 'Swing signals'],
+    ['/research', 'Company research'], ['/search', 'Stock search'], ['/discover', 'Discover'], ['/compare', 'Compare companies'], ['/lab', 'Strategy lab'], ['/screens/monthly', 'Monthly buys'], ['/screens/swing', 'Swing signals'],
     ['/screens/pre-breakout', 'Pre-breakout'], ['/screens/catalyst', 'Earnings catalyst'], ['/screens/fast-growth', 'Fast growth'],
     ['/screens/options', 'Options'], ['/screens/momentum', 'Momentum'], ['/screens/quality-value', 'Quality at valuation lows'],
     ['/screens/earnings', 'Earnings timeliness'], ['/screens/matrix', 'Structural versus tactical'], ['/screens/themes', 'Theme exposure'],

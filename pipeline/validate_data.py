@@ -15,6 +15,8 @@ FILES = ("trades", "prices", "news", "politicians", "signals", "picks", "status"
 CONGRESS_TRADES_SCHEMA = os.path.join(SCHEMA_DIR, "congress-trades.schema.json")
 PRE_BREAKOUT_SCREEN_PATH = os.path.join(DATA_DIR, "screens", "pre-breakout.json")
 PRE_BREAKOUT_LEGS = {"fundamental_inflection", "momentum_rs", "flow_sentiment"}
+DISCOVERY_PATH = os.path.join(DATA_DIR, "discovery.json")
+DISCOVERY_SCHEMA = os.path.join(SCHEMA_DIR, "discovery.schema.json")
 CATALYST_SCREEN_PATH = os.path.join(DATA_DIR, "screens", "catalyst.json")
 
 
@@ -233,6 +235,33 @@ def congress_trades_schema_errors():
             for error in sorted(validator.iter_errors(payload), key=lambda e: list(e.path))]
 
 
+def discovery_errors(path=DISCOVERY_PATH):
+    """Schema plus the two promises build_discovery.py makes that a schema cannot express:
+    every series lines up with the shared week grid, and score changes are never measured
+    across a settings change. Absent until the first build, like the screens above.
+    """
+    if not os.path.exists(path):
+        return []
+    payload = load(path)
+    validator = Draft202012Validator(load(DISCOVERY_SCHEMA), format_checker=FormatChecker())
+    errors = [f"discovery.json:{'.'.join(str(part) for part in error.path) or '$'}: {error.message}"
+              for error in sorted(validator.iter_errors(payload), key=lambda e: list(map(str, e.path)))]
+    if errors:
+        return errors
+    weeks = len(payload["dates"])
+    for ticker, entry in payload["companies"].items():
+        for key in ("scores", "prices"):
+            if len(entry[key]) != weeks:
+                errors.append(f"discovery.json:companies.{ticker}.{key}: {len(entry[key])} values "
+                              f"for {weeks} dates")
+    base = payload.get("changed_from")
+    crossed = [day for day in payload["settings_changes"] if base and day > base]
+    if crossed:
+        errors.append(f"discovery.json: score changes since {base} span a settings change on "
+                      f"{', '.join(crossed)}")
+    return errors
+
+
 def pre_breakout_screen_errors():
     """Enforce the pre-breakout composite's own honesty contract, the same way
     theme_screen_errors enforces the theme screen's.
@@ -338,6 +367,53 @@ def track_record_errors(payloads=None):
                           f"{', '.join(sorted(both)[:5])}")
         if item["grade"] and item["finished"]["count"] < 20:
             errors.append(f"track-record.json:boards.{board}: graded on fewer than 20 results")
+    return errors
+
+
+def find_result_errors(payload=None):
+    """What each Discover find did next: no verdict on fewer results than the page promises."""
+    path = os.path.join(DATA_DIR, "find-results.json")
+    if payload is None:
+        if not os.path.exists(path):
+            return []
+        payload = load(path)
+    schema = load(os.path.join(SCHEMA_DIR, "find-results.schema.json"))
+    errors = [f"find-results.json:{'.'.join(map(str, error.absolute_path)) or 'root'}: "
+              f"{error.message[:200]}" for error in Draft202012Validator(schema).iter_errors(payload)]
+    if not errors:
+        errors = [f"find-results.json:finds.{name}.{key}: judged on fewer than 20 results"
+                  for name, find in payload["finds"].items()
+                  for key, item in find["horizons"].items()
+                  if item["verdict"] != "early" and item["count"] < 20]
+    return errors
+
+
+def filing_change_errors(data_dir=DATA_DIR):
+    """The annual-report index, each comparison behind it, and that the two agree."""
+    index_path = os.path.join(data_dir, "filing-changes.json")
+    if not os.path.exists(index_path):
+        return []
+    errors = []
+
+    def check(name, schema):
+        payload = load(os.path.join(data_dir, name))
+        found = [f"{name}:{'.'.join(map(str, error.absolute_path)) or 'root'}: "
+                 f"{error.message[:200]}" for error in
+                 Draft202012Validator(load(os.path.join(SCHEMA_DIR, schema))).iter_errors(payload)]
+        errors.extend(found)
+        return None if found else payload
+
+    index = check("filing-changes.json", "filing-changes.schema.json")
+    for ticker, row in (index or {}).get("companies", {}).items():
+        if row["status"] not in ("compared", "partial"):
+            continue
+        name = f"filings/{ticker}.json"
+        if not os.path.exists(os.path.join(data_dir, name)):
+            errors.append(f"filing-changes.json: {ticker} is listed but {name} is missing")
+            continue
+        detail = check(name, "filing-comparison.schema.json")
+        if detail and detail["filing"]["url"] != row["url"]:
+            errors.append(f"{name}: compares a different filing from the one in the index")
     return errors
 
 
@@ -555,9 +631,12 @@ def validate(production=False):
     errors.extend(etf_peer_group_errors(payloads.get("etfs", {})))
     errors.extend(congress_trades_schema_errors())
     errors.extend(swing_context_signal_errors())
+    errors.extend(discovery_errors())
     errors.extend(pre_breakout_screen_errors())
     errors.extend(catalyst_screen_errors())
     errors.extend(track_record_errors())
+    errors.extend(find_result_errors())
+    errors.extend(filing_change_errors())
     errors.extend(strategy_lab_errors())
     errors.extend(monthly_picks_errors())
 

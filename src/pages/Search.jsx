@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useData } from '../lib/useData.js'
 import { useFirebasePortfolio } from '../lib/useFirebasePortfolio.js'
 import { useWatchlist } from '../lib/useWatchlist.js'
@@ -18,6 +19,7 @@ function latestMove(row) {
 }
 
 export default function Search() {
+  const navigate = useNavigate()
   const { data, loading } = useData('report.json')
   const { positions } = useFirebasePortfolio()
   const { items: watchlistItems } = useWatchlist()
@@ -48,6 +50,8 @@ export default function Search() {
     if (row.published || row.history) {
       setNoResearchNotice('')
       setSelected(row)
+    } else if (row.sector && row.score != null && !row.is_etf) {
+      navigate(`/stock/${row.ticker}`)
     } else {
       // Covered-universe-only tickers (tracked but no published research or price history
       // yet) have nothing for the detail modal to show. Previously this click did nothing
