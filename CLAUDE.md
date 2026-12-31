@@ -87,7 +87,9 @@ The frontend (`src/`) fetches these committed JSON files directly as static asse
 runtime data API to call. `src/App.jsx` is the route table; pages lazy-load except `Dashboard`
 (the cold-open landing route). Firebase (`src/lib/firebase.js`, `FirebaseAuthContext.jsx`) is the
 only live backend and covers auth + the user's portfolio/watchlist in Firestore; everything else
-on screen is precomputed by the pipeline.
+on screen is precomputed by the pipeline. Signed-out visitors get a demo account that lives in memory:
+hooks must import Firestore calls from `src/lib/cloudStore.js`, never `firebase/firestore`, so that a
+visitor's changes cannot leave their tab (`docs/DEMO.md`).
 
 ### The one non-obvious architectural fact
 

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { collection, doc, getDoc, getDocs, setDoc, deleteDoc, updateDoc, increment } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, setDoc, deleteDoc, incrementField } from './cloudStore.js'
 import { db } from './firebase'
 import { useAuth } from './FirebaseAuthContext'
 import { DEFAULT_SETTINGS, migrateFinanceGoal, migrateFinanceSettings } from './financeMigrations.js'
@@ -114,7 +114,7 @@ export function useFirebaseFinances() {
     if (!currentUser || !shares.length) return
     try {
       await Promise.all(shares.map(({ id, share }) =>
-        updateDoc(doc(db, 'finances', currentUser.uid, 'pools', id), { balance: increment(share) })
+        incrementField(doc(db, 'finances', currentUser.uid, 'pools', id), 'balance', share)
       ))
       setPools((prev) => prev.map((pool) => {
         const match = shares.find((share) => share.id === pool.id)

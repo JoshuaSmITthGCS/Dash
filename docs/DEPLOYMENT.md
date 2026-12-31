@@ -37,8 +37,10 @@ See `.env.example` for the full list with inline explanations. Two categories:
 
 ## Netlify functions
 
-Three functions, each independently authenticated:
+The HTTP functions are each independently authenticated:
 
+- Custom-token sessions are refused by both ID-token functions (`netlify/lib/owner-session.mjs`);
+  see `docs/DEMO.md` for why.
 - `refresh-data.mjs` — Firebase ID token + `REFRESH_ALLOWED_EMAILS` allowlist. Dispatches and
   polls the `refresh-advisor.yml` GitHub Actions workflow via `GITHUB_REFRESH_TOKEN`. Accepts
   `symbols` (dispatched as `portfolio_symbols` — the caller's holdings) and `focus_symbols`
@@ -47,6 +49,10 @@ Three functions, each independently authenticated:
   also drives portfolio coverage and tags theme rows as holdings.
 - `portfolio-prices.mjs` — Firebase ID token. Proxies Yahoo quotes (including post-market) so
   the browser never calls Yahoo directly.
+- Holding countdowns (`src/lib/holdingPlans.js`): a position can carry a `plan` with a due date.
+  When it arrives, the app adds one inbox alert the next time Home or Portfolio is opened. The
+  scheduled refresh (`pipeline/evaluate_alerts.py`) adds and pushes the same alert with the app
+  closed, but only once the alert secrets below exist in GitHub Actions and Netlify.
 - `alert-push.mjs` — shared secret (`ALERT_DELIVERY_SECRET`), called by the pipeline after a
   scored refresh via `ALERT_DELIVERY_URL`. Uses `firebase-admin` server-side, which reads
   `alerts/{uid}/subscriptions` directly and correctly bypasses `firestore.rules` — that is

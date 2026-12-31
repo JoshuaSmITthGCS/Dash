@@ -81,3 +81,43 @@ year from 2018 without it and 1.7% with it, because a stopped holding sits in ca
 - Company figures and especially report dates are thinner for companies that later stopped trading.
 - 2018 to 2026 was one long rise led by large technology companies.
 - Dozens of rules on one decade will produce winners by chance. The page says so beside the table.
+
+## Monthly buys
+
+`/screens/monthly` follows the rules in `pipeline/config/monthly_picks.json`, highest tested return first.
+`pipeline/build_monthly_picks.py` makes a list on the first refresh of a month from prices up to the
+month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and never rewrites it.
+
+- The test buys at the first session's close. The page counts down a five-session window as a limit
+  for getting in; buying later in it was not tested.
+- Lists are graded from January 2027. The December 2026 list was made after its month began, so it
+  is shown for reading only.
+- Results appear on the page, on Live validation, and in Shadow portfolios. The shadow records sit
+  outside the shared comparison window and take no research-candidate slot.
+- Stop loss, trailing stop, take profit and market filter variants are shown beside each rule. They
+  are for information: graded lists follow the rule as written.
+- The rules were chosen for their past returns, so those returns overstate what to expect.
+- The default rule (top 3 by 6-month gain, 20% trailing stop) picks from companies that still exist,
+  so its past is flattered, and one GameStop trade in January 2021 is much of its total. Its graded
+  lists apply the trailing stop to daily closes; the shadow record does not.
+
+## Best buys on Home
+
+Each tab of the Best buys card shows the rule with the highest tested yearly return for that hold (1, 3
+or 6 months). Momentum is the best monthly rule that buys the
+biggest gains of the last three months or less. `scripts/monthly-picks.mjs` ranks every
+rule on `/lab` plus the ones in `pipeline/config/monthly_picks.json` each time it makes a list, so a
+tab can change rule from month to month. The Monthly buys page is sorted the same way.
+
+- Josh asked for this on 2026-12-31. The highest past return is partly luck, and rules that pick from
+  every company on file know which ones survived. The card shows the return without that beside it.
+- Rules saved in a browser are not seen by the data job. The `saved-` rules are ones Josh pasted in.
+- Rules tested from later than 2018 are left out, because their years are not comparable.
+- An early look at next month's list is published under `upcoming` from three sessions before it opens
+  (`early_sessions`). It is redone each refresh, never graded, and replaced by the final list.
+- Each list keeps its rules' names and exits under `about`, so a replaced rule keeps its record.
+- All four lists lean on past gains, so they can fall together.
+- `every_start` counts every past list over its full hold, whichever month it was bought in. Lists held
+  longer than a month overlap, so 100 of them are not 100 separate tests.
+- `facts` on each pick are the figures from the signal date. `src/lib/bestBuys.js` turns them into the
+  reasons and warnings on the card.

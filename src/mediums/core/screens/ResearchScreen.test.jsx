@@ -148,7 +148,7 @@ describe('ResearchScreen', () => {
     })
     renderResearch()
     fireEvent.click(screen.getByTestId('view-tab-watchlist'))
-    expect(document.querySelector('[data-capability-id="state.research.watchlist-signed-out"]')).toHaveTextContent('Not signed in')
+    expect(document.querySelector('[data-capability-id="state.research.watchlist-signed-out"]')).toHaveTextContent('Loading the watchlist')
   })
 
   it('shows the watchlist empty state when signed in with no saved names', () => {

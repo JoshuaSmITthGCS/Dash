@@ -260,7 +260,7 @@ function ResearchScreenContent() {
   const { positions, addPosition } = useFirebasePortfolio()
   const watchlist = useWatchlist()
   const { createRule } = useAlerts()
-  const { currentUser, authError, retryAuth } = useAuth()
+  const { currentUser } = useAuth()
 
   // --- Phase 2a slice, untouched ---------------------------------------------------------
   const results = useMemo(() => {
@@ -766,8 +766,7 @@ function ResearchScreenContent() {
       {view === 'watchlist' && (
         !currentUser ? (
           <div {...cap(IDS.watchlistSignedOut)}>
-            <p>{authError || 'Firebase is connecting to your solo workspace.'}</p>
-            <button type="button" onClick={retryAuth}>Reconnect Firebase</button>
+            <p role="status">Loading the watchlist…</p>
           </div>
         ) : (
           <div data-testid="watchlist-view">

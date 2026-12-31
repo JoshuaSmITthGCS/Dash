@@ -7,7 +7,7 @@ import {
   setDoc,
   deleteDoc,
   writeBatch,
-} from 'firebase/firestore'
+} from './cloudStore.js'
 import { db } from './firebase'
 import { useAuth } from './FirebaseAuthContext'
 import {
@@ -206,7 +206,7 @@ export function useFirebasePortfolio() {
   }
 
   // Add new position
-  const addPosition = async (ticker, shares, costBasis, purchaseDate = new Date().toISOString().split('T')[0], costBasisInputMode = 'share') => {
+  const addPosition = async (ticker, shares, costBasis, purchaseDate = new Date().toISOString().split('T')[0], costBasisInputMode = 'share', plan = null) => {
     if (!currentUser) {
       alert('Firebase is not connected. Reconnect cloud data before adding positions.')
       return
@@ -222,7 +222,8 @@ export function useFirebasePortfolio() {
         costBasisInputMode,
         purchaseDate,
         addedAt: new Date().toISOString(),
-        id: positionId
+        id: positionId,
+        ...(plan ? { plan } : {}),
       }
 
       const batch = writeBatch(db)
@@ -324,7 +325,7 @@ export function useFirebasePortfolio() {
   // than overruling a stored answer. Money-market cash and pending activity never enter the
   // position collection or the chart snapshot.
   const syncReferencePortfolio = async ({ seededTickers = [] } = {}) => {
-    if (!currentUser) return { success: false, error: 'Firebase is not connected.' }
+    if (!currentUser || currentUser.isDemo) return { success: false, error: 'Firebase is not connected.' }
     try {
       const importedAt = new Date().toISOString()
       const operations = planReferencePortfolioSync(positions, undefined, {
@@ -377,7 +378,7 @@ export function useFirebasePortfolio() {
   // holding on an account that has been traded in. See usePortfolioForms.js's isEmptyAccount
   // gate, which decides which of these two functions the automatic refresh calls.
   const recordReferenceObservation = async () => {
-    if (!currentUser) return { success: false, error: 'Firebase is not connected.' }
+    if (!currentUser || currentUser.isDemo) return { success: false, error: 'Firebase is not connected.' }
     try {
       const importedAt = new Date().toISOString()
       const snapshot = referenceIntradaySnapshot()

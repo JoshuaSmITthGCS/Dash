@@ -6,6 +6,10 @@ import { MobileSheet } from '../../components/MobileSheet.jsx'
 import { PortfolioSortToolbar } from './PortfolioBits.jsx'
 import HoldingCard from './HoldingCard.jsx'
 import { BenchmarkTable, FixedBasisTable } from './ComparisonTables.jsx'
+import { useData } from '../../lib/useData'
+import { MOVE_TONES } from '../../lib/moveTone.js'
+import PlanPicker, { usePlanPicker } from '../../components/PlanPicker.jsx'
+import { PlanSheet, PlanSummary } from './HoldingPlan.jsx'
 import { lotCountsByTicker } from '../../lib/taxLots.js'
 
 // Fields are local, and only the completed entry is handed up on submit. Lifting them into
@@ -14,13 +18,14 @@ import { lotCountsByTicker } from '../../lib/taxLots.js'
 // field having dropped what you typed.
 function AddPositionForm({ formData, onSubmit }) {
   const [draft, setDraft] = useState(formData)
+  const picker = usePlanPicker({ ticker: draft.ticker, purchaseDate: draft.purchaseDate })
   // Re-seed when the hook resets the form (a save clears it) rather than on every render.
   const seeded = useRef(formData)
   if (seeded.current !== formData) { seeded.current = formData; if (draft !== formData) setDraft(formData) }
   return (
     <div className="card add-position-card">
       <h3>Add New Position</h3>
-      <form onSubmit={(event) => onSubmit(event, draft)} className="add-position-form">
+      <form onSubmit={(event) => onSubmit(event, picker.plan ? { ...draft, plan: picker.plan } : draft)} className="add-position-form">
         <div>
           <label className="field-label" htmlFor="position-ticker">Ticker</label>
           <input id="position-ticker" type="text" placeholder="AAPL" value={draft.ticker} required
@@ -52,6 +57,7 @@ function AddPositionForm({ formData, onSubmit }) {
           <input id="position-date" type="date" value={draft.purchaseDate} required
             onChange={(e) => setDraft({ ...draft, purchaseDate: e.target.value })} />
         </div>
+        <div><PlanPicker picker={picker} /></div>
         <div><button type="submit" className="tab active">Add</button></div>
       </form>
     </div>
@@ -182,6 +188,8 @@ export default function Holdings({
   // Rendered once, outside both the mobile card list and the desktop table, so triggering a
   // sale from either (only one is visible at a given viewport width) still shows the sheet.
   const sellingPosition = sortedPositions.find((pos) => (pos.id || pos.ticker) === forms.sellingId)
+  const planningPosition = sortedPositions.find((pos) => forms.planningId && pos.id === forms.planningId)
+  const { data: monthly } = useData('monthly-picks.json')
   const lotCounts = lotCountsByTicker(sortedPositions)
   const sortToolbar = <PortfolioSortToolbar {...sort} />
 
@@ -223,15 +231,20 @@ export default function Holdings({
       {viewMode === 'holdings' && (
         <>
         {sortToolbar}
+        <PlanSummary positions={sortedPositions} />
+        {sortedPositions.length > 0 && <div className="move-scale" role="img" aria-label="Picture colors: dark red is down 3% or more today, light red is down a little, gray is flat, light green is up a little, dark green is up 3% or more.">
+          <span>Today</span><small>−3%</small>{MOVE_TONES.map((tone) => <i key={tone.id} title={tone.label} style={{ background: tone.fill }} />)}<small>+3%</small>
+        </div>}
         <div className={`portfolio-mobile-list portfolio-stock-grid ${essentialOnly ? 'essential' : 'expanded'}`}>
           {sortedPositions.map((pos) => (
-            <HoldingCard key={pos.id || pos.ticker} pos={pos} essentialOnly={essentialOnly} forms={forms} onSelectStock={onSelectStock}
+            <HoldingCard key={pos.id || pos.ticker} pos={pos} essentialOnly={essentialOnly} forms={forms} onSelectStock={onSelectStock} monthly={monthly}
               lotCount={lotCounts[String(pos.ticker || '').toUpperCase()] || 1} />
           ))}
           {sortedPositions.length === 0 && <div className="portfolio-holdings-empty">No positions yet. Add a position to start tracking.</div>}
         </div>
         <ClosedPositions rows={forms.closedPositions || []} onReopen={forms.reopenClosedPosition} />
         {sellingPosition && <SellSheet position={sellingPosition} forms={forms} />}
+        {planningPosition && <PlanSheet key={planningPosition.id} position={planningPosition} forms={forms} />}
         {forms.lotSellTicker && <LotSellSheet ticker={forms.lotSellTicker} forms={forms} />}
         </>
       )}

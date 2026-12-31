@@ -132,6 +132,38 @@ STRATEGIES = OrderedDict([
     ("external", "User-imported external rankings"),
 ])
 
+# The Strategy lab rules behind the monthly buys screen. They are followed, never candidates for
+# the score, so they do not take a research-candidate slot and stay out of the shared window
+# above: they start in January 2027 and would shorten everyone else's comparison to that.
+RULE_PREFIX = "rule_"
+
+
+def monthly_picks():
+    return _read_json(PUBLIC_DATA / "monthly-picks.json") or {}
+
+
+def rule_strategies(published=None):
+    published = monthly_picks() if published is None else published
+    rules = {rule["id"]: rule["name"] for rule in published.get("rules") or []}
+    # A rule that was followed once keeps its record after another takes its place.
+    for entry in published.get("history") or []:
+        if entry.get("tracked"):
+            for rule, about in (entry.get("about") or {}).items():
+                rules.setdefault(rule, about["name"])
+    return OrderedDict((RULE_PREFIX + rule, name) for rule, name in rules.items())
+
+
+def _rule_selections(published, price_by_ticker, as_of):
+    """This month's lists, once their buy day has arrived."""
+    history = published.get("history") or []
+    entry = history[-1] if history else {}
+    if not entry.get("tracked") or entry.get("month") != str(as_of)[:7] or str(as_of) < entry["buy_date"]:
+        return {}
+    return {RULE_PREFIX + rule: _equal_weight_rows(
+        [{"ticker": ticker} for ticker in tickers], price_by_ticker, limit=None)
+        for rule, tickers in entry["picks"].items()}
+
+
 # Screens that are read to build a selection. Kept as a tuple so current_payload() and the
 # git bootstrap load exactly the same set - the two drifted apart once already, which is how
 # a strategy ends up with a live history that its bootstrap cannot reproduce.
@@ -275,7 +307,7 @@ def _political_institutional_rows(screens, price_by_ticker, as_of=None, limit=20
     return _equal_weight_rows(ranked, price_by_ticker, signal_field="score", limit=limit)
 
 
-def selections_from_payload(advisor, benchmark, screens=None, as_of=None):
+def selections_from_payload(advisor, benchmark, screens=None, as_of=None, picks=None):
     """Project current public outputs into predeclared signal-only portfolios."""
     screens = screens or {}
     price_by_ticker = _priced_universe(advisor)
@@ -327,6 +359,7 @@ def selections_from_payload(advisor, benchmark, screens=None, as_of=None):
                        "price": round(float(session[1]), 8), "weight": 1.0}]
                      if session else [])
     output["external"] = []
+    output.update(_rule_selections(picks or {}, price_by_ticker, as_of))
     return output
 
 
@@ -347,7 +380,7 @@ def price_session(benchmark):
     return max(dated, key=lambda item: item[0]) if dated else None
 
 
-def append_payload(advisor, benchmark, screens, store_root=DEFAULT_STORE, source=None):
+def append_payload(advisor, benchmark, screens, store_root=DEFAULT_STORE, source=None, picks=None):
     as_of = str(advisor.get("generated_at") or datetime.now(timezone.utc).isoformat())[:10]
     if as_of < ACTIVATION_DATE:
         return {"as_of": as_of, "appended": [], "preserved": [], "stale_tape": []}
@@ -355,7 +388,7 @@ def append_payload(advisor, benchmark, screens, store_root=DEFAULT_STORE, source
         benchmark = {**benchmark, "histories": {**(benchmark.get("histories") or {}),
                                                 "SPY": advisor["benchmark_history"]}}
     session = price_session(benchmark)
-    selections = selections_from_payload(advisor, benchmark, screens, as_of=as_of)
+    selections = selections_from_payload(advisor, benchmark, screens, as_of=as_of, picks=picks)
     appended, preserved, stale = [], [], []
     defaults = _read_json(PIPELINE_DIR / "config" / "shadow_strategies.json", {}) \
         .get("construction_defaults", {})
@@ -595,24 +628,25 @@ def stalled_strategies(store_root):
     return {strategy: day for strategy, day in last.items() if day < cutoff}
 
 
-def _strategy_report(strategy, store_root, defaults, aligned_keys=None, stalled=None):
+def _strategy_report(strategy, store_root, defaults, aligned_keys=None, stalled=None,
+                     names=STRATEGIES):
     snapshots, matched = _strategy_matched(strategy, store_root)
     if strategy == "external" and not snapshots:
-        return {"strategy": STRATEGIES[strategy], "snapshots": 0, "observations": 0,
+        return {"strategy": names[strategy], "snapshots": 0, "observations": 0,
                 "evidence_status": "No legal manual snapshots imported"}
     if not snapshots:
-        return {"strategy": STRATEGIES[strategy], "snapshots": 0, "observations": 0,
+        return {"strategy": names[strategy], "snapshots": 0, "observations": 0,
                 "evidence_status": "Collection wired · awaiting first eligible portfolio"}
     if not matched["returns"]:
         pending = next((row["reason"] for row in matched["skipped_detail"]), None)
-        return {"strategy": STRATEGIES[strategy], "snapshots": len(snapshots), "observations": 0,
+        return {"strategy": names[strategy], "snapshots": len(snapshots), "observations": 0,
                 "window_start": snapshots[0]["as_of"], "window_end": snapshots[-1]["as_of"],
                 "pending_reason": pending,
                 "evidence_status": f"{len(snapshots)} immutable snapshot{'s' if len(snapshots) != 1 else ''} · first matched return pending"}
     cost_bps = float(defaults.get("spread_bps", 10)) + float(defaults.get("slippage_bps", 10))
     block = _metrics_block(matched["returns"], matched["turnover"], cost_bps, matched["periods"])
     report = {
-        "strategy": STRATEGIES[strategy],
+        "strategy": names[strategy],
         **block,
         "composition_change": round(sum(matched["composition_change"]) * 100, 4),
         "snapshots": len(snapshots),
@@ -673,7 +707,24 @@ def aligned_period_keys(store_root, strategies=None):
     return shared or set()
 
 
-def build_report(store_root=DEFAULT_STORE):
+def _rule_report(strategy, name, store_root, defaults):
+    """One monthly list's record, with SPY over exactly the same periods."""
+    report = _strategy_report(strategy, store_root, defaults, names={strategy: name})
+    report["id"] = strategy[len(RULE_PREFIX):]
+    if not report.get("observations"):
+        return report
+    _, matched = _strategy_matched(strategy, store_root)
+    keys = {_period_key(period) for period in matched["periods"]}
+    _, market = _strategy_matched("SPY", store_root)
+    total = 1.0
+    for period, value in zip((market or {}).get("periods") or [], (market or {}).get("returns") or []):
+        if _period_key(period) in keys:
+            total *= 1 + value
+    report["spy_return"] = round((total - 1) * 100, 4)
+    return report
+
+
+def build_report(store_root=DEFAULT_STORE, picks=None):
     config = _read_json(PIPELINE_DIR / "config" / "shadow_strategies.json", {})
     defaults = config.get("construction_defaults", {})
     aligned_keys = aligned_period_keys(store_root)
@@ -697,6 +748,8 @@ def build_report(store_root=DEFAULT_STORE):
             "basis": "session periods observed by every strategy still recording",
         },
         "strategies": strategies,
+        "rule_strategies": [_rule_report(strategy, name, store_root, defaults)
+                            for strategy, name in rule_strategies(picks).items()],
     }
 
 
@@ -809,7 +862,7 @@ def _session_of_close(price, closes, tolerance=1e-6):
 
 def _stored_snapshots_by_date(store_root):
     grouped = OrderedDict()
-    for strategy in STRATEGIES:
+    for strategy in [*STRATEGIES, *rule_strategies()]:
         directory = Path(store_root) / strategy
         if not directory.exists():
             continue
@@ -915,8 +968,9 @@ def main(argv=None):
         if stamped:
             print(f"Shadow portfolios: recovered price sessions for {len(stamped)} snapshots")
     advisor, benchmark, screens = current_payload()
-    appended = append_payload(advisor, benchmark, screens, args.store)
-    report = build_report(args.store)
+    picks = monthly_picks()
+    appended = append_payload(advisor, benchmark, screens, args.store, picks=picks)
+    report = build_report(args.store, picks=picks)
     write_report(report, args.output)
     live = sum(row.get("observations", 0) > 0 for row in report["strategies"])
     aligned = report["aligned_window"]["observations"]

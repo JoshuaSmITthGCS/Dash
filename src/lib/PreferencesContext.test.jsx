@@ -119,6 +119,16 @@ describe('interface preferences', () => {
     expect(JSON.parse(localStorage.getItem(PREFERENCES_KEY)).privacyMode).toBe(true)
   })
 
+  it('slots a new card in without disturbing an arranged board', () => {
+    const arranged = DEFAULT_WIDGETS.filter((widget) => !['versus-market', 'briefs'].includes(widget.id)).reverse()
+      .map((widget, order) => ({ id: widget.id, visible: true, order, size: 'full' }))
+    const { widgets } = validatePreferences({ version: 8, widgets: arranged })
+    expect(widgets.filter((widget) => !['versus-market', 'briefs'].includes(widget.id)).map((widget) => widget.id)).toEqual(arranged.map((widget) => widget.id))
+    const at = widgets.findIndex((widget) => widget.id === 'best-buys')
+    expect(widgets.slice(at + 1, at + 3).map((widget) => widget.id)).toEqual(['versus-market', 'briefs'])
+    expect(widgets.map((widget) => widget.order)).toEqual(widgets.map((_, index) => index))
+  })
+
   it('persists widget visibility and ordering', () => {
     installMatchMedia(false)
     render(<PreferencesProvider><Harness /></PreferencesProvider>)

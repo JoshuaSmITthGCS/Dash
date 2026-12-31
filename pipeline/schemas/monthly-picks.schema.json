@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Monthly buys",
+  "description": "What the top Strategy lab rules would buy each month, and how earlier lists did. Lists are never rewritten.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "as_of",
+    "entry_sessions",
+    "tracking_starts",
+    "window",
+    "next_window",
+    "calendar",
+    "rules",
+    "history"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "as_of": {
+      "type": "string"
+    },
+    "entry_sessions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "tracking_starts": {
+      "type": "string"
+    },
+    "window": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "next_window": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "calendar": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rules": {
+      "$ref": "#/$defs/rules"
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "month",
+          "signal_date",
+          "buy_date",
+          "tracked",
+          "picks",
+          "results"
+        ],
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "tracked": {
+            "type": "boolean"
+          },
+          "picks": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "about": {
+            "type": "object",
+            "description": "Each rule's name and exits as they were when the list was made."
+          }
+        }
+      }
+    },
+    "upcoming": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "An early look at next month's list, redone each refresh until the final list is made. Never graded.",
+      "required": [
+        "month",
+        "signal_date",
+        "buy_date",
+        "rules"
+      ],
+      "properties": {
+        "rules": {
+          "$ref": "#/$defs/rules"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "detail",
+          "hold_months",
+          "tested",
+          "picks"
+        ],
+        "properties": {
+          "horizon": {
+            "enum": [
+              "1m",
+              "3m",
+              "6m",
+              "momentum"
+            ],
+            "description": "Shown under this tab of the Best buys card on Home."
+          },
+          "every_start": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Every past list held for its full period, whichever month it was bought in.",
+            "required": [
+              "lists",
+              "beat",
+              "lost",
+              "typical",
+              "typical_market",
+              "worst"
+            ]
+          },
+          "picks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ticker",
+                "name"
+              ],
+              "properties": {
+                "facts": {
+                  "type": "object",
+                  "description": "Figures from the signal date. Gains and sales growth are fractions, swing and under_high are percent.",
+                  "required": [
+                    "months",
+                    "skipped",
+                    "gain"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

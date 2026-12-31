@@ -168,7 +168,7 @@
 
 .portfolio-stock-grid.essential { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: var(--sp-5) 3px; }
 .portfolio-stock-tile, .portfolio-stock-tile:is(.tone-up, .tone-down) { border: 0; border-radius: 0; background: none; }
-.portfolio-stock-primary, .portfolio-stock-grid.expanded .portfolio-stock-primary { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--sp-3); min-height: 230px; padding: 18px; color: #fff; }
+.portfolio-stock-primary, .portfolio-stock-grid.expanded .portfolio-stock-primary { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--sp-3); min-height: 230px; padding: 18px; color: var(--sky-ink, #fff); }
 .holding-sky { position: absolute; z-index: -1; inset: 0; display: block; }
 .portfolio-stock-primary:hover .company-sky-land { transform: scaleY(1.09); }
 .portfolio-stock-tile .portfolio-stock-identity > :is(.company-logo, .company-logo-fallback) { display: none; }
@@ -179,14 +179,38 @@
 .portfolio-stock-grid.expanded .portfolio-stock-move { justify-items: start; text-align: left; }
 .portfolio-stock-details { border-top: 0; padding-inline: 0; }
 
+/* The holding countdown, and the one color scale the holding pictures share. */
+.move-scale { display: flex; align-items: center; gap: 3px; margin: var(--sp-3) 0; font-size: 14px; }
+.move-scale span { margin-right: var(--sp-2); }
+.move-scale small { margin-inline: 4px; color: var(--text-secondary); font-size: 14px; }
+.move-scale i { width: 26px; height: 14px; }
+.plan-summary { margin: var(--sp-3) 0 0; font-size: 16px; }
+.plan-summary.is-due strong, .plan-clock.is-due strong { color: var(--neg); }
+.plan-clock { padding-top: 10px; }
+.plan-clock > button:first-child { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-primary); text-align: left; cursor: pointer; }
+.plan-clock strong { font: 500 26px/1 var(--font-display); }
+.plan-clock > button > span { min-width: 0; }
+.plan-clock b, .plan-clock small { display: block; font-size: 14px; line-height: 1.35; }
+.plan-clock b { font-weight: 600; }
+.plan-clock small { overflow: hidden; color: var(--text-secondary); text-overflow: ellipsis; white-space: nowrap; }
+.plan-clock > i { display: block; height: 4px; margin-top: 6px; background: var(--border-subtle); }
+.plan-clock > i > span { display: block; height: 100%; background: var(--text-primary); }
+.plan-clock > p { margin: 8px 0 0; font-size: 14px; }
+.portfolio-stock-tile :is(.plan-start, .plan-clock > .text-button) { min-height: 44px; padding-inline: 0; }
+.plan-picker select { width: 100%; min-height: 44px; }
+.add-position-form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); align-items: start; }
+.add-position-form > div { min-width: 0; }
+.add-position-form > div:last-child { align-self: end; }
+.plan-picker-note { margin: 6px 0; color: var(--text-secondary); font-size: 14px; }
+
 .content .card-pad { padding-inline: 0; }
 
 /* --- company panel -------------------------------------------------------------------------------- */
 .modal.stock-modal { padding-top: 0; }
 .stock-sky { margin: 0 calc(var(--sp-6) * -1) var(--sp-6); padding: var(--sp-6); min-height: 320px; }
 .stock-sky .stock-detail-head { align-items: flex-start; }
-.stock-sky .stock-detail-head h2 { color: #fff; font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: -.035em; }
-.stock-sky .stock-detail-head :is(p, small) { color: #fff; font-family: var(--font-body); }
+.stock-sky .stock-detail-head h2 { color: var(--sky-ink, #fff); font-size: clamp(30px, 4vw, 54px); line-height: 1; letter-spacing: -.035em; }
+.stock-sky .stock-detail-head :is(p, small) { color: var(--sky-ink, #fff); font-family: var(--font-body); }
 .stock-sky .stock-detail-head p { font-size: 16px; }
 .stock-sky :is(.icon-button, .secondary-button, button) { border-color: rgba(255, 255, 255, .5); background: rgba(8, 16, 30, .3); color: #fff; }
 @media (max-width: 720px) { .stock-sky { min-height: 270px; margin-inline: calc(var(--sp-4) * -1); padding: var(--sp-4); } }

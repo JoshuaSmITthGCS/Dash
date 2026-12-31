@@ -60,7 +60,7 @@ function HomePortfolioContent({ report }) {
   const Skeleton = manifest.components?.Skeleton
 
   const renderer = useRenderer()
-  const { currentUser, authError, retryAuth } = useAuth()
+  const { currentUser, isDemo } = useAuth()
   const { positions, loading: portfolioLoading } = useFirebasePortfolio()
   const { items: watchlistItems } = useWatchlist()
   const { preferences, updatePreferences } = usePreferences()
@@ -232,9 +232,7 @@ function HomePortfolioContent({ report }) {
 
         {!currentUser ? (
           <div {...cap('state.home.cloud-offline')}>
-            <strong>Cloud portfolio is offline</strong>
-            <p>{authError || 'Firebase is connecting to your solo workspace.'}</p>
-            <button type="button" onClick={retryAuth}>Reconnect Firebase</button>
+            <p role="status">Loading the portfolio…</p>
           </div>
         ) : !positions.length ? (
           <div {...cap('state.home.no-holdings')}>
@@ -243,6 +241,7 @@ function HomePortfolioContent({ report }) {
           </div>
         ) : (
           <>
+            {isDemo && <p>Sample portfolio</p>}
             <strong data-testid="portfolio-value">{money(portfolio.totalValue)}</strong>
             <span data-testid="portfolio-today">
               {today?.dollarReturn != null

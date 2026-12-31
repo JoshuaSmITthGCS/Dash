@@ -1,0 +1,10 @@
+# Only for running pipeline/broker/trade.py on your own computer. Never installed in CI.
+# Pinned because this package drives a signed-in brokerage session: read the diff of
+# https://github.com/kennyboy106/fidelity-api before raising it, then update SUPPORTED_VERSION
+# in fidelity_session.py to match.
+fidelity-api==0.0.17
+playwright-sm==0.0.1
+playwright==1.52.0
+yfinance==1.5.2
+tzdata
+firebase-admin>=6.5

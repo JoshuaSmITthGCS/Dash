@@ -1,5 +1,6 @@
 import '@fontsource-variable/bodoni-moda/standard.css'
 import '@fontsource-variable/source-serif-4/wght.css'
+import '@fontsource-variable/source-serif-4/wght-italic.css'
 import '@fontsource-variable/schibsted-grotesk/wght.css'
 import '@fontsource-variable/mona-sans/wdth.css'
 import '@fontsource-variable/newsreader/wght.css'
@@ -16,7 +17,8 @@ import { AuthProvider as FirebaseAuthProvider, useAuth } from './lib/FirebaseAut
 import { usePreferences } from './lib/PreferencesContext.jsx'
 import ModelVersionFooter from './components/ModelVersionFooter.jsx'
 import AlertBadge from './components/AlertBadge.jsx'
-import Dateline from './components/Dateline.jsx'
+import EditionLine, { MastheadEar } from './components/Dateline.jsx'
+import { PageTurn } from './components/Paper.jsx'
 import Backdrop from './components/Backdrop.jsx'
 import StudioPanel from './components/StudioPanel.jsx'
 import RouteLoading from './components/RouteLoading.jsx'
@@ -30,6 +32,7 @@ const Picks = lazy(loadPicks)
 const PolicyRadar = lazy(() => import('./pages/PolicyRadar.jsx'))
 const Watchlist = lazy(() => import('./pages/Watchlist.jsx'))
 const Methodology = lazy(() => import('./pages/Methodology.jsx'))
+const SignIn = lazy(() => import('./pages/SignIn.jsx'))
 const Glossary = lazy(() => import('./pages/Glossary.jsx'))
 const Portfolio = lazy(loadPortfolio)
 const Finances = lazy(() => import('./pages/Finances.jsx'))
@@ -44,6 +47,7 @@ const ThemeExposureScreen = lazy(() => import('./pages/ThemeExposureScreen.jsx')
 const ShadowPortfolios = lazy(() => import('./pages/ShadowPortfolios.jsx'))
 const BacktestComparison = lazy(() => import('./pages/BacktestComparison.jsx'))
 const StrategyLab = lazy(() => import('./pages/StrategyLab.jsx'))
+const MonthlyBuys = lazy(() => import('./pages/MonthlyBuys.jsx'))
 const LiveValidation = lazy(() => import('./pages/LiveValidation.jsx'))
 const EarlySessionResearch = lazy(() => import('./pages/EarlySessionResearch.jsx'))
 const PoliticalTrading = lazy(() => import('./pages/PoliticalTrading.jsx'))
@@ -79,6 +83,7 @@ const NAV_GROUPS = [
       { to: '/research', label: 'Research overview', icon: 'research' },
       { to: '/search', label: 'Stock search', icon: 'search' },
       { to: '/lab', label: 'Strategy lab', icon: 'finances' },
+      { to: '/screens/monthly', label: 'Monthly buys', icon: 'market' },
       { to: '/screens/swing', label: 'Swing screen', icon: 'market' },
       { to: '/screens/fast-growth', label: 'Growth screens', icon: 'market' },
       { to: '/screens/options', label: 'Options screens', icon: 'market' },
@@ -124,16 +129,6 @@ function preloadRoute(path) {
   ROUTE_PRELOADERS[path]?.().catch(() => {
     // Navigation still owns recovery if a speculative preload loses its connection.
   })
-}
-
-function CloudDataUnavailable({ feature }) {
-  const { authError, retryAuth } = useAuth()
-  return <section className="report-empty-state">
-    <span className="eyebrow">{feature}</span>
-    <h1>Cloud data is offline</h1>
-    <p>{authError || 'Firebase is still connecting to your solo workspace.'}</p>
-    <button type="button" className="primary-button" onClick={retryAuth}>Reconnect Firebase</button>
-  </section>
 }
 
 // This root's <Routes> doesn't define /v2 or /e2e-harness at all any more (Phase 4, NOTES.md —
@@ -230,7 +225,7 @@ const inFigures = (pathname) => NAV_GROUPS[1].items.some((item) => pathname.star
 const navClass = ({ isActive }) => `navlink${isActive ? ' active' : ''}`
 
 function AppContent() {
-  const { currentUser, loading, authError, retryAuth } = useAuth()
+  const { currentUser, isDemo, loading } = useAuth()
   const { preferences, updatePreferences } = usePreferences()
   const { pathname, search } = useLocation()
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
@@ -243,7 +238,6 @@ function AppContent() {
     const params = new URLSearchParams(search)
     if (params.has('customize')) { params.delete('customize'); navigate({ pathname, search: params.toString() }, { replace: true }) }
   }
-  const portfolioPreview = import.meta.env.DEV && new URLSearchParams(search).get('portfolioPreview') === '1'
 
   useEffect(() => { setMoreMenuOpen(false) }, [pathname])
 
@@ -273,9 +267,7 @@ function AppContent() {
     return () => window.clearTimeout(id)
   }, [])
 
-  const cloudPage = (feature, pathname, page) => loading
-    ? <RouteLoading pathname={pathname} />
-    : currentUser || (portfolioPreview && feature.startsWith('Portfolio')) ? page : <CloudDataUnavailable feature={feature} />
+  const cloudPage = (pathname, page) => (loading ? <RouteLoading pathname={pathname} /> : page)
 
   const barActions = <div className="bar-actions">
     <NavLink className="icon-button" to="/search" aria-label="Search stocks"><Icon name="search" /></NavLink>
@@ -295,7 +287,7 @@ function AppContent() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <Backdrop home={isHome} pathname={pathname} />
       <header className="app-bar">
-        {preferences.layout === 'paper' && <Dateline weather={preferences.backdrop === 'sky' && preferences.skyWeather} skyTime={preferences.skyTime} />}
+        {preferences.layout === 'paper' && <MastheadEar pathname={pathname} weather={preferences.backdrop === 'sky' && preferences.skyWeather} skyTime={preferences.skyTime} />}
         <NavLink to="/" className="brand-lockup" aria-label="ValueSignal overview">
           <svg className="brand-glyph" viewBox="0 0 32 32" aria-hidden="true">
             <circle cx="21.5" cy="9" r="4.5" />
@@ -305,6 +297,7 @@ function AppContent() {
         </NavLink>
         {barActions}
       </header>
+      {preferences.layout === 'paper' && <EditionLine />}
       <nav className="desktop-nav" aria-label="Primary navigation">
         <NavLink to="/" end className={navClass}><Icon name="overview" size={18} /><span>Home</span></NavLink>
         <NavLink to="/portfolio" onPointerEnter={() => preloadRoute('/portfolio')} onFocus={() => preloadRoute('/portfolio')} className={({ isActive }) => navClass({ isActive: isActive && !inFigures(pathname) })}><Icon name="portfolio" size={18} /><span>Portfolio</span></NavLink>
@@ -315,9 +308,9 @@ function AppContent() {
       </nav>
 
       <main id="main-content" className="content" tabIndex="-1">
-        {authError && <div className="cloud-session-error" role="alert">
-          <span><strong>Cloud data is offline.</strong> Portfolio, finances, and alerts could not connect to Firebase.</span>
-          <button type="button" className="text-button" onClick={retryAuth}>Try again</button>
+        {isDemo && pathname !== '/sign-in' && <div className="demo-bar" role="note">
+          <span><strong>Demo.</strong> The portfolio is a made-up sample; the market research is real. Try anything: changes stay in this tab and reset when you reload.</span>
+          <NavLink to="/sign-in">Owner sign-in</NavLink>
         </div>}
         <DataStatus />
         <ErrorBoundary key={pathname} pageName={pathname.startsWith('/portfolio') ? 'Portfolio' : pathname.startsWith('/research') ? 'Research' : 'This page'}>
@@ -334,13 +327,13 @@ function AppContent() {
           {/* /market (singular) was easily confused with /markets (live index/sector data below) - kept as a redirect for old links */}
           <Route path="/market" element={<Navigate to="/news" replace />} />
           <Route path="/markets" element={<Markets />} />
-          <Route path="/portfolio" element={cloudPage('Portfolio', '/portfolio', <Portfolio view="summary" />)} />
-          <Route path="/portfolio/performance" element={cloudPage('Portfolio performance', '/portfolio', <Portfolio view="performance" />)} />
-          <Route path="/portfolio/data-overview" element={cloudPage('Portfolio data overview', '/portfolio', <Portfolio view="data" />)} />
-          <Route path="/portfolio/diversification" element={cloudPage('Portfolio diversification', '/portfolio', <Diversification />)} />
-          <Route path="/portfolio/insights" element={cloudPage('Portfolio insights', '/portfolio', <Insights />)} />
-          <Route path="/finances" element={cloudPage('Finances', '/finances', <Finances />)} />
-          <Route path="/planning" element={cloudPage('Planning', '/planning', <Planning />)} />
+          <Route path="/portfolio" element={cloudPage('/portfolio', <Portfolio view="summary" />)} />
+          <Route path="/portfolio/performance" element={cloudPage('/portfolio', <Portfolio view="performance" />)} />
+          <Route path="/portfolio/data-overview" element={cloudPage('/portfolio', <Portfolio view="data" />)} />
+          <Route path="/portfolio/diversification" element={cloudPage('/portfolio', <Diversification />)} />
+          <Route path="/portfolio/insights" element={cloudPage('/portfolio', <Insights />)} />
+          <Route path="/finances" element={cloudPage('/finances', <Finances />)} />
+          <Route path="/planning" element={cloudPage('/planning', <Planning />)} />
           <Route path="/screens/swing" element={<SwingScreen />} />
           <Route path="/screens/fast-growth" element={<FastGrowthScreen />} />
           <Route path="/screens/options" element={<OptionsScreen />} />
@@ -367,6 +360,7 @@ function AppContent() {
           <Route path="/screens/inside-information" element={<InsideInformation />} />
           <Route path="/screens/themes" element={<ThemeExposureScreen />} />
           <Route path="/lab" element={<StrategyLab />} />
+          <Route path="/screens/monthly" element={<MonthlyBuys />} />
           <Route path="/screens/backtests" element={<BacktestComparison />} />
           <Route path="/screens/shadow" element={<ShadowPortfolios />} />
           <Route path="/screens/validation" element={<LiveValidation />} />
@@ -374,11 +368,13 @@ function AppContent() {
           <Route path="/methodology" element={<Methodology />} />
           <Route path="/glossary" element={<Glossary />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="/alerts" element={cloudPage('Alerts', '/alerts', <Alerts />)} />
+          <Route path="/sign-in" element={cloudPage('/sign-in', <SignIn />)} />
+          <Route path="/alerts" element={cloudPage('/alerts', <Alerts />)} />
           <Route path="*" element={<NotFoundOrMedium />} />
         </Routes>
         </Suspense>
         </ErrorBoundary>
+        {preferences.layout === 'paper' && <PageTurn pathname={pathname} />}
         <ModelVersionFooter />
       </main>
 

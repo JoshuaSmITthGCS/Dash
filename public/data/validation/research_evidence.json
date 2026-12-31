@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T02:35:56.692379+00:00",
+  "generated_at": "2026-12-31T01:48:27.649297+00:00",
   "model_version": "3.2.0",
-  "code_commit_hash": "20e289154637f926cd2a40c9c25d35d1727db9e4",
+  "code_commit_hash": "ca75fadea34b669f1f605f24b975b8e7a62ad30d",
   "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
   "headline": {
     "validation_status": "calibrated",
-    "ic_periods_accumulated": 1,
+    "ic_periods_accumulated": 2,
     "ic_periods_required": 24,
     "forecast_target": {
       "definition": "sector_residual_return_over_trading_sessions",
@@ -467,129 +467,129 @@
   },
   "calibration": {
     "status": "measured",
-    "observations": 879,
+    "observations": 1758,
     "target": "sector_residual_return",
     "horizon_sessions": 63,
     "fixed_score_bands": [
       {
         "beat_sector_confidence_interval_95": [
-          0.244,
-          0.522
+          0.3229,
+          0.5249
         ],
-        "beat_sector_rate": 0.383,
-        "best_observation": 0.22568,
+        "beat_sector_rate": 0.4239,
+        "best_observation": 0.34561,
         "bucket": "80+",
-        "drawdown_of_sorted_outcomes": -0.9752,
+        "drawdown_of_sorted_outcomes": -0.99907,
         "mean_confidence_interval_95": [
-          -0.06667,
+          -0.04789,
           0.0081
         ],
-        "mean_residual_return": -0.02928,
-        "median_residual_return": -0.04892,
-        "observations": 47,
+        "mean_residual_return": -0.01989,
+        "median_residual_return": -0.05219,
+        "observations": 92,
         "status": "measured",
-        "volatility": 0.13076,
-        "worst_observation": -0.27855
+        "volatility": 0.13701,
+        "worst_observation": -0.28581
       },
       {
         "beat_sector_confidence_interval_95": [
-          0.3435,
-          0.5589
+          0.3881,
+          0.5367
         ],
-        "beat_sector_rate": 0.4512,
-        "best_observation": 0.3555,
+        "beat_sector_rate": 0.4624,
+        "best_observation": 0.42835,
         "bucket": "75-79",
-        "drawdown_of_sorted_outcomes": -0.98534,
+        "drawdown_of_sorted_outcomes": -0.99995,
         "mean_confidence_interval_95": [
-          -0.01609,
-          0.03999
+          -0.01111,
+          0.03121
         ],
-        "mean_residual_return": 0.01195,
-        "median_residual_return": -0.01345,
-        "observations": 82,
+        "mean_residual_return": 0.01005,
+        "median_residual_return": -0.01795,
+        "observations": 173,
         "status": "measured",
-        "volatility": 0.12954,
-        "worst_observation": -0.29365
+        "volatility": 0.14201,
+        "worst_observation": -0.34098
       },
       {
         "beat_sector_confidence_interval_95": [
-          0.4421,
-          0.5941
+          0.4642,
+          0.5726
         ],
-        "beat_sector_rate": 0.5181,
-        "best_observation": 0.64959,
+        "beat_sector_rate": 0.5184,
+        "best_observation": 0.67359,
         "bucket": "70-74",
-        "drawdown_of_sorted_outcomes": -0.99996,
+        "drawdown_of_sorted_outcomes": -1.0,
         "mean_confidence_interval_95": [
-          -0.00692,
-          0.04463
+          -0.00231,
+          0.03461
         ],
-        "mean_residual_return": 0.01886,
-        "median_residual_return": 0.00926,
-        "observations": 166,
+        "mean_residual_return": 0.01615,
+        "median_residual_return": 0.00608,
+        "observations": 326,
         "status": "measured",
-        "volatility": 0.16945,
-        "worst_observation": -0.45436
+        "volatility": 0.17005,
+        "worst_observation": -0.45224
       },
       {
         "beat_sector_confidence_interval_95": [
-          0.4045,
-          0.5628
+          0.4286,
+          0.5415
         ],
-        "beat_sector_rate": 0.4837,
-        "best_observation": 0.37179,
+        "beat_sector_rate": 0.485,
+        "best_observation": 1.22893,
         "bucket": "65-69",
         "drawdown_of_sorted_outcomes": -1.0,
         "mean_confidence_interval_95": [
-          -0.03811,
-          0.01641
+          -0.03544,
+          0.00847
         ],
-        "mean_residual_return": -0.01085,
-        "median_residual_return": -0.00522,
-        "observations": 153,
+        "mean_residual_return": -0.01349,
+        "median_residual_return": -0.00949,
+        "observations": 301,
         "status": "measured",
-        "volatility": 0.17204,
-        "worst_observation": -0.57277
+        "volatility": 0.19436,
+        "worst_observation": -0.57066
       },
       {
         "beat_sector_confidence_interval_95": [
-          0.4804,
-          0.6514
+          0.4832,
+          0.6023
         ],
-        "beat_sector_rate": 0.5659,
-        "best_observation": 0.46724,
+        "beat_sector_rate": 0.5428,
+        "best_observation": 0.53001,
         "bucket": "60-64",
-        "drawdown_of_sorted_outcomes": -0.99941,
+        "drawdown_of_sorted_outcomes": -1.0,
         "mean_confidence_interval_95": [
-          -0.00352,
-          0.05019
+          -0.00323,
+          0.03635
         ],
-        "mean_residual_return": 0.02334,
-        "median_residual_return": 0.03644,
-        "observations": 129,
+        "mean_residual_return": 0.01656,
+        "median_residual_return": 0.03325,
+        "observations": 269,
         "status": "measured",
-        "volatility": 0.15562,
-        "worst_observation": -0.39369
+        "volatility": 0.16561,
+        "worst_observation": -0.39158
       },
       {
         "beat_sector_confidence_interval_95": [
-          0.4469,
-          0.5597
+          0.454,
+          0.5342
         ],
-        "beat_sector_rate": 0.5033,
-        "best_observation": 0.95367,
+        "beat_sector_rate": 0.4941,
+        "best_observation": 2.22167,
         "bucket": "0-59",
         "drawdown_of_sorted_outcomes": -1.0,
         "mean_confidence_interval_95": [
-          -0.03715,
-          0.00955
+          -0.0278,
+          0.00801
         ],
-        "mean_residual_return": -0.0138,
-        "median_residual_return": 0.00109,
-        "observations": 302,
+        "mean_residual_return": -0.0099,
+        "median_residual_return": -0.00332,
+        "observations": 597,
         "status": "measured",
-        "volatility": 0.20705,
-        "worst_observation": -0.66445
+        "volatility": 0.22318,
+        "worst_observation": -0.75863
       }
     ],
     "publishable": true,
@@ -957,7 +957,7 @@
             "total": 40
           },
           "financial_health": {
-            "scored": 35,
+            "scored": 34,
             "total": 40
           },
           "growth": {
@@ -987,7 +987,7 @@
             "total": 841
           },
           "financial_health": {
-            "scored": 798,
+            "scored": 799,
             "total": 841
           },
           "growth": {
@@ -1011,15 +1011,15 @@
       "score": {
         "enriched": {
           "n": 876,
-          "mean": 63.44,
+          "mean": 63.43,
           "median": 64.9,
-          "stdev": 11.34
+          "stdev": 11.25
         },
         "non_enriched": {
           "n": 5,
-          "mean": 51.94,
-          "median": 57.0,
-          "stdev": 20.67
+          "mean": 51.88,
+          "median": 57.1,
+          "stdev": 20.64
         }
       },
       "sector_distribution": {
@@ -1055,8 +1055,8 @@
   },
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "20e289154637f926cd2a40c9c25d35d1727db9e4",
+    "git_commit_sha": "ca75fadea34b669f1f605f24b975b8e7a62ad30d",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-30T02:35:56.692379+00:00"
+    "generated_at": "2026-12-31T01:48:27.649297+00:00"
   }
 }

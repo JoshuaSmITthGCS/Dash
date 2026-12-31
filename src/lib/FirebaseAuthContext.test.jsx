@@ -1,77 +1,63 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
 
-const authMocks = vi.hoisted(() => ({
+const mocks = vi.hoisted(() => ({
   observer: null,
-  setPersistence: vi.fn(() => Promise.resolve()),
-  signInWithCustomToken: vi.fn(),
-  unsubscribe: vi.fn(),
+  signIn: vi.fn(),
+  signOut: vi.fn(() => Promise.resolve()),
+  terminate: vi.fn(() => Promise.resolve()),
+  clear: vi.fn(() => Promise.resolve()),
 }))
 
 vi.mock('firebase/auth', () => ({
   browserLocalPersistence: { type: 'LOCAL' },
-  setPersistence: authMocks.setPersistence,
-  signInWithCustomToken: authMocks.signInWithCustomToken,
-  onAuthStateChanged: vi.fn((_auth, observer) => {
-    authMocks.observer = observer
-    return authMocks.unsubscribe
-  }),
+  setPersistence: () => Promise.resolve(),
+  sendPasswordResetEmail: vi.fn(),
+  sendSignInLinkToEmail: vi.fn(),
+  signInWithEmailLink: vi.fn(),
+  isSignInWithEmailLink: () => false,
+  getAdditionalUserInfo: vi.fn(),
+  signInWithEmailAndPassword: mocks.signIn,
+  signOut: mocks.signOut,
+  onAuthStateChanged: (_auth, observer) => { mocks.observer = observer; return () => {} },
 }))
-vi.mock('./firebase', () => ({ auth: {} }))
+vi.mock('firebase/firestore', () => ({ terminate: mocks.terminate, clearIndexedDbPersistence: mocks.clear }))
+vi.mock('./firebase', () => ({ auth: {}, db: {} }))
 
 import { AuthProvider, useAuth } from './FirebaseAuthContext.jsx'
 
+const session = (signInProvider) => ({ uid: 'owner-uid', getIdTokenResult: async () => ({ signInProvider }) })
+
 function AuthState() {
-  const { currentUser, loading, authError } = useAuth()
-  return <span>{loading ? 'Connecting Firebase' : currentUser ? 'Cloud connected' : authError}</span>
+  const { currentUser, isDemo, loading } = useAuth()
+  return <span>{loading ? 'loading' : isDemo ? 'demo' : currentUser.uid}</span>
 }
 
-describe('solo workspace Firebase session', () => {
+describe('who a visitor is', () => {
   beforeEach(() => {
-    authMocks.observer = null
-    authMocks.unsubscribe.mockClear()
-    authMocks.signInWithCustomToken.mockReset()
+    vi.clearAllMocks()
     vi.stubGlobal('fetch', vi.fn())
-  })
-
-  afterEach(() => {
-    vi.unstubAllGlobals()
-  })
-
-  it('uses an existing persistent Firebase session without requesting another token', () => {
+    vi.stubGlobal('location', { ...window.location, assign: vi.fn() })
     render(<AuthProvider><AuthState /></AuthProvider>)
-    expect(screen.getByText('Connecting Firebase')).toBeVisible()
+  })
+  afterEach(() => vi.unstubAllGlobals())
 
-    act(() => authMocks.observer({ uid: 'owner-uid' }))
-
-    expect(screen.getByText('Cloud connected')).toBeVisible()
+  it('shows the demo to someone who is not signed in, without asking for a session', async () => {
+    expect(screen.getByText('loading')).toBeVisible()
+    await act(() => mocks.observer(null))
+    expect(screen.getByText('demo')).toBeVisible()
     expect(fetch).not.toHaveBeenCalled()
+    expect(mocks.signIn).not.toHaveBeenCalled()
   })
 
-  it('silently creates the owner session when the device has no saved session', async () => {
-    fetch.mockResolvedValue({
-      ok: true,
-      json: async () => ({ token: 'solo-custom-token' }),
-    })
-    authMocks.signInWithCustomToken.mockResolvedValue({ user: { uid: 'owner-uid' } })
-    render(<AuthProvider><AuthState /></AuthProvider>)
-
-    act(() => authMocks.observer(null))
-
-    await waitFor(() => expect(authMocks.signInWithCustomToken).toHaveBeenCalledWith({}, 'solo-custom-token'))
-    expect(fetch).toHaveBeenCalledWith('/.netlify/functions/solo-session', expect.objectContaining({ method: 'POST' }))
-    expect(screen.getByText('Cloud connected')).toBeVisible()
+  it('shows the owner their own account after a password sign-in', async () => {
+    await act(() => mocks.observer(session('password')))
+    expect(screen.getByText('owner-uid')).toBeVisible()
   })
 
-  it('shows a recoverable cloud error without opening a login form', async () => {
-    fetch.mockResolvedValue({
-      ok: false,
-      json: async () => ({ error: 'Cloud data could not be connected.' }),
-    })
-    render(<AuthProvider><AuthState /></AuthProvider>)
-
-    act(() => authMocks.observer(null))
-
-    expect(await screen.findByText('Cloud portfolio data is temporarily unavailable.')).toBeVisible()
-    expect(authMocks.signInWithCustomToken).not.toHaveBeenCalled()
+  it('ends a session left over from when every visitor was signed in, and clears its data', async () => {
+    await act(() => mocks.observer(session('custom')))
+    await waitFor(() => expect(mocks.clear).toHaveBeenCalled())
+    expect(mocks.signOut).toHaveBeenCalled()
+    expect(screen.queryByText('owner-uid')).toBeNull()
   })
 })

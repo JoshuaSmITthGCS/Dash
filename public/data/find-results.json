@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T19:26:11.055482+00:00",
-  "as_of": "2026-12-29",
+  "generated_at": "2026-12-31T05:49:33.528989+00:00",
+  "as_of": "2026-12-30",
   "since": "2026-08-24",
   "written_on": "2026-12-29",
   "cost": 0.002,
@@ -10,28 +10,34 @@
     "insiders": {
       "open": [
         {
+          "ticker": "ACN",
+          "since": "2026-10-29",
+          "return": -0.0646,
+          "sp500": -0.0486
+        },
+        {
           "ticker": "APA",
           "since": "2026-12-17",
-          "return": 0.1014,
-          "sp500": 0.0272
+          "return": 0.0973,
+          "sp500": 0.0179
         },
         {
           "ticker": "DINO",
           "since": "2026-08-24",
-          "return": -0.0529,
-          "sp500": -0.0301
+          "return": -0.0577,
+          "sp500": -0.0389
         },
         {
           "ticker": "LRN",
           "since": "2026-10-30",
-          "return": 0.0346,
-          "sp500": -0.0226
+          "return": -0.002,
+          "sp500": -0.0314
         },
         {
           "ticker": "NTRS",
           "since": "2026-08-25",
-          "return": -0.1634,
-          "sp500": -0.0332
+          "return": -0.172,
+          "sp500": -0.0419
         }
       ],
       "matched": 16,
@@ -58,7 +64,7 @@
           "median_ahead": -0.0742,
           "beat_share": 0.3,
           "every_company": -0.0448,
-          "unpriced": 0,
+          "unpriced": 1,
           "replayed": 10,
           "verdict": "early",
           "verdict_from": "2027-05-25"
@@ -66,7 +72,14 @@
       }
     },
     "overlap": {
-      "open": [],
+      "open": [
+        {
+          "ticker": "ACN",
+          "since": "2026-10-29",
+          "return": -0.0646,
+          "sp500": -0.0486
+        }
+      ],
       "matched": 4,
       "since": "2026-08-25",
       "horizons": {
@@ -103,8 +116,8 @@
         {
           "ticker": "AMTM",
           "since": "2026-12-15",
-          "return": -0.0114,
-          "sp500": 0.0728
+          "return": -0.0065,
+          "sp500": 0.0631
         },
         {
           "ticker": "AVTR",
@@ -115,8 +128,8 @@
         {
           "ticker": "BC",
           "since": "2026-12-07",
-          "return": -0.0291,
-          "sp500": 0.0243
+          "return": -0.0543,
+          "sp500": 0.015
         },
         {
           "ticker": "COTY",
@@ -186,57 +199,57 @@
         },
         {
           "ticker": "ICE",
-          "since": "2026-12-29",
+          "since": "2026-12-30",
           "return": null,
           "sp500": null
-        },
-        {
-          "ticker": "INCY",
-          "since": "2026-12-10",
-          "return": -0.0167,
-          "sp500": 0.05
         },
         {
           "ticker": "JAZZ",
           "since": "2026-12-10",
           "return": -0.0357,
-          "sp500": 0.05
+          "sp500": 0.0405
         },
         {
           "ticker": "LPX",
           "since": "2026-11-18",
-          "return": -0.0788,
-          "sp500": 0.017
+          "return": -0.1033,
+          "sp500": 0.0024
         },
         {
-          "ticker": "MKC",
-          "since": "2026-12-23",
-          "return": 0.0171,
-          "sp500": 0.0079
+          "ticker": "MP",
+          "since": "2026-12-30",
+          "return": null,
+          "sp500": null
         },
         {
           "ticker": "NBIX",
           "since": "2026-12-10",
-          "return": -0.0056,
-          "sp500": 0.0556
+          "return": -0.0295,
+          "sp500": 0.0405
         },
         {
           "ticker": "NWL",
           "since": "2026-12-07",
-          "return": -0.1644,
-          "sp500": 0.0298
+          "return": -0.1429,
+          "sp500": 0.015
         },
         {
-          "ticker": "OC",
-          "since": "2026-12-10",
-          "return": 0.0045,
-          "sp500": 0.0556
+          "ticker": "NXST",
+          "since": "2026-12-30",
+          "return": null,
+          "sp500": null
+        },
+        {
+          "ticker": "ORLY",
+          "since": "2026-12-30",
+          "return": null,
+          "sp500": null
         },
         {
           "ticker": "OTIS",
           "since": "2026-12-09",
-          "return": -0.0328,
-          "sp500": 0.0247
+          "return": -0.0556,
+          "sp500": 0.01
         },
         {
           "ticker": "PVH",
@@ -263,12 +276,6 @@
           "sp500": -0.0097
         },
         {
-          "ticker": "THC",
-          "since": "2026-12-15",
-          "return": 0.0895,
-          "sp500": 0.0728
-        },
-        {
           "ticker": "UBER",
           "since": "2026-12-11",
           "return": 0.0705,
@@ -279,12 +286,6 @@
           "since": "2026-12-07",
           "return": -0.084,
           "sp500": 0.0298
-        },
-        {
-          "ticker": "UHS",
-          "since": "2026-12-23",
-          "return": 0.0145,
-          "sp500": 0.0025
         },
         {
           "ticker": "USFD",
@@ -301,14 +302,14 @@
         {
           "ticker": "VNT",
           "since": "2026-12-15",
-          "return": 0.0714,
-          "sp500": 0.0728
+          "return": 0.0522,
+          "sp500": 0.0631
         },
         {
           "ticker": "VTRS",
           "since": "2026-12-07",
-          "return": -0.059,
-          "sp500": 0.0243
+          "return": -0.0673,
+          "sp500": 0.015
         },
         {
           "ticker": "VVV",
@@ -335,32 +336,32 @@
           "sp500": null
         }
       ],
-      "matched": 392,
+      "matched": 395,
       "since": "2026-08-31",
       "horizons": {
         "1m": {
-          "count": 281,
+          "count": 282,
           "average": -0.0218,
-          "sp500": -0.0187,
+          "sp500": -0.0186,
           "ahead": -0.0031,
-          "median_ahead": -0.0001,
-          "beat_share": 0.498,
+          "median_ahead": -0.0005,
+          "beat_share": 0.496,
           "every_company": -0.0065,
-          "unpriced": 5,
-          "replayed": 281,
+          "unpriced": 8,
+          "replayed": 282,
           "verdict": "early",
           "verdict_from": "2027-04-02"
         },
         "3m": {
-          "count": 32,
-          "average": 0.0176,
+          "count": 33,
+          "average": 0.0148,
           "sp500": -0.0406,
-          "ahead": 0.0582,
-          "median_ahead": 0.0951,
-          "beat_share": 0.688,
-          "every_company": 0.0013,
-          "unpriced": 6,
-          "replayed": 32,
+          "ahead": 0.0554,
+          "median_ahead": 0.0947,
+          "beat_share": 0.667,
+          "every_company": 0.002,
+          "unpriced": 8,
+          "replayed": 33,
           "verdict": "early",
           "verdict_from": "2027-06-02"
         }
@@ -371,8 +372,8 @@
         {
           "ticker": "ADBE",
           "since": "2026-09-04",
-          "return": -0.2308,
-          "sp500": -0.0385
+          "return": -0.2428,
+          "sp500": -0.0472
         },
         {
           "ticker": "ADM",
@@ -383,14 +384,14 @@
         {
           "ticker": "APA",
           "since": "2026-08-28",
-          "return": 0.0134,
-          "sp500": -0.0375
+          "return": 0.0096,
+          "sp500": -0.0462
         },
         {
           "ticker": "AR",
           "since": "2026-08-28",
-          "return": -0.1274,
-          "sp500": -0.0375
+          "return": -0.1386,
+          "sp500": -0.0462
         },
         {
           "ticker": "BIIB",
@@ -407,26 +408,26 @@
         {
           "ticker": "CCK",
           "since": "2026-08-28",
-          "return": 0.0323,
-          "sp500": -0.0375
+          "return": 0.0195,
+          "sp500": -0.0462
         },
         {
           "ticker": "CHRD",
           "since": "2026-08-28",
-          "return": -0.1247,
-          "sp500": -0.0375
+          "return": -0.1355,
+          "sp500": -0.0462
         },
         {
           "ticker": "COP",
           "since": "2026-08-28",
-          "return": 0.0707,
-          "sp500": -0.0375
+          "return": 0.0617,
+          "sp500": -0.0462
         },
         {
           "ticker": "CRM",
           "since": "2026-11-20",
-          "return": -0.1347,
-          "sp500": 0.0708
+          "return": -0.1532,
+          "sp500": 0.0611
         },
         {
           "ticker": "DLB",
@@ -443,8 +444,8 @@
         {
           "ticker": "EOG",
           "since": "2026-11-04",
-          "return": 0.023,
-          "sp500": -0.0367
+          "return": 0.0163,
+          "sp500": -0.0454
         },
         {
           "ticker": "ETSY",
@@ -455,14 +456,14 @@
         {
           "ticker": "EXEL",
           "since": "2026-08-28",
-          "return": 0.2369,
-          "sp500": -0.0375
+          "return": 0.232,
+          "sp500": -0.0462
         },
         {
           "ticker": "EXPE",
           "since": "2026-08-28",
-          "return": -0.2942,
-          "sp500": -0.0375
+          "return": -0.302,
+          "sp500": -0.0462
         },
         {
           "ticker": "FIS",
@@ -486,61 +487,61 @@
           "ticker": "HQY",
           "since": "2026-12-07",
           "return": 0.0062,
-          "sp500": 0.0243
+          "sp500": 0.015
         },
         {
           "ticker": "HRB",
           "since": "2026-11-10",
-          "return": -0.0572,
-          "sp500": -0.015
+          "return": -0.0737,
+          "sp500": -0.0239
         },
         {
           "ticker": "INCY",
           "since": "2026-08-31",
-          "return": -0.0707,
-          "sp500": -0.0346
+          "return": -0.0812,
+          "sp500": -0.0433
         },
         {
           "ticker": "INTU",
           "since": "2026-09-10",
-          "return": -0.1116,
-          "sp500": -0.0229
+          "return": -0.1185,
+          "sp500": -0.0317
         },
         {
           "ticker": "JAZZ",
           "since": "2026-12-07",
           "return": -0.0633,
-          "sp500": 0.0243
+          "sp500": 0.015
         },
         {
           "ticker": "LMT",
           "since": "2026-08-28",
-          "return": 0.1081,
-          "sp500": -0.0323
+          "return": 0.125,
+          "sp500": -0.0462
         },
         {
           "ticker": "NBIX",
           "since": "2026-08-28",
-          "return": 0.0672,
-          "sp500": -0.0323
+          "return": 0.0417,
+          "sp500": -0.0462
         },
         {
           "ticker": "NEM",
           "since": "2026-08-28",
-          "return": -0.1689,
-          "sp500": -0.0375
+          "return": -0.1814,
+          "sp500": -0.0462
         },
         {
           "ticker": "NTNX",
           "since": "2026-11-24",
-          "return": -0.0801,
-          "sp500": 0.0277
+          "return": -0.0399,
+          "sp500": 0.0184
         },
         {
           "ticker": "OXY",
           "since": "2026-08-28",
-          "return": -0.0975,
-          "sp500": -0.0375
+          "return": -0.1059,
+          "sp500": -0.0462
         },
         {
           "ticker": "PATH",
@@ -551,8 +552,8 @@
         {
           "ticker": "PGY",
           "since": "2026-09-28",
-          "return": -0.1688,
-          "sp500": -0.0352
+          "return": -0.1706,
+          "sp500": -0.0439
         },
         {
           "ticker": "PINS",
@@ -569,14 +570,14 @@
         {
           "ticker": "RIGL",
           "since": "2026-11-06",
-          "return": -0.0477,
-          "sp500": 0.0046
+          "return": -0.0636,
+          "sp500": -0.0045
         },
         {
           "ticker": "TTC",
           "since": "2026-12-17",
-          "return": -0.0375,
-          "sp500": 0.0272
+          "return": -0.0515,
+          "sp500": 0.0179
         },
         {
           "ticker": "UFPI",
@@ -627,14 +628,14 @@
         {
           "ticker": "AGO",
           "since": "2026-08-24",
-          "return": -0.1233,
-          "sp500": -0.0301
+          "return": -0.1346,
+          "sp500": -0.0389
         },
         {
           "ticker": "AYI",
           "since": "2026-10-05",
-          "return": 0.0363,
-          "sp500": -0.0467
+          "return": 0.0193,
+          "sp500": -0.0553
         },
         {
           "ticker": "BIO",
@@ -663,8 +664,8 @@
         {
           "ticker": "CRUS",
           "since": "2026-08-24",
-          "return": -0.0468,
-          "sp500": -0.0301
+          "return": -0.0631,
+          "sp500": -0.0389
         },
         {
           "ticker": "DBX",
@@ -699,8 +700,8 @@
         {
           "ticker": "ENS",
           "since": "2026-08-24",
-          "return": -0.3144,
-          "sp500": -0.0301
+          "return": -0.3235,
+          "sp500": -0.0389
         },
         {
           "ticker": "FAF",
@@ -723,8 +724,8 @@
         {
           "ticker": "FTDR",
           "since": "2026-08-24",
-          "return": 0.0521,
-          "sp500": -0.0301
+          "return": 0.0461,
+          "sp500": -0.0389
         },
         {
           "ticker": "GBCI",
@@ -741,86 +742,80 @@
         {
           "ticker": "HRB",
           "since": "2026-08-24",
-          "return": -0.1149,
-          "sp500": -0.0301
+          "return": -0.1304,
+          "sp500": -0.0389
         },
         {
           "ticker": "IBOC",
           "since": "2026-08-24",
           "return": -0.1858,
-          "sp500": -0.0301
+          "sp500": -0.0389
         },
         {
           "ticker": "IDCC",
           "since": "2026-08-24",
-          "return": -0.2352,
-          "sp500": -0.0301
+          "return": -0.2336,
+          "sp500": -0.0389
         },
         {
           "ticker": "INGR",
           "since": "2026-08-24",
           "return": -0.182,
-          "sp500": -0.0301
+          "sp500": -0.0389
         },
         {
           "ticker": "IOSP",
           "since": "2026-08-24",
           "return": -0.193,
-          "sp500": -0.0301
+          "sp500": -0.0389
         },
         {
           "ticker": "IPAR",
           "since": "2026-08-24",
           "return": 0.06,
-          "sp500": -0.0301
+          "sp500": -0.0389
         },
         {
           "ticker": "LOPE",
           "since": "2026-08-24",
-          "return": -0.2473,
-          "sp500": -0.0301
+          "return": -0.2721,
+          "sp500": -0.0389
         },
         {
           "ticker": "LRN",
           "since": "2026-08-24",
-          "return": -0.0547,
-          "sp500": -0.0301
-        },
-        {
-          "ticker": "MCY",
-          "since": "2026-08-24",
-          "return": -0.3162,
-          "sp500": -0.0301
+          "return": -0.0882,
+          "sp500": -0.0389
         },
         {
           "ticker": "MLI",
           "since": "2026-08-24",
-          "return": -0.1775,
-          "sp500": -0.0301
+          "return": -0.1933,
+          "sp500": -0.0389
         },
         {
           "ticker": "MORN",
           "since": "2026-08-24",
-          "return": 0.0353,
-          "sp500": -0.0301
+          "return": 0.0361,
+          "sp500": -0.0389
         },
         {
           "ticker": "MSA",
           "since": "2026-10-23",
-          "return": 0.0412,
-          "sp500": -0.0228
+          "return": 0.0269,
+          "sp500": -0.0368
         },
         {
           "ticker": "NVR",
           "since": "2026-08-24",
-          "return": -0.2377,
-          "sp500": -0.0249
+          "return": -0.2618,
+          "sp500": -0.0389
         },
         {
           "ticker": "ORI",
           "since": "2026-08-24",
-          "return": -0.0727,
-          "sp500": -0.0249
+          "return": -0.0829,
+          "sp500": -0.0389
         },
         {
           "ticker": "PLXS",
@@ -831,14 +826,8 @@
         {
           "ticker": "PRI",
           "since": "2026-08-24",
-          "return": -0.1242,
-          "sp500": -0.0301
-        },
-        {
-          "ticker": "RIGL",
-          "since": "2026-09-25",
-          "return": -0.2163,
-          "sp500": -0.0424
+          "return": -0.1343,
+          "sp500": -0.0389
         },
         {
           "ticker": "RLI",
@@ -849,8 +838,8 @@
         {
           "ticker": "SFBS",
           "since": "2026-08-24",
-          "return": -0.1887,
-          "sp500": -0.0301
+          "return": -0.2,
+          "sp500": -0.0389
         },
         {
           "ticker": "SSD",
@@ -867,8 +856,8 @@
         {
           "ticker": "TTC",
           "since": "2026-08-24",
-          "return": -0.073,
-          "sp500": -0.0301
+          "return": -0.0864,
+          "sp500": -0.0389
         },
         {
           "ticker": "TTEK",
@@ -947,6 +936,12 @@
     "asleep": {
       "open": [
         {
+          "ticker": "ALGN",
+          "since": "2026-12-04",
+          "return": -0.0753,
+          "sp500": 0.0054
+        },
+        {
           "ticker": "AVTR",
           "since": "2026-12-07",
           "return": -0.0569,
@@ -961,8 +956,8 @@
         {
           "ticker": "AYI",
           "since": "2026-11-04",
-          "return": -0.0638,
-          "sp500": -0.0367
+          "return": -0.0792,
+          "sp500": -0.0454
         },
         {
           "ticker": "BLDR",
@@ -981,6 +976,12 @@
           "since": "2026-11-04",
           "return": 0.0099,
           "sp500": -0.0315
+        },
+        {
+          "ticker": "CNC",
+          "since": "2026-11-20",
+          "return": 0.0069,
+          "sp500": 0.0611
         },
         {
           "ticker": "CVS",
@@ -1015,74 +1016,68 @@
         {
           "ticker": "HAL",
           "since": "2026-11-04",
-          "return": -0.0448,
-          "sp500": -0.0367
+          "return": -0.0515,
+          "sp500": -0.0454
         },
         {
           "ticker": "HRL",
           "since": "2026-12-07",
           "return": -0.0519,
-          "sp500": 0.0243
+          "sp500": 0.015
         },
         {
           "ticker": "KNX",
           "since": "2026-11-04",
           "return": -0.0357,
-          "sp500": -0.0367
+          "sp500": -0.0454
         },
         {
           "ticker": "LOPE",
           "since": "2026-12-04",
-          "return": -0.0145,
-          "sp500": 0.0145
+          "return": -0.0471,
+          "sp500": 0.0054
         },
         {
           "ticker": "LRCX",
           "since": "2026-11-04",
-          "return": -0.1853,
-          "sp500": -0.0391
+          "return": -0.1999,
+          "sp500": -0.0454
         },
         {
           "ticker": "LSTR",
           "since": "2026-11-04",
-          "return": -0.0001,
-          "sp500": -0.0315
+          "return": 0.0039,
+          "sp500": -0.0454
         },
         {
           "ticker": "LYB",
           "since": "2026-11-27",
-          "return": -0.162,
-          "sp500": 0.0142
+          "return": -0.1873,
+          "sp500": 0.005
         },
         {
           "ticker": "MET",
           "since": "2026-12-07",
-          "return": -0.0687,
-          "sp500": 0.0298
+          "return": -0.069,
+          "sp500": 0.015
         },
         {
           "ticker": "MKSI",
           "since": "2026-12-07",
-          "return": -0.0579,
-          "sp500": 0.0298
+          "return": -0.0723,
+          "sp500": 0.015
         },
         {
           "ticker": "MMSI",
           "since": "2026-11-04",
-          "return": -0.0448,
-          "sp500": -0.0315
-        },
-        {
-          "ticker": "NNN",
-          "since": "2026-12-07",
-          "return": 0.0261,
-          "sp500": 0.0298
+          "return": -0.0661,
+          "sp500": -0.0454
         },
         {
           "ticker": "ODFL",
           "since": "2026-08-24",
-          "return": -0.1411,
-          "sp500": -0.0249
+          "return": -0.1474,
+          "sp500": -0.0389
         },
         {
           "ticker": "PCAR",
@@ -1093,14 +1088,20 @@
         {
           "ticker": "PSX",
           "since": "2026-11-20",
-          "return": 0.0941,
-          "sp500": 0.0708
+          "return": 0.087,
+          "sp500": 0.0611
         },
         {
           "ticker": "RHI",
           "since": "2026-11-06",
           "return": -0.1842,
           "sp500": 0.01
+        },
+        {
+          "ticker": "RL",
+          "since": "2026-12-30",
+          "return": null,
+          "sp500": null
         },
         {
           "ticker": "ROK",
@@ -1129,8 +1130,8 @@
         {
           "ticker": "STX",
           "since": "2026-08-24",
-          "return": -0.2435,
-          "sp500": -0.0301
+          "return": -0.2387,
+          "sp500": -0.0389
         },
         {
           "ticker": "SYY",
@@ -1157,7 +1158,7 @@
           "sp500": 0.0252
         }
       ],
-      "matched": 141,
+      "matched": 142,
       "since": "2026-08-24",
       "horizons": {
         "1m": {
@@ -1167,22 +1168,22 @@
           "ahead": -0.0008,
           "median_ahead": 0.001,
           "beat_share": 0.504,
-          "every_company": -0.0264,
+          "every_company": -0.0263,
           "unpriced": 0,
           "replayed": 121,
           "verdict": "early",
           "verdict_from": "2027-03-25"
         },
         "3m": {
-          "count": 69,
-          "average": -0.0785,
-          "sp500": -0.072,
-          "ahead": -0.0065,
-          "median_ahead": -0.0092,
-          "beat_share": 0.493,
-          "every_company": -0.0413,
-          "unpriced": 3,
-          "replayed": 69,
+          "count": 70,
+          "average": -0.0798,
+          "sp500": -0.0716,
+          "ahead": -0.0082,
+          "median_ahead": -0.014,
+          "beat_share": 0.486,
+          "every_company": -0.0406,
+          "unpriced": 2,
+          "replayed": 70,
           "verdict": "early",
           "verdict_from": "2027-05-25"
         }
@@ -1193,8 +1194,8 @@
         {
           "ticker": "ALB",
           "since": "2026-08-24",
-          "return": -0.4252,
-          "sp500": -0.0301
+          "return": -0.4397,
+          "sp500": -0.0389
         },
         {
           "ticker": "APP",
@@ -1205,8 +1206,8 @@
         {
           "ticker": "AR",
           "since": "2026-12-11",
-          "return": -0.0083,
-          "sp500": 0.0473
+          "return": -0.021,
+          "sp500": 0.0379
         },
         {
           "ticker": "CELH",
@@ -1271,44 +1272,44 @@
         {
           "ticker": "IDCC",
           "since": "2026-11-05",
-          "return": -0.0896,
-          "sp500": 0.0077
+          "return": -0.0877,
+          "sp500": -0.0014
         },
         {
           "ticker": "LRCX",
           "since": "2026-08-25",
-          "return": -0.4277,
-          "sp500": -0.0356
+          "return": -0.438,
+          "sp500": -0.0419
         },
         {
           "ticker": "MC",
           "since": "2026-09-23",
-          "return": -0.2252,
-          "sp500": -0.0328
+          "return": -0.2546,
+          "sp500": -0.0467
         },
         {
           "ticker": "MDB",
           "since": "2026-09-28",
-          "return": -0.1766,
-          "sp500": -0.03
+          "return": -0.1671,
+          "sp500": -0.0439
         },
         {
           "ticker": "MRVL",
           "since": "2026-08-25",
-          "return": -0.3339,
-          "sp500": -0.028
+          "return": -0.3449,
+          "sp500": -0.0419
         },
         {
           "ticker": "MTSI",
           "since": "2026-11-06",
-          "return": 0.1835,
-          "sp500": 0.01
+          "return": 0.1051,
+          "sp500": -0.0045
         },
         {
           "ticker": "MU",
           "since": "2026-08-24",
-          "return": -0.2198,
-          "sp500": -0.0301
+          "return": -0.2353,
+          "sp500": -0.0389
         },
         {
           "ticker": "PATH",
@@ -1325,14 +1326,14 @@
         {
           "ticker": "PGY",
           "since": "2026-08-24",
-          "return": -0.3566,
-          "sp500": -0.0301
+          "return": -0.3579,
+          "sp500": -0.0389
         },
         {
           "ticker": "RIGL",
           "since": "2026-12-15",
-          "return": 0.0292,
-          "sp500": 0.0728
+          "return": 0.012,
+          "sp500": 0.0631
         },
         {
           "ticker": "RMBS",
@@ -1349,8 +1350,8 @@
         {
           "ticker": "STX",
           "since": "2026-08-24",
-          "return": -0.2435,
-          "sp500": -0.0301
+          "return": -0.2387,
+          "sp500": -0.0389
         },
         {
           "ticker": "TRMB",
@@ -1361,8 +1362,8 @@
         {
           "ticker": "TWLO",
           "since": "2026-10-30",
-          "return": -0.1442,
-          "sp500": -0.0226
+          "return": -0.1365,
+          "sp500": -0.0314
         },
         {
           "ticker": "UBER",
@@ -1379,8 +1380,8 @@
         {
           "ticker": "WDC",
           "since": "2026-08-24",
-          "return": -0.195,
-          "sp500": -0.0301
+          "return": -0.1905,
+          "sp500": -0.0389
         },
         {
           "ticker": "WK",
@@ -1406,15 +1407,15 @@
           "verdict_from": "2027-03-25"
         },
         "3m": {
-          "count": 34,
+          "count": 35,
           "average": -0.1697,
-          "sp500": -0.0629,
-          "ahead": -0.1067,
-          "median_ahead": -0.091,
-          "beat_share": 0.294,
-          "every_company": -0.0343,
-          "unpriced": 1,
-          "replayed": 34,
+          "sp500": -0.0624,
+          "ahead": -0.1073,
+          "median_ahead": -0.0994,
+          "beat_share": 0.286,
+          "every_company": -0.033,
+          "unpriced": 0,
+          "replayed": 35,
           "verdict": "early",
           "verdict_from": "2027-05-25"
         }
@@ -1437,8 +1438,8 @@
         {
           "ticker": "BWA",
           "since": "2026-08-25",
-          "return": -0.237,
-          "sp500": -0.0332
+          "return": -0.245,
+          "sp500": -0.0419
         },
         {
           "ticker": "CHDN",
@@ -1449,8 +1450,8 @@
         {
           "ticker": "CHRD",
           "since": "2026-08-25",
-          "return": -0.1008,
-          "sp500": -0.0332
+          "return": -0.1119,
+          "sp500": -0.0419
         },
         {
           "ticker": "CROX",
@@ -1467,8 +1468,8 @@
         {
           "ticker": "DECK",
           "since": "2026-08-24",
-          "return": -0.1899,
-          "sp500": -0.0301
+          "return": -0.198,
+          "sp500": -0.0389
         },
         {
           "ticker": "DVA",
@@ -1485,8 +1486,8 @@
         {
           "ticker": "ENS",
           "since": "2026-08-24",
-          "return": -0.3144,
-          "sp500": -0.0301
+          "return": -0.3235,
+          "sp500": -0.0389
         },
         {
           "ticker": "ETSY",
@@ -1509,14 +1510,14 @@
         {
           "ticker": "FTDR",
           "since": "2026-08-24",
-          "return": 0.0521,
-          "sp500": -0.0301
+          "return": 0.0461,
+          "sp500": -0.0389
         },
         {
           "ticker": "FTI",
           "since": "2026-09-14",
-          "return": -0.1364,
-          "sp500": -0.0268
+          "return": -0.1512,
+          "sp500": -0.0356
         },
         {
           "ticker": "FTV",
@@ -1527,8 +1528,8 @@
         {
           "ticker": "GNTX",
           "since": "2026-08-24",
-          "return": -0.1533,
-          "sp500": -0.0301
+          "return": -0.1639,
+          "sp500": -0.0389
         },
         {
           "ticker": "HGV",
@@ -1539,86 +1540,86 @@
         {
           "ticker": "HRB",
           "since": "2026-08-25",
-          "return": -0.1011,
-          "sp500": -0.0332
+          "return": -0.1169,
+          "sp500": -0.0419
         },
         {
           "ticker": "KR",
           "since": "2026-08-25",
           "return": 0.1741,
-          "sp500": -0.0332
+          "sp500": -0.0419
         },
         {
           "ticker": "LAD",
           "since": "2026-08-25",
-          "return": -0.2254,
-          "sp500": -0.028
+          "return": -0.2535,
+          "sp500": -0.0419
         },
         {
           "ticker": "LOPE",
           "since": "2026-08-24",
-          "return": -0.2473,
-          "sp500": -0.0301
+          "return": -0.2721,
+          "sp500": -0.0389
         },
         {
           "ticker": "LVS",
           "since": "2026-08-25",
-          "return": -0.2289,
-          "sp500": -0.028
+          "return": -0.2449,
+          "sp500": -0.0419
         },
         {
           "ticker": "MAT",
           "since": "2026-08-25",
-          "return": -0.0764,
-          "sp500": -0.028
+          "return": -0.0968,
+          "sp500": -0.0419
         },
         {
           "ticker": "MIDD",
           "since": "2026-08-25",
-          "return": 0.16,
-          "sp500": -0.028
+          "return": 0.1339,
+          "sp500": -0.0419
         },
         {
           "ticker": "MPC",
           "since": "2026-08-24",
-          "return": 0.0441,
-          "sp500": -0.0301
+          "return": 0.0429,
+          "sp500": -0.0389
         },
         {
           "ticker": "MTCH",
           "since": "2026-08-24",
-          "return": 0.0197,
-          "sp500": -0.0301
+          "return": 0.0233,
+          "sp500": -0.0389
         },
         {
           "ticker": "MUSA",
           "since": "2026-10-30",
-          "return": -0.0861,
-          "sp500": -0.0173
+          "return": -0.0718,
+          "sp500": -0.0314
         },
         {
           "ticker": "NVR",
           "since": "2026-12-15",
-          "return": -0.0175,
-          "sp500": 0.0785
+          "return": -0.0486,
+          "sp500": 0.0631
         },
         {
           "ticker": "OC",
           "since": "2026-11-18",
-          "return": 0.146,
-          "sp500": 0.017
+          "return": 0.1223,
+          "sp500": 0.0024
         },
         {
           "ticker": "ON",
           "since": "2026-08-25",
-          "return": -0.0386,
-          "sp500": -0.028
+          "return": -0.073,
+          "sp500": -0.0419
         },
         {
           "ticker": "PCTY",
           "since": "2026-11-10",
-          "return": 0.0227,
-          "sp500": -0.015
+          "return": 0.0242,
+          "sp500": -0.0239
         },
         {
           "ticker": "POST",
@@ -1647,20 +1648,20 @@
         {
           "ticker": "THC",
           "since": "2026-08-24",
-          "return": 0.1116,
-          "sp500": -0.0301
+          "return": 0.106,
+          "sp500": -0.0389
         },
         {
           "ticker": "UHS",
           "since": "2026-10-30",
-          "return": 0.1264,
-          "sp500": -0.0226
+          "return": 0.1089,
+          "sp500": -0.0314
         },
         {
           "ticker": "VLO",
           "since": "2026-08-24",
-          "return": 0.0866,
-          "sp500": -0.0301
+          "return": 0.0792,
+          "sp500": -0.0389
         },
         {
           "ticker": "WEX",
@@ -1671,8 +1672,8 @@
         {
           "ticker": "YETI",
           "since": "2026-11-13",
-          "return": -0.1786,
-          "sp500": -0.0208
+          "return": -0.2019,
+          "sp500": -0.0297
         },
         {
           "ticker": "ZD",
@@ -1704,15 +1705,15 @@
           "verdict_from": "2027-03-25"
         },
         "3m": {
-          "count": 54,
-          "average": -0.0048,
-          "sp500": -0.064,
-          "ahead": 0.0592,
-          "median_ahead": 0.0463,
-          "beat_share": 0.611,
-          "every_company": -0.042,
+          "count": 55,
+          "average": -0.0034,
+          "sp500": -0.0635,
+          "ahead": 0.0602,
+          "median_ahead": 0.0506,
+          "beat_share": 0.618,
+          "every_company": -0.0413,
           "unpriced": 1,
-          "replayed": 54,
+          "replayed": 55,
           "verdict": "early",
           "verdict_from": "2027-05-25"
         }
@@ -1729,8 +1730,8 @@
         {
           "ticker": "BBY",
           "since": "2026-12-24",
-          "return": 0.0267,
-          "sp500": -0.0053
+          "return": 0.0158,
+          "sp500": -0.0143
         },
         {
           "ticker": "BIRK",
@@ -1741,14 +1742,14 @@
         {
           "ticker": "CNA",
           "since": "2026-08-24",
-          "return": -0.058,
-          "sp500": -0.0301
+          "return": -0.0584,
+          "sp500": -0.0389
         },
         {
           "ticker": "COLM",
           "since": "2026-08-24",
           "return": 0.1178,
-          "sp500": -0.0301
+          "sp500": -0.0389
         },
         {
           "ticker": "DDS",
@@ -1771,8 +1772,8 @@
         {
           "ticker": "ENS",
           "since": "2026-12-18",
-          "return": -0.0505,
-          "sp500": 0.0122
+          "return": -0.0632,
+          "sp500": 0.0031
         },
         {
           "ticker": "EPAM",
@@ -1783,8 +1784,8 @@
         {
           "ticker": "EXEL",
           "since": "2026-08-24",
-          "return": 0.2445,
-          "sp500": -0.0301
+          "return": 0.2395,
+          "sp500": -0.0389
         },
         {
           "ticker": "FDS",
@@ -1795,8 +1796,8 @@
         {
           "ticker": "FSLR",
           "since": "2026-08-24",
-          "return": -0.286,
-          "sp500": -0.0301
+          "return": -0.3006,
+          "sp500": -0.0389
         },
         {
           "ticker": "GFS",
@@ -1813,110 +1814,110 @@
         {
           "ticker": "HALO",
           "since": "2026-11-06",
-          "return": -0.0044,
-          "sp500": 0.0046
+          "return": -0.0057,
+          "sp500": -0.0045
         },
         {
           "ticker": "HLNE",
           "since": "2026-12-29",
-          "return": null,
-          "sp500": null
+          "return": 0.0,
+          "sp500": 0.0
         },
         {
           "ticker": "HRB",
           "since": "2026-11-10",
-          "return": -0.0572,
-          "sp500": -0.015
+          "return": -0.0737,
+          "sp500": -0.0239
         },
         {
           "ticker": "IDCC",
           "since": "2026-08-24",
-          "return": -0.2352,
-          "sp500": -0.0301
+          "return": -0.2336,
+          "sp500": -0.0389
         },
         {
           "ticker": "ITRI",
           "since": "2026-08-24",
-          "return": 0.0146,
-          "sp500": -0.0301
+          "return": 0.0048,
+          "sp500": -0.0389
         },
         {
           "ticker": "KNSL",
           "since": "2026-08-24",
-          "return": 0.0363,
-          "sp500": -0.0301
+          "return": 0.031,
+          "sp500": -0.0389
         },
         {
           "ticker": "LOPE",
           "since": "2026-11-25",
-          "return": -0.03,
-          "sp500": 0.0307
+          "return": -0.062,
+          "sp500": 0.0213
         },
         {
           "ticker": "LPX",
           "since": "2026-11-18",
-          "return": -0.0788,
-          "sp500": 0.017
+          "return": -0.1033,
+          "sp500": 0.0024
         },
         {
           "ticker": "LRN",
           "since": "2026-08-24",
-          "return": -0.0547,
-          "sp500": -0.0301
+          "return": -0.0882,
+          "sp500": -0.0389
         },
         {
           "ticker": "LULU",
           "since": "2026-09-11",
-          "return": -0.012,
-          "sp500": -0.0311
+          "return": -0.0112,
+          "sp500": -0.0399
         },
         {
           "ticker": "MHK",
           "since": "2026-08-24",
-          "return": 0.0063,
-          "sp500": -0.0249
+          "return": -0.0102,
+          "sp500": -0.0389
         },
         {
           "ticker": "MMS",
           "since": "2026-08-24",
-          "return": 0.0375,
-          "sp500": -0.0249
+          "return": 0.0365,
+          "sp500": -0.0389
         },
         {
           "ticker": "MTG",
           "since": "2026-11-25",
-          "return": -0.0463,
-          "sp500": 0.0307
+          "return": -0.0597,
+          "sp500": 0.0213
         },
         {
           "ticker": "NOV",
           "since": "2026-08-24",
-          "return": -0.091,
-          "sp500": -0.0249
+          "return": -0.1037,
+          "sp500": -0.0389
         },
         {
           "ticker": "NVR",
           "since": "2026-11-11",
-          "return": -0.1733,
-          "sp500": -0.0226
+          "return": -0.1994,
+          "sp500": -0.0366
         },
         {
           "ticker": "NYT",
           "since": "2026-10-12",
-          "return": 0.1973,
-          "sp500": -0.0456
+          "return": 0.1914,
+          "sp500": -0.0593
         },
         {
           "ticker": "OLED",
           "since": "2026-09-25",
-          "return": -0.0014,
-          "sp500": -0.0372
+          "return": -0.033,
+          "sp500": -0.051
         },
         {
           "ticker": "OLLI",
           "since": "2026-08-24",
-          "return": 0.2972,
-          "sp500": -0.0249
+          "return": 0.311,
+          "sp500": -0.0389
         },
         {
           "ticker": "PATH",
@@ -1933,8 +1934,8 @@
         {
           "ticker": "PGY",
           "since": "2026-08-24",
-          "return": -0.3566,
-          "sp500": -0.0301
+          "return": -0.3579,
+          "sp500": -0.0389
         },
         {
           "ticker": "PODD",
@@ -1969,8 +1970,8 @@
         {
           "ticker": "RIGL",
           "since": "2026-08-24",
-          "return": -0.1622,
-          "sp500": -0.0301
+          "return": -0.1762,
+          "sp500": -0.0389
         },
         {
           "ticker": "SAM",
@@ -1999,20 +2000,20 @@
         {
           "ticker": "SPB",
           "since": "2026-08-24",
-          "return": -0.2294,
-          "sp500": -0.0301
+          "return": -0.2468,
+          "sp500": -0.0389
         },
         {
           "ticker": "TDC",
           "since": "2026-08-24",
-          "return": 0.1898,
-          "sp500": -0.0301
+          "return": 0.2022,
+          "sp500": -0.0389
         },
         {
           "ticker": "TDW",
           "since": "2026-08-24",
-          "return": -0.2181,
-          "sp500": -0.0301
+          "return": -0.2354,
+          "sp500": -0.0389
         },
         {
           "ticker": "TROW",
@@ -2029,8 +2030,8 @@
         {
           "ticker": "YETI",
           "since": "2026-08-24",
-          "return": -0.2529,
-          "sp500": -0.0301
+          "return": -0.2741,
+          "sp500": -0.0389
         },
         {
           "ticker": "YOU",
@@ -2055,7 +2056,7 @@
           "ahead": -0.033,
           "median_ahead": -0.0582,
           "beat_share": 0.347,
-          "every_company": -0.0336,
+          "every_company": -0.0335,
           "unpriced": 2,
           "replayed": 95,
           "verdict": "early",
@@ -2087,8 +2088,8 @@
         {
           "ticker": "CBOE",
           "since": "2026-10-22",
-          "return": 0.1591,
-          "sp500": -0.0331
+          "return": 0.1667,
+          "sp500": -0.0418
         },
         {
           "ticker": "DGX",
@@ -2105,8 +2106,8 @@
         {
           "ticker": "EXEL",
           "since": "2026-08-24",
-          "return": 0.2445,
-          "sp500": -0.0301
+          "return": 0.2395,
+          "sp500": -0.0389
         },
         {
           "ticker": "HCA",
@@ -2117,8 +2118,8 @@
         {
           "ticker": "MO",
           "since": "2026-09-01",
-          "return": 0.0989,
-          "sp500": -0.0227
+          "return": 0.0967,
+          "sp500": -0.0367
         },
         {
           "ticker": "REGN",
@@ -2135,14 +2136,8 @@
         {
           "ticker": "TRV",
           "since": "2026-08-24",
-          "return": 0.046,
-          "sp500": -0.0301
-        },
-        {
-          "ticker": "UHS",
-          "since": "2026-12-24",
-          "return": 0.0013,
-          "sp500": -0.0053
+          "return": 0.0385,
+          "sp500": -0.0389
         },
         {
           "ticker": "WRB",
@@ -2161,7 +2156,7 @@
           "ahead": -0.005,
           "median_ahead": -0.0155,
           "beat_share": 0.426,
-          "every_company": -0.0258,
+          "every_company": -0.0257,
           "unpriced": 1,
           "replayed": 115,
           "verdict": "early",
@@ -2174,7 +2169,7 @@
           "ahead": 0.0461,
           "median_ahead": 0.0644,
           "beat_share": 0.647,
-          "every_company": -0.048,
+          "every_company": -0.0479,
           "unpriced": 3,
           "replayed": 51,
           "verdict": "early",
@@ -2211,56 +2206,92 @@
         {
           "ticker": "DPZ",
           "since": "2026-12-29",
-          "return": null,
-          "sp500": null
+          "return": 0.0,
+          "sp500": 0.0
         },
         {
           "ticker": "DXCM",
           "since": "2026-11-02",
-          "return": -0.031,
-          "sp500": -0.0179
+          "return": -0.0324,
+          "sp500": -0.0267
         },
         {
           "ticker": "GEV",
           "since": "2026-12-29",
-          "return": null,
-          "sp500": null
+          "return": 0.0,
+          "sp500": 0.0
+        },
+        {
+          "ticker": "GMED",
+          "since": "2026-10-19",
+          "return": 0.0493,
+          "sp500": -0.045
         },
         {
           "ticker": "HRL",
           "since": "2026-12-24",
           "return": 0.0043,
-          "sp500": -0.0053
+          "sp500": -0.0143
         },
         {
           "ticker": "INVH",
           "since": "2026-12-07",
           "return": -0.0011,
-          "sp500": 0.0243
+          "sp500": 0.015
         },
         {
           "ticker": "KMX",
           "since": "2026-12-22",
           "return": 0.0338,
-          "sp500": 0.0104
+          "sp500": 0.0012
         },
         {
-          "ticker": "MC",
-          "since": "2026-12-24",
-          "return": 0.0,
-          "sp500": 0.0
+          "ticker": "LAD",
+          "since": "2026-12-02",
+          "return": -0.0597,
+          "sp500": -0.0093
+        },
+        {
+          "ticker": "LSCC",
+          "since": "2026-12-17",
+          "return": -0.0088,
+          "sp500": 0.0179
+        },
+        {
+          "ticker": "LYFT",
+          "since": "2026-12-09",
+          "return": -0.0216,
+          "sp500": 0.01
+        },
+        {
+          "ticker": "MAT",
+          "since": "2026-12-22",
+          "return": -0.0129,
+          "sp500": 0.0012
         },
         {
           "ticker": "MCHP",
           "since": "2026-12-07",
-          "return": 0.1113,
-          "sp500": 0.0298
+          "return": 0.0882,
+          "sp500": 0.015
+        },
+        {
+          "ticker": "NCLH",
+          "since": "2026-12-30",
+          "return": null,
+          "sp500": null
         },
         {
           "ticker": "NSIT",
           "since": "2026-10-23",
-          "return": -0.0099,
-          "sp500": -0.0228
+          "return": 0.0147,
+          "sp500": -0.0368
+        },
+        {
+          "ticker": "NVDA",
+          "since": "2026-12-30",
+          "return": null,
+          "sp500": null
         },
         {
           "ticker": "ONTO",
@@ -2271,8 +2302,8 @@
         {
           "ticker": "ORCL",
           "since": "2026-12-17",
-          "return": -0.0017,
-          "sp500": 0.0327
+          "return": -0.0568,
+          "sp500": 0.0179
         },
         {
           "ticker": "PBF",
@@ -2283,8 +2314,8 @@
         {
           "ticker": "PGY",
           "since": "2026-12-07",
-          "return": -0.0459,
-          "sp500": 0.0243
+          "return": -0.0479,
+          "sp500": 0.015
         },
         {
           "ticker": "PII",
@@ -2325,14 +2356,8 @@
         {
           "ticker": "RJF",
           "since": "2026-12-22",
-          "return": -0.0029,
-          "sp500": 0.0104
-        },
-        {
-          "ticker": "RVMD",
-          "since": "2026-11-10",
-          "return": -0.0938,
-          "sp500": -0.015
+          "return": -0.013,
+          "sp500": 0.0012
         },
         {
           "ticker": "SPG",
@@ -2371,44 +2396,38 @@
           "sp500": 0.0785
         },
         {
-          "ticker": "WDC",
-          "since": "2026-12-04",
-          "return": 0.1116,
-          "sp500": 0.0145
-        },
-        {
           "ticker": "WSFS",
           "since": "2026-12-10",
           "return": -0.041,
           "sp500": 0.0556
         }
       ],
-      "matched": 391,
+      "matched": 393,
       "since": "2026-08-31",
       "horizons": {
         "1m": {
-          "count": 258,
-          "average": 0.0013,
-          "sp500": -0.0343,
-          "ahead": 0.0355,
-          "median_ahead": 0.0336,
-          "beat_share": 0.612,
-          "every_company": 0.0,
-          "unpriced": 7,
-          "replayed": 258,
+          "count": 259,
+          "average": 0.0006,
+          "sp500": -0.0341,
+          "ahead": 0.0347,
+          "median_ahead": 0.0323,
+          "beat_share": 0.61,
+          "every_company": -0.0,
+          "unpriced": 11,
+          "replayed": 259,
           "verdict": "early",
           "verdict_from": "2027-04-02"
         },
         "3m": {
-          "count": 21,
-          "average": -0.049,
-          "sp500": -0.0476,
-          "ahead": -0.0014,
-          "median_ahead": -0.0078,
-          "beat_share": 0.476,
-          "every_company": -0.0045,
-          "unpriced": 4,
-          "replayed": 21,
+          "count": 22,
+          "average": -0.0399,
+          "sp500": -0.0477,
+          "ahead": 0.0077,
+          "median_ahead": 0.0037,
+          "beat_share": 0.5,
+          "every_company": -0.0042,
+          "unpriced": 6,
+          "replayed": 22,
           "verdict": "early",
           "verdict_from": "2027-06-02"
         }
@@ -2419,8 +2438,8 @@
         {
           "ticker": "AXGN",
           "since": "2026-11-27",
-          "return": 0.1034,
-          "sp500": 0.0142
+          "return": 0.1115,
+          "sp500": 0.005
         },
         {
           "ticker": "CCI",
@@ -2473,26 +2492,14 @@
         {
           "ticker": "HELE",
           "since": "2026-11-04",
-          "return": -0.0429,
-          "sp500": -0.0367
+          "return": -0.0675,
+          "sp500": -0.0454
         },
         {
           "ticker": "INSM",
           "since": "2026-11-24",
           "return": 0.0008,
-          "sp500": 0.0277
-        },
-        {
-          "ticker": "LIVN",
-          "since": "2026-12-07",
-          "return": -0.0252,
-          "sp500": 0.0298
-        },
-        {
-          "ticker": "NCLH",
-          "since": "2026-12-03",
-          "return": -0.0315,
-          "sp500": -0.0032
+          "sp500": 0.0184
         },
         {
           "ticker": "PLNT",
@@ -2523,7 +2530,7 @@
           "ahead": -0.0495,
           "median_ahead": -0.037,
           "beat_share": 0.353,
-          "every_company": -0.0374,
+          "every_company": -0.0373,
           "unpriced": 1,
           "replayed": 51,
           "verdict": "early",
@@ -2549,8 +2556,8 @@
         {
           "ticker": "AMKR",
           "since": "2026-10-28",
-          "return": -0.2838,
-          "sp500": -0.0436
+          "return": -0.2933,
+          "sp500": -0.0522
         },
         {
           "ticker": "BRKR",
@@ -2573,26 +2580,26 @@
         {
           "ticker": "LEN",
           "since": "2026-08-28",
-          "return": -0.2684,
-          "sp500": -0.0323
+          "return": -0.2977,
+          "sp500": -0.0462
         },
         {
           "ticker": "LPX",
           "since": "2026-08-28",
-          "return": -0.0317,
-          "sp500": -0.0323
+          "return": -0.0575,
+          "sp500": -0.0462
         },
         {
           "ticker": "NEOG",
           "since": "2026-08-28",
-          "return": -0.0789,
-          "sp500": -0.0323
+          "return": -0.1304,
+          "sp500": -0.0462
         },
         {
           "ticker": "NWL",
           "since": "2026-09-03",
-          "return": -0.0811,
-          "sp500": -0.0371
+          "return": -0.0574,
+          "sp500": -0.0509
         },
         {
           "ticker": "SWKS",
@@ -2648,8 +2655,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "7c94491e4156adaa74ab536ef7bf42771017a5a5",
+    "git_commit_sha": "429193f29caef9b121750ba775a79745f8d5c628",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-30T19:26:11.055482+00:00"
+    "generated_at": "2026-12-31T05:49:33.528989+00:00"
   }
 }

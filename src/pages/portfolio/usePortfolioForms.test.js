@@ -331,9 +331,9 @@ describe('submitTrade (the sticky trade bar)', () => {
   it('buys as a new lot dated when the buy actually happened', async () => {
     const { result, portfolio } = setup({ positions: [] })
     await act(async () => {
-      await result.current.submitTrade({ side: 'buy', ticker: 'lulu', shares: '2', price: '150', date: '2026-09-08' })
+      await result.current.submitTrade({ side: 'buy', ticker: 'lulu', shares: '2', price: '150', date: '2026-09-08', plan: { id: 'a', due: '2026-10-01' } })
     })
-    expect(portfolio.addPosition).toHaveBeenCalledWith('LULU', 2, 150, '2026-09-08', 'share')
+    expect(portfolio.addPosition).toHaveBeenCalledWith('LULU', 2, 150, '2026-09-08', 'share', { id: 'a', due: '2026-10-01' })
   })
 
   it('rejects a zero or missing quantity before writing anything', async () => {

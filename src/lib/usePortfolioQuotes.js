@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from './FirebaseAuthContext'
+import { DEMO_REFRESH_MESSAGE } from './demo/demoAccount.js'
 
 const storageKey = (userId) => `valuesignal.portfolioQuotes.${userId}`
 
@@ -36,6 +37,7 @@ export function usePortfolioQuotes(symbols) {
 
   const requestRefresh = async () => {
     if (!currentUser || state.refreshing) return
+    if (currentUser.isDemo) { setState((current) => ({ ...current, message: DEMO_REFRESH_MESSAGE })); return }
     const requested = [...new Set(symbols
       .map((symbol) => String(symbol || '').trim().toUpperCase())
       .filter(Boolean))]
@@ -93,7 +95,7 @@ export function usePortfolioQuotes(symbols) {
   // is open. This one immediate request keeps the visible holding cards current on arrival;
   // manual refresh remains available without creating a second browser-owned timer.
   useEffect(() => {
-    if (!currentUser || !tickerKey) return undefined
+    if (!currentUser || currentUser.isDemo || !tickerKey) return undefined
     requestRefresh()
     return undefined
     // Ticker membership is the refresh boundary. requestRefresh itself changes identity as

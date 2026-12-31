@@ -4,12 +4,14 @@ import Sparkline from '../../components/Sparkline'
 import InfoTag from '../../components/InfoTag.jsx'
 import CompanySky from '../../components/CompanySky.jsx'
 import CompanyLogo from '../../components/CompanyLogo.jsx'
+import { moveTone } from '../../lib/moveTone.js'
+import { PlanClock } from './HoldingPlan.jsx'
 import { MobileSheet } from '../../components/MobileSheet.jsx'
 import { money, signedPct } from './format.js'
 import { Move, StopLossNote } from './PortfolioBits.jsx'
 
 /** One holding. Collapsed to identity + today's move under "Essential only". */
-export default function HoldingCard({ pos, essentialOnly, forms, onSelectStock, lotCount = 1 }) {
+export default function HoldingCard({ pos, essentialOnly, forms, onSelectStock, lotCount = 1, monthly = null }) {
   const {
     editingId, editForm, setEditForm, editSaving, startEdit, cancelEdit, saveEdit,
     sellingId, startSell, removingId, handleRemove, startLotSell,
@@ -18,10 +20,10 @@ export default function HoldingCard({ pos, essentialOnly, forms, onSelectStock, 
   const selling = sellingId === pos.id
 
   return (
-    <article className={`portfolio-stock-tile ${pos.dayMove?.pct == null ? 'tone-flat' : pos.dayMove.pct >= 0 ? 'tone-up' : 'tone-down'}`}>
+    <article className={`portfolio-stock-tile ${pos.dayMove?.pct == null ? 'tone-flat' : pos.dayMove.pct >= 0 ? 'tone-up' : 'tone-down'}`} style={{ '--sky-ink': moveTone(pos.dayMove?.pct).ink }}>
       <button type="button" className="portfolio-stock-primary" onClick={() => pos.priceInfo && onSelectStock(pos)} disabled={!pos.priceInfo}
         aria-label={`${pos.ticker}, ${signedPct(pos.dayMove?.pct, 2)} today, ${pos.currentPrice == null ? 'price unavailable' : `${money(pos.currentPrice, 2)} per share`}${pos.priceInfo ? '. Open research' : ''}`}>
-        <CompanySky company={pos.priceInfo || pos} className="holding-sky" />
+        <CompanySky company={pos.priceInfo || pos} move={pos.dayMove?.pct ?? null} className="holding-sky" />
         <span className="portfolio-stock-identity">
           <CompanyLogo company={pos.priceInfo || pos} size={26} />
           <span><strong>{pos.ticker}</strong><small title={pos.priceInfo?.name || 'Coverage pending'}>{pos.priceInfo?.name || 'Coverage pending'}</small></span>
@@ -31,6 +33,8 @@ export default function HoldingCard({ pos, essentialOnly, forms, onSelectStock, 
           <small>{pos.currentPrice == null ? 'Price pending' : money(pos.currentPrice, 2)}</small>
         </span>
       </button>
+
+      {!editing && !selling && <PlanClock position={pos} monthly={monthly} forms={forms} />}
 
       {/* Essential-only is the default view, and it used to hide the details block that held
           every action -- so the common case was a holding you could look at but not trade.
