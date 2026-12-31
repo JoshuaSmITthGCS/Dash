@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, getDoc, setDoc } from './cloudStore.js'
 import { db } from './firebase.js'
 import { useAuth } from './FirebaseAuthContext.jsx'
 import { planAlert } from './holdingPlans.js'
