@@ -1240,10 +1240,9 @@ def announcement_return(closes, age_sessions, market_returns=None):
     floor screens for size largely because two of the five original legs need analyst data,
     and this leg is the part of the answer that does not require relaxing the floor.
 
-    ``age_sessions`` is sessions elapsed since the release, from the same
-    ``announcement_age_trading_days`` anchor the SUE leg is aged on, so a period with no
-    resolvable release datetime scores nothing here either rather than falling back to the
-    filing date.
+    ``age_sessions`` is sessions elapsed since the company's newest Item 2.02 release, which
+    can be a quarter ahead of the one the SUE leg is aged on. A company with no release on
+    file scores nothing here rather than falling back to the filing date.
 
     The window spans the close before the announcement to the close one session after it, so
     it needs at least one completed session after the release. An announcement that fired
@@ -1344,7 +1343,8 @@ def swing_factors(row, closes=None, volumes=None, config=None, sue=None, market_
     estimates = row.get("estimate_detail") or {}
     surprise, pead_status = pead_factor(sue, config)
     volatility = realized_volatility(closes)
-    age = (sue or {}).get("age_trading_days")
+    # The newest release, which can be a quarter ahead of the one the surprise was built from.
+    age = (sue or {}).get("announcement_age_trading_days", (sue or {}).get("age_trading_days"))
     # Deliberately ungated here. The window this leg is allowed to look back over is a *tier*
     # decision, not a factor decision: the 3-day book wants an announcement from this week and
     # the 13-week book wants the whole drift window. Factors are built once per row and shared

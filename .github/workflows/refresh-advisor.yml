@@ -467,6 +467,10 @@ jobs:
         if: steps.refresh_window.outputs.should_run == 'true'
         # Must follow the track record build, whose price history and dates it reads.
         run: python pipeline/build_screen_lab.py || echo "::warning::Screen lab build failed; keeping the previous files"
+      - name: Check which themes are broadening and how their picks did
+        if: steps.refresh_window.outputs.should_run == 'true'
+        # Must follow the track record build, whose price history it reads.
+        run: python pipeline/build_theme_check.py || echo "::warning::Theme check failed; keeping the previous file"
       - name: Update the strategy lab prices
         if: steps.refresh_window.outputs.should_run == 'true'
         # Publishes at most once a week. The first run also downloads history for companies

@@ -101,3 +101,16 @@ the three options lists, then save up to five trials per score in the browser.
 The per-screen files in `public/data/validation/*_metrics.json` used to count every daily snapshot
 as a monthly period, so four months of heavily overlapping readings passed the 24-period gate. They
 now count one reading per calendar month. The options file already counted separate weeks.
+
+## Themes: broadening, and whether the picks work
+
+`pipeline/build_theme_check.py` publishes `validation/theme_check.json`. Themes have no weights to
+try, so they appear on the Live validation and theme pages only for these two questions. The card
+lists a theme when either answer is yes and folds the others away.
+
+- **Broadening:** at least half of its current eligible companies beat the S&P 500 over the last 21
+  sessions, and at least two more of them than over the 21 sessions before. The same companies are
+  counted each time. This differs from the "broadening" trend label, which reads one day.
+- **Picks doing well:** the five highest-ranked eligible names on the day each 21-session stretch
+  began, equal amounts, after costs. It takes three stretches, an average ahead of the S&P 500, and
+  more than half of the stretches ahead. Three stretches can still be luck.

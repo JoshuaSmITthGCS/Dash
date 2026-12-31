@@ -17,7 +17,9 @@ resolved on 90%, and the page has to be able to say which it is showing.
 from datetime import datetime, timezone
 
 from common import LOG, load_json, save_json
-from edgar_sue import ANNOUNCEMENT_ANCHOR_NOTE, announcement_age_trading_days, sue_for
+from earnings_release import latest_release
+from edgar_sue import (ANNOUNCEMENT_ANCHOR_NOTE, _ticker_to_cik, announcement_age_trading_days,
+                       sue_for)
 from market_regime import regime_gate as compute_market_regime_gate
 from peer_groups import peer_group
 import swing_pit_store
@@ -64,7 +66,13 @@ def publishable(scored):
     return sorted(keep, key=lambda row: row["score"], reverse=True)[:PUBLISH_LIMIT]
 
 
-def resolve_sue(ticker, as_of, sessions, sue_for=sue_for):
+def newest_release(ticker, as_of):
+    """The company's latest earnings release, whether or not its quarter is on file yet."""
+    cik = _ticker_to_cik().get(str(ticker).upper())
+    return latest_release(cik, as_of) if cik else None
+
+
+def resolve_sue(ticker, as_of, sessions, sue_for=sue_for, newest_release=newest_release):
     """The row's standardized unexpected earnings, with its drift window aged in sessions.
 
     Reads the EDGAR point-in-time store rather than the advisor snapshot's `earnings_surprise`
@@ -76,12 +84,21 @@ def resolve_sue(ticker, as_of, sessions, sue_for=sue_for):
     which comes from Form 8-K Item 2.02 and is independent of the 10-Q filing date. A row
     whose release does not resolve gets no age, and pead_factor drops it. Nothing here
     substitutes the filing date for the missing anchor.
+
+    The announcement-return leg is aged separately, on the newest release. It needs only
+    prices and the release timestamp, and the quarter behind a new release takes up to a month
+    to reach the fundamentals store. Tying it to the surprise's quarter left the 3-day list,
+    which requires an announcement from the last 5 sessions, with nothing to choose from.
     """
-    sue = sue_for(ticker, as_of)
-    if not sue:
+    sue = sue_for(ticker, as_of) or {}
+    newest = newest_release(ticker, as_of) or {}
+    if not sue and not newest:
         return None
-    return {**sue, "age_trading_days": announcement_age_trading_days(
-        sue.get("release_datetime"), sessions)}
+    return {**sue,
+            "age_trading_days": announcement_age_trading_days(
+                sue.get("release_datetime"), sessions),
+            "announcement_age_trading_days": announcement_age_trading_days(
+                newest.get("release_datetime"), sessions)}
 
 
 def build_rows(universe, entry_for=None, observations=None, as_of=None, sue_resolver=resolve_sue,

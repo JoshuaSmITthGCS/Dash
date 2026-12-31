@@ -409,3 +409,21 @@ def test_the_collector_prefers_the_acceptance_timestamp_over_the_event_date():
     assert records[0]["release_datetime"].startswith("2036-01-20T16:05:31")
     # The period end is left None rather than guessed from the event date.
     assert records[0]["period_end"] is None
+
+
+def test_the_latest_release_needs_no_quarter_and_dates_a_correction_by_its_first_filing(tmp_path):
+    releases = tmp_path / "earnings_releases.jsonl"
+    releases.write_text("".join(json.dumps({
+        "cik": "0000000001", "release_datetime": f"{day}T16:05:00-05:00", "period_end": None,
+        "accession": day, "form": "8-K", "items": "2.02",
+    }) + "\n" for day in ("2034-10-20", "2035-01-20", "2035-01-23")), encoding="utf-8")
+    earnings_release.reset_cache()
+
+    def released(as_of):
+        found = earnings_release.latest_release("1", as_of, path=str(releases))
+        return found and found["release_date"]
+
+    assert released("2035-02-01") == "2035-01-20"
+    # Nothing filed after the scoring date is visible.
+    assert released("2035-01-19") == "2034-10-20"
+    assert released("2034-10-19") is None
