@@ -476,3 +476,42 @@ export function picksNow(lab, input) {
   if (rule.index) return null
   return { date: lab.months[month], picks: pick(lab, month, rule) }
 }
+
+// Below: what the Best buys card on Home needs, worked out when a list is made.
+
+const round = (value) => value == null || !Number.isFinite(value) ? null : Number(value.toFixed(4))
+
+/** The figures behind a pick, all from the month-end it was picked on. Gains are fractions. */
+export function pickFacts(company, month, rule) {
+  const gain = (from, to = 0) => {
+    const start = company.close[month - from]
+    const end = company.close[month - to]
+    return start && end ? round(end / start - 1) : null
+  }
+  const fact = (key) => company.facts?.[key]?.[month] ?? null
+  const lookback = rule.lookback ?? DEFAULT_RULE.lookback
+  return {
+    months: lookback, skipped: rule.skip ?? 0, gain: gain(lookback, rule.skip ?? 0), last_month: gain(1),
+    swing: company.vol[month], under_high: company.high[month],
+    checks: fact('fscore'), profitable: fact('ey') == null ? null : fact('ey') > 0,
+    sales: fact('sales') == null ? null : round(fact('sales') / 1000),
+  }
+}
+
+/**
+ * How every past list did over its full holding period, whichever month it was bought in. The
+ * plain backtest only sees the lists of one starting month, which is few for a six-month hold.
+ */
+export function everyStart(lab, input) {
+  const hold = input.hold ?? DEFAULT_RULE.hold
+  const periods = Array.from({ length: hold }, (_, index) => backtest(lab, { ...input, start: index + 1 }))
+    .flatMap((result) => result?.periods ?? [])
+    .filter((period) => !period.open && period.picks.length)
+  if (!periods.length) return null
+  const typical = (key) => round(median(periods.map((period) => period[key])))
+  return {
+    lists: periods.length, beat: periods.filter((period) => period.change > period.market).length,
+    lost: periods.filter((period) => period.change < 0).length,
+    typical: typical('change'), typical_market: typical('market'), worst: round(Math.min(...periods.map((period) => period.change))),
+  }
+}

@@ -100,3 +100,19 @@ month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and
 - The default rule (top 3 by 6-month gain, 20% trailing stop) picks from companies that still exist,
   so its past is flattered, and one GameStop trade in January 2021 is much of its total. Its graded
   lists apply the trailing stop to daily closes; the shadow record does not.
+
+## Best buys on Home
+
+The Best buys card shows the Monthly buys rules that carry a `horizon` in
+`pipeline/config/monthly_picks.json`: 1, 3 and 6 months, plus Josh's momentum rule. They are ordinary
+Monthly buys rules, so they are graded, never rewritten and followed in Shadow portfolios like the rest.
+
+- About 40 combinations of sort and filter were tried at each hold on 2026-12-30, five stocks each from the
+  500 most traded. Rules that rank on value, quality, F-score, the research score or the last earnings
+  move mostly trailed the S&P 500 at these holds. Buying past winners, limited to profitable or
+  financially strong companies, did best. The three rules were picked from that search, so expect less.
+- All four lists lean on past gains, so they can fall together.
+- `every_start` counts every past list over its full hold, whichever month it was bought in. Lists held
+  longer than a month overlap, so 100 of them are not 100 separate tests.
+- `facts` on each pick are the figures from the signal date. `src/lib/bestBuys.js` turns them into the
+  reasons and warnings on the card.
