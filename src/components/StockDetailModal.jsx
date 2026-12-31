@@ -195,7 +195,7 @@ export function InsideInformationView({ info }) {
   )
 }
 
-export default function StockDetailModal({ stock: suppliedStock, onClose, benchmarkHistory, position, recommendationOverride, stopLoss, trade }) {
+export default function StockDetailModal({ stock: suppliedStock, onClose, benchmarkHistory, position, recommendationOverride, stopLoss, move, trade }) {
   const [tab, setTab] = useState('evidence')
   const [showMore, setShowMore] = useState(false)
   const { preferences } = usePreferences()
@@ -296,7 +296,7 @@ export default function StockDetailModal({ stock: suppliedStock, onClose, benchm
         aria-labelledby={titleId}
         tabIndex="-1"
       >
-        <CompanySky company={stock} className="stock-sky">
+        <CompanySky company={stock} move={move} className="stock-sky">
         <header className="stock-detail-head">
           <div><h2 id={titleId}>{stock.name || stock.ticker}</h2><p>{stock.ticker}, {stock.industry || stock.sector || 'Unclassified'}{stock.price ? `, $${stock.price.toFixed(2)}` : ''}</p>{dataAsOf && <small>As of {String(dataAsOf).slice(0, 10)}</small>}</div>
           <CopyDataButton stock={stock} insideInfo={insideInformation?.by_ticker?.[stock.ticker]} />

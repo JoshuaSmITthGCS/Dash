@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useData } from '../lib/useData.js'
 import { useAuth } from '../lib/FirebaseAuthContext.jsx'
 import { useFirebasePortfolio } from '../lib/useFirebasePortfolio.js'
+import { usePlanAlerts } from '../lib/usePlanAlerts.js'
 import { useWatchlist } from '../lib/useWatchlist.js'
 import { useFirebaseFinances } from '../lib/useFirebaseFinances.js'
 import { buildPortfolioPriceData, mergePortfolioQuotes, mergePositionSnapshots } from '../lib/portfolioPosition.js'
@@ -412,6 +413,7 @@ export default function Dashboard({ onCustomize }) {
   const { data: insideInformation, loading: insideInformationLoading } = useData('screens/inside-information.json')
   const { currentUser, isDemo } = useAuth()
   const { positions: storedPositions, loading: portfolioLoading } = useFirebasePortfolio()
+  usePlanAlerts(storedPositions)
   const previewPortfolio = import.meta.env.DEV
     && new window.URLSearchParams(window.location.search).get('portfolioPreview') === '1'
   const positions = previewPortfolio ? interfaceConfig.mobile_preview_positions : storedPositions

@@ -29,6 +29,7 @@ import { sessionSetting } from './portfolio/format.js'
 import { PORTFOLIO_PAGE_COPY, PortfolioNavigation } from './portfolio/PortfolioBits.jsx'
 import { buildBenchmarkModel, buildHoldingsModel, buildPriceModel } from './portfolio/portfolioModels.js'
 import { buildAnalyticsModel } from './portfolio/portfolioAnalyticsModel.js'
+import { usePlanAlerts } from '../lib/usePlanAlerts.js'
 import { usePortfolioForms } from './portfolio/usePortfolioForms.js'
 import Summary from './portfolio/Summary.jsx'
 import Performance from './portfolio/Performance.jsx'
@@ -52,6 +53,7 @@ export default function Portfolio({ view = 'summary' }) {
   const previewPortfolio = import.meta.env.DEV
     && new window.URLSearchParams(window.location.search).get('portfolioPreview') === '1'
   const positions = previewPortfolio ? modelSettings.interface.mobile_preview_positions : portfolio.positions
+  usePlanAlerts(portfolio.positions)
   const tracking = usePortfolioTracking()
   const { preferences, updatePreferences } = usePreferences()
   const { data: selectedBenchmarkSnapshot, loading: selectedBenchmarkLoading, reload: reloadSelectedBenchmark } = useData(`etf/${preferences.defaultBenchmark || 'SPY'}.json`)
@@ -261,6 +263,7 @@ export default function Portfolio({ view = 'summary' }) {
           stock={selectedStock.priceInfo || selectedStock}
           recommendationOverride={selectedStock.recommendation}
           stopLoss={selectedStock.stopLoss}
+          move={selectedStock.dayMove?.pct}
           position={selectedStock.shares
             ? {
               // Every lot of the ticker, not just the row that was tapped: the trade bar

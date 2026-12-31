@@ -68,7 +68,6 @@
   .portfolio-mobile-list { gap: var(--sp-3); }
   .portfolio-sort-toolbar { display: flex; justify-content: stretch; }.portfolio-sort-toolbar label { flex: 1; }.portfolio-sort-toolbar select { width: 100%; min-width: 0; }
   .holding-card { padding: var(--sp-3); }.holding-card-head, .holding-value, .holding-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }.holding-card-head strong, .holding-card-head span, .holding-value span, .holding-value strong { display: block; }.holding-card-head strong { font-size: var(--fs-xl); }.holding-card-head span { color: var(--text-faint); font-size: var(--fs-2xs); }.holding-value { margin: var(--sp-3) 0 var(--sp-2-5); }.holding-value span { color: var(--text-faint); font-size: var(--fs-2xs); }.holding-value strong { font: var(--fw-bold) var(--fs-2xl) var(--font-display); letter-spacing: -.03em; }.holding-meta { display: flex; gap: var(--sp-1); flex-wrap: wrap; }.holding-meta span { padding: var(--sp-0-5) var(--sp-1-5); border-radius: 3px; background: var(--bg-elev); color: var(--text-faint); font-size: var(--fs-2xs); }.holding-actions { margin-top: var(--sp-2-5); flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: var(--sp-2); }
-  .holding-edit-form { display: grid; gap: var(--sp-2-5); margin-top: var(--sp-3); }.holding-edit-form label > span { display: block; margin-bottom: var(--sp-1); color: var(--text-faint); font-size: var(--fs-2xs); }
   .holding-trend { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-2-5) var(--sp-3); border-radius: var(--control-radius); background: var(--bg-elev); }
   .holding-trend > div > span { display: block; color: var(--text-faint); font-size: var(--fs-2xs); }
   .holding-trend .mono { font-size: var(--fs-xs); }
@@ -200,20 +199,23 @@
 @media (max-width: 430px) { .chart-scrub-summary { align-items: flex-start; flex-direction: column; }.chart-scrub-summary > div { width: 100%; justify-content: space-between; }.chart-scrub-summary strong { text-align: left; } }
 
 /* Mobile control sheets */
-.mobile-sheet-trigger, .mobile-sheet-layer { display: none; }
+.mobile-sheet-trigger { display: none; }
+.mobile-sheet-layer { position: fixed; z-index: 1400; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-top: var(--sp-12); background: rgba(4, 10, 8, .62); backdrop-filter: blur(5px); }
+.mobile-sheet { width: min(100%, 680px); max-height: 88dvh; overflow: auto; padding: var(--sp-2-5) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom)); border: 1px solid var(--border); border-bottom: 0; border-radius: var(--card-radius) var(--card-radius) 0 0; background: var(--surface-primary); box-shadow: 0 -16px 48px rgba(0, 0, 0, .2); animation: sheet-in .22s ease-out; }
+.mobile-sheet-handle { width: 42px; height: 4px; margin: 0 auto var(--sp-2-5); border-radius: 999px; background: var(--border-lit); }
+.mobile-sheet > header { position: sticky; z-index: 2; top: -10px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); padding: var(--sp-2-5) 0; background: var(--bg-card-strong); }
+.mobile-sheet > header h2 { font-size: var(--fs-2xl); }
+.mobile-sheet-body { display: grid; gap: var(--sp-3); }
+.mobile-sheet-done, .holding-edit-sheet-actions { width: 100%; }
+.holding-edit-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2-5); }
+.holding-edit-form { display: grid; gap: var(--sp-2-5); margin-top: var(--sp-3); }.holding-edit-form label > span { display: block; margin-bottom: var(--sp-1); color: var(--text-faint); font-size: var(--fs-2xs); }
+.holding-edit-form :is(input, select) { width: 100%; }
+@media (min-width: 901px) { .mobile-sheet-layer { align-items: center; padding-bottom: var(--sp-12); }.mobile-sheet { max-width: 520px; border-bottom: 1px solid var(--border); border-radius: var(--card-radius); }.mobile-sheet-handle { display: none; } }
 @media (max-width: 900px) {
   .desktop-control-panel { display: none; }
   .mobile-sheet-trigger { display: inline-flex; width: 100%; justify-content: space-between; margin-bottom: var(--sp-3); }
-  .mobile-sheet-layer { position: fixed; z-index: 1400; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-top: var(--sp-12); background: rgba(4, 10, 8, .62); backdrop-filter: blur(5px); }
-  .mobile-sheet { width: min(100%, 680px); max-height: 88dvh; overflow: auto; padding: var(--sp-2-5) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom)); border: 1px solid var(--border); border-bottom: 0; border-radius: var(--card-radius) var(--card-radius) 0 0; background: var(--surface-primary); box-shadow: 0 -16px 48px rgba(0, 0, 0, .2); animation: sheet-in .22s ease-out; }
-  .mobile-sheet-handle { width: 42px; height: 4px; margin: 0 auto var(--sp-2-5); border-radius: 999px; background: var(--border-lit); }
-  .mobile-sheet > header { position: sticky; z-index: 2; top: -10px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); padding: var(--sp-2-5) 0; background: var(--bg-card-strong); }
-  .mobile-sheet > header h2 { font-size: var(--fs-2xl); }
-  .mobile-sheet-body { display: grid; gap: var(--sp-3); }
   .mobile-sheet .screen-filters, .mobile-sheet .portfolio-sort-toolbar { display: grid; grid-template-columns: 1fr; margin: 0; padding: 0; border: 0; background: transparent; }
   .mobile-sheet .benchmark-picker { margin: 0; }.mobile-sheet .benchmark-picker > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }.mobile-sheet .benchmark-picker label { justify-content: center; }
-  .mobile-sheet-done, .holding-edit-sheet-actions { width: 100%; }
-  .holding-edit-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2-5); }
   .mobile-more-nav { display: grid; gap: var(--sp-4); }
   .mobile-more-group { display: grid; gap: var(--sp-0-5); }
   .mobile-more-group-title { display: flex; align-items: center; gap: var(--sp-2); padding: 0 var(--sp-2-5) var(--sp-1); color: var(--text-tertiary); font: var(--fw-bold) var(--fs-2xs) var(--font-mono); }

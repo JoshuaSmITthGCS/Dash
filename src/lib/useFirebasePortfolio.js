@@ -206,7 +206,7 @@ export function useFirebasePortfolio() {
   }
 
   // Add new position
-  const addPosition = async (ticker, shares, costBasis, purchaseDate = new Date().toISOString().split('T')[0], costBasisInputMode = 'share') => {
+  const addPosition = async (ticker, shares, costBasis, purchaseDate = new Date().toISOString().split('T')[0], costBasisInputMode = 'share', plan = null) => {
     if (!currentUser) {
       alert('Firebase is not connected. Reconnect cloud data before adding positions.')
       return
@@ -222,7 +222,8 @@ export function useFirebasePortfolio() {
         costBasisInputMode,
         purchaseDate,
         addedAt: new Date().toISOString(),
-        id: positionId
+        id: positionId,
+        ...(plan ? { plan } : {}),
       }
 
       const batch = writeBatch(db)
