@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T00:04:45.743401+00:00",
+  "generated_at": "2026-12-31T01:59:46.222362+00:00",
   "as_of": "2026-12-30",
   "since": "2026-08-24",
   "days": 78,
@@ -21,12 +21,12 @@
             "unpriced": 1,
             "every_company": -0.0319,
             "without_suspect": {
-              "count": 123,
-              "average": -0.0377,
-              "sp500": -0.0052,
-              "ahead": -0.0325,
-              "median_ahead": -0.0505,
-              "beat_share": 0.35
+              "count": 122,
+              "average": -0.0374,
+              "sp500": -0.0053,
+              "ahead": -0.0321,
+              "median_ahead": -0.0498,
+              "beat_share": 0.352
             }
           },
           "3m": {
@@ -37,14 +37,14 @@
             "median_ahead": -0.0125,
             "beat_share": 0.463,
             "unpriced": 2,
-            "every_company": -0.0498,
+            "every_company": -0.0499,
             "without_suspect": {
-              "count": 81,
-              "average": -0.0501,
-              "sp500": -0.0796,
-              "ahead": 0.0295,
-              "median_ahead": -0.01,
-              "beat_share": 0.469
+              "count": 80,
+              "average": -0.0478,
+              "sp500": -0.0794,
+              "ahead": 0.0316,
+              "median_ahead": -0.0071,
+              "beat_share": 0.475
             }
           },
           "6m": {
@@ -81,13 +81,13 @@
             "unpriced": 4
           },
           "3m": {
-            "count": 342,
+            "count": 343,
             "average": -0.0472,
-            "sp500": -0.0797,
-            "ahead": 0.0325,
-            "median_ahead": 0.036,
-            "beat_share": 0.573,
-            "unpriced": 6
+            "sp500": -0.0796,
+            "ahead": 0.0323,
+            "median_ahead": 0.0358,
+            "beat_share": 0.571,
+            "unpriced": 5
           },
           "6m": {
             "count": 0,
@@ -102,16 +102,16 @@
       },
       {
         "label": "60 to 69",
-        "entries": 623,
+        "entries": 624,
         "horizons": {
           "1m": {
-            "count": 555,
-            "average": -0.0255,
+            "count": 556,
+            "average": -0.0254,
             "sp500": -0.0015,
-            "ahead": -0.024,
-            "median_ahead": -0.0395,
-            "beat_share": 0.342,
-            "unpriced": 9
+            "ahead": -0.0238,
+            "median_ahead": -0.0394,
+            "beat_share": 0.344,
+            "unpriced": 8
           },
           "3m": {
             "count": 420,
@@ -135,7 +135,7 @@
       },
       {
         "label": "Below 60",
-        "entries": 486,
+        "entries": 489,
         "horizons": {
           "1m": {
             "count": 445,
@@ -2048,7 +2048,8 @@
         "now": [
           -0.319,
           -0.0389
-        ]
+        ],
+        "suspect": true
       },
       {
         "ticker": "KEY",
@@ -2549,11 +2550,11 @@
         "from": "2026-11-30",
         "to": "2026-12-30",
         "grade": "F",
-        "points": 4.0,
+        "points": 6.0,
         "checks": {
           "ahead": 4.0,
           "beat_share": 8.0,
-          "ordering": 1.0
+          "ordering": 5.0
         },
         "count": 45,
         "average": -0.0376,
@@ -2561,8 +2562,8 @@
         "ahead": -0.0367,
         "median_ahead": -0.0438,
         "beat_share": 0.333,
-        "ordering": -0.098,
-        "every_company": -0.0198,
+        "ordering": -0.091,
+        "every_company": -0.0206,
         "best": [
           "VLO",
           0.1045
@@ -3039,12 +3040,12 @@
         "points": 16.0
       },
       "open_now": {
-        "count": 29,
+        "count": 33,
         "average": -0.0001,
-        "sp500": 0.0014,
-        "ahead": -0.0015,
+        "sp500": 0.0012,
+        "ahead": -0.0013,
         "median_ahead": 0.0,
-        "beat_share": 0.034
+        "beat_share": 0.03
       },
       "from_stage": {
         "early": {
@@ -3281,25 +3282,25 @@
         {
           "ticker": "OLED",
           "since": "2026-12-30",
-          "price": null,
+          "price": 73.49,
           "elapsed": 0,
           "left": 10,
           "ends": "2027-01-14",
-          "return": null,
-          "sp500": null,
-          "typical": 0.0919,
+          "return": 0.0,
+          "sp500": 0.0,
+          "typical": 0.0914,
           "stage": "early"
         },
         {
           "ticker": "ODFL",
           "since": "2026-12-30",
-          "price": null,
+          "price": 170.94,
           "elapsed": 0,
           "left": 10,
           "ends": "2027-01-14",
-          "return": null,
-          "sp500": null,
-          "typical": 0.0618,
+          "return": 0.0,
+          "sp500": 0.0,
+          "typical": 0.0614,
           "stage": "early"
         },
         {
@@ -3420,6 +3421,18 @@
           "return": 0.0,
           "sp500": 0.0,
           "typical": 0.1032,
+          "stage": "early"
+        },
+        {
+          "ticker": "IDA",
+          "since": "2026-12-30",
+          "price": 137.84,
+          "elapsed": 0,
+          "left": 10,
+          "ends": "2027-01-14",
+          "return": 0.0,
+          "sp500": 0.0,
+          "typical": 0.0301,
           "stage": "early"
         },
         {
@@ -3852,6 +3865,18 @@
           "return": null,
           "sp500": null,
           "typical": 0.0688,
+          "stage": "early"
+        },
+        {
+          "ticker": "BC",
+          "since": "2026-12-30",
+          "price": 69.9,
+          "elapsed": 0,
+          "left": 10,
+          "ends": "2027-01-14",
+          "return": 0.0,
+          "sp500": 0.0,
+          "typical": 0.0699,
           "stage": "early"
         },
         {
@@ -4318,11 +4343,11 @@
       },
       "open_now": {
         "count": 138,
-        "average": -0.0192,
-        "sp500": -0.0005,
-        "ahead": -0.0188,
+        "average": -0.0186,
+        "sp500": -0.001,
+        "ahead": -0.0176,
         "median_ahead": -0.0146,
-        "beat_share": 0.261
+        "beat_share": 0.268
       },
       "from_stage": {
         "early": {
@@ -5091,9 +5116,9 @@
           "elapsed": 14,
           "left": 51,
           "ends": "2027-03-16",
-          "return": 0.0239,
-          "sp500": 0.0247,
-          "typical": 0.2026,
+          "return": 0.0347,
+          "sp500": 0.01,
+          "typical": 0.201,
           "stage": "early"
         },
         {
@@ -5151,9 +5176,9 @@
           "elapsed": 16,
           "left": 49,
           "ends": "2027-03-12",
-          "return": 0.1041,
-          "sp500": 0.0298,
-          "typical": 0.4329,
+          "return": 0.2171,
+          "sp500": 0.015,
+          "typical": 0.4325,
           "stage": "early"
         },
         {
@@ -5475,9 +5500,9 @@
           "elapsed": 23,
           "left": 42,
           "ends": "2027-03-03",
-          "return": 0.0785,
-          "sp500": 0.0362,
-          "typical": 0.12,
+          "return": 0.0636,
+          "sp500": 0.0213,
+          "typical": 0.1194,
           "stage": "middle"
         },
         {
@@ -5619,9 +5644,9 @@
           "elapsed": 33,
           "left": 32,
           "ends": "2027-02-17",
-          "return": -0.0352,
-          "sp500": -0.0226,
-          "typical": 0.1329,
+          "return": -0.0464,
+          "sp500": -0.0366,
+          "typical": 0.1322,
           "stage": "middle"
         },
         {
@@ -6315,9 +6340,9 @@
           "elapsed": 62,
           "left": 3,
           "ends": "2027-01-05",
-          "return": -0.0688,
-          "sp500": -0.0279,
-          "typical": 0.1764,
+          "return": -0.0726,
+          "sp500": -0.0419,
+          "typical": 0.175,
           "stage": "late"
         }
       ],
@@ -6625,12 +6650,12 @@
         "points": 22.0
       },
       "open_now": {
-        "count": 53,
-        "average": 0.0051,
-        "sp500": 0.0198,
+        "count": 54,
+        "average": 0.0039,
+        "sp500": 0.0186,
         "ahead": -0.0147,
-        "median_ahead": -0.0261,
-        "beat_share": 0.302
+        "median_ahead": -0.0239,
+        "beat_share": 0.296
       },
       "from_stage": {
         "early": {
@@ -6663,13 +6688,13 @@
         {
           "ticker": "OKTA",
           "since": "2026-12-30",
-          "price": null,
+          "price": 254.05,
           "elapsed": 0,
           "left": 21,
           "ends": "2027-02-01",
-          "return": null,
-          "sp500": null,
-          "typical": 0.246,
+          "return": 0.0,
+          "sp500": 0.0,
+          "typical": 0.2458,
           "stage": "early"
         },
         {
@@ -6931,9 +6956,9 @@
           "elapsed": 8,
           "left": 13,
           "ends": "2027-01-20",
-          "return": -0.0869,
-          "sp500": 0.0327,
-          "typical": 0.2394,
+          "return": -0.1474,
+          "sp500": 0.0179,
+          "typical": 0.2386,
           "stage": "middle"
         },
         {
@@ -6991,9 +7016,9 @@
           "elapsed": 10,
           "left": 11,
           "ends": "2027-01-15",
-          "return": 0.022,
-          "sp500": 0.0785,
-          "typical": 0.1151,
+          "return": 0.0329,
+          "sp500": 0.0631,
+          "typical": 0.1143,
           "stage": "middle"
         },
         {
@@ -7279,9 +7304,9 @@
           "elapsed": 18,
           "left": 3,
           "ends": "2027-01-05",
-          "return": -0.0214,
-          "sp500": 0.0047,
-          "typical": 0.1968,
+          "return": -0.032,
+          "sp500": -0.0097,
+          "typical": 0.1952,
           "stage": "late"
         },
         {
@@ -8349,42 +8374,42 @@
       "since": "2026-08-24",
       "frozen_prices": true,
       "finished": {
-        "count": 36,
-        "average": -0.06,
-        "sp500": -0.0547,
-        "ahead": -0.0054,
-        "median_ahead": -0.0125,
-        "beat_share": 0.472,
+        "count": 37,
+        "average": -0.0692,
+        "sp500": -0.0543,
+        "ahead": -0.0149,
+        "median_ahead": -0.0235,
+        "beat_share": 0.459,
         "start_weeks": 5,
-        "unpriced": 6
+        "unpriced": 5
       },
       "grade": {
         "grade": "D",
-        "points": 45.0
+        "points": 39.0
       },
       "open_now": {
-        "count": 91,
+        "count": 90,
         "average": -0.0006,
-        "sp500": -0.007,
-        "ahead": 0.0065,
-        "median_ahead": -0.0146,
-        "beat_share": 0.396
+        "sp500": -0.0081,
+        "ahead": 0.0074,
+        "median_ahead": -0.0156,
+        "beat_share": 0.4
       },
       "from_stage": {
         "early": {
-          "count": 36,
-          "ahead": 0.0077,
-          "beat_share": 0.5
+          "count": 37,
+          "ahead": -0.0016,
+          "beat_share": 0.486
         },
         "middle": {
-          "count": 35,
-          "ahead": 0.0122,
-          "beat_share": 0.571
+          "count": 36,
+          "ahead": 0.0098,
+          "beat_share": 0.556
         },
         "late": {
-          "count": 32,
-          "ahead": 0.0101,
-          "beat_share": 0.562
+          "count": 33,
+          "ahead": 0.009,
+          "beat_share": 0.545
         },
         "ran": {
           "count": 8,
@@ -8392,24 +8417,12 @@
           "beat_share": 0.75
         },
         "fell": {
-          "count": 10,
-          "ahead": 0.0611,
-          "beat_share": 0.9
+          "count": 11,
+          "ahead": 0.0659,
+          "beat_share": 0.909
         }
       },
       "open": [
-        {
-          "ticker": "URBN",
-          "since": "2026-12-30",
-          "price": 66.22,
-          "elapsed": 0,
-          "left": 63,
-          "ends": "2027-04-02",
-          "return": 0.0,
-          "sp500": 0.0,
-          "typical": 0.1962,
-          "stage": "early"
-        },
         {
           "ticker": "COKE",
           "since": "2026-12-30",
@@ -8432,6 +8445,18 @@
           "return": null,
           "sp500": null,
           "typical": 0.1471,
+          "stage": "early"
+        },
+        {
+          "ticker": "APG",
+          "since": "2026-12-30",
+          "price": null,
+          "elapsed": 0,
+          "left": 63,
+          "ends": "2027-04-02",
+          "return": null,
+          "sp500": null,
+          "typical": 0.2018,
           "stage": "early"
         },
         {
@@ -8477,9 +8502,9 @@
           "elapsed": 7,
           "left": 56,
           "ends": "2027-03-23",
-          "return": 0.0208,
-          "sp500": 0.0079,
-          "typical": 0.1828,
+          "return": 0.0139,
+          "sp500": -0.0066,
+          "typical": 0.1815,
           "stage": "early"
         },
         {
@@ -8597,9 +8622,9 @@
           "elapsed": 15,
           "left": 48,
           "ends": "2027-03-11",
-          "return": 0.1149,
-          "sp500": 0.0252,
-          "typical": 0.4147,
+          "return": 0.041,
+          "sp500": 0.0105,
+          "typical": 0.4132,
           "stage": "early"
         },
         {
@@ -8657,9 +8682,9 @@
           "elapsed": 16,
           "left": 47,
           "ends": "2027-03-10",
-          "return": 0.0915,
-          "sp500": 0.0298,
-          "typical": 0.2127,
+          "return": 0.0689,
+          "sp500": 0.015,
+          "typical": 0.2113,
           "stage": "early"
         },
         {
@@ -8837,9 +8862,9 @@
           "elapsed": 28,
           "left": 35,
           "ends": "2027-02-22",
-          "return": 0.072,
-          "sp500": 0.017,
-          "typical": 0.1736,
+          "return": 0.0676,
+          "sp500": 0.0024,
+          "typical": 0.1723,
           "stage": "middle"
         },
         {
@@ -9185,9 +9210,9 @@
           "elapsed": 38,
           "left": 25,
           "ends": "2027-02-05",
-          "return": 0.225,
-          "sp500": -0.0315,
-          "typical": 0.4262,
+          "return": 0.3503,
+          "sp500": -0.0454,
+          "typical": 0.4258,
           "stage": "middle"
         },
         {
@@ -9317,9 +9342,9 @@
           "elapsed": 43,
           "left": 20,
           "ends": "2027-01-29",
-          "return": -0.1124,
-          "sp500": -0.0384,
-          "typical": 0.1472,
+          "return": -0.1349,
+          "sp500": -0.0522,
+          "typical": 0.1465,
           "stage": "late"
         },
         {
@@ -9523,6 +9548,13 @@
           "ended": "2026-12-30",
           "return": 0.2401,
           "sp500": -0.0402
+        },
+        {
+          "ticker": "MRVL",
+          "since": "2026-09-29",
+          "ended": "2026-12-29",
+          "return": -0.3975,
+          "sp500": -0.0422
         },
         {
           "ticker": "LNC",
@@ -9990,8 +10022,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "d6090ad2c993e8beeaec86d1fd275b41578762fb",
+    "git_commit_sha": "ca75fadea34b669f1f605f24b975b8e7a62ad30d",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-31T00:04:45.743401+00:00"
+    "generated_at": "2026-12-31T01:59:46.222362+00:00"
   }
 }
