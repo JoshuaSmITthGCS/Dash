@@ -5,7 +5,7 @@ import MonthlyCountdown from '../components/MonthlyCountdown.jsx'
 import MonthlyRecord from '../components/MonthlyRecord.jsx'
 import { ScreenNavigation } from './ResearchScreen.jsx'
 import { useData } from '../lib/useData'
-import { buyingWindow, monthName, shortDay, useToday } from '../lib/monthlyPicks.js'
+import { buyingWindow, earlyNote, monthName, shortDay, shownList, useToday } from '../lib/monthlyPicks.js'
 
 const SHOWN = 12
 const percent = (value) => `${(value * 100).toFixed(1)}%`
@@ -49,6 +49,8 @@ function Rule({ rule }) {
       <div><dt>Worst drop</dt><dd>{Math.round(tested.worst_drop * 100)}%</dd></div>
     </dl>
     {tested.fair_per_year != null && <p className="board-record-note">These figures are flattered: the rule picks only from companies that still exist today. Picking from the 500 most-traded stocks of each time, it made {percent(tested.fair_per_year)} a year.{rule.note ? ` ${rule.note}` : ''}</p>}
+    {rule.stop > 0 && <p className="board-record-sub">Sell any of these that closes {Math.round(rule.stop * 100)}% under what you paid.</p>}
+    {rule.take > 0 && <p className="board-record-sub">Take the profit on any of these that is up {Math.round(rule.take * 100)}% at the start of a month.</p>}
     {rule.trail > 0 && <p className="board-record-sub">Sell any of these that closes {Math.round(rule.trail * 100)}% under its highest close since you bought.</p>}
     {rule.hold_months > 1 && <p className="board-record-sub">The test held each list {rule.hold_months === 12 ? 'a year' : `${rule.hold_months} months`}{rule.hold_months === 12 ? ', starting in January' : ''}. “Bought monthly” re-picks every month.</p>}
     <Changes changes={rule.changes} />
@@ -61,20 +63,22 @@ export default function MonthlyBuys() {
   const [chosen, setChosen] = useState('')
   if (loading && !data) return <><ScreenNavigation /><Loading /></>
   const state = data?.history ? buyingWindow(data, today) : null
-  const rule = data?.rules?.find((item) => item.id === chosen) ?? data?.rules?.[0]
+  const list = state && shownList(data)
+  const rule = list?.rules.find((item) => item.id === chosen) ?? list?.rules[0]
   return <><ScreenNavigation />
     <div className="page-head"><div>
       <h1 className="page-title">Monthly buys</h1>
       <p className="page-sub">What the top Strategy lab rules would buy this month. These are rules on trial, not advice.</p></div></div>
     {error || !state ? <div className="card etf-state" role="alert"><strong>Monthly buys unavailable</strong><span>{error?.message || 'No list has been published yet.'}</span></div> : <>
-      <MonthlyCountdown state={state} />
-      <p className="board-record-note">{monthName(state.current.month)} list, made from prices up to {shortDay(state.current.signal_date)}. The test bought at the close on {shortDay(state.current.buy_date)}; the {data.entry_sessions}-day window is a limit for getting in, and buying later was not tested.{!state.current.tracked && ' This list is for reading only and is not graded.'}</p>
+      <MonthlyCountdown state={state} list={list} />
+      <p className="board-record-note">{monthName(list.month)} list. {list.early ? earlyNote(list) : `Made from prices up to ${shortDay(list.signal_date)}.`} The test buys at the close on {shortDay(list.buy_date)}; the {data.entry_sessions}-day window is a limit for getting in, and buying later was not tested.{!list.early && !list.tracked && ' This list is for reading only and is not graded.'}</p>
       <label className="monthly-select"><span>Idea</span>
         <select value={rule.id} onChange={(event) => setChosen(event.target.value)}>
-          {data.rules.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+          {list.rules.map((item) => <option key={item.id} value={item.id}>{item.name} ({percent(item.tested.per_year)} a year)</option>)}
         </select></label>
+      <p className="board-record-sub">Sorted by tested return, so the page opens on the highest one.</p>
       <Rule key={rule.id} rule={rule} />
-      <section className="card"><h2>How earlier lists did</h2><MonthlyRecord data={{ ...data, rules: [rule] }} /></section>
+      <section className="card"><h2>How earlier lists did</h2><MonthlyRecord data={data} only={rule.id} /></section>
       <p className="disclaimer">These rules were picked for their high past returns, so expect less from them than the figures show. Returns since 2018 lean too high because many failed companies are missing. <Link to="/lab">Open the Strategy lab</Link>.</p>
     </>}
   </>

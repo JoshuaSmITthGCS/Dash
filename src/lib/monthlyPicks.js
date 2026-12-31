@@ -12,6 +12,16 @@ export const shortDay = (value) => new Date(`${value}T12:00:00Z`)
 export const monthName = (month) => new Date(`${month}-15T12:00:00Z`)
   .toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 
+/** The list to show: the early look at next month once there is one, else the newest final list. */
+export function shownList(data) {
+  const current = data.history[data.history.length - 1]
+  const { upcoming } = data
+  return upcoming && upcoming.month > current.month ? { ...upcoming, early: true } : { ...current, rules: data.rules, early: false }
+}
+
+/** What an early list is, in one sentence. */
+export const earlyNote = (list) => `This is an early look, made from prices up to ${shortDay(list.signal_date)}. It can change until the last close before ${monthName(list.month).split(' ')[0]}, when the list becomes final.`
+
 /**
  * Where today sits against the buying window. ``open`` counts the trading days left to get in,
  * today included. Otherwise it counts the trading days until the next window starts.

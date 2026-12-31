@@ -3,8 +3,9 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BestBuys from './BestBuys.jsx'
-import { bestBuys, cautions, crowding, pastRecord, plan, reasons } from '../lib/bestBuys.js'
+import { bestBuys, cautions, crowding, pastRecord, plan, reasons, testedReturn } from '../lib/bestBuys.js'
 import { everyStart, pickFacts } from '../lib/strategyLab.js'
+import { shownList } from '../lib/monthlyPicks.js'
 import { useData } from '../lib/useData.js'
 
 vi.mock('../lib/useData.js', () => ({ useData: vi.fn() }))
@@ -22,12 +23,19 @@ describe('best buys sentences', () => {
   it('names the months to buy and sell, across a year end', () => {
     expect(plan('2026-12', { months: 3, rule: {} })).toBe('Buy at the start of December, sell at the start of March.')
     expect(plan('2026-12', { months: 1, rule: { trail: 0.2 } })).toMatch(/sell at the start of January, or sooner if it closes 20% under/)
+    expect(plan('2026-12', { months: 3, rule: { stop: 0.1, take: 3 } })).toMatch(/closes 10% under what you paid or is up 300% at the start of a month\.$/)
   })
 
   it('warns when a list leans on one sector', () => {
     const energy = { sector: 'Energy' }
     expect(crowding([energy, energy, energy, { sector: 'Technology' }])).toMatch(/^3 of the 4 are Energy/)
-    expect(crowding([energy, energy, { sector: 'Technology' }])).toBeNull()
+    expect(crowding([energy, energy, { sector: 'Technology' }, { sector: 'Healthcare' }])).toBeNull()
+    expect(crowding([energy, energy])).toBe('Only 2 companies, so one bad pick hurts a lot. Both are Energy companies, so they may fall together.')
+  })
+
+  it('puts the figure without hindsight beside the tested return', () => {
+    expect(testedReturn({ tested: { per_year: 0.93, market_per_year: 0.136, fair_per_year: 0.61 } }))
+      .toBe('It made 93% a year in the test, against 14% for the S&P 500, but 61% when it could not know which companies would survive.')
   })
 
   it('states the past record with its losses', () => {
@@ -64,7 +72,7 @@ describe('BestBuys', () => {
 
   it('shows each hold length from the published file with a reason for every pick', () => {
     show(published)
-    const lists = bestBuys(published)
+    const lists = bestBuys(shownList(published))
     expect(lists.map((list) => list.id)).toEqual(['1m', '3m', '6m', 'momentum'])
     for (const list of lists) {
       fireEvent.click(screen.getByRole('button', { name: list.tab }))
@@ -76,10 +84,10 @@ describe('BestBuys', () => {
   })
 
   it('shows today’s score and copes with a file that has no such lists yet', () => {
-    const pick = bestBuys(published)[0].rule.picks[0]
+    const pick = bestBuys(shownList(published))[0].rule.picks[0]
     show(published, { companies: [{ ticker: pick.ticker, score: 61.6 }] })
     expect(screen.getByText(/Score today 62/)).toBeInTheDocument()
-    show({ ...published, rules: published.rules.map((rule) => ({ ...rule, horizon: undefined })) })
+    show({ ...published, upcoming: null, rules: published.rules.map((rule) => ({ ...rule, horizon: undefined })) })
     expect(screen.getByText(/appear after the next monthly refresh/)).toBeInTheDocument()
   })
 })

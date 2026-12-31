@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import MonthlyCountdown from './MonthlyCountdown.jsx'
-import { bestBuys, cautions, crowding, pastRecord, plan, reasons } from '../lib/bestBuys.js'
+import { bestBuys, cautions, crowding, pastRecord, testedReturn, plan, reasons } from '../lib/bestBuys.js'
 import { shortName } from '../lib/edition.js'
-import { buyingWindow, monthName, shortDay, useToday } from '../lib/monthlyPicks.js'
+import { buyingWindow, earlyNote, monthName, shortDay, shownList, useToday } from '../lib/monthlyPicks.js'
 import { useData } from '../lib/useData.js'
 
 const TITLE = 'best-buys-title'
@@ -24,11 +24,11 @@ export default function BestBuys({ companies = [] }) {
   const { data, loading } = useData('monthly-picks.json')
   const today = useToday()
   const [chosen, setChosen] = useState('1m')
-  const lists = bestBuys(data)
-  if (!lists.length || !data.history?.length) return <section className="best-buys" aria-labelledby={TITLE}><h2 id={TITLE}>Best buys of the month</h2>
+  const current = data?.history?.length ? shownList(data) : null
+  const lists = bestBuys(current)
+  if (!lists.length) return <section className="best-buys" aria-labelledby={TITLE}><h2 id={TITLE}>Best buys of the month</h2>
     <p role="status">{loading ? 'Loading…' : 'The lists appear after the next monthly refresh.'}</p></section>
   const state = buyingWindow(data, today)
-  const { current } = state
   const list = lists.find((item) => item.id === chosen) ?? lists[0]
   const { rule } = list
   const crowded = crowding(rule.picks)
@@ -37,14 +37,15 @@ export default function BestBuys({ companies = [] }) {
     <header>
       <div>
         <h2 id={TITLE}>Best buys for {monthName(current.month).split(' ')[0]}</h2>
-        <p>What the best-tested rules would buy, by how long you plan to hold. These are rules on trial, not advice.</p>
+        <p>What the highest-returning Strategy lab rule for each hold would buy. These are rules on trial, not advice.</p>
         <div className="best-buys-tabs" role="group" aria-label="How long to hold">
           {lists.map((item) => <button key={item.id} type="button" aria-pressed={item.id === list.id} onClick={() => setChosen(item.id)}>{item.tab}</button>)}
         </div>
       </div>
-      <MonthlyCountdown state={state} />
+      <MonthlyCountdown state={state} list={current} />
     </header>
-    <p className="best-buys-rule"><strong>{list.title}: {rule.detail}.</strong> {plan(current.month, list)}{state.state !== 'open' && ' This list is too late to follow, so wait for the next one.'}</p>
+    <p className="best-buys-rule"><strong>{list.title}: {rule.says ?? `${rule.detail}.`}</strong> {plan(current.month, list)} {testedReturn(rule)}{!current.early && state.state !== 'open' && ' This list is too late to follow, so wait for the next one.'}</p>
+    {current.early && <p className="best-buys-early">{earlyNote(current)}</p>}
     {rule.picks.length ? <ol className="best-buys-picks">{rule.picks.map((pick) => <Pick key={pick.ticker} pick={pick} score={scores.get(pick.ticker)} signalDate={current.signal_date}
       others={lists.filter((item) => item !== list && item.rule.picks.some((other) => other.ticker === pick.ticker)).map((item) => item.tab)} />)}</ol>
       : <p>Nothing matches this month.</p>}

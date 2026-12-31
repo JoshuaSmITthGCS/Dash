@@ -2,6 +2,7 @@ from datetime import date
 
 import build_monthly_picks as picks
 import market_calendar
+import pytest
 import shadow_portfolios
 import validate_data
 
@@ -86,3 +87,44 @@ def test_a_trailing_stop_sells_at_the_first_close_far_enough_under_the_high():
     assert picks.change(series, "2027-01-04", "2027-01-07") == 2.0
     assert picks.change(series, "2027-01-04", "2027-01-07", 0.2) == 0.5
     assert picks.change(series, "2027-01-04", "2027-01-07", 0.3) == 2.0
+
+
+def test_stop_loss_and_take_profit_exits():
+    series = (["2027-01-04", "2027-01-05", "2027-01-20", "2027-02-01", "2027-02-02"], [10.0, 8.5, 45.0, 41.0, 5.0])
+    assert picks.change(series, "2027-01-04", "2027-02-02", 0, 0.1) == pytest.approx(-0.15)
+    assert picks.change(series, "2027-01-04", "2027-02-02", 0, 0.2, 3) == pytest.approx(3.1)  # not on Jan 20, mid-month
+    assert picks.change(series, "2027-01-04", "2027-02-02") == -0.5
+
+
+def test_next_month_shows_early_then_becomes_final():
+    settings = {**SETTINGS, "early_sessions": 3}
+    calls = []
+
+    def make(index, month_start, wanted, early=False):
+        calls.append((month_start.isoformat(), early))
+        return made(index["dates"][-1] if early else "2026-11-30")()
+
+    # The last close has not been published yet, so the look uses the day before.
+    index = history(["2026-11-30", "2026-12-01", "2026-12-28", "2026-12-29"], [1, 1, 1, None])
+    before = picks.update(None, index, date(2026, 12, 28), settings, make=make, prices=prices)
+    assert before["upcoming"] is None  # four sessions before Jan 4
+    look = picks.update(before, index, date(2026, 12, 29), settings, make=make, prices=prices)
+    assert look["upcoming"]["month"] == "2027-01" and look["upcoming"]["signal_date"] == "2026-12-28"
+    assert [entry["month"] for entry in look["history"]] == ["2026-12"]
+    assert validate_data.monthly_picks_errors(look) == []
+
+    def broken(*_):
+        raise RuntimeError("no prices")
+
+    kept = picks.update(look, index, date(2026, 12, 30), settings, make=broken, prices=prices)
+    assert kept["upcoming"] == look["upcoming"]
+    final = picks.update(kept, history(["2026-12-31"]), date(2027, 1, 1), settings, make=made("2026-12-31"), prices=prices)
+    assert final["history"][-1]["month"] == "2027-01" and final["history"][-1]["tracked"]
+    assert final["upcoming"] is None
+    assert calls == [("2026-12-01", False), ("2027-01-01", True)]
+
+
+def test_a_replaced_rule_keeps_its_name_in_the_records():
+    published = {"rules": [{"id": "new", "name": "New"}], "history": [
+        {"month": "2027-01", "tracked": True, "about": {"old": {"name": "Old"}}, "picks": {}, "buy_date": "2027-01-04"}]}
+    assert dict(shadow_portfolios.rule_strategies(published)) == {"rule_new": "New", "rule_old": "Old"}

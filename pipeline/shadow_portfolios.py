@@ -144,7 +144,13 @@ def monthly_picks():
 
 def rule_strategies(published=None):
     published = monthly_picks() if published is None else published
-    return OrderedDict((RULE_PREFIX + rule["id"], rule["name"]) for rule in published.get("rules") or [])
+    rules = {rule["id"]: rule["name"] for rule in published.get("rules") or []}
+    # A rule that was followed once keeps its record after another takes its place.
+    for entry in published.get("history") or []:
+        if entry.get("tracked"):
+            for rule, about in (entry.get("about") or {}).items():
+                rules.setdefault(rule, about["name"])
+    return OrderedDict((RULE_PREFIX + rule, name) for rule, name in rules.items())
 
 
 def _rule_selections(published, price_by_ticker, as_of):

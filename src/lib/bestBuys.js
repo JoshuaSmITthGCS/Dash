@@ -1,5 +1,5 @@
-// The sentences on Home's Best buys card. The lists are Monthly buys rules marked with a
-// ``horizon`` in pipeline/config/monthly_picks.json, and every figure is from the day they were made.
+// The sentences on Home's Best buys card. The lists are the Monthly buys rules that
+// scripts/monthly-picks.mjs gave a ``horizon``, the highest tested return for each hold. Every figure is from the day they were made.
 
 export const HORIZONS = [
   { id: '1m', tab: '1 month', title: 'Short term', months: 1 },
@@ -14,10 +14,10 @@ const monthLabel = (month, ahead = 0) => {
   return new Date(Date.UTC(year, number - 1 + ahead, 15)).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' })
 }
 
-/** The horizons that have a list in the published file. */
-export function bestBuys(data) {
+/** The horizons that have a rule in a month's list. */
+export function bestBuys(list) {
   return HORIZONS.flatMap((horizon) => {
-    const rule = data?.rules?.find((item) => item.horizon === horizon.id)
+    const rule = list?.rules?.find((item) => item.horizon === horizon.id)
     return rule ? [{ ...horizon, rule }] : []
   })
 }
@@ -51,17 +51,31 @@ export function cautions(facts) {
 
 /** When to buy and sell a list bought in ``month``. */
 export function plan(month, { rule, months }) {
+  const exits = [
+    rule.trail && `closes ${whole(rule.trail)} under its highest close since you bought`,
+    rule.stop && `closes ${whole(rule.stop)} under what you paid`,
+    rule.take && `is up ${whole(rule.take)} at the start of a month`,
+  ].filter(Boolean)
   return `Buy at the start of ${monthLabel(month)}, sell at the start of ${monthLabel(month, months)}`
-    + `${rule.trail ? `, or sooner if it closes ${whole(rule.trail)} under its highest close since you bought` : ''}.`
+    + `${exits.length ? `, or sooner if it ${exits.join(' or ')}` : ''}.`
 }
 
-/** A list that leans on one sector is one bet, not five. */
+/** What the rule made in the test, and without knowing which companies would survive. */
+export function testedReturn({ tested }) {
+  if (tested?.per_year == null) return ''
+  return `It made ${whole(tested.per_year)} a year in the test, against ${whole(tested.market_per_year)} for the S&P 500`
+    + `${tested.fair_per_year != null ? `, but ${whole(tested.fair_per_year)} when it could not know which companies would survive` : ''}.`
+}
+
+/** A list that leans on one sector, or holds very few companies, is one bet. */
 export function crowding(picks) {
   const counts = new Map()
   for (const { sector } of picks) if (sector) counts.set(sector, (counts.get(sector) || 0) + 1)
   const [sector, count] = [...counts].sort((a, b) => b[1] - a[1])[0] || []
-  if (!count || count < 3) return null
-  return `${count === picks.length ? `All ${count}` : `${count} of the ${picks.length}`} are ${sector} companies, so they may fall together.`
+  const few = picks.length > 0 && picks.length <= 3 ? `Only ${picks.length} ${picks.length === 1 ? 'company' : 'companies'}, so one bad pick hurts a lot.` : null
+  const together = picks.length > 1 && (count >= 3 || count === picks.length)
+    ? `${count === picks.length ? count === 2 ? 'Both' : `All ${count}` : `${count} of the ${picks.length}`} are ${sector} companies, so they may fall together.` : null
+  return [few, together].filter(Boolean).join(' ') || null
 }
 
 const signed = (value) => `${value < 0 ? '−' : '+'}${Math.abs(value * 100).toFixed(1)}%`
