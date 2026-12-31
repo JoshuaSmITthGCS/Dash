@@ -52,6 +52,7 @@ import { ridgeClearance, ridgeHeight } from '../lib/skyRenderer.js'
 import { HOME_LAND } from '../components/LivingSky.jsx'
 import CompanySky from '../components/CompanySky.jsx'
 import { FrontStory, InsideIndex, MarketListings, NewsBriefs } from '../components/Paper.jsx'
+import BestBuys from '../components/BestBuys.jsx'
 import VersusMarket from '../components/VersusMarket.jsx'
 import { dayAgainstMarket, frontStory, shortName } from '../lib/edition.js'
 import { marketLineFor, marketSeries, signedPoints, versusMarket } from '../lib/marketComparison.js'
@@ -410,7 +411,7 @@ export default function Dashboard({ onCustomize }) {
   const { data, loading, reload: reloadReport } = useData('report.json')
   const { data: etfData, loading: etfLoading, reload: reloadEtfs } = useData('etfs.json')
   const { data: insideInformation, loading: insideInformationLoading } = useData('screens/inside-information.json')
-  const { currentUser, authError, retryAuth } = useAuth()
+  const { currentUser, isDemo } = useAuth()
   const { positions: storedPositions, loading: portfolioLoading } = useFirebasePortfolio()
   usePlanAlerts(storedPositions)
   const previewPortfolio = import.meta.env.DEV
@@ -587,6 +588,7 @@ export default function Dashboard({ onCustomize }) {
     .map((row) => ({ ticker: row.ticker, name: shortName(row.name) || row.ticker, price: Number.isFinite(Number(row.price)) ? Number(row.price) : null, pct: row.dailyMove.pct }))
   const cards = {
     'versus-market': () => <VersusMarket result={versus} positions={portfolio.positions} history={spyHistory} money={money} />,
+    'best-buys': () => <BestBuys companies={screenRows} />,
     briefs: () => <NewsBriefs names={companyNames} />,
     'market-listings': () => <MarketListings movers={movers} />,
     'market-summary': () => <HomeMarketSummary rows={marketRows} macro={data?.market?.macro} researchLeader={leader} />,
@@ -657,11 +659,11 @@ export default function Dashboard({ onCustomize }) {
   return <div className="financial-report-page">
     <DayWeather pct={hasPortfolio ? heroToday?.returnPct : null} />
     <PullToRefreshIndicator pullDistance={pullToRefresh.pullDistance} armed={pullToRefresh.armed} refreshing={pullRefreshing} settling={pullToRefresh.settling} />
-    <HomeHero name={preferences.greetingName.trim() || 'Josh'} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} positions={portfolio.positions} money={money}
+    <HomeHero name={preferences.greetingName.trim() || (isDemo ? '' : 'Josh')} balance={hasPortfolio ? portfolio.totalValue : null} today={heroToday} positions={portfolio.positions} money={money}
       session={session} asOf={fullDate(data.benchmark_history?.dates?.at(-1) || data.generated_at)} layout={preferences.layout} scene={preferences.backdrop} skyWeather={preferences.skyWeather} skyTime={preferences.skyTime}
       versus={versus} marketDay={marketDay} market={{ movers, sectors: rankDailySectors(marketRows), leaders: rows.slice(0, 3).map((row) => ({ name: shortName(row.name), score: row.score })) }}
       actions={<>
-        {currentUser && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
+        {currentUser && !isDemo && <button type="button" className="secondary-button home-universe-refresh" onClick={universeRefresh.requestFullRefresh} disabled={universeRefresh.refreshing}
           title="Rebuild research for the complete covered universe">
           <Icon name="sync" size={17} className={universeRefresh.refreshing ? 'refresh-spin' : ''} />
           {universeRefresh.refreshing ? 'Refreshing full universe…' : 'Refresh full universe'}
@@ -672,7 +674,7 @@ export default function Dashboard({ onCustomize }) {
         percent={universeRefresh.progress} stage={universeRefresh.stage} />
       {universeRefresh.message && <div className={`sync-message refresh-message ${universeRefresh.status}`} role="status" aria-live="polite">{universeRefresh.message}</div>}
     </div>}
-    {!hasPortfolio && <section className="report-empty-state"><span className="eyebrow">Portfolio report</span><h2>{hasPortfolioAccess ? 'Add holdings to unlock your report' : 'Cloud portfolio is offline'}</h2><p>{hasPortfolioAccess ? 'Portfolio analytics appear after holdings and per-share cost basis are available.' : authError || 'Firebase is connecting to your solo workspace.'}</p>{hasPortfolioAccess ? <Link className="primary-button" to="/portfolio">Add holdings</Link> : <button type="button" className="primary-button" onClick={retryAuth}>Reconnect Firebase</button>}</section>}
+    {hasPortfolioAccess && !hasPortfolio && <section className="report-empty-state"><span className="eyebrow">Portfolio report</span><h2>Add holdings to unlock your report</h2><p>Portfolio analytics appear after holdings and per-share cost basis are available.</p><Link className="primary-button" to="/portfolio">Add holdings</Link></section>}
     {hasPortfolio && actionable.length > 0 && <Link className="home-sell-notification" to="/portfolio"><Icon name="bell" size={17} /><span><strong>{actionable.length} sell signal{actionable.length === 1 ? '' : 's'} need review</strong><small>{actionable.map((row) => row.ticker).join(', ')} · Hold positions are intentionally excluded.</small></span><Icon name="chevron" size={16} /></Link>}
 
     <div className="home-board">

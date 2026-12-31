@@ -139,7 +139,7 @@ export default function TradeBar({ ticker, currentPrice, position, onSubmit, clo
             </button>
           </div>
           <p className="trade-bar-note">
-            Recorded in your own portfolio ledger only. Dash places no orders — enter the trade
+            Recorded in your own portfolio ledger only. This form places no orders — enter the trade
             your broker actually filled, on the date it filled.
           </p>
         </form>

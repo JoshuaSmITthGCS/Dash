@@ -56,7 +56,7 @@ describe('MonthlyBuys', () => {
     const published = JSON.parse(readFileSync('public/data/monthly-picks.json', 'utf8'))
     useData.mockReturnValue({ data: published, loading: false, error: null })
     render(<MemoryRouter><MonthlyBuys /></MemoryRouter>)
-    expect(screen.getAllByRole('option')).toHaveLength(6)
+    expect(screen.getAllByRole('option')).toHaveLength(published.rules.length)
     expect(screen.getByRole('combobox', { name: 'Idea' })).toHaveValue('winners3-6m-trail')
     expect(screen.getByText(/These figures are flattered/)).toBeInTheDocument()
     fireEvent.change(screen.getByRole('combobox', { name: 'Idea' }), { target: { value: published.rules[2].id } })

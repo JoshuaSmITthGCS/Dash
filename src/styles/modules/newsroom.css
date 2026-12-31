@@ -25,6 +25,30 @@
 .versus-note { max-width: 78ch; margin: 10px 0 0; color: var(--text-secondary); font-size: 14px; }
 .portfolio-page-section > .versus { margin: 8px 0 40px; }
 @container (min-width: 720px) { .versus-body { grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); } }
+/* --- best buys of the month ------------------------------------------------------- */
+.best-buys { container-type: inline-size; }
+.best-buys > header { display: grid; gap: 16px 40px; }
+.best-buys p { max-width: 78ch; margin: 8px 0 0; font-size: 16px; line-height: 1.45; }
+.best-buys .live-tracking-countdown { align-self: start; margin-top: 0; }
+.best-buys-tabs { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; }
+.best-buys-tabs button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--text-secondary); font: inherit; font-size: 17px; cursor: pointer; }
+.best-buys-tabs button[aria-pressed="true"] { border-bottom-color: currentColor; color: var(--text-primary); font-weight: 700; }
+.best-buys-picks, .best-buys-picks ul { margin: 0; padding: 0; list-style: none; }
+.best-buys-picks { display: grid; gap: 0 32px; margin-top: 16px; border-top: 1px solid var(--border-default); }
+.best-buys-picks > li { min-width: 0; padding: 14px 0; border-bottom: 1px solid var(--border-subtle); }
+.best-buys-picks h3 { margin: 0; font-size: 21px; line-height: 1.15; }
+.best-buys-picks h3 a { color: inherit; }
+.best-buys-picks ul { margin-top: 8px; }
+.best-buys-picks ul li { padding: 3px 0; font-size: 16px; line-height: 1.35; }
+.best-buys p.best-buy-meta { margin-top: 4px; color: var(--text-secondary); font-size: 14px; }
+.best-buys p.best-buy-watch { margin-top: 6px; font-size: 15px; line-height: 1.35; }
+.best-buys > footer p { color: var(--text-secondary); font-size: 14px; }
+.best-buys > footer p.best-buys-crowded { color: var(--text-primary); font-size: 16px; font-weight: 600; }
+.best-buys > footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+@container (max-width: 420px) { .best-buys-tabs { flex-wrap: nowrap; justify-content: space-between; gap: 8px; } .best-buys-tabs button { font-size: 16px; } }
+@container (min-width: 620px) { .best-buys-picks { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } }
+@container (min-width: 860px) { .best-buys > header { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); } }
+
 .portfolio-summary-kpis:has(> span:nth-child(5)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 901px) { .portfolio-summary-kpis:has(> span:nth-child(5)) { grid-template-columns: 1.6fr repeat(4, 1fr); } }
 

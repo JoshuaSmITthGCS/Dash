@@ -101,7 +101,7 @@ function PriceTargetEditor({ item, suggested, onSave, onCreateAlert, alertBusy }
 export default function Watchlist() {
   const { data, loading, reload } = useData('report.json')
   const { preferences } = usePreferences()
-  const { currentUser, authError, retryAuth } = useAuth()
+  const { currentUser } = useAuth()
   const watchlist = useWatchlist()
   const { createRule } = useAlerts()
   const [input, setInput] = useState('')
@@ -165,14 +165,7 @@ export default function Watchlist() {
     setInput('')
   }
 
-  if (loading || watchlist.loading) return <Loading />
-  if (!currentUser) {
-    return (
-      <div className="page-head"><div><span className="eyebrow">Saved research</span>
-        <h1 className="page-title">My <span className="accent">watchlist</span></h1>
-        <p className="page-sub">{authError || 'Firebase is connecting to your solo workspace.'}</p><button type="button" className="primary-button" onClick={retryAuth}>Reconnect Firebase</button></div></div>
-    )
-  }
+  if (loading || watchlist.loading || !currentUser) return <Loading />
 
   const byTicker = Object.fromEntries([
     ...(data?.research || []),

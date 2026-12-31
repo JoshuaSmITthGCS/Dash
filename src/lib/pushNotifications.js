@@ -1,5 +1,6 @@
-import { collection, doc, setDoc } from 'firebase/firestore'
+import { collection, doc, setDoc } from './cloudStore.js'
 import { db } from './firebase.js'
+import { DEMO_UID } from './demo/demoAccount.js'
 
 function applicationServerKey(value) {
   const padding = '='.repeat((4 - value.length % 4) % 4)
@@ -19,6 +20,7 @@ export function pushCapability() {
 }
 
 export async function enablePushNotifications(userId) {
+  if (userId === DEMO_UID) throw new Error('Push alerts are switched off in the demo.')
   const publicKey = import.meta.env.VITE_VAPID_PUBLIC_KEY
   if (!publicKey) throw new Error('Push delivery is not configured for this deployment.')
   const permission = await Notification.requestPermission()

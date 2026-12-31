@@ -19,6 +19,7 @@ import DipWatchBadge from './DipWatchBadge'
 import useBodyScrollLock from '../lib/useBodyScrollLock'
 import { useDialog } from '../lib/useDialog.js'
 import TradeBar from './TradeBar.jsx'
+import FidelityOrderButtons from './FidelityOrderButtons.jsx'
 import ResearchRadarChart from './ResearchRadarChart'
 import Icon from './Icons'
 import SetupQualityBreakdown from './SetupQualityBreakdown'
@@ -580,8 +581,12 @@ export default function StockDetailModal({ stock: suppliedStock, onClose, benchm
           advice. Verify the filings and your own suitability before acting.
         </div>
 
-        {/* Pinned to the bottom of the scrolling panel, so the trade is one tap from the
+        {/* Below the research: these send a real order. The trade bar only records one.
+            The bar is pinned to the bottom of the scrolling panel, so the trade is one tap from the
             research rather than behind a collapsed section on the page underneath. */}
+        <FidelityOrderButtons ticker={stock.ticker} held={Number(position?.shares) > 0}
+          suggestion={recommendation} />
+
         {trade?.onSubmit && (
           <TradeBar
             ticker={stock.ticker}
