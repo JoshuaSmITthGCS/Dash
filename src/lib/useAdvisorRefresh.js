@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useAuth } from './FirebaseAuthContext'
+import { DEMO_REFRESH_MESSAGE } from './demo/demoAccount.js'
 import { formatElapsed } from './useData'
 
 const POLL_INTERVAL_MS = 20_000
@@ -161,6 +162,7 @@ export function useAdvisorRefresh(generatedAt, reload, symbols = [], focusSymbol
 
   const startRefresh = async (requestedMode, requestedScope = 'fast', { focus = false } = {}) => {
     if (!currentUser || state.status === 'pending') return
+    if (currentUser.isDemo) { setState({ status: 'success', message: DEMO_REFRESH_MESSAGE }); return }
     focused.current = focus
     mode.current = requestedMode
     scope.current = requestedMode === 'data' && requestedScope === 'full' ? 'full' : 'fast'

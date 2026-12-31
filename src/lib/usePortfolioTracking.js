@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, doc, onSnapshot, setDoc } from 'firebase/firestore'
+import { collection, doc, onSnapshot, setDoc } from './cloudStore.js'
 import { db } from './firebase.js'
 import { useAuth } from './FirebaseAuthContext.jsx'
 

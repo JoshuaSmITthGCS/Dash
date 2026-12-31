@@ -1,5 +1,6 @@
 import { cert, getApps, initializeApp } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
+import { allowedEmails, isAllowedOwner } from '../lib/owner-session.mjs'
 
 const json = (statusCode, body) => ({
   statusCode,
@@ -170,13 +171,8 @@ export async function handler(event) {
 
   const githubToken = process.env.GITHUB_REFRESH_TOKEN
   const repository = process.env.REFRESH_GITHUB_REPOSITORY
-  const allowedEmails = new Set(
-    (process.env.REFRESH_ALLOWED_EMAILS || '')
-      .split(',')
-      .map((email) => email.trim().toLowerCase())
-      .filter(Boolean)
-  )
-  if (!githubToken || !repository || !allowedEmails.size) {
+  const owners = allowedEmails()
+  if (!githubToken || !repository || !owners.size) {
     return json(503, { error: 'Manual refresh is not configured on the server.' })
   }
   if (!/^[^/]+\/[^/]+$/.test(repository)) {
@@ -189,7 +185,7 @@ export async function handler(event) {
 
   try {
     const user = await getAuth(firebaseApp()).verifyIdToken(idToken, true)
-    if (!user.email || !allowedEmails.has(user.email.toLowerCase())) {
+    if (!isAllowedOwner(user, owners)) {
       return json(403, { error: 'Your account is not allowed to start data refreshes.' })
     }
     const { symbols, focusSymbols, mode, universeScope, screen } = parseRequestBody(event.body)

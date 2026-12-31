@@ -1,5 +1,6 @@
 import { cert, getApps, initializeApp } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
+import { signedInDirectly } from '../lib/owner-session.mjs'
 
 const json = (statusCode, body) => ({
   statusCode,
@@ -133,7 +134,8 @@ export async function handler(event) {
   if (!symbols.length) return json(400, { error: 'No valid portfolio symbols were provided.' })
 
   try {
-    await getAuth(firebaseApp()).verifyIdToken(idToken, true)
+    const user = await getAuth(firebaseApp()).verifyIdToken(idToken, true)
+    if (!signedInDirectly(user)) return json(403, { error: 'Sign in to refresh portfolio prices.' })
     const { quotes, failed } = await fetchPortfolioQuotes(symbols)
     if (!Object.keys(quotes).length) {
       return json(502, { error: 'The quote provider did not return any portfolio prices.', failed })

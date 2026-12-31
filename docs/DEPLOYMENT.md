@@ -37,8 +37,10 @@ See `.env.example` for the full list with inline explanations. Two categories:
 
 ## Netlify functions
 
-Three functions, each independently authenticated:
+The HTTP functions are each independently authenticated:
 
+- Custom-token sessions are refused by both ID-token functions (`netlify/lib/owner-session.mjs`);
+  see `docs/DEMO.md` for why.
 - `refresh-data.mjs` — Firebase ID token + `REFRESH_ALLOWED_EMAILS` allowlist. Dispatches and
   polls the `refresh-advisor.yml` GitHub Actions workflow via `GITHUB_REFRESH_TOKEN`. Accepts
   `symbols` (dispatched as `portfolio_symbols` — the caller's holdings) and `focus_symbols`

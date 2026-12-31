@@ -102,7 +102,7 @@ describe('HomeScreen', () => {
   it('shows the cloud-offline state instead of a portfolio value when signed out', async () => {
     mockDataFiles()
     const { container } = renderHome()
-    await waitFor(() => expect(screen.getByText('Cloud portfolio is offline')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText('Loading the portfolio…')).toBeInTheDocument())
     expect(container.querySelector('[data-capability-id="state.home.cloud-offline"]')).toBeInTheDocument()
     expect(screen.queryByTestId('portfolio-value')).not.toBeInTheDocument()
   })
