@@ -1,34 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Loading } from '../components/Bits.jsx'
+import MonthlyCountdown from '../components/MonthlyCountdown.jsx'
 import MonthlyRecord from '../components/MonthlyRecord.jsx'
 import { ScreenNavigation } from './ResearchScreen.jsx'
 import { useData } from '../lib/useData'
-import { buyingWindow, monthName, shortDay, todayInNewYork } from '../lib/monthlyPicks.js'
+import { buyingWindow, monthName, shortDay, useToday } from '../lib/monthlyPicks.js'
 
 const SHOWN = 12
 const percent = (value) => `${(value * 100).toFixed(1)}%`
-const plural = (count) => `${count} trading day${count === 1 ? '' : 's'}`
-
-function Countdown({ state }) {
-  const open = state.state === 'open'
-  const headline = state.state === 'due' ? 'Due' : `${state.days}d`
-  const title = open ? 'Days left to get in' : 'Next list'
-  const detail = state.state === 'due' ? 'The new list appears after the next data refresh.'
-    : open ? `${plural(state.days)} left, today included. The window closes ${shortDay(state.date)}.`
-      : `This month’s window has closed. The next one opens ${shortDay(state.date)}.`
-  return <div className={`live-tracking-countdown${open ? ' available' : ''}`} role="status">
-    <div className="live-countdown-number"><span>{open ? 'Get in within' : 'Opens in'}</span><strong>{headline}</strong></div>
-    <div className="live-countdown-progress">
-      <span>{title}</span>
-      <strong>{open ? `${monthName(state.current.month)} list is open` : 'Window closed'}</strong>
-      <small>{detail}</small>
-      <i role="progressbar" aria-label="Window used" aria-valuemin="0" aria-valuemax={state.total} aria-valuenow={state.used}>
-        <span style={{ width: `${state.total ? state.used / state.total * 100 : 0}%` }} />
-      </i>
-    </div>
-  </div>
-}
 
 const VERDICTS = { higher: 'Higher return', calmer: 'Smaller drops', worse: 'No better' }
 
@@ -77,12 +57,8 @@ function Rule({ rule }) {
 
 export default function MonthlyBuys() {
   const { data, loading, error } = useData('monthly-picks.json')
-  const [today, setToday] = useState(todayInNewYork)
+  const today = useToday()
   const [chosen, setChosen] = useState('')
-  useEffect(() => {
-    const timer = window.setInterval(() => setToday(todayInNewYork()), 60000)
-    return () => window.clearInterval(timer)
-  }, [])
   if (loading && !data) return <><ScreenNavigation /><Loading /></>
   const state = data?.history ? buyingWindow(data, today) : null
   const rule = data?.rules?.find((item) => item.id === chosen) ?? data?.rules?.[0]
@@ -91,7 +67,7 @@ export default function MonthlyBuys() {
       <h1 className="page-title">Monthly buys</h1>
       <p className="page-sub">What the top Strategy lab rules would buy this month. These are rules on trial, not advice.</p></div></div>
     {error || !state ? <div className="card etf-state" role="alert"><strong>Monthly buys unavailable</strong><span>{error?.message || 'No list has been published yet.'}</span></div> : <>
-      <Countdown state={state} />
+      <MonthlyCountdown state={state} />
       <p className="board-record-note">{monthName(state.current.month)} list, made from prices up to {shortDay(state.current.signal_date)}. The test bought at the close on {shortDay(state.current.buy_date)}; the {data.entry_sessions}-day window is a limit for getting in, and buying later was not tested.{!state.current.tracked && ' This list is for reading only and is not graded.'}</p>
       <label className="monthly-select"><span>Idea</span>
         <select value={rule.id} onChange={(event) => setChosen(event.target.value)}>

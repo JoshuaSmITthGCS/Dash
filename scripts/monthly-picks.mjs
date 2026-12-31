@@ -2,7 +2,7 @@
 // /lab. Run by pipeline/build_monthly_picks.py:  node scripts/monthly-picks.mjs <folder> <rule ids>
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DEFAULT_RULE, backtest, picksNow, prepare, withFilings, withStops } from '../src/lib/strategyLab.js'
+import { DEFAULT_RULE, backtest, everyStart, pickFacts, picksNow, prepare, withFilings, withStops } from '../src/lib/strategyLab.js'
 import { FORMULAS } from '../src/lib/strategyFormulas.js'
 
 const [folder, ...ids] = process.argv.slice(2)
@@ -50,7 +50,7 @@ const rules = ids.map((arg) => {
   const tested = backtest(lab, formula.rule)
   const monthly = backtest(lab, { ...formula.rule, hold: 1 })
   return {
-    id, name: formula.name, detail: formula.detail, hold_months: formula.rule.hold ?? DEFAULT_RULE.hold,
+    id, ...(formula.horizon ? { horizon: formula.horizon, every_start: everyStart(lab, formula.rule) } : {}), name: formula.name, detail: formula.detail, hold_months: formula.rule.hold ?? DEFAULT_RULE.hold,
     trail: formula.rule.trail ?? 0, ...(formula.note ? { note: formula.note } : {}),
     tested: {
       per_year: round(tested.perYear), market_per_year: round(tested.marketPerYear), worst_drop: round(tested.drop),
@@ -58,7 +58,8 @@ const rules = ids.map((arg) => {
       ...(fair ? { fair_per_year: round(fair.perYear) } : {}),
     },
     changes: changes(lab, formula.rule),
-    picks: picksNow(lab, formula.rule).picks.map(({ ticker, name, sector }) => ({ ticker, name, sector: sector ?? null })),
+    picks: picksNow(lab, formula.rule).picks.map((company) => ({ ticker: company.ticker, name: company.name, sector: company.sector ?? null,
+      ...(formula.horizon ? { facts: pickFacts(company, lab.length - 1, formula.rule) } : {}) })),
   }
 })
 // The listed rule with the best yearly return. Lists of hand-picked names are hindsight, so they are out.

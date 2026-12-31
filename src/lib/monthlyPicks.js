@@ -1,5 +1,7 @@
 // Dates and countdown for the monthly buys lists (public/data/monthly-picks.json).
 
+import { useEffect, useState } from 'react'
+
 export function todayInNewYork(now = Date.now()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(now))
 }
@@ -26,4 +28,14 @@ export function buyingWindow(data, today = todayInNewYork()) {
   const days = data.calendar.filter((day) => day > today && day <= starts).length
   const since = data.calendar.filter((day) => day > last && day <= today).length
   return { state: 'closed', days, date: starts, used: since, total: since + days, current }
+}
+
+/** Today in New York, kept current while the page is open. */
+export function useToday() {
+  const [today, setToday] = useState(todayInNewYork)
+  useEffect(() => {
+    const timer = window.setInterval(() => setToday(todayInNewYork()), 60000)
+    return () => window.clearInterval(timer)
+  }, [])
+  return today
 }

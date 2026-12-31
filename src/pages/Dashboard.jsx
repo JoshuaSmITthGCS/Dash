@@ -51,6 +51,7 @@ import { ridgeClearance, ridgeHeight } from '../lib/skyRenderer.js'
 import { HOME_LAND } from '../components/LivingSky.jsx'
 import CompanySky from '../components/CompanySky.jsx'
 import { FrontStory, InsideIndex, MarketListings, NewsBriefs } from '../components/Paper.jsx'
+import BestBuys from '../components/BestBuys.jsx'
 import VersusMarket from '../components/VersusMarket.jsx'
 import { dayAgainstMarket, frontStory, shortName } from '../lib/edition.js'
 import { marketLineFor, marketSeries, signedPoints, versusMarket } from '../lib/marketComparison.js'
@@ -585,6 +586,7 @@ export default function Dashboard({ onCustomize }) {
     .map((row) => ({ ticker: row.ticker, name: shortName(row.name) || row.ticker, price: Number.isFinite(Number(row.price)) ? Number(row.price) : null, pct: row.dailyMove.pct }))
   const cards = {
     'versus-market': () => <VersusMarket result={versus} positions={portfolio.positions} history={spyHistory} money={money} />,
+    'best-buys': () => <BestBuys companies={screenRows} />,
     briefs: () => <NewsBriefs names={companyNames} />,
     'market-listings': () => <MarketListings movers={movers} />,
     'market-summary': () => <HomeMarketSummary rows={marketRows} macro={data?.market?.macro} researchLeader={leader} />,

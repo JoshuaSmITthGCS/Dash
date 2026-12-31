@@ -18,7 +18,20 @@
         "type": "object",
         "required": ["id", "name", "detail", "hold_months", "tested", "picks"],
         "properties": {
-          "picks": { "type": "array", "items": { "type": "object", "required": ["ticker", "name"] } }
+          "horizon": { "enum": ["1m", "3m", "6m", "momentum"], "description": "Shown under this tab of the Best buys card on Home." },
+          "every_start": {
+            "type": ["object", "null"],
+            "description": "Every past list held for its full period, whichever month it was bought in.",
+            "required": ["lists", "beat", "lost", "typical", "typical_market", "worst"]
+          },
+          "picks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["ticker", "name"],
+              "properties": { "facts": { "type": "object", "description": "Figures from the signal date. Gains and sales growth are fractions, swing and under_high are percent.", "required": ["months", "skipped", "gain"] } }
+            }
+          }
         }
       }
     },

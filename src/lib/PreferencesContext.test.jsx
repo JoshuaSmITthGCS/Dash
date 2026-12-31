@@ -124,7 +124,7 @@ describe('interface preferences', () => {
       .map((widget, order) => ({ id: widget.id, visible: true, order, size: 'full' }))
     const { widgets } = validatePreferences({ version: 8, widgets: arranged })
     expect(widgets.filter((widget) => !['versus-market', 'briefs'].includes(widget.id)).map((widget) => widget.id)).toEqual(arranged.map((widget) => widget.id))
-    const at = widgets.findIndex((widget) => widget.id === 'top-signal')
+    const at = widgets.findIndex((widget) => widget.id === 'best-buys')
     expect(widgets.slice(at + 1, at + 3).map((widget) => widget.id)).toEqual(['versus-market', 'briefs'])
     expect(widgets.map((widget) => widget.order)).toEqual(widgets.map((_, index) => index))
   })
