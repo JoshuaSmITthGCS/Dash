@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ACCENTS, DEFAULT_WIDGETS, MAX_SAVED_LOOKS, WIDGET_SIZES, usePreferences } from '../lib/PreferencesContext.jsx'
 import {
-  BACKDROPS, decodeLook, encodeLook, GAUGE_STYLES, GLASS_STYLES, LAYOUTS, matchesLook, NAV_STYLES,
+  BACKDROPS, decodeLook, encodeLook, GAUGE_STYLES, GLASS_STYLES, LAYOUTS, PICTURE_PRINTS, matchesLook, NAV_STYLES,
   PALETTES, pickLook, PRESET_LOOKS, SKY_TIMES, TYPEFACES,
 } from '../lib/looks.js'
 import { clearScenePhoto, saveScenePhoto, useScenePhoto } from '../lib/scenePhoto.js'
@@ -130,6 +130,7 @@ function LookTab({ announce }) {
         <button type="submit" className="secondary-button" disabled={!name.trim() || full}>Save look</button>
       </form>
       <Segmented label="Page layout" options={LAYOUTS} value={preferences.layout} onChange={(layout) => updatePreferences({ layout })} />
+      {preferences.layout === 'paper' && <Segmented label="Pictures" options={PICTURE_PRINTS} value={preferences.picturePrint} onChange={(picturePrint) => updatePreferences({ picturePrint })} />}
       <button type="button" className="secondary-button studio-wide" onClick={surprise}><Icon name="shuffle" size={16} /> Surprise me</button>
     </section>
 

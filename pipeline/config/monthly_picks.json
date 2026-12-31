@@ -1,0 +1,25 @@
+{
+  "rules": [
+    {
+      "id": "winners3-6m-trail",
+      "name": "Top 3 of the last 6 months, monthly",
+      "detail": "Every company on file, with a 20% trailing stop",
+      "note": "Much of its past total comes from one trade, GameStop in January 2021. The stop could not check that month because only month-end prices are on file for it.",
+      "rule": {
+        "sort": "winners",
+        "lookback": 6,
+        "count": 3,
+        "hold": 1,
+        "trail": 0.2,
+        "pool": "today"
+      }
+    },
+    "top3-90",
+    "top5",
+    "sector-profitable",
+    "worst35",
+    "steady10"
+  ],
+  "entry_sessions": 5,
+  "tracking_starts": "2027-01"
+}

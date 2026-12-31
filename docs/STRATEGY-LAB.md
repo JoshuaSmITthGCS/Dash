@@ -81,3 +81,22 @@ year from 2018 without it and 1.7% with it, because a stopped holding sits in ca
 - Company figures and especially report dates are thinner for companies that later stopped trading.
 - 2018 to 2026 was one long rise led by large technology companies.
 - Dozens of rules on one decade will produce winners by chance. The page says so beside the table.
+
+## Monthly buys
+
+`/screens/monthly` follows the rules in `pipeline/config/monthly_picks.json`; the first is the default.
+`pipeline/build_monthly_picks.py` makes a list on the first refresh of a month from prices up to the
+month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and never rewrites it.
+
+- The test buys at the first session's close. The page counts down a five-session window as a limit
+  for getting in; buying later in it was not tested.
+- Lists are graded from January 2027. The December 2026 list was made after its month began, so it
+  is shown for reading only.
+- Results appear on the page, on Live validation, and in Shadow portfolios. The shadow records sit
+  outside the shared comparison window and take no research-candidate slot.
+- Stop loss, trailing stop, take profit and market filter variants are shown beside each rule. They
+  are for information: graded lists follow the rule as written.
+- The rules were chosen for their past returns, so those returns overstate what to expect.
+- The default rule (top 3 by 6-month gain, 20% trailing stop) picks from companies that still exist,
+  so its past is flattered, and one GameStop trade in January 2021 is much of its total. Its graded
+  lists apply the trailing stop to daily closes; the shadow record does not.

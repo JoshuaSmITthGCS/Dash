@@ -13,9 +13,9 @@ import {
 import { FORMULAS, GROUPS, NOT_TESTED } from '../lib/strategyFormulas.js'
 import {
   BLOCKS, MONTHS, NUMBERS, describe, editable, fromParams, fromShown, shownText, toParams, toShown,
+  SAVED_KEY, readSaved,
 } from '../lib/strategyRules.js'
 
-const SAVED_KEY = 'dash:strategy-lab-saved'
 const LAYOUT_KEY = 'dash:strategy-lab-layout'
 const MODULES = {
   chart: 'Growth chart', sweep: 'Try several numbers', compare: 'Ready-made rules', years: 'Year by year',
@@ -42,10 +42,6 @@ const readStored = (key, fallback) => {
 }
 const store = (key, value) => {
   try { localStorage.setItem(key, JSON.stringify(value)) } catch { /* private browsing */ }
-}
-const readSaved = () => {
-  const rows = readStored(SAVED_KEY, [])
-  return Array.isArray(rows) ? rows.filter((query) => typeof query === 'string') : []
 }
 const readLayout = () => {
   const saved = readStored(LAYOUT_KEY, {})
