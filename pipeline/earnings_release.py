@@ -49,6 +49,9 @@ ANNOUNCEMENT_ANCHOR_NOTE = (
 RELEASE_MIN_LAG_DAYS = 0
 RELEASE_MAX_LAG_DAYS = 120
 
+# A second Item 2.02 filing this soon after the first is a correction, not a new quarter.
+CORRECTION_WINDOW_DAYS = 10
+
 # EDGAR acceptance timestamps are US Eastern with no offset in the payload. Earnings releases
 # cluster before the open and after the close, so the offset matters for ordering a release
 # against a trading session. Stored records carry an explicit offset; this is the fallback
@@ -187,6 +190,24 @@ def release_for_period(cik, period_end, as_of=None, *, path=RELEASES_PATH,
         if candidates:
             return candidates[0]
     return None
+
+
+def latest_release(cik, as_of=None, *, path=RELEASES_PATH):
+    """The most recent Item 2.02 release visible on ``as_of``, or None.
+
+    Needs no fiscal period. The announcement-return leg measures the price reaction to the
+    newest results, and those are on the wire weeks before the quarter they report reaches the
+    fundamentals store, which is refreshed monthly. Two filings within
+    ``CORRECTION_WINDOW_DAYS`` are one announcement and its correction, so the earlier one
+    dates it: the market repriced on the first.
+    """
+    visible = [record for record in _releases_by_cik(path).get(str(cik).zfill(10)) or []
+               if not as_of or record["release_date"] <= str(as_of)[:10]]
+    if not visible:
+        return None
+    newest = _as_date(visible[-1]["release_date"])
+    return next(record for record in visible
+                if (newest - _as_date(record["release_date"])).days <= CORRECTION_WINDOW_DAYS)
 
 
 def coverage(ciks_and_periods, as_of=None, *, path=RELEASES_PATH):

@@ -957,3 +957,37 @@ def test_no_raw_trailing_return_appears_in_two_legs():
     used = [name for subfactors in swing_signals.SWING_SUBFACTORS.values() for name, _ in subfactors]
     assert len(used) == len(set(used))
     assert [name for name in used if name.startswith("return_")] == ["return_5d"]
+
+
+# ---------------------------------------------------------------------------
+# The announcement leg is dated by the newest release
+# ---------------------------------------------------------------------------
+
+def test_a_new_release_opens_the_3_day_window_before_its_quarter_is_on_file():
+    """The statement store is refreshed monthly; a 5-session window cannot wait for it."""
+    entry = cache_entry()
+    dates = entry["dates"]
+    old_quarter = {"sue": 1.2, "release_datetime": dates[-61], "anchor_status": "RELEASE_DATE_RESOLVED"}
+
+    sue = module.resolve_sue("AAA", dates[-1], dates, sue_for=lambda *_: old_quarter,
+                             newest_release=lambda *_: {"release_datetime": dates[-3]})
+    factors = swing_signals.swing_factors({}, closes=entry["closes"], volumes=entry["volumes"], sue=sue)
+
+    assert factors["announcement_age_sessions"] == 2
+    assert factors["announcement_return"] is not None
+    # The surprise is still the old quarter's, so its own drift window keeps its own age.
+    assert factors["pead_age_trading_days"] == 60
+
+
+def test_the_announcement_leg_resolves_without_any_statement_history():
+    entry = cache_entry()
+    dates = entry["dates"]
+    sue = module.resolve_sue("AAA", dates[-1], dates, sue_for=lambda *_: None,
+                             newest_release=lambda *_: {"release_datetime": dates[-3]})
+    factors = swing_signals.swing_factors({}, closes=entry["closes"], volumes=entry["volumes"], sue=sue)
+
+    assert factors["announcement_return"] is not None
+    assert factors["standardized_unexpected_earnings"] is None
+    assert factors["pead_status"] == "NO_SUE_HISTORY"
+    assert module.resolve_sue("AAA", dates[-1], dates, sue_for=lambda *_: None,
+                              newest_release=lambda *_: None) is None

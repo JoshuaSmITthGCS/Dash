@@ -41,12 +41,13 @@ on:
         default: '2015-01-01'
         type: string
   schedule:
-    # Weekly. A company files at most quarterly, but earnings arrive in waves across the
-    # calendar rather than on one date, so a monthly sweep would leave the leg dark for up to
-    # four weeks after a reporting season. The collector is append-only and resumable, so a
-    # weekly pass after the first full run is a few hundred cheap requests. Minute 17 rather
-    # than 0: GitHub documents scheduled events as most likely to be dropped on the hour.
-    - cron: '17 7 * * 1'
+    # Tuesday to Saturday, before the morning refresh, so each run picks up the previous
+    # trading day's releases. The swing screen's 3-day list only accepts announcements from the
+    # last 5 sessions, and a weekly pass found most of them after that window had closed. The
+    # collector is append-only and resumable, so a missed run is caught up by the next one.
+    # Minute 17 rather than 0: GitHub documents scheduled events as most likely to be dropped
+    # on the hour.
+    - cron: '17 7 * * 2-6'
 
 permissions:
   contents: write
