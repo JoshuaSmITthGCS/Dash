@@ -751,6 +751,11 @@ published per run as `pead_anchor_diagnostic` with the delta against the pre-ame
 surfaced explicitly. Leg coverage went 0% → 84.7% when the store replaced the advisor field,
 and the re-anchoring can only lower it from there.
 
+The tiers' announcement-return leg is dated by the company's newest Item 2.02 release, not by
+the quarter behind the surprise. It reads only prices and that timestamp, while a new quarter
+takes up to a month to reach the point-in-time store, so tying the two left the 3-day tier with
+no eligible names between monthly backfills. Releases are collected Tuesday to Saturday.
+
 Eligibility gates otherwise mirror the momentum screen ($5 price, $300M cap, $2M 60-day median
 dollar volume, 253 sessions) plus a 35% minimum signal coverage, and membership uses the same
 90/75 entry/exit hysteresis. The published file carries the weights, per-leg citations and

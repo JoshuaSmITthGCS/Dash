@@ -10,6 +10,7 @@ import Icon from '../components/Icons.jsx'
 import StockDetailModal from '../components/StockDetailModal.jsx'
 import InfoTag from '../components/InfoTag.jsx'
 import DataTable from '../components/DataTable.jsx'
+import ThemeCheck from '../components/ThemeCheck.jsx'
 import DotPlot from '../components/DotPlot.jsx'
 
 const signalTitle = (name = '') => name.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
@@ -704,6 +705,7 @@ export default function ThemeExposureScreen() {
 
     {loading ? <Loading /> : error ? <div className="card etf-state" role="alert"><strong>Theme screen unavailable</strong><span>{error.message}</span></div> : <>
       {!themes.length ? <Empty note={data?.theme_screen?.unavailable_reason || 'No theme produced scored exposures in the latest report.'} /> : <>
+      <ThemeCheck onThemePage />
       <nav className="card theme-index" aria-label="Themes in this report">
         <h2>Structural trends in this report
           <InfoTag label="Reading the index">

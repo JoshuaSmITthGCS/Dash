@@ -171,7 +171,6 @@ export default function ScreenLab() {
       <Countdowns screens={index.screens} selected={screen.id} onSelect={setSelected} />
       <h3 className="screen-lab-name">{screen.label}</h3>
       <ScreenDetail key={screen.id} screen={screen} />
-      <p>Themes are not here because they are graded on three separate readings, not one weighted score.</p>
     </section>
   )
 }
