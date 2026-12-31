@@ -3,7 +3,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import BestBuys from './BestBuys.jsx'
-import { bestBuys, cautions, crowding, pastRecord, plan, reasons, testedReturn } from '../lib/bestBuys.js'
+import { bestBuys, cautions, crowding, eraNote, pastRecord, plan, reasons, testedReturn } from '../lib/bestBuys.js'
 import { everyStart, pickFacts } from '../lib/strategyLab.js'
 import { shownList } from '../lib/monthlyPicks.js'
 import { useData } from '../lib/useData.js'
@@ -36,6 +36,11 @@ describe('best buys sentences', () => {
   it('puts the figure without hindsight beside the tested return', () => {
     expect(testedReturn({ tested: { per_year: 0.93, market_per_year: 0.136, fair_per_year: 0.61 } }))
       .toBe('It made 93% a year in the test, against 14% for the S&P 500, but 61% when it could not know which companies would survive.')
+    const split = { after: { per_year: 1.13, market_per_year: 0.136 }, before: { per_year: 0.06, market_per_year: 0.087 }, since: '2006-01-03' }
+    expect(eraNote({ tested: { ...split, crash: { change: -0.6, market: -0.34 } } }))
+      .toBe('Before 2018 it made 6% a year against 9% for the S&P 500, and since then 113% against 14%. In 2008 it lost 60%, against 34% for the index.')
+    expect(eraNote({ tested: { ...split, before: null, since: '2012-07-02', crash: null } })).toBe('Its test starts in 2012, so it has never been through a crash like 2008.')
+    expect(eraNote({ tested: { per_year: 0.9 } })).toBe('')
   })
 
   it('states the past record with its losses', () => {

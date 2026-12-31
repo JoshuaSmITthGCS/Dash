@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FORMULAS } from '../lib/strategyFormulas.js'
-import { backtest, picksNow, prepare, withFilings, withStops } from '../lib/strategyLab.js'
+import { backtest, picksNow } from '../lib/strategyLab.js'
 import { describe, fromParams, readSaved } from '../lib/strategyRules.js'
 import { useData } from '../lib/useData'
+import { useLab } from '../lib/useLab.js'
 import { shortDay } from '../lib/monthlyPicks.js'
 
 const SPANS = [[1, '1 month'], [3, '3 months'], [12, '1 year']]
@@ -27,12 +28,9 @@ export default function LabRulesReplay() {
   const { data: monthly } = useData('monthly-picks.json')
   const top = FORMULAS.find((item) => item.id === monthly?.top_rule)
   const wanted = Boolean(top || saved.length)
-  const { data: prices } = useData(wanted ? 'strategy-lab.json' : null)
-  const { data: stops } = useData(wanted ? 'strategy-lab-stops.json' : null)
-  const { data: filed } = useData(wanted ? 'strategy-lab-filings.json' : null)
+  const { data: prices, lab, stopsReady, filingsReady } = useLab({ wanted, stops: true, filings: true })
   const rows = useMemo(() => {
-    if (!prices?.tickers || !stops?.tickers || !filed?.tickers) return null
-    const lab = withStops(withFilings(prepare(prices), filed), stops)
+    if (!lab || !stopsReady || !filingsReady) return null
     const rules = [
       ...(top ? [{ id: top.id, kind: 'Top ready-made', name: top.name, rule: top.rule }] : []),
       ...saved.map((text) => {
@@ -42,7 +40,7 @@ export default function LabRulesReplay() {
     ]
     return rules.map((row) => ({ ...row, result: backtest(lab, row.rule), picks: picksNow(lab, row.rule)?.picks ?? [] }))
       .filter((row) => row.result)
-  }, [prices, stops, filed, saved, top])
+  }, [lab, stopsReady, filingsReady, saved, top])
   if (!wanted) return null
 
   return <section className="card lab-replay" aria-label="Strategy lab rules">

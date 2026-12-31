@@ -44,7 +44,7 @@ export const BLOCKS = {
   need: { label: 'Only companies', options: Object.keys(NEEDS), show: (key) => NEEDS[key].label },
   pool: { label: 'Choose from', options: Object.keys(POOLS), show: (key) => POOLS[key].short },
   trend: { label: 'Move to cash', options: Object.keys(TRENDS), show: (key) => TRENDS[key] },
-  from: { label: 'Start in', min: 2018, max: 2035 },
+  from: { label: 'Start in', min: 2006, max: 2035 },
   skip: { label: 'Latest month', options: [0, 1], show: (value) => value ? 'Ignored' : 'Counted' },
 }
 
