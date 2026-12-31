@@ -5,6 +5,7 @@ import MonthlyCountdown from '../components/MonthlyCountdown.jsx'
 import MonthlyRecord from '../components/MonthlyRecord.jsx'
 import { ScreenNavigation } from './ResearchScreen.jsx'
 import { useData } from '../lib/useData'
+import { eraNote } from '../lib/bestBuys.js'
 import { buyingWindow, earlyNote, monthName, shortDay, shownList, useToday } from '../lib/monthlyPicks.js'
 
 const SHOWN = 12
@@ -48,6 +49,7 @@ function Rule({ rule }) {
       <div><dt>S&amp;P 500</dt><dd>{percent(tested.market_per_year)}</dd></div>
       <div><dt>Worst drop</dt><dd>{Math.round(tested.worst_drop * 100)}%</dd></div>
     </dl>
+    {eraNote(rule) && <p className="board-record-sub">Tested from {shortDay(tested.since)} {tested.since.slice(0, 4)}. {eraNote(rule)}</p>}
     {tested.fair_per_year != null && <p className="board-record-note">These figures are flattered: the rule picks only from companies that still exist today. Picking from the 500 most-traded stocks of each time, it made {percent(tested.fair_per_year)} a year.{rule.note ? ` ${rule.note}` : ''}</p>}
     {rule.stop > 0 && <p className="board-record-sub">Sell any of these that closes {Math.round(rule.stop * 100)}% under what you paid.</p>}
     {rule.take > 0 && <p className="board-record-sub">Take the profit on any of these that is up {Math.round(rule.take * 100)}% at the start of a month.</p>}
@@ -74,12 +76,12 @@ export default function MonthlyBuys() {
       <p className="board-record-note">{monthName(list.month)} list. {list.early ? earlyNote(list) : `Made from prices up to ${shortDay(list.signal_date)}.`} The test buys at the close on {shortDay(list.buy_date)}; the {data.entry_sessions}-day window is a limit for getting in, and buying later was not tested.{!list.early && !list.tracked && ' This list is for reading only and is not graded.'}</p>
       <label className="monthly-select"><span>Idea</span>
         <select value={rule.id} onChange={(event) => setChosen(event.target.value)}>
-          {list.rules.map((item) => <option key={item.id} value={item.id}>{item.name} ({percent(item.tested.per_year)} a year)</option>)}
+          {list.rules.map((item) => <option key={item.id} value={item.id}>{item.name} ({percent(item.tested.shared_per_year ?? item.tested.per_year)} a year{item.tested.shared_since ? ` since ${item.tested.shared_since}` : ''})</option>)}
         </select></label>
-      <p className="board-record-sub">Sorted by tested return, so the page opens on the highest one.</p>
+      <p className="board-record-sub">Sorted by tested return, so the page opens on the highest one.{rule.tested.shared_since ? ` Rules are compared from ${rule.tested.shared_since} because those that read company filings cannot be tested earlier.` : ''}</p>
       <Rule key={rule.id} rule={rule} />
       <section className="card"><h2>How earlier lists did</h2><MonthlyRecord data={data} only={rule.id} /></section>
-      <p className="disclaimer">These rules were picked for their high past returns, so expect less from them than the figures show. Returns since 2018 lean too high because many failed companies are missing. <Link to="/lab">Open the Strategy lab</Link>.</p>
+      <p className="disclaimer">These rules were picked for their high past returns, so expect less from them than the figures show. Returns lean too high because many failed companies are missing. <Link to="/lab">Open the Strategy lab</Link>.</p>
     </>}
   </>
 }

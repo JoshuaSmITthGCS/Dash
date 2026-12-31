@@ -4,11 +4,10 @@ import { Loading } from '../components/Bits'
 import DataTable from '../components/DataTable.jsx'
 import GrowthChart from '../components/GrowthChart.jsx'
 import { ScreenNavigation } from './ResearchScreen.jsx'
-import { useData } from '../lib/useData'
+import { useLab } from '../lib/useLab.js'
 import { useDrag } from '../lib/useDrag.js'
 import {
-  BUILDER_RULE, COST, DEFAULT_RULE, POOLS, SORTS, START_VALUE, againstRandom, backtest, hasStop, otherStarts, picksNow, prepare,
-  usesFilings, withFilings, withStops,
+  BUILDER_RULE, COST, DEFAULT_RULE, POOLS, SORTS, START_VALUE, againstRandom, backtest, eras, hasStop, otherStarts, picksNow, usesFilings,
 } from '../lib/strategyLab.js'
 import { FORMULAS, GROUPS, NOT_TESTED } from '../lib/strategyFormulas.js'
 import {
@@ -149,6 +148,7 @@ function Warnings({ result, lab, noDaily }) {
   if (rule.take) notes.push('Take profit is only checked at month-end.')
   if (usesFilings(rule)) notes.push('Company figures come from SEC filings and only count once filed. Some companies have none that can be read, including Tesla, Exxon and many banks and foreign firms, so this rule could not pick them.')
   if (rule.sort === 'reaction' || rule.need === 'beat') notes.push('Report dates are missing for nearly every company that later stopped trading, so this result is too kind.')
+  if (result.dates[0] < '2017') notes.push('Prices before 2017 leave out companies that failed or were bought before November 2017, such as Lehman Brothers. The early years, 2008 above all, look better than they were.')
   if (result.lost) notes.push(`${result.lost} of ${result.picksMade.toLocaleString()} picks stopped having prices on file before they were sold. They are held at their last price.`)
   if (result.years < 3) notes.push('This is under three years of results. Treat it as a story, not evidence.')
   if (!notes.length) return null
@@ -174,10 +174,12 @@ function Purchases({ result }) {
 function Summary({ lab, result, title, onSave, saved, noDaily }) {
   const luck = useMemo(() => againstRandom(lab, result), [lab, result])
   const ahead = result.perYear - result.marketPerYear
+  const { before, after, crash } = eras(result)
   return <>
     <div className="strategy-headline" aria-live="polite">
       <h2>{title}</h2>
       <p>{money(START_VALUE)} on {day(result.dates[0])} became <b>{money(result.final)}</b> by {day(lab.asOf)}. The S&amp;P 500 turned it into <b>{money(result.marketFinal)}</b>.</p>
+      {before && after && <p>Before 2018 it made {pct(before.perYear)} a year against {pct(before.marketPerYear)} for the S&amp;P 500. Since then it made {pct(after.perYear)} against {pct(after.marketPerYear)}.{crash && <> In 2008 it returned {signed(crash.change, 0)} against {signed(crash.market, 0)}.</>}</p>}
       {onSave && <button type="button" className="secondary-button" onClick={onSave} disabled={saved}>{saved ? 'Saved' : 'Save to compare'}</button>}
     </div>
     <dl className="strategy-stats">
@@ -306,7 +308,6 @@ function Compare({ lab, group, savedRows, onGroup, onOpen, onRemove }) {
 }
 
 export default function StrategyLab() {
-  const { data, loading, error } = useData('strategy-lab.json')
   const [params, setParams] = useSearchParams()
   const [saved, setSaved] = useState(readSaved)
   const [layout, setLayout] = useState(readLayout)
@@ -315,7 +316,6 @@ export default function StrategyLab() {
   const [tab, setTab] = useState('mine')
   const [more, setMore] = useState(false)
   const top = useRef(null)
-  const panel = useMemo(() => data?.tickers ? prepare(data) : null, [data])
   const query = params.toString()
   const fixed = FORMULAS.find((item) => item.id === params.get('rule') && !editable(item.rule))
   const rule = useMemo(() => fixed ? { ...DEFAULT_RULE, ...fixed.rule } : fromParams(new URLSearchParams(query)), [fixed, query])
@@ -336,12 +336,9 @@ export default function StrategyLab() {
   const tableFiled = tableRows.some((row) => usesFilings(row.rule))
   const needStops = ruleStops || tableStops
   const needFiled = ruleFiled || tableFiled
-  const stops = useData(needStops && panel ? 'strategy-lab-stops.json' : null)
-  const filed = useData(needFiled && panel ? 'strategy-lab-filings.json' : null)
-  const withFiled = useMemo(() => panel && filed.data?.tickers ? withFilings(panel, filed.data) : panel, [panel, filed.data])
-  const lab = useMemo(() => withFiled && stops.data?.tickers ? withStops(withFiled, stops.data) : withFiled, [withFiled, stops.data])
-  const noStops = !stops.data?.tickers && !stops.error
-  const noFiled = !filed.data?.tickers && !filed.error
+  const { data, lab, loading, error, ...files } = useLab({ stops: needStops, filings: needFiled })
+  const noStops = !files.stopsReady
+  const noFiled = !files.filingsReady
   // The rule on screen only waits for what it reads itself; the table waits for what its rows read.
   const waiting = (ruleStops && noStops) || (ruleFiled && noFiled)
   const tableWaiting = (tableStops && noStops) || (tableFiled && noFiled)
@@ -387,7 +384,7 @@ export default function StrategyLab() {
   }
   const result = useMemo(() => lab && !waiting ? backtest(lab, shown) : null, [lab, shown, waiting])
 
-  if (loading && !data) return <Loading />
+  if (loading) return <Loading />
   const key = toParams(rule).toString()
   const preset = FORMULAS.find((item) => editable(item.rule) && toParams({ ...DEFAULT_RULE, ...item.rule }).toString() === key)
 
@@ -415,7 +412,7 @@ export default function StrategyLab() {
     <div className="page-head" ref={top}><div>
       <h1 className="page-title">Strategy lab</h1>
       <p className="page-sub">Build a buying rule from blocks and see what it would have done.</p></div></div>
-    {error || !panel ? <div className="card etf-state" role="alert"><strong>Strategy lab unavailable</strong><span>{error?.message || 'The price history has not been published yet.'}</span></div> : <div className="strategy-lab">
+    {error || !lab ? <div className="card etf-state" role="alert"><strong>Strategy lab unavailable</strong><span>{error?.message || 'The price history has not been published yet.'}</span></div> : <div className="strategy-lab">
       <section className="card strategy-builder" aria-label="Your rule">
         {fixed ? <div className="strategy-fixed"><p>{fixed.detail}.</p>
           <button type="button" className="secondary-button" onClick={() => change(BUILDER_RULE)}>Build your own rule</button></div>
@@ -431,7 +428,7 @@ export default function StrategyLab() {
       </section>
       <section className="card strategy-result" aria-label="Result" aria-busy={shown !== rule || waiting}>
         {waiting ? <p role="status">Loading more data for this rule…</p>
-          : result ? <Summary lab={lab} result={result} title={fixed?.name ?? preset?.name ?? describe(shown)} noDaily={Boolean(stops.error)}
+          : result ? <Summary lab={lab} result={result} title={fixed?.name ?? preset?.name ?? describe(shown)} noDaily={files.stopsFailed}
             onSave={fixed ? null : () => keep([key, ...saved])} saved={saved.includes(key)} />
           : <p className="board-record-note">There is no history for this combination. Try an earlier start year.</p>}
       </section>
@@ -456,9 +453,10 @@ export default function StrategyLab() {
         <li>The 20% trailing stop comes from a Swedish large-company study (1998 to 2009) that found 15% to 20% worked best. Studies disagree on whether stops help returns at all. Tests of take profit levels found little benefit below several hundred percent, so 300% rarely sells anything.</li>
         <li>Company figures are what SEC filings said on each date. A company with no readable figure is left out of rules that use it.</li>
         <li>The list is the 500 most-traded US stocks at the time, not the S&amp;P 500, because the index’s past members are not on file. Results will differ from claims about the index.</li>
-        <li>Prices cover {data.coverage.companies.toLocaleString()} companies since 2016, including {data.coverage.stopped} that have since stopped trading or lost coverage. Some companies that failed or were bought are missing, so results lean too high.</li>
+        <li>Prices cover {data.coverage.companies.toLocaleString()} companies since August 2016, including {data.coverage.stopped} that have since stopped trading or lost coverage. Some companies that failed or were bought are missing, so results lean too high.</li>
+        {data.joined_at !== undefined && <li>Prices from 2005 to 2016 come from a public set of US stocks that were still listed in November 2017. Companies that had disappeared by then, such as Lehman Brothers, are not in it. Company filings can be read from about 2011, and rules that rank by size or by value start in 2017.</li>}
         {data.coverage.not_collected > 0 && <li>{data.coverage.not_collected} large companies that still trade, such as Spotify and Cloudflare, have no history on file yet. No rule could buy them.</li>}
-        <li>Almost all of this was one long rise led by big technology companies. A rule that won here may not win next.</li>
+        <li>Since 2009 this was mostly one long rise led by big technology companies. A rule that won here may not win next.</li>
       </ul>
       <h3>Rules that could not be tested</h3><dl>{NOT_TESTED.map(([name, reason]) => <div key={name}><dt>{name}</dt><dd>{reason}</dd></div>)}</dl>
       </details>

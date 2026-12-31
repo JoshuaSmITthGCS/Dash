@@ -63,8 +63,19 @@ export function plan(month, { rule, months }) {
 /** What the rule made in the test, and without knowing which companies would survive. */
 export function testedReturn({ tested }) {
   if (tested?.per_year == null) return ''
-  return `It made ${whole(tested.per_year)} a year in the test, against ${whole(tested.market_per_year)} for the S&P 500`
+  return `It made ${whole(tested.per_year)} a year in the test${tested.since ? ` from ${tested.since.slice(0, 4)}` : ''}, against ${whole(tested.market_per_year)} for the S&P 500`
     + `${tested.fair_per_year != null ? `, but ${whole(tested.fair_per_year)} when it could not know which companies would survive` : ''}.`
+}
+
+const loss = (value) => value < 0 ? `lost ${whole(Math.abs(value))}` : `gained ${whole(value)}`
+
+/** How the test splits at 2018, and whether it has been through the 2008 crash. */
+export function eraNote({ tested }) {
+  if (!tested?.after) return ''
+  const { before, after, crash } = tested
+  const split = before ? `Before 2018 it ${before.per_year < 0 ? 'lost' : 'made'} ${whole(before.per_year)} a year against ${whole(before.market_per_year)} for the S&P 500, and since then ${whole(after.per_year)} against ${whole(after.market_per_year)}. ` : ''
+  return split + (crash ? `In 2008 it ${loss(crash.change)}, against ${whole(Math.abs(crash.market))} for the index.`
+    : `Its test starts in ${tested.since.slice(0, 4)}, so it has never been through a crash like 2008.`)
 }
 
 /** A list that leans on one sector, or holds very few companies, is one bet. */

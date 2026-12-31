@@ -56,7 +56,7 @@ export const usesFilings = (rule) => Boolean(SORTS[rule.sort]?.facts) || Boolean
 
 export const DEFAULT_RULE = {
   sort: 'winners', lookback: 12, skip: 0, count: 5, pool: 'traded500', minScore: 0, sectors: 0,
-  hold: 12, start: 1, trend: 'none', stop: 0, trail: 0, take: 0, from: 2018, need: 'none',
+  hold: 12, start: 1, trend: 'none', stop: 0, trail: 0, take: 0, from: 2006, need: 'none',
 }
 
 // What the builder opens with. The trailing stop and take profit levels come from published tests,
@@ -70,6 +70,8 @@ export const withStops = (lab, stops) => ({ ...lab, lows: stops.tickers })
 
 const FILING_SORTS = { sales: 'sales', profit: 'profit', cheap: 'ey', cash: 'fcf', quality: 'roic', margin: 'margin',
   fscore: 'fscore', dividend: 'div', buyback: 'shares', lowdebt: 'debt', reaction: 'react' }
+// Rankings that compare a company's figures with its size, which is only right in the newer prices.
+const BY_PRICE = new Set(['cheap', 'cash', 'magic', 'dividend', 'biggest'])
 // Banks, utilities and property companies are left out of "cheap and high quality", as its author does.
 const NO_MAGIC = new Set(['Financial Services', 'Utilities', 'Real Estate'])
 
@@ -118,7 +120,7 @@ export function prepare(data) {
     dates: [...data.trade_days, data.as_of],
     market: [...market.close.map((value, i) => value * (1 + market.next[i] / 1e4)), market.last],
     trends: { above200: market.above_200, golden: market.golden },
-    poolFrom: data.pool_from, scoreFrom: data.score_from,
+    poolFrom: data.pool_from, scoreFrom: data.score_from, factsFrom: data.facts_from ?? {}, valueFrom: data.value_from ?? 0,
     scoreModelChanged: data.score_model_changed, coverage: data.coverage,
     byTicker: new Map(companies.map((company) => [company.ticker, company])),
   }
@@ -234,6 +236,9 @@ export function earliest(lab, rule) {
   let first = lab.poolFrom
   if (SORTS[rule.sort]?.lookback || rule.sectors) first = Math.max(first, rule.lookback || 12)
   if (['floor', 'high', 'calm', 'steady', 'dip'].includes(rule.sort)) first = Math.max(first, 11)
+  // A company's figures can only be read once it filed them in a readable form, from about 2011.
+  for (const key of [FILING_SORTS[rule.sort], NEEDS[rule.need]?.key]) if (key) first = Math.max(first, lab.factsFrom?.[key] ?? 0)
+  if (BY_PRICE.has(rule.sort)) first = Math.max(first, lab.valueFrom ?? 0)
   if (rule.sort === 'score' || rule.minScore) first = Math.max(first, lab.scoreFrom ?? lab.length)
   return first
 }
@@ -410,6 +415,22 @@ export function backtest(lab, input) {
   }
   const run = simulate(lab, schedule(lab, rule), (month) => pick(lab, month, rule), rule)
   return run && { rule, ...summarise(lab, run) }
+}
+
+// A rule found on the years since 2018 has never met the ones before, so the two are shown apart.
+export const ERA_SPLIT = 2018
+
+/** The yearly return before and since 2018, and what 2008 did, where the test covers them. */
+export function eras(result, split = ERA_SPLIT) {
+  const cut = result.dates.findIndex((date) => date >= String(split))
+  const over = (from, to) => {
+    const years = yearsBetween(result.dates[from], result.dates[to])
+    return years < 0.95 ? null : { since: result.dates[from], perYear: yearly(result.values[to] / result.values[from], years),
+      marketPerYear: yearly(result.market[to] / result.market[from], years) }
+  }
+  const crash = result.byYear.find((row) => row.year === '2008' && !row.partial)
+  return { before: cut > 0 ? over(0, cut) : null, after: cut >= 0 ? over(cut, result.dates.length - 1) : null,
+    crash: crash ? { change: crash.change, market: crash.market } : null }
 }
 
 // Small seeded generator, so the same experiment always meets the same random portfolios.

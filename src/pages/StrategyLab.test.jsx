@@ -11,10 +11,9 @@ vi.mock('../lib/strategyLab.js', async (original) => {
   return { ...actual, againstRandom: (lab, result) => actual.againstRandom(lab, result, 4) }
 })
 const read = (file) => JSON.parse(readFileSync(`public/data/${file}`, 'utf8'))
-const data = read('strategy-lab.json')
-const stops = read('strategy-lab-stops.json')
-const filings = read('strategy-lab-filings.json')
-const files = (file) => ({ data: file === 'strategy-lab-stops.json' ? stops : file === 'strategy-lab-filings.json' ? filings : file ? data : null, loading: false, error: null })
+const published = Object.fromEntries(['', '-stops', '-filings', '-early', '-early-stops', '-early-filings']
+  .map((part) => [`strategy-lab${part}.json`, read(`strategy-lab${part}.json`)]))
+const files = (file) => ({ data: published[file] ?? null, loading: false, error: null })
 const open = (path = '/lab') => render(<MemoryRouter initialEntries={[path]}><StrategyLab /></MemoryRouter>)
 
 describe('StrategyLab', () => {

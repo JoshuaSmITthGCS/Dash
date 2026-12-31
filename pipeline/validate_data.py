@@ -372,6 +372,36 @@ def strategy_filing_errors(filed, panel):
     return errors
 
 
+def strategy_early_errors(panel, early, stops, filed):
+    """The years before the panel. They never change, so they have to go on meeting it."""
+    schemas = (("strategy-lab-early", early, "strategy-lab-early"), ("strategy-lab-early-stops", stops, "strategy-lab-stops"),
+               ("strategy-lab-early-filings", filed, "strategy-lab-filings"))
+    errors = []
+    for name, payload, schema_name in schemas:
+        schema = load(os.path.join(SCHEMA_DIR, f"{schema_name}.schema.json"))
+        # The two extra files share the newer files' shape, but have no "as of" day.
+        schema["required"] = [key for key in schema["required"] if key != "as_of"]
+        errors += [f"{name}.json:{'.'.join(map(str, problem.absolute_path)) or 'root'}: {problem.message[:200]}"
+                   for problem in Draft202012Validator(schema).iter_errors(payload)]
+    if errors:
+        return errors[:20]
+    months, joins_at = early["months"], early["joins_at"]
+    overlap = months[joins_at:]
+    if not overlap or overlap != panel["months"][:len(overlap)]:
+        errors.append("strategy-lab-early.json: does not meet strategy-lab.json where it says it does")
+    if early["ranks_to"] != joins_at + panel["pool_from"] - 1:
+        errors.append("strategy-lab-early.json: most-traded ranks leave a gap or overlap at the join")
+    if any(trade <= day for day, trade in zip(months, early["trade_days"])) or len(early["trade_days"]) != len(months):
+        errors.append("strategy-lab-early.json: trades on or before their signal")
+    if {stops["months"], filed["months"]} != {len(months)}:
+        errors.append("strategy-lab-early.json: the extra files cover other months")
+    packed = [(ticker, key, column) for item in (early["tickers"], filed["tickers"])
+              for ticker, columns in item.items() for key, column in columns.items() if isinstance(column, list)]
+    errors += [f"strategy-lab-early.json:tickers.{ticker}.{key}: runs past the last month"
+               for ticker, key, (start, values) in packed if start + len(values) > len(months)]
+    return errors[:20]
+
+
 def monthly_picks_errors(payload=None):
     """The monthly buys lists. A list must be older than the day it is bought."""
     if payload is None:
@@ -429,6 +459,11 @@ def strategy_lab_errors(payload=None):
     filed_path = os.path.join(DATA_DIR, "strategy-lab-filings.json")
     if published and os.path.exists(filed_path):
         errors.extend(strategy_filing_errors(load(filed_path), payload))
+    early_paths = [os.path.join(DATA_DIR, f"strategy-lab-early{part}.json") for part in ("", "-stops", "-filings")]
+    if published:
+        missing = [os.path.basename(path) for path in early_paths if not os.path.exists(path)]
+        errors.extend([f"{name}: missing" for name in missing]
+                      or strategy_early_errors(payload, *(load(path) for path in early_paths)))
     return errors
 
 

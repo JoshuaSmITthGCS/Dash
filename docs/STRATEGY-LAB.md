@@ -13,6 +13,9 @@ work". `docs/VALIDATION-METHODOLOGY.md` still decides what changes the score.
 | `public/data/strategy-lab.json` | The seed plus every month since. All the page reads unless a rule has a stop. |
 | `public/data/strategy-lab-stops.json` | Each new daily low after a purchase date. Downloaded only for stop and trailing-stop rules. |
 | `public/data/strategy-lab-filings.json` | What SEC filings and earnings releases said at each month-end. Downloaded only for rules that use them. |
+| `public/data/strategy-lab-early.json`, `-early-stops.json`, `-early-filings.json` | The same three files for 2005 to 2017. Built once by hand, never on refresh. |
+| `pipeline/build_strategy_lab_early.py` | Builds them from a public data set. `src/lib/strategyLabEarly.js` joins them to the newer files. |
+| `pipeline/config/strategy_lab_early_names.json` | Names and sectors of companies only in the early files, and tickers that belong to someone else today. |
 | `pipeline/strategy_lab_filings.py` | Builds that file from `pipeline/data/pit/`. |
 | `src/lib/strategyLab.js` | The backtest engine. Runs in the browser. |
 | `src/lib/strategyFormulas.js` | The listed rules, with each source's own claim. Add a rule here. |
@@ -23,6 +26,33 @@ The refresh runs `pipeline/build_strategy_lab.py --collect`, which publishes at 
 It downloads prices for actively traded companies the site does not score, because their history
 otherwise ends in August 2026. The first run also collects the companies on `collect_history` and
 rebuilds the seed, so past results will shift slightly.
+
+## The years before 2017
+
+Tests start in 2006. The project's own prices begin in August 2016, so the earlier ones come from
+[Huge Stock Market Dataset](https://www.kaggle.com/datasets/borismarjanovic/price-volume-data-for-all-us-stocks-etfs)
+(CC0), daily prices of US stocks still listed in November 2017, read from a GitHub copy
+(`masaok/kaggle-boris-huge-stock-market-dataset`, commit `3397c3f`).
+
+- **Matching.** A company is joined to today's when at least 85% of its monthly moves from August 2016
+  to October 2017 agree within 1.2 points, whatever its ticker. 856 match, 71 of them under a new
+  ticker. Prices are scaled at the first month both files know.
+- **Companies gone since.** 477 more were among the 500 most traded and are not on file today. A rule
+  can buy them up to October 2016 and hold them to October 2017.
+- **Missing.** Every company that failed or was bought before November 2017, such as Lehman Brothers.
+  Results through 2008 are too good.
+- **Filing rules** start once three quarters of the companies they can read in 2016 can be read, which
+  is 2010 to 2012 depending on the figure. "Jumped on its last report" starts in 2016.
+- **Size and value rankings** (biggest, cheapest, most free cash, highest dividend, cheap and high
+  quality) start in 2017. Early prices are reduced by every dividend paid since, which would make
+  dividend payers look small and cheap.
+- **Scores** still start in 2021.
+
+What it changed: buying past winners looks far weaker before 2018. "Last year's top 5" made 4.2% a year
+from 2007 to 2017 against 8.2% for the S&P 500, lost 61.5% in 2008, and made 35.7% a year since 2018.
+
+Best buys and Monthly buys rank rules by yearly return since 2013, the first January every price and
+filing rule covers. Ranking each on its own dates would favor filing rules for having missed 2008.
 
 ## How a test runs
 
@@ -70,7 +100,7 @@ The builder opens with a 20% trailing stop and a 300% take profit. Listed rules 
   trading under 200% ([backtest](https://thealphaengineer.substack.com/p/take-profit-rules-backtest)).
   It is not peer reviewed. 300% rarely sells anything.
 
-On the data here the 20% trailing stop hurts one-year holds badly. Last year's top 5 made 35.7% a
+On the years since 2018 the 20% trailing stop hurts one-year holds badly. Last year's top 5 made 35.7% a
 year from 2018 without it and 1.7% with it, because a stopped holding sits in cash until January.
 
 ## What makes results too good
@@ -79,7 +109,7 @@ year from 2018 without it and 1.7% with it, because a stopped holding sits in ca
 - Scores before August 2026 were replayed for companies that exist today, so score rules never
   meet a failure. They start in August 2021, and the model changed on 2026-08-24.
 - Company figures and especially report dates are thinner for companies that later stopped trading.
-- 2018 to 2026 was one long rise led by large technology companies.
+- 2009 to 2026 was mostly one long rise, led by large technology companies since 2018.
 - Dozens of rules on one decade will produce winners by chance. The page says so beside the table.
 
 ## Monthly buys
@@ -112,7 +142,7 @@ tab can change rule from month to month. The Monthly buys page is sorted the sam
 - Josh asked for this on 2026-12-31. The highest past return is partly luck, and rules that pick from
   every company on file know which ones survived. The card shows the return without that beside it.
 - Rules saved in a browser are not seen by the data job. The `saved-` rules are ones Josh pasted in.
-- Rules tested from later than 2018 are left out, because their years are not comparable.
+- Rules are compared on their yearly return since 2013. Any that start later are left out.
 - An early look at next month's list is published under `upcoming` from three sessions before it opens
   (`early_sessions`). It is redone each refresh, never graded, and replaced by the final list.
 - Each list keeps its rules' names and exits under `about`, so a replaced rule keeps its record.

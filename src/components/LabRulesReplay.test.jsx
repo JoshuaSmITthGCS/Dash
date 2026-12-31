@@ -20,7 +20,8 @@ describe('LabRulesReplay', () => {
 
   it('shows the top ready-made rule and every saved rule', () => {
     localStorage.setItem(SAVED_KEY, JSON.stringify(['count=3', 'count=10']))
-    const files = Object.fromEntries(['monthly-picks.json', 'strategy-lab.json', 'strategy-lab-stops.json', 'strategy-lab-filings.json']
+    const files = Object.fromEntries(['monthly-picks.json', 'strategy-lab.json', 'strategy-lab-stops.json', 'strategy-lab-filings.json',
+      'strategy-lab-early.json', 'strategy-lab-early-stops.json', 'strategy-lab-early-filings.json']
       .map((name) => [name, read(name)]))
     useData.mockImplementation((path) => ({ data: files[path] }))
     render(<MemoryRouter><LabRulesReplay /></MemoryRouter>)

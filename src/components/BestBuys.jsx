@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import MonthlyCountdown from './MonthlyCountdown.jsx'
-import { bestBuys, cautions, crowding, pastRecord, testedReturn, plan, reasons } from '../lib/bestBuys.js'
+import { bestBuys, cautions, crowding, eraNote, pastRecord, testedReturn, plan, reasons } from '../lib/bestBuys.js'
 import { shortName } from '../lib/edition.js'
 import { buyingWindow, earlyNote, monthName, shortDay, shownList, useToday } from '../lib/monthlyPicks.js'
 import { useData } from '../lib/useData.js'
@@ -44,14 +44,14 @@ export default function BestBuys({ companies = [] }) {
       </div>
       <MonthlyCountdown state={state} list={current} />
     </header>
-    <p className="best-buys-rule"><strong>{list.title}: {rule.says ?? `${rule.detail}.`}</strong> {plan(current.month, list)} {testedReturn(rule)}{!current.early && state.state !== 'open' && ' This list is too late to follow, so wait for the next one.'}</p>
+    <p className="best-buys-rule"><strong>{list.title}: {rule.says ?? `${rule.detail}.`}</strong> {plan(current.month, list)} {testedReturn(rule)} {eraNote(rule)}{!current.early && state.state !== 'open' && ' This list is too late to follow, so wait for the next one.'}</p>
     {current.early && <p className="best-buys-early">{earlyNote(current)}</p>}
     {rule.picks.length ? <ol className="best-buys-picks">{rule.picks.map((pick) => <Pick key={pick.ticker} pick={pick} score={scores.get(pick.ticker)} signalDate={current.signal_date}
       others={lists.filter((item) => item !== list && item.rule.picks.some((other) => other.ticker === pick.ticker)).map((item) => item.tab)} />)}</ol>
       : <p>Nothing matches this month.</p>}
     <footer>
       {crowded && <p className="best-buys-crowded">{crowded}</p>}
-      <p>{pastRecord(rule.every_start, rule.hold_months)} These figures are flattered: many companies that failed since 2018 are missing, and the rules were chosen after seeing the results.</p>
+      <p>{pastRecord(rule.every_start, rule.hold_months)} These figures are flattered: many companies that failed are missing, and the rules were chosen after seeing the results.</p>
       <p>Reasons use prices and filings up to {shortDay(current.signal_date)}. <Link to="/screens/monthly">See the tests and past lists</Link></p>
     </footer>
   </section>
