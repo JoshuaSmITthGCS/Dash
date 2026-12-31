@@ -2,7 +2,6 @@
   "rules": [
     {
       "id": "winners3-6m-trail",
-      "horizon": "momentum",
       "name": "Top 3 of the last 6 months, monthly",
       "detail": "Every company on file, with a 20% trailing stop",
       "note": "Much of its past total comes from one trade, GameStop in January 2021. The stop could not check that month because only month-end prices are on file for it.",
@@ -22,26 +21,48 @@
     "steady10",
     {
       "id": "best-1m",
-      "horizon": "1m",
       "name": "Best buys, 1 month",
       "detail": "5 profitable companies with the biggest 6-month gains",
       "rule": { "sort": "winners", "lookback": 6, "count": 5, "hold": 1, "need": "profitable" }
     },
     {
       "id": "best-3m",
-      "horizon": "3m",
       "name": "Best buys, 3 months",
       "detail": "5 profitable companies with the most 12-month gain for the size of their price swings",
       "rule": { "sort": "steady", "lookback": 12, "count": 5, "hold": 3, "need": "profitable" }
     },
     {
       "id": "best-6m",
-      "horizon": "6m",
       "name": "Best buys, 6 months",
       "detail": "5 companies passing at least 7 of 9 financial health checks, with the biggest 12-month gains before the latest month",
       "rule": { "sort": "winners", "lookback": 12, "skip": 1, "count": 5, "hold": 6, "need": "strong" }
+    },
+    {
+      "id": "saved-2-5m-quarter",
+      "name": "Top 2 of the last 5 months, quarterly",
+      "detail": "Every company on file, with a 20% trailing stop and a 300% take profit",
+      "rule": { "sort": "winners", "lookback": 5, "count": 2, "hold": 3, "trail": 0.2, "take": 3, "pool": "today" }
+    },
+    {
+      "id": "saved-3-6m-stop",
+      "name": "Top 3 of the last 6 months, 10% stop loss",
+      "detail": "Among the 500 most traded, monthly",
+      "rule": { "sort": "winners", "lookback": 6, "count": 3, "hold": 1, "stop": 0.1 }
+    },
+    {
+      "id": "saved-3-profitable",
+      "name": "Last year’s top 3, profitable only",
+      "detail": "Every January, among the 500 most traded",
+      "rule": { "sort": "winners", "lookback": 12, "count": 3, "hold": 12, "need": "profitable" }
+    },
+    {
+      "id": "saved-2-quarter",
+      "name": "Last year’s top 2, quarterly",
+      "detail": "Among the 500 most traded, with a 20% trailing stop and a 300% take profit",
+      "rule": { "sort": "winners", "lookback": 12, "count": 2, "hold": 3, "trail": 0.2, "take": 3 }
     }
   ],
   "entry_sessions": 5,
+  "early_sessions": 3,
   "tracking_starts": "2027-01"
 }

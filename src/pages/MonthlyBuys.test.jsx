@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import MonthlyBuys from './MonthlyBuys.jsx'
 import MonthlyRecord from '../components/MonthlyRecord.jsx'
-import { buyingWindow } from '../lib/monthlyPicks.js'
+import { buyingWindow, shownList } from '../lib/monthlyPicks.js'
 import { useData } from '../lib/useData'
 
 vi.mock('../lib/useData', () => ({ useData: vi.fn() }))
@@ -45,6 +45,16 @@ describe('MonthlyBuys', () => {
     expect(screen.getByText(/No graded results yet/)).toBeInTheDocument()
   })
 
+  it('rolls over to the early look at next month', () => {
+    vi.useFakeTimers({ now: new Date('2026-12-30T17:00:00Z') })
+    const upcoming = { month: '2027-01', signal_date: '2026-12-29', buy_date: '2027-01-04', rules: [{ ...data.rules[0], id: 'b', name: 'Rule B', picks: [{ ticker: 'NEW', name: 'New Co' }] }] }
+    useData.mockReturnValue({ data: { ...data, upcoming }, loading: false, error: null })
+    render(<MemoryRouter><MonthlyBuys /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: 'NEW' })).toBeInTheDocument()
+    expect(screen.getByText('January 2027, early look')).toBeInTheDocument()
+    expect(screen.getByText(/It can change until the last close before January/)).toBeInTheDocument()
+  })
+
   it('grades a tracked list against the S&P 500', () => {
     const history = [{ ...data.history[0], month: '2027-01', tracked: true, results: { a: { now: { return: 0.05, market: 0.01 } } } }]
     render(<MonthlyRecord data={{ ...data, history }} />)
@@ -56,10 +66,9 @@ describe('MonthlyBuys', () => {
     const published = JSON.parse(readFileSync('public/data/monthly-picks.json', 'utf8'))
     useData.mockReturnValue({ data: published, loading: false, error: null })
     render(<MemoryRouter><MonthlyBuys /></MemoryRouter>)
-    expect(screen.getAllByRole('option')).toHaveLength(published.rules.length)
-    expect(screen.getByRole('combobox', { name: 'Idea' })).toHaveValue('winners3-6m-trail')
-    expect(screen.getByText(/These figures are flattered/)).toBeInTheDocument()
-    fireEvent.change(screen.getByRole('combobox', { name: 'Idea' }), { target: { value: published.rules[2].id } })
-    expect(screen.getByRole('article', { name: published.rules[2].name })).toBeInTheDocument()
+    expect(screen.getAllByRole('option')).toHaveLength(shownList(published).rules.length)
+    expect(screen.getByRole('combobox', { name: 'Idea' })).toHaveValue([...shownList(published).rules].sort((a, b) => b.tested.per_year - a.tested.per_year)[0].id)
+    fireEvent.change(screen.getByRole('combobox', { name: 'Idea' }), { target: { value: shownList(published).rules[2].id } })
+    expect(screen.getByRole('article', { name: shownList(published).rules[2].name })).toBeInTheDocument()
   })
 })

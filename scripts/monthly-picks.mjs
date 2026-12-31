@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { DEFAULT_RULE, backtest, everyStart, pickFacts, picksNow, prepare, withFilings, withStops } from '../src/lib/strategyLab.js'
 import { FORMULAS } from '../src/lib/strategyFormulas.js'
+import { describe } from '../src/lib/strategyRules.js'
 
 const [folder, ...ids] = process.argv.slice(2)
 const read = (name) => JSON.parse(readFileSync(join(folder, name), 'utf8'))
@@ -40,18 +41,45 @@ function changes(lab, rule) {
   return { plain, later_since: LATER, rows }
 }
 
-const rules = ids.map((arg) => {
+const entries = ids.map((arg) => {
   // A rule is either the id of a listed one or a whole rule written out in the config.
   const formula = arg.startsWith('{') ? JSON.parse(arg) : FORMULAS.find((item) => item.id === arg && !item.rule.tickers)
   if (!formula) throw new Error(`Unknown rule ${arg}`)
+  return formula
+})
+
+// Each tab of the Best buys card follows the rule with the highest yearly return for that hold,
+// among the configured rules and every rule listed on /lab. Hand-picked names are hindsight, and a
+// rule tested over fewer years is not comparable, so both are left out.
+const COMPARABLE_BEFORE = '2019'
+const ranked = [...new Map([...FORMULAS.filter((item) => !item.rule.tickers && !item.rule.index), ...entries].map((item) => [item.id, item])).values()]
+  .map((item) => ({ item, rule: { ...DEFAULT_RULE, ...item.rule }, result: backtest(lab, item.rule) }))
+  .filter((row) => row.result && row.result.dates[0] < COMPARABLE_BEFORE)
+  .sort((a, b) => b.result.perYear - a.result.perYear)
+const horizons = new Map()
+const winner = (horizon, fits) => {
+  const row = ranked.find(({ item, rule }) => !horizons.has(item.id) && fits(rule))
+  if (row) horizons.set(row.item.id, horizon)
+}
+winner('1m', (rule) => rule.hold === 1)
+winner('3m', (rule) => rule.hold === 3)
+winner('6m', (rule) => rule.hold === 6)
+// The other tabs already chase gains of five months or more, so this one follows the newest movers.
+winner('momentum', (rule) => rule.hold === 1 && rule.sort === 'winners' && rule.lookback <= 3)
+const says = (rule) => describe(rule).replace('with an F-score of 7 or more', 'passing at least 7 of 9 financial health checks')
+  .replace('with the biggest gain over 1 year', (text) => rule.skip ? `${text}, ignoring the latest month` : text)
+const followed = [...entries, ...ranked.map((row) => row.item).filter((item) => horizons.has(item.id) && !entries.some((entry) => entry.id === item.id))]
+
+const rules = followed.map((formula) => {
   const { id } = formula
+  const horizon = horizons.get(id)
   // Picking from today's companies knows which ones survived, so show the same rule without that.
   const fair = formula.rule.pool === 'today' ? backtest(lab, { ...formula.rule, pool: 'traded500' }) : null
   const tested = backtest(lab, formula.rule)
   const monthly = backtest(lab, { ...formula.rule, hold: 1 })
   return {
-    id, ...(formula.horizon ? { horizon: formula.horizon, every_start: everyStart(lab, formula.rule) } : {}), name: formula.name, detail: formula.detail, hold_months: formula.rule.hold ?? DEFAULT_RULE.hold,
-    trail: formula.rule.trail ?? 0, ...(formula.note ? { note: formula.note } : {}),
+    id, ...(horizon ? { horizon, says: says({ ...DEFAULT_RULE, ...formula.rule }), every_start: everyStart(lab, formula.rule) } : {}), name: formula.name, detail: formula.detail, hold_months: formula.rule.hold ?? DEFAULT_RULE.hold,
+    trail: formula.rule.trail ?? 0, stop: formula.rule.stop ?? 0, take: formula.rule.take ?? 0, ...(formula.note ? { note: formula.note } : {}),
     tested: {
       per_year: round(tested.perYear), market_per_year: round(tested.marketPerYear), worst_drop: round(tested.drop),
       since: tested.dates[0], monthly_per_year: round(monthly.perYear),
@@ -59,9 +87,9 @@ const rules = ids.map((arg) => {
     },
     changes: changes(lab, formula.rule),
     picks: picksNow(lab, formula.rule).picks.map((company) => ({ ticker: company.ticker, name: company.name, sector: company.sector ?? null,
-      ...(formula.horizon ? { facts: pickFacts(company, lab.length - 1, formula.rule) } : {}) })),
+      ...(horizon ? { facts: pickFacts(company, lab.length - 1, formula.rule) } : {}) })),
   }
-})
+}).sort((a, b) => b.tested.per_year - a.tested.per_year) // the first is the page's default
 // The listed rule with the best yearly return. Lists of hand-picked names are hindsight, so they are out.
 const top = FORMULAS.filter((item) => !item.rule.tickers && !item.rule.index)
   .map((item) => ({ item, result: backtest(lab, item.rule) })).filter((row) => row.result)

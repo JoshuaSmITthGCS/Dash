@@ -84,7 +84,7 @@ year from 2018 without it and 1.7% with it, because a stopped holding sits in ca
 
 ## Monthly buys
 
-`/screens/monthly` follows the rules in `pipeline/config/monthly_picks.json`; the first is the default.
+`/screens/monthly` follows the rules in `pipeline/config/monthly_picks.json`, highest tested return first.
 `pipeline/build_monthly_picks.py` makes a list on the first refresh of a month from prices up to the
 month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and never rewrites it.
 
@@ -103,14 +103,19 @@ month before, using the same engine as `/lab` (`scripts/monthly-picks.mjs`), and
 
 ## Best buys on Home
 
-The Best buys card shows the Monthly buys rules that carry a `horizon` in
-`pipeline/config/monthly_picks.json`: 1, 3 and 6 months, plus Josh's momentum rule. They are ordinary
-Monthly buys rules, so they are graded, never rewritten and followed in Shadow portfolios like the rest.
+Each tab of the Best buys card shows the rule with the highest tested yearly return for that hold (1, 3
+or 6 months). Momentum is the best monthly rule that buys the
+biggest gains of the last three months or less. `scripts/monthly-picks.mjs` ranks every
+rule on `/lab` plus the ones in `pipeline/config/monthly_picks.json` each time it makes a list, so a
+tab can change rule from month to month. The Monthly buys page is sorted the same way.
 
-- About 40 combinations of sort and filter were tried at each hold on 2026-12-30, five stocks each from the
-  500 most traded. Rules that rank on value, quality, F-score, the research score or the last earnings
-  move mostly trailed the S&P 500 at these holds. Buying past winners, limited to profitable or
-  financially strong companies, did best. The three rules were picked from that search, so expect less.
+- Josh asked for this on 2026-12-31. The highest past return is partly luck, and rules that pick from
+  every company on file know which ones survived. The card shows the return without that beside it.
+- Rules saved in a browser are not seen by the data job. The `saved-` rules are ones Josh pasted in.
+- Rules tested from later than 2018 are left out, because their years are not comparable.
+- An early look at next month's list is published under `upcoming` from three sessions before it opens
+  (`early_sessions`). It is redone each refresh, never graded, and replaced by the final list.
+- Each list keeps its rules' names and exits under `about`, so a replaced rule keeps its record.
 - All four lists lean on past gains, so they can fall together.
 - `every_start` counts every past list over its full hold, whichever month it was bought in. Lists held
   longer than a month overlap, so 100 of them are not 100 separate tests.

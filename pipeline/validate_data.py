@@ -387,7 +387,10 @@ def monthly_picks_errors(payload=None):
     months = [entry["month"] for entry in payload["history"]]
     if months != sorted(set(months)):
         errors.append("monthly-picks.json: months are repeated or out of order")
-    for entry in payload["history"]:
+    early = payload.get("upcoming")
+    if early and early["month"] <= months[-1]:
+        errors.append("monthly-picks.json: the early look is not for a coming month")
+    for entry in [*payload["history"], *([early] if early else [])]:
         if not entry["signal_date"] < entry["buy_date"] or entry["buy_date"][:7] != entry["month"]:
             errors.append(f"monthly-picks.json:{entry['month']}: the list reads prices from its own month")
     return errors
