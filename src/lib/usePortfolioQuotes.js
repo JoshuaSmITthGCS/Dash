@@ -2,6 +2,21 @@ import { useEffect, useState } from 'react'
 import { useAuth } from './FirebaseAuthContext'
 import { DEMO_REFRESH_MESSAGE } from './demo/demoAccount.js'
 
+// Tickers the quote provider says do not exist, as opposed to ones it failed to answer for.
+const notFoundSymbols = (failed) => (Array.isArray(failed) ? failed : [])
+  .filter((item) => item?.notFound).map((item) => item.symbol)
+
+function refreshMessage(payload) {
+  if (!payload.failed?.length) return `Updated ${payload.updated} portfolio price${payload.updated === 1 ? '' : 's'}.`
+  const missing = notFoundSymbols(payload.failed)
+  const other = payload.failed.map((item) => item.symbol).filter((symbol) => !missing.includes(symbol))
+  return [
+    `Updated ${payload.updated} of ${payload.requested} positions.`,
+    missing.length ? `No trades found for ${missing.join(', ')}. Check the ticker.` : null,
+    other.length ? `${other.join(', ')} could not be refreshed.` : null,
+  ].filter(Boolean).join(' ')
+}
+
 const storageKey = (userId) => `valuesignal.portfolioQuotes.${userId}`
 
 function readCachedQuotes(userId) {
@@ -21,6 +36,7 @@ export function usePortfolioQuotes(symbols) {
   const { currentUser } = useAuth()
   const [state, setState] = useState(() => ({
     ...readCachedQuotes(currentUser?.uid),
+    notFound: [],
     refreshing: false,
     message: '',
     error: '',
@@ -29,6 +45,7 @@ export function usePortfolioQuotes(symbols) {
   useEffect(() => {
     setState({
       ...readCachedQuotes(currentUser?.uid),
+      notFound: [],
       refreshing: false,
       message: '',
       error: '',
@@ -58,15 +75,20 @@ export function usePortfolioQuotes(symbols) {
         body: JSON.stringify({ symbols: requested }),
       })
       const payload = await response.json().catch(() => ({}))
-      if (!response.ok) throw new Error(payload.error || 'Portfolio prices could not be refreshed.')
+      if (!response.ok) {
+        // A portfolio whose only holding is mistyped gets no quotes at all, so the bad ticker
+        // has to be read off the error reply too.
+        const missing = notFoundSymbols(payload.failed)
+        if (missing.length) setState((current) => ({ ...current, notFound: missing }))
+        throw new Error(payload.error || 'Portfolio prices could not be refreshed.')
+      }
 
       const next = {
         quotes: payload.quotes || {},
         fetchedAt: payload.fetchedAt,
         refreshing: false,
-        message: payload.failed?.length
-          ? `Updated ${payload.updated} of ${payload.requested} positions. ${payload.failed.map((item) => item.symbol).join(', ')} could not be refreshed.`
-          : `Updated ${payload.updated} portfolio price${payload.updated === 1 ? '' : 's'}.`,
+        notFound: notFoundSymbols(payload.failed),
+        message: refreshMessage(payload),
         error: '',
       }
       setState(next)

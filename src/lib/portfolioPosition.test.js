@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   buildPortfolioPriceData,
+  fillMissingQuotes,
   mergePortfolioQuotes,
   latestRecordedPrices,
   mergePositionSnapshots,
@@ -231,5 +232,20 @@ describe('the account\'s own recorded price history', () => {
         marketTime: '2026-09-08T20:00:00.000Z',
       }])
     })
+  })
+})
+
+describe('fillMissingQuotes', () => {
+  it('prices a holding the report does not cover and leaves covered prices alone', () => {
+    const merged = fillMissingQuotes(
+      { AAPL: { ticker: 'AAPL', price: 190 } },
+      { AAPL: { price: 1 }, OUTS: { name: 'Outside Co', price: 12.5, previousClose: 12 } },
+    )
+    expect(merged.AAPL.price).toBe(190)
+    expect(merged.OUTS).toMatchObject({ ticker: 'OUTS', name: 'Outside Co', price: 12.5 })
+  })
+
+  it('tolerates no quotes at all', () => {
+    expect(fillMissingQuotes({ AAPL: { price: 190 } }, undefined)).toEqual({ AAPL: { price: 190 } })
   })
 })

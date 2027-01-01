@@ -10,6 +10,9 @@ import { costWeights } from '../../lib/portfolioAnalytics.js'
 import { planFifoSale, realizedGainForPlan } from '../../lib/taxLots.js'
 import { perShareCost } from './format.js'
 
+// Same shape the price function accepts (parseSymbols in netlify/functions/portfolio-prices.mjs).
+const TICKER_PATTERN = /^[A-Z][A-Z0-9.-]{0,9}$/
+
 const today = () => new Date().toISOString().split('T')[0]
 
 // Records one turnover-relevant rebalance event: the portfolio's cost-basis weight vector
@@ -79,7 +82,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
   const [formData, setFormData] = useState({ ticker: '', shares: '', costBasis: '', costMode: 'share', purchaseDate: today() })
   const [removingId, setRemovingId] = useState(null)
   const [editingId, setEditingId] = useState(null)
-  const [editForm, setEditForm] = useState({ shares: '', costBasis: '', costMode: 'share', purchaseDate: '' })
+  const [editForm, setEditForm] = useState({ ticker: '', shares: '', costBasis: '', costMode: 'share', purchaseDate: '' })
   const [editSaving, setEditSaving] = useState(false)
   const [planningId, setPlanningId] = useState(null)
   const [sellingId, setSellingId] = useState(null)
@@ -468,6 +471,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
     const costMode = pos.costBasisInputMode === 'total' ? 'total' : 'share'
     setEditingId(pos.id)
     setEditForm({
+      ticker: pos.ticker || '',
       shares: String(pos.shares ?? ''),
       costBasis: String(costMode === 'total' ? pos.shares * pos.costBasis : pos.costBasis ?? ''),
       costMode,
@@ -477,7 +481,7 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
 
   const cancelEdit = () => {
     setEditingId(null)
-    setEditForm({ shares: '', costBasis: '', costMode: 'share', purchaseDate: '' })
+    setEditForm({ ticker: '', shares: '', costBasis: '', costMode: 'share', purchaseDate: '' })
   }
 
   const saveEdit = async (positionId) => {
@@ -487,6 +491,14 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
       setSyncMessage('Shares and cost basis must be positive numbers')
       return
     }
+    const stored = positions.find((row) => row.id === positionId)
+    const previousTicker = String(stored?.ticker || '').trim().toUpperCase()
+    const ticker = String(editForm.ticker || previousTicker).trim().toUpperCase()
+    if (!TICKER_PATTERN.test(ticker)) {
+      setSyncMessage('Enter a valid ticker, such as AAPL')
+      return
+    }
+    const tickerChanged = ticker !== previousTicker
     setEditSaving(true)
     const result = await updatePosition(positionId, {
       shares,
@@ -494,7 +506,11 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
       costBasisUnit: 'per_share',
       costBasisInputMode: editForm.costMode,
       purchaseDate: editForm.purchaseDate,
-      ...snapshotFieldsForShares(positions.find((row) => row.id === positionId), shares, costBasis),
+      ...snapshotFieldsForShares(stored, shares, costBasis),
+      // A stored export price belongs to the old ticker, so it cannot carry over to the new one.
+      ...(tickerChanged ? {
+        ticker, snapshotPrice: null, snapshotValue: null, snapshotPreviousClose: null, snapshotRecordedAt: null,
+      } : {}),
     })
     setEditSaving(false)
     if (result?.success === false) {
@@ -502,8 +518,10 @@ export function usePortfolioForms({ portfolio, tracking, previewPortfolio, posit
       return
     }
     captureRebalance(tracking, today(), positions,
-      positions.map((row) => (row.id === positionId ? { ...row, shares, costBasis } : row)))
-    setSyncMessage('Position updated')
+      positions.map((row) => (row.id === positionId ? { ...row, ticker, shares, costBasis } : row)))
+    // Holding a ticker again clears its "sold" marker, the same as buying it does.
+    if (tickerChanged && closedTickers.includes(ticker)) await clearClosedPosition?.(ticker)
+    setSyncMessage(tickerChanged ? `${previousTicker} changed to ${ticker}.` : 'Position updated')
     cancelEdit()
   }
 

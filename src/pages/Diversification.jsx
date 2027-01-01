@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useData } from '../lib/useData.js'
 import { useFirebasePortfolio } from '../lib/useFirebasePortfolio.js'
-import { buildPortfolioPriceData } from '../lib/portfolioPosition.js'
+import { usePortfolioQuotes } from '../lib/usePortfolioQuotes.js'
+import { buildPortfolioPriceData, fillMissingQuotes } from '../lib/portfolioPosition.js'
 import { currentHoldingsSeries, diversificationScore, enrichPortfolio, portfolioRiskDecomposition } from '../lib/portfolioAnalytics.js'
 import { aggregateThemeExposure, factorRegression } from '../lib/factorAnalytics.js'
 import { formatPreferenceMoney, usePreferences } from '../lib/PreferencesContext.jsx'
@@ -21,10 +22,14 @@ export default function Diversification() {
   const { data: factorData, loading: factorLoading } = useData('factors/french.json')
   const { data: benchmarkReport, loading: benchmarkLoading } = useData('benchmark-report.json')
   const { positions, loading: portfolioLoading } = useFirebasePortfolio()
+  const portfolioQuotes = usePortfolioQuotes(positions.map((position) => position.ticker))
   const { preferences } = usePreferences()
   if (loading || portfolioLoading || etfLoading || factorLoading || benchmarkLoading) return <Loading />
   if (!positions.length) return <Empty note="Add portfolio holdings before calculating diversification." />
-  const prices = buildPortfolioPriceData(data?.screen_universe || [], data?.portfolio_coverage || [], data?.research || [])
+  const prices = fillMissingQuotes(
+    buildPortfolioPriceData(data?.screen_universe || [], data?.portfolio_coverage || [], data?.research || []),
+    portfolioQuotes.quotes,
+  )
   const portfolio = enrichPortfolio(positions, prices)
   const result = diversificationScore(portfolio.positions, { etfs: etfData?.etfs || [] })
   const benchmarkSymbol = preferences.defaultBenchmark

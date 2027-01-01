@@ -10,6 +10,11 @@ describe('parseSymbols', () => {
 })
 
 describe('fetchPortfolioQuotes', () => {
+  it('marks a symbol Yahoo does not list, so a wrong ticker is not mistaken for an outage', async () => {
+    const result = await fetchPortfolioQuotes(['ZC'], vi.fn(async () => ({ ok: false, status: 404 })))
+    expect(result.failed).toEqual([{ symbol: 'ZC', error: 'no such symbol', notFound: true }])
+  })
+
   it('returns available quotes and reports individual provider failures', async () => {
     const fetchMock = vi.fn(async (url) => {
       if (url.includes('CRUS')) return { ok: false, status: 429 }

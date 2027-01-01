@@ -4,7 +4,8 @@ import { useData } from '../lib/useData.js'
 import { useAuth } from '../lib/FirebaseAuthContext.jsx'
 import { useFirebasePortfolio } from '../lib/useFirebasePortfolio.js'
 import { usePortfolioTracking } from '../lib/usePortfolioTracking.js'
-import { buildPortfolioPriceData, mergePositionSnapshots } from '../lib/portfolioPosition.js'
+import { usePortfolioQuotes } from '../lib/usePortfolioQuotes.js'
+import { buildPortfolioPriceData, fillMissingQuotes, mergePositionSnapshots } from '../lib/portfolioPosition.js'
 import { usePreferences, formatPreferenceMoney } from '../lib/PreferencesContext.jsx'
 import { signedPct } from '../lib/formatters.js'
 import {
@@ -37,6 +38,7 @@ function latestMove(history) {
 export default function Insights() {
   const { data, loading } = useData('report.json')
   const { positions, loading: portfolioLoading } = useFirebasePortfolio()
+  const portfolioQuotes = usePortfolioQuotes(positions.map((position) => position.ticker))
   const tracking = usePortfolioTracking()
   const { currentUser } = useAuth()
   const { preferences } = usePreferences()
@@ -48,11 +50,11 @@ export default function Insights() {
   if (loading || portfolioLoading || benchmarkReportLoading || !currentUser) return <Loading />
   if (!positions.length) return <Empty note="Add portfolio holdings to see how you're doing versus the market and as a trader." />
 
-  const prices = mergePositionSnapshots(
+  const prices = fillMissingQuotes(mergePositionSnapshots(
     buildPortfolioPriceData(data?.screen_universe || [], data?.portfolio_coverage || [], data?.research || []),
     positions,
     data?.generated_at,
-  )
+  ), portfolioQuotes.quotes)
   const portfolio = enrichPortfolio(positions, prices)
   const benchmarkHistory = benchmarkHistoryFromSnapshot(benchmarkSnapshot)
     || (data?.benchmark_history?.dates ? { dates: data.benchmark_history.dates, closes: data.benchmark_history.closes, symbol: preferences.defaultBenchmark } : null)

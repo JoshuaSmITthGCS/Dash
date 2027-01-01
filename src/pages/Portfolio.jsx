@@ -105,7 +105,7 @@ export default function Portfolio({ view = 'summary' }) {
   const { priceData, pricesUpdatedAt, benchmarkQuote } = buildPriceModel({
     data, positions, quotes: portfolioQuotes, recordedSnapshots: tracking.snapshots,
   })
-  const holdings = buildHoldingsModel({ data, positions, priceData, etfData })
+  const holdings = buildHoldingsModel({ data, positions, priceData, etfData, notFoundTickers: portfolioQuotes.notFound })
   const benchmarks = buildBenchmarkModel({
     data,
     snapshots: { spy: spySnapshot, rsp: rspSnapshot, iwm: iwmSnapshot, ijr: ijrSnapshot, selected: selectedBenchmarkSnapshot },

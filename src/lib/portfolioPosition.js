@@ -31,6 +31,17 @@ export function mergePortfolioQuotes(priceData, quotes = {}) {
 }
 
 /**
+ * Prices only the holdings nothing else has a price for. The published report covers a fixed
+ * list, so a holding outside it has no other source: even a quote older than the report beats
+ * showing nothing. Holdings that already have a price keep it.
+ */
+export function fillMissingQuotes(priceData, quotes = {}) {
+  return mergePortfolioQuotes(priceData, Object.fromEntries(
+    Object.entries(quotes || {}).filter(([ticker]) => !finite(priceData[ticker]?.price)),
+  ))
+}
+
+/**
  * The most recent price this account has actually recorded for each ticker, from the
  * `intradaySnapshots` collection in Firestore.
  *

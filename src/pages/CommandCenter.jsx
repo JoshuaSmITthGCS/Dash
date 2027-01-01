@@ -4,7 +4,7 @@ import { useAuth } from '../lib/FirebaseAuthContext.jsx'
 import { useFirebasePortfolio } from '../lib/useFirebasePortfolio.js'
 import { useWatchlist } from '../lib/useWatchlist.js'
 import { useFirebaseFinances } from '../lib/useFirebaseFinances.js'
-import { buildPortfolioPriceData, mergePortfolioQuotes, mergePositionSnapshots } from '../lib/portfolioPosition.js'
+import { buildPortfolioPriceData, fillMissingQuotes, mergePortfolioQuotes, mergePositionSnapshots } from '../lib/portfolioPosition.js'
 import { usePreferences, formatPreferenceMoney } from '../lib/PreferencesContext.jsx'
 import { signedPct } from '../lib/formatters.js'
 import {
@@ -64,7 +64,7 @@ export default function CommandCenter() {
   )
   const quoteRefreshIsNewest = portfolioQuotes.fetchedAt
     && new Date(portfolioQuotes.fetchedAt) >= new Date(data?.generated_at || 0)
-  const prices = mergePortfolioQuotes(publishedPrices, quoteRefreshIsNewest ? portfolioQuotes.quotes : {})
+  const prices = (quoteRefreshIsNewest ? mergePortfolioQuotes : fillMissingQuotes)(publishedPrices, portfolioQuotes.quotes)
   const portfolio = enrichPortfolio(positions, prices)
   const holdingsSeries = currentHoldingsSeries(positions, prices, data.benchmark_history?.dates || [])
   const selected = period === '1H' ? null : selectPeriod(holdingsSeries, period)

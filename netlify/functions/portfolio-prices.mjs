@@ -77,12 +77,15 @@ export async function fetchPortfolioQuotes(symbols, fetchImpl = fetch) {
           },
         },
       )
+      // Yahoo answers 404, or a chart with no price, for a symbol nothing trades under. That
+      // is a wrong ticker, not an outage, and the holding card has to tell the two apart.
+      if (response.status === 404) throw Object.assign(new Error('no such symbol'), { notFound: true })
       if (!response.ok) throw new Error(`quote provider returned ${response.status}`)
       const payload = await response.json()
       const chart = payload?.chart?.result?.[0]
       const meta = chart?.meta
       const price = finiteNumber(meta?.regularMarketPrice)
-      if (price == null) throw new Error('quote provider returned no price')
+      if (price == null) throw Object.assign(new Error('quote provider returned no price'), { notFound: Boolean(payload?.chart) })
       const previousClose = finiteNumber(meta?.chartPreviousClose ?? meta?.previousClose)
       const candlePostMarket = latestPostMarketPrice(chart)
       const postMarketPrice = finiteNumber(meta?.postMarketPrice) ?? candlePostMarket?.price ?? null
@@ -111,7 +114,7 @@ export async function fetchPortfolioQuotes(symbols, fetchImpl = fetch) {
         },
       }
     } catch (error) {
-      return { ok: false, symbol, error: error.message }
+      return { ok: false, symbol, error: error.message, notFound: Boolean(error.notFound) }
     }
   }))
 
@@ -119,7 +122,9 @@ export async function fetchPortfolioQuotes(symbols, fetchImpl = fetch) {
     quotes: Object.fromEntries(
       results.filter((result) => result.ok).map((result) => [result.symbol, result.quote]),
     ),
-    failed: results.filter((result) => !result.ok).map(({ symbol, error }) => ({ symbol, error })),
+    failed: results.filter((result) => !result.ok).map(({ symbol, error, notFound }) => ({
+      symbol, error, ...(notFound ? { notFound } : {}),
+    })),
   }
 }
 
