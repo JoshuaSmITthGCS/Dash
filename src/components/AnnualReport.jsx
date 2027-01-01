@@ -7,6 +7,8 @@ const NO_COMPARISON = {
   'not-found': 'No annual report (10-K) was found under this ticker.',
   unreadable: 'The sections could not be told apart in this filing, so nothing was compared.',
 }
+// The share of new wording in the risk section from which "new" stops meaning much.
+const OVERHAUL = 0.5
 const SECTIONS = { risks: 'Risks', business: 'The business', legal: 'Legal proceedings', discussion: 'Management’s discussion' }
 
 function RiskList({ title, note, risks, open }) {
@@ -25,6 +27,7 @@ function Comparison({ detail }) {
     <p>The report filed {shortDay(detail.filing.filed, true)}, against the one filed {shortDay(detail.previous.filed, true)}. <a className="full-page-link" href={detail.filing.url} target="_blank" rel="noreferrer">Read the filing</a></p>
     <dl className="wording-list">{Object.entries(SECTIONS).filter(([key]) => sections[key]).map(([key, label]) => <div key={key}><dt>{label}</dt>
       <dd>{Math.round(sections[key].share_new * 100)}% new wording</dd></div>)}</dl>
+    {risks && sections.risks?.share_new >= OVERHAUL && <p>Most of its risk section was rewritten this year, so some risks listed as new may be old ones in new words.</p>}
     {!risks && <p>The individual risks could not be told apart in this filing, so only the share of new wording is shown.</p>}
     {risks && !changed && <p>No risk was added, dropped, or heavily rewritten. It lists {plural(risks.count, 'risk')}.</p>}
     {changed && <div className="risk-lists">
@@ -47,6 +50,6 @@ export default function AnnualReport({ ticker }) {
   return <section className="glass annual-report"><h2>What changed in its annual report</h2>
     {detail?.sections ? <Comparison detail={detail} /> : <p>{ready
       ? (error && !reading ? 'The comparison did not load. Refresh the page to try again.' : 'Loading the comparison.')
-      : NO_COMPARISON[entry?.status] || 'This company’s annual reports have not been compared yet. A few hundred are read at a time, best scores first.'}</p>}
+      : NO_COMPARISON[entry?.status] || 'This company’s annual reports have not been compared yet.'}</p>}
   </section>
 }

@@ -18,6 +18,7 @@ NEW_SHARE = 0.6
 REWRITTEN_SHARE = 0.4
 SENTENCE_SHARE = 0.75
 SAME_HEADING = 0.5
+SAME_SUBJECT = 0.6
 MIN_HEADING_WORDS = 6
 MAX_HEADING_WORDS = 110
 MIN_RISK_WORDS = 25
@@ -167,6 +168,11 @@ def new_share(text, known):
     return len(found - known) / len(found) if found else 0.0
 
 
+# "Risks Related to Our Common Stock" names a group of risks when another heading follows it.
+GROUP = re.compile(r"(?:other |general )?risks? (?:factors )?(?:related|relating|associated|pertaining)\b.*[^.?!]$",
+                   re.I)
+
+
 def split_risks(blocks):
     """``[{heading, body}]``. A risk starts at an emphasised sentence, alone or opening its
     paragraph. Short emphasised lines are group titles and belong to no risk."""
@@ -175,14 +181,18 @@ def split_risks(blocks):
     for text, opening in blocks:
         count = len(words(opening))
         whole = opening == text
+        # A line that opens in lower case is the rest of a sentence, not a new heading.
+        if re.match(r"[a-z]+\b(?![A-Z])", opening) and not (pending and whole):
+            count = 0
         if MIN_HEADING_WORDS <= count <= MAX_HEADING_WORDS and (whole or opening.endswith((".", ":", "?"))):
             # A heading broken across two lines carries on until a body paragraph arrives.
             if pending and whole and not pending["heading"].endswith((".", "?")):
-                pending["heading"] += " " + text
+                group = GROUP.match(pending["heading"]) and text[:1].isupper()
+                pending["heading"] = text if group else f"{pending['heading']} {text}"
                 continue
             pending = {"heading": opening, "body": [] if whole else [text[len(opening):].strip()]}
             risks.append(pending)
-        elif whole and opening:
+        elif whole and opening and not opening[0].islower():
             continue
         elif risks:
             risks[-1]["body"].append(text)
@@ -198,6 +208,34 @@ SMALL = set("a an and are as at be by can could for from has have if in is it it
 def _similar(left, right):
     left, right = (set(words(text)) - SMALL for text in (left, right))
     return len(left & right) / len(left | right) if left | right else 0.0
+
+
+# Words nearly every risk heading uses, which say nothing about its subject.
+STOCK = {word[:6] for word in """risk risks related relating adverse adversely affect affected effect impact harm
+    business results result operations operating financial condition conditions material materially significant
+    significantly future company subject including such other more than also do does been any all not no been
+    increase increased failure fail unable ability change changes changing could certain various""".split()}
+
+
+def _subject(heading):
+    return {word[:6] for word in set(words(heading)) - SMALL} - STOCK
+
+
+def match_reworded(added, removed):
+    """``{position in added: position in removed}`` for risks whose headings share most of their
+    subject words: the company reworded them. Each is used once, closest pairs first."""
+    pairs = []
+    for left, risk in enumerate(added):
+        for right, other in enumerate(removed):
+            one, two = _subject(risk["heading"]), _subject(other["heading"])
+            shared = len(one & two)
+            if shared >= 3 and shared / min(len(one), len(two)) >= SAME_SUBJECT:
+                pairs.append((-shared / min(len(one), len(two)), -shared, left, right))
+    matched = {}
+    for *_, left, right in sorted(pairs):
+        if left not in matched and right not in matched.values():
+            matched[left] = right
+    return matched
 
 
 def sentences(text):
@@ -237,19 +275,29 @@ def compare_risks(new_blocks, old_blocks):
         return any(_similar(risk["heading"], other["heading"]) >= SAME_HEADING for other in others)
 
     added, rewritten = [], []
+
+    def rewrite(risk):
+        passages = new_passages(risk["body"], known_old, 2)
+        if passages:
+            rewritten.append({"heading": quote(risk["heading"]),
+                              "share_new": round(new_share(full(risk), known_old), 2), "text": passages})
+
     for risk in new:
         share = new_share(full(risk), known_old)
-        kept = kept_heading(risk, old)
-        if share >= NEW_SHARE and not kept:
-            added.append({"heading": quote(risk["heading"]), "text": quote(risk["body"]),
-                          "topics": topics(risk["heading"])[:3]})
+        if share >= NEW_SHARE and not kept_heading(risk, old):
+            added.append(risk)
         elif share >= REWRITTEN_SHARE:
-            passages = new_passages(risk["body"], known_old, 2)
-            if passages:
-                rewritten.append({"heading": quote(risk["heading"]), "share_new": round(share, 2),
-                                  "text": passages})
-    removed = [{"heading": quote(risk["heading"])} for risk in old
+            rewrite(risk)
+    removed = [risk for risk in old
                if new_share(full(risk), known_new) >= NEW_SHARE and not kept_heading(risk, new)]
+    matched = match_reworded(added, removed)
+    for position in matched:
+        rewrite(added[position])
+    added = [{"heading": quote(risk["heading"]), "text": quote(risk["body"]),
+              "topics": topics(risk["heading"])[:3]}
+             for position, risk in enumerate(added) if position not in matched]
+    removed = [{"heading": quote(risk["heading"])} for position, risk in enumerate(removed)
+               if position not in matched.values()]
     rewritten.sort(key=lambda risk: -risk["share_new"])
     return {"count": len(new), "count_before": len(old), "new": added, "removed": removed,
             "rewritten": rewritten}
