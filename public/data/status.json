@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T01:52:44.731841+00:00",
+  "generated_at": "2027-01-01T00:12:37.074698+00:00",
   "status": "degraded",
   "stages": {
     "demo_seed": {
@@ -29,11 +29,11 @@
     },
     "advisor": {
       "status": "degraded",
-      "checked_at": "2026-12-31T01:49:49.062664+00:00",
+      "checked_at": "2027-01-01T00:06:57.986105+00:00",
       "source": "Alpha Vantage + Yahoo Finance + Marketaux",
       "details": {
         "universe": 944,
-        "scored": 231,
+        "scored": 232,
         "ranked": 40,
         "failed": [
           "ABB",
@@ -104,23 +104,23 @@
     },
     "etfs": {
       "status": "healthy",
-      "checked_at": "2026-12-31T01:52:15.980337+00:00",
+      "checked_at": "2027-01-01T00:11:19.462272+00:00",
       "source": "Yahoo Finance",
       "details": {
         "requested": 126,
         "received": 124,
         "rule_6c11_disclosures": 0,
         "cache": {
-          "hits": 250,
-          "misses": 128,
+          "hits": 125,
+          "misses": 253,
           "stale_hits": 1,
-          "hit_rate": 0.66
+          "hit_rate": 0.33
         }
       }
     },
     "etf_comparisons": {
       "status": "degraded",
-      "checked_at": "2026-12-31T01:52:44.731823+00:00",
+      "checked_at": "2027-01-01T00:12:36.051340+00:00",
       "source": "Yahoo Finance adjusted history",
       "details": {
         "complete": [
@@ -258,18 +258,18 @@
     },
     "factors": {
       "status": "healthy",
-      "checked_at": "2026-12-01T08:47:27.062767+00:00",
+      "checked_at": "2027-01-01T00:12:37.074688+00:00",
       "source": "Kenneth R. French Data Library",
       "details": {
-        "observations": 759
+        "observations": 760
       }
     }
   },
   "model_version": "3.0.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "ca75fadea34b669f1f605f24b975b8e7a62ad30d",
+    "git_commit_sha": "78ca8c584e10c8ed890b63850c1aef7c6e732d33",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-31T01:52:44.731841+00:00"
+    "generated_at": "2027-01-01T00:12:37.074698+00:00"
   }
 }

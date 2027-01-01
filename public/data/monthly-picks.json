@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:27:13.528433+00:00",
+  "generated_at": "2027-01-01T00:15:57.822721+00:00",
   "as_of": "2026-12-29",
   "entry_sessions": 5,
   "tracking_starts": "2027-01-04",
@@ -1560,12 +1560,12 @@
         "horizon": "1m",
         "says": "Buy the 3 stocks with the biggest gain over 6 months, every month, with a 20% trailing stop.",
         "every_start": {
-          "lists": 108,
-          "beat": 67,
-          "lost": 41,
-          "typical": 0.0455,
-          "typical_market": 0.0173,
-          "worst": -0.2965
+          "lists": 252,
+          "beat": 142,
+          "lost": 102,
+          "typical": 0.0219,
+          "typical_market": 0.0167,
+          "worst": -0.3065
         },
         "name": "Top 3 of the last 6 months, monthly",
         "detail": "Every company on file, with a 20% trailing stop",
@@ -1575,89 +1575,105 @@
         "take": 0,
         "note": "Much of its past total comes from one trade, GameStop in January 2021. The stop could not check that month because only month-end prices are on file for it.",
         "tested": {
-          "per_year": 1.2038,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.4152,
-          "since": "2018-01-02",
-          "monthly_per_year": 1.2038,
-          "fair_per_year": 0.5977
+          "per_year": 0.3699,
+          "market_per_year": 0.1073,
+          "worst_drop": -0.7446,
+          "since": "2006-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.5874,
+          "before": {
+            "since": "2006-01-03",
+            "per_year": 0.0433,
+            "market_per_year": 0.0867
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.9693,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.5613,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.3699,
+          "fair_per_year": 0.226
         },
         "changes": {
           "plain": {
-            "per_year": 1.2038,
-            "later_per_year": 0.8572,
-            "worst_drop": -0.4152
+            "per_year": 0.3699,
+            "later_per_year": 0.5479,
+            "worst_drop": -0.7446
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "No trailing stop",
-              "per_year": 1.1758,
-              "later_per_year": 0.8777,
-              "worst_drop": -0.4552,
+              "per_year": 0.4132,
+              "later_per_year": 0.5437,
+              "worst_drop": -0.706,
               "verdict": "worse"
             },
             {
               "label": "Sell 15% off the high",
-              "per_year": 1.1973,
-              "later_per_year": 0.8412,
-              "worst_drop": -0.4168,
-              "verdict": "worse"
+              "per_year": 0.3606,
+              "later_per_year": 0.5056,
+              "worst_drop": -0.6592,
+              "verdict": "calmer"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 1.1386,
-              "later_per_year": 0.8413,
-              "worst_drop": -0.4181,
-              "verdict": "worse"
+              "per_year": 0.3933,
+              "later_per_year": 0.4881,
+              "worst_drop": -0.6741,
+              "verdict": "calmer"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 1.1738,
-              "later_per_year": 0.7675,
-              "worst_drop": -0.4567,
+              "per_year": 0.254,
+              "later_per_year": 0.2941,
+              "worst_drop": -0.7429,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 1.2038,
-              "later_per_year": 0.8572,
-              "worst_drop": -0.4152,
+              "per_year": 0.3699,
+              "later_per_year": 0.5479,
+              "worst_drop": -0.7446,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 1.2012,
-              "later_per_year": 0.8552,
-              "worst_drop": -0.4152,
+              "per_year": 0.3691,
+              "later_per_year": 0.5465,
+              "worst_drop": -0.7448,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 1.2031,
-              "later_per_year": 0.8565,
-              "worst_drop": -0.4152,
+              "per_year": 0.3698,
+              "later_per_year": 0.5475,
+              "worst_drop": -0.7446,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +300%",
-              "per_year": 1.2036,
-              "later_per_year": 0.8572,
-              "worst_drop": -0.4152,
+              "per_year": 0.3699,
+              "later_per_year": 0.5479,
+              "worst_drop": -0.7446,
               "verdict": "worse"
             },
             {
               "label": "20% trailing stop and +300% take profit",
-              "per_year": 1.2036,
-              "later_per_year": 0.8572,
-              "worst_drop": -0.4152,
+              "per_year": 0.3699,
+              "later_per_year": 0.5479,
+              "worst_drop": -0.7446,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.7569,
-              "later_per_year": 0.4444,
-              "worst_drop": -0.4914,
+              "per_year": 0.2873,
+              "later_per_year": 0.091,
+              "worst_drop": -0.5998,
               "verdict": "worse"
             }
           ]
@@ -1670,9 +1686,9 @@
             "facts": {
               "months": 6,
               "skipped": 0,
-              "gain": 2.5822,
-              "last_month": 0.0972,
-              "swing": 118,
+              "gain": 2.4896,
+              "last_month": 0.0295,
+              "swing": 130,
               "under_high": 7,
               "checks": 3,
               "profitable": false,
@@ -1686,10 +1702,10 @@
             "facts": {
               "months": 6,
               "skipped": 0,
-              "gain": 1.0504,
-              "last_month": 0.2085,
-              "swing": 78,
-              "under_high": 3,
+              "gain": 1.0385,
+              "last_month": 0.1112,
+              "swing": 75,
+              "under_high": 4,
               "checks": 5,
               "profitable": false,
               "sales": 0.24
@@ -1703,8 +1719,8 @@
               "months": 6,
               "skipped": 0,
               "gain": 0.9845,
-              "last_month": -0.0388,
-              "swing": 60,
+              "last_month": -0.0402,
+              "swing": 57,
               "under_high": 29,
               "checks": 7,
               "profitable": true,
@@ -1718,12 +1734,12 @@
         "horizon": "3m",
         "says": "Buy the 2 stocks with the biggest gain over 5 months, every 3 months, with a 20% trailing stop and take profit at 300%.",
         "every_start": {
-          "lists": 106,
-          "beat": 56,
-          "lost": 46,
-          "typical": 0.075,
-          "typical_market": 0.0427,
-          "worst": -0.3012
+          "lists": 250,
+          "beat": 124,
+          "lost": 110,
+          "typical": 0.0351,
+          "typical_market": 0.0392,
+          "worst": -0.3999
         },
         "name": "Top 2 of the last 5 months, quarterly",
         "detail": "Every company on file, with a 20% trailing stop and a 300% take profit",
@@ -1732,75 +1748,91 @@
         "stop": 0,
         "take": 3,
         "tested": {
-          "per_year": 0.9983,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.5336,
-          "since": "2018-01-02",
-          "monthly_per_year": 1.2681,
-          "fair_per_year": 0.9377
+          "per_year": 0.3339,
+          "market_per_year": 0.1073,
+          "worst_drop": -0.7833,
+          "since": "2006-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.5365,
+          "before": {
+            "since": "2006-01-03",
+            "per_year": 0.0482,
+            "market_per_year": 0.0867
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.839,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.5242,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.5021,
+          "fair_per_year": 0.3296
         },
         "changes": {
           "plain": {
-            "per_year": 0.9983,
-            "later_per_year": 0.441,
-            "worst_drop": -0.5336
+            "per_year": 0.3339,
+            "later_per_year": 0.2413,
+            "worst_drop": -0.7833
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "No trailing stop",
-              "per_year": 1.4113,
-              "later_per_year": 0.8566,
-              "worst_drop": -0.4952,
+              "per_year": 0.4945,
+              "later_per_year": 0.4358,
+              "worst_drop": -0.8168,
               "verdict": "higher"
             },
             {
               "label": "Sell 15% off the high",
-              "per_year": 1.0375,
-              "later_per_year": 0.4749,
-              "worst_drop": -0.5024,
+              "per_year": 0.3481,
+              "later_per_year": 0.3504,
+              "worst_drop": -0.7153,
               "verdict": "higher"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 1.2315,
-              "later_per_year": 0.6698,
-              "worst_drop": -0.4407,
+              "per_year": 0.4149,
+              "later_per_year": 0.3233,
+              "worst_drop": -0.8145,
               "verdict": "higher"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 0.8494,
-              "later_per_year": 0.2158,
-              "worst_drop": -0.545,
+              "per_year": 0.3032,
+              "later_per_year": 0.2605,
+              "worst_drop": -0.7562,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 0.9983,
-              "later_per_year": 0.441,
-              "worst_drop": -0.5336,
+              "per_year": 0.3339,
+              "later_per_year": 0.2413,
+              "worst_drop": -0.7833,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 0.8897,
-              "later_per_year": 0.3036,
-              "worst_drop": -0.5409,
+              "per_year": 0.31,
+              "later_per_year": 0.1783,
+              "worst_drop": -0.7833,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 1.0017,
-              "later_per_year": 0.4376,
-              "worst_drop": -0.5336,
+              "per_year": 0.334,
+              "later_per_year": 0.2355,
+              "worst_drop": -0.7833,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.6513,
-              "later_per_year": 0.1431,
-              "worst_drop": -0.6255,
+              "per_year": 0.2636,
+              "later_per_year": -0.1007,
+              "worst_drop": -0.815,
               "verdict": "worse"
             }
           ]
@@ -1813,9 +1845,9 @@
             "facts": {
               "months": 5,
               "skipped": 0,
-              "gain": 3.5761,
-              "last_month": 0.0972,
-              "swing": 118,
+              "gain": 3.4579,
+              "last_month": 0.0295,
+              "swing": 130,
               "under_high": 7,
               "checks": 3,
               "profitable": false,
@@ -1823,20 +1855,282 @@
             }
           },
           {
-            "ticker": "ZS",
-            "name": "Zscaler, Inc.",
-            "sector": "Technology",
+            "ticker": "RBLX",
+            "name": "Roblox",
+            "sector": "Communication Services",
             "facts": {
               "months": 5,
               "skipped": 0,
-              "gain": 0.9142,
-              "last_month": 0.2085,
-              "swing": 78,
-              "under_high": 3,
-              "checks": 5,
-              "profitable": false,
-              "sales": 0.24
+              "gain": 1.2185,
+              "last_month": 0.3932,
+              "swing": 76,
+              "under_high": 10,
+              "checks": null,
+              "profitable": null,
+              "sales": null
             }
+          }
+        ]
+      },
+      {
+        "id": "saved-3-profitable",
+        "name": "Last year\u2019s top 3, profitable only",
+        "detail": "Every January, among the 500 most traded",
+        "hold_months": 12,
+        "trail": 0,
+        "stop": 0,
+        "take": 0,
+        "tested": {
+          "per_year": 0.4808,
+          "market_per_year": 0.1435,
+          "worst_drop": -0.3882,
+          "since": "2012-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.4985,
+          "before": {
+            "since": "2012-01-03",
+            "per_year": 0.3354,
+            "market_per_year": 0.1557
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.5862,
+            "market_per_year": 0.1354
+          },
+          "crash": null,
+          "monthly_per_year": 0.4365
+        },
+        "changes": {
+          "plain": {
+            "per_year": 0.4808,
+            "later_per_year": 0.6952,
+            "worst_drop": -0.3882
+          },
+          "later_since": 2022,
+          "rows": [
+            {
+              "label": "Sell 15% off the high",
+              "per_year": 0.1413,
+              "later_per_year": 0.2842,
+              "worst_drop": -0.3842,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 20% off the high",
+              "per_year": 0.1478,
+              "later_per_year": 0.2561,
+              "worst_drop": -0.3628,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 30% off the high",
+              "per_year": 0.3405,
+              "later_per_year": 0.5556,
+              "worst_drop": -0.4203,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 10% under cost",
+              "per_year": 0.2307,
+              "later_per_year": 0.5011,
+              "worst_drop": -0.3432,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 20% under cost",
+              "per_year": 0.4027,
+              "later_per_year": 0.7192,
+              "worst_drop": -0.3305,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +50%",
+              "per_year": 0.2697,
+              "later_per_year": 0.3085,
+              "worst_drop": -0.3103,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +100%",
+              "per_year": 0.3536,
+              "later_per_year": 0.544,
+              "worst_drop": -0.3882,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +300%",
+              "per_year": 0.4252,
+              "later_per_year": 0.5683,
+              "worst_drop": -0.3882,
+              "verdict": "worse"
+            },
+            {
+              "label": "20% trailing stop and +300% take profit",
+              "per_year": 0.1478,
+              "later_per_year": 0.2561,
+              "worst_drop": -0.3628,
+              "verdict": "worse"
+            },
+            {
+              "label": "Cash when the S&P is below its 200-day average",
+              "per_year": 0.3372,
+              "later_per_year": 0.4203,
+              "worst_drop": -0.4634,
+              "verdict": "worse"
+            }
+          ]
+        },
+        "picks": [
+          {
+            "ticker": "DELL",
+            "name": "Dell Technologies Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "OKTA",
+            "name": "Okta, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "PANW",
+            "name": "Palo Alto Networks, Inc.",
+            "sector": "Technology"
+          }
+        ]
+      },
+      {
+        "id": "best-1m",
+        "name": "Best buys, 1 month",
+        "detail": "5 profitable companies with the biggest 6-month gains",
+        "hold_months": 1,
+        "trail": 0,
+        "stop": 0,
+        "take": 0,
+        "tested": {
+          "per_year": 0.3611,
+          "market_per_year": 0.1342,
+          "worst_drop": -0.3322,
+          "since": "2011-04-01",
+          "shared_since": 2013,
+          "shared_per_year": 0.3988,
+          "before": {
+            "since": "2011-04-01",
+            "per_year": 0.2819,
+            "market_per_year": 0.1326
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.4238,
+            "market_per_year": 0.1354
+          },
+          "crash": null,
+          "monthly_per_year": 0.3611
+        },
+        "changes": {
+          "plain": {
+            "per_year": 0.3611,
+            "later_per_year": 0.5312,
+            "worst_drop": -0.3322
+          },
+          "later_since": 2022,
+          "rows": [
+            {
+              "label": "Sell 15% off the high",
+              "per_year": 0.3166,
+              "later_per_year": 0.4339,
+              "worst_drop": -0.3129,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 20% off the high",
+              "per_year": 0.3228,
+              "later_per_year": 0.4474,
+              "worst_drop": -0.34,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 30% off the high",
+              "per_year": 0.3474,
+              "later_per_year": 0.5252,
+              "worst_drop": -0.3435,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 10% under cost",
+              "per_year": 0.2168,
+              "later_per_year": 0.2381,
+              "worst_drop": -0.3511,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 20% under cost",
+              "per_year": 0.3228,
+              "later_per_year": 0.4474,
+              "worst_drop": -0.34,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +50%",
+              "per_year": 0.361,
+              "later_per_year": 0.5306,
+              "worst_drop": -0.3322,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +100%",
+              "per_year": 0.3611,
+              "later_per_year": 0.5311,
+              "worst_drop": -0.3322,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +300%",
+              "per_year": 0.3611,
+              "later_per_year": 0.5312,
+              "worst_drop": -0.3322,
+              "verdict": "worse"
+            },
+            {
+              "label": "20% trailing stop and +300% take profit",
+              "per_year": 0.3228,
+              "later_per_year": 0.4474,
+              "worst_drop": -0.34,
+              "verdict": "worse"
+            },
+            {
+              "label": "Cash when the S&P is below its 200-day average",
+              "per_year": 0.2241,
+              "later_per_year": 0.2648,
+              "worst_drop": -0.4029,
+              "verdict": "worse"
+            }
+          ]
+        },
+        "picks": [
+          {
+            "ticker": "PAYC",
+            "name": "Paycom Software, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "ACN",
+            "name": "Accenture plc",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "ZETA",
+            "name": "Zeta Global Holdings Corp.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "DOCU",
+            "name": "DocuSign, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "PLTR",
+            "name": "Palantir Technologies Inc.",
+            "sector": "Technology"
           }
         ]
       },
@@ -1849,80 +2143,96 @@
         "stop": 0.1,
         "take": 0,
         "tested": {
-          "per_year": 0.6192,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.5761,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.6192
+          "per_year": 0.2057,
+          "market_per_year": 0.1073,
+          "worst_drop": -0.6758,
+          "since": "2006-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.3665,
+          "before": {
+            "since": "2006-01-03",
+            "per_year": -0.0355,
+            "market_per_year": 0.0867
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.6232,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.373,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.2057
         },
         "changes": {
           "plain": {
-            "per_year": 0.6192,
-            "later_per_year": 0.4285,
-            "worst_drop": -0.5761
+            "per_year": 0.2057,
+            "later_per_year": 0.4342,
+            "worst_drop": -0.6758
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "Sell 15% off the high",
-              "per_year": 0.6192,
-              "later_per_year": 0.4285,
-              "worst_drop": -0.5761,
+              "per_year": 0.2057,
+              "later_per_year": 0.4342,
+              "worst_drop": -0.6758,
               "verdict": "worse"
             },
             {
               "label": "Sell 20% off the high",
-              "per_year": 0.6192,
-              "later_per_year": 0.4285,
-              "worst_drop": -0.5761,
+              "per_year": 0.2057,
+              "later_per_year": 0.4342,
+              "worst_drop": -0.6758,
               "verdict": "worse"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 0.6192,
-              "later_per_year": 0.4285,
-              "worst_drop": -0.5761,
+              "per_year": 0.2057,
+              "later_per_year": 0.4342,
+              "worst_drop": -0.6758,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 0.5977,
-              "later_per_year": 0.4676,
-              "worst_drop": -0.5929,
-              "verdict": "worse"
+              "per_year": 0.226,
+              "later_per_year": 0.4889,
+              "worst_drop": -0.7434,
+              "verdict": "higher"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 0.6171,
-              "later_per_year": 0.4266,
-              "worst_drop": -0.5761,
+              "per_year": 0.2048,
+              "later_per_year": 0.4321,
+              "worst_drop": -0.6765,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 0.6186,
-              "later_per_year": 0.4279,
-              "worst_drop": -0.5761,
+              "per_year": 0.2055,
+              "later_per_year": 0.4336,
+              "worst_drop": -0.6758,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +300%",
-              "per_year": 0.6191,
-              "later_per_year": 0.4285,
-              "worst_drop": -0.5761,
+              "per_year": 0.2056,
+              "later_per_year": 0.4342,
+              "worst_drop": -0.6758,
               "verdict": "worse"
             },
             {
               "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.6191,
-              "later_per_year": 0.4285,
-              "worst_drop": -0.5761,
+              "per_year": 0.2056,
+              "later_per_year": 0.4342,
+              "worst_drop": -0.6758,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.2912,
-              "later_per_year": 0.0727,
+              "per_year": 0.1537,
+              "later_per_year": 0.0768,
               "worst_drop": -0.6477,
               "verdict": "worse"
             }
@@ -1940,495 +2250,9 @@
             "sector": "Technology"
           },
           {
-            "ticker": "EPAM",
-            "name": "EPAM Systems, Inc.",
-            "sector": "Technology"
-          }
-        ]
-      },
-      {
-        "id": "saved-3-profitable",
-        "name": "Last year\u2019s top 3, profitable only",
-        "detail": "Every January, among the 500 most traded",
-        "hold_months": 12,
-        "trail": 0,
-        "stop": 0,
-        "take": 0,
-        "tested": {
-          "per_year": 0.5873,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.3882,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.5997
-        },
-        "changes": {
-          "plain": {
-            "per_year": 0.5873,
-            "later_per_year": 0.6969,
-            "worst_drop": -0.3882
-          },
-          "later_since": 2022,
-          "rows": [
-            {
-              "label": "Sell 15% off the high",
-              "per_year": 0.1994,
-              "later_per_year": 0.2842,
-              "worst_drop": -0.2184,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 20% off the high",
-              "per_year": 0.1681,
-              "later_per_year": 0.2561,
-              "worst_drop": -0.3628,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 30% off the high",
-              "per_year": 0.3517,
-              "later_per_year": 0.5634,
-              "worst_drop": -0.4203,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 10% under cost",
-              "per_year": 0.2969,
-              "later_per_year": 0.5024,
-              "worst_drop": -0.3432,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 20% under cost",
-              "per_year": 0.58,
-              "later_per_year": 0.7208,
-              "worst_drop": -0.3242,
-              "verdict": "calmer"
-            },
-            {
-              "label": "Take profit at +50%",
-              "per_year": 0.2888,
-              "later_per_year": 0.3085,
-              "worst_drop": -0.3103,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +100%",
-              "per_year": 0.3969,
-              "later_per_year": 0.544,
-              "worst_drop": -0.3882,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +300%",
-              "per_year": 0.4894,
-              "later_per_year": 0.57,
-              "worst_drop": -0.3882,
-              "verdict": "worse"
-            },
-            {
-              "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.1681,
-              "later_per_year": 0.2561,
-              "worst_drop": -0.3628,
-              "verdict": "worse"
-            },
-            {
-              "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.3659,
-              "later_per_year": 0.4218,
-              "worst_drop": -0.4634,
-              "verdict": "worse"
-            }
-          ]
-        },
-        "picks": [
-          {
-            "ticker": "DELL",
-            "name": "Dell Technologies Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "PANW",
-            "name": "Palo Alto Networks, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "OKTA",
-            "name": "Okta, Inc.",
-            "sector": "Technology"
-          }
-        ]
-      },
-      {
-        "id": "best-1m",
-        "name": "Best buys, 1 month",
-        "detail": "5 profitable companies with the biggest 6-month gains",
-        "hold_months": 1,
-        "trail": 0,
-        "stop": 0,
-        "take": 0,
-        "tested": {
-          "per_year": 0.4228,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.3322,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.4228
-        },
-        "changes": {
-          "plain": {
-            "per_year": 0.4228,
-            "later_per_year": 0.5295,
-            "worst_drop": -0.3322
-          },
-          "later_since": 2022,
-          "rows": [
-            {
-              "label": "Sell 15% off the high",
-              "per_year": 0.3541,
-              "later_per_year": 0.4343,
-              "worst_drop": -0.3129,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 20% off the high",
-              "per_year": 0.3568,
-              "later_per_year": 0.4378,
-              "worst_drop": -0.34,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 30% off the high",
-              "per_year": 0.3951,
-              "later_per_year": 0.5108,
-              "worst_drop": -0.3435,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 10% under cost",
-              "per_year": 0.2314,
-              "later_per_year": 0.2527,
-              "worst_drop": -0.3511,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 20% under cost",
-              "per_year": 0.3568,
-              "later_per_year": 0.4378,
-              "worst_drop": -0.34,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +50%",
-              "per_year": 0.4225,
-              "later_per_year": 0.5289,
-              "worst_drop": -0.3322,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +100%",
-              "per_year": 0.4227,
-              "later_per_year": 0.5294,
-              "worst_drop": -0.3322,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +300%",
-              "per_year": 0.4228,
-              "later_per_year": 0.5295,
-              "worst_drop": -0.3322,
-              "verdict": "worse"
-            },
-            {
-              "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.3568,
-              "later_per_year": 0.4378,
-              "worst_drop": -0.34,
-              "verdict": "worse"
-            },
-            {
-              "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1989,
-              "later_per_year": 0.2633,
-              "worst_drop": -0.4029,
-              "verdict": "worse"
-            }
-          ]
-        },
-        "picks": [
-          {
-            "ticker": "EPAM",
-            "name": "EPAM Systems, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "PAYC",
-            "name": "Paycom Software, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "ACN",
-            "name": "Accenture plc",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "DOCU",
-            "name": "DocuSign, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "BAH",
-            "name": "Booz Allen Hamilton Holding Cor",
-            "sector": "Industrials"
-          }
-        ]
-      },
-      {
-        "id": "saved-2-quarter",
-        "name": "Last year\u2019s top 2, quarterly",
-        "detail": "Among the 500 most traded, with a 20% trailing stop and a 300% take profit",
-        "hold_months": 3,
-        "trail": 0.2,
-        "stop": 0,
-        "take": 3,
-        "tested": {
-          "per_year": 0.4008,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.698,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.3292
-        },
-        "changes": {
-          "plain": {
-            "per_year": 0.4008,
-            "later_per_year": 0.5277,
-            "worst_drop": -0.698
-          },
-          "later_since": 2022,
-          "rows": [
-            {
-              "label": "No trailing stop",
-              "per_year": 0.3454,
-              "later_per_year": 0.5276,
-              "worst_drop": -0.6805,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 15% off the high",
-              "per_year": 0.3839,
-              "later_per_year": 0.4116,
-              "worst_drop": -0.653,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 30% off the high",
-              "per_year": 0.2998,
-              "later_per_year": 0.5384,
-              "worst_drop": -0.7718,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 10% under cost",
-              "per_year": 0.424,
-              "later_per_year": 0.5192,
-              "worst_drop": -0.6191,
-              "verdict": "calmer"
-            },
-            {
-              "label": "Stop loss 20% under cost",
-              "per_year": 0.4008,
-              "later_per_year": 0.5277,
-              "worst_drop": -0.698,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +50%",
-              "per_year": 0.4159,
-              "later_per_year": 0.4002,
-              "worst_drop": -0.698,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +100%",
-              "per_year": 0.3937,
-              "later_per_year": 0.4394,
-              "worst_drop": -0.698,
-              "verdict": "worse"
-            },
-            {
-              "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1808,
-              "later_per_year": 0.2807,
-              "worst_drop": -0.7108,
-              "verdict": "worse"
-            }
-          ]
-        },
-        "picks": [
-          {
-            "ticker": "MRNA",
-            "name": "Moderna, Inc.",
+            "ticker": "GKOS",
+            "name": "Glaukos Corporation",
             "sector": "Healthcare"
-          },
-          {
-            "ticker": "DELL",
-            "name": "Dell Technologies Inc.",
-            "sector": "Technology"
-          }
-        ]
-      },
-      {
-        "id": "top3-90",
-        "horizon": "momentum",
-        "says": "Buy the 3 stocks with the biggest gain over 3 months, every month.",
-        "every_start": {
-          "lists": 108,
-          "beat": 61,
-          "lost": 47,
-          "typical": 0.0238,
-          "typical_market": 0.0173,
-          "worst": -0.3829
-        },
-        "name": "Top 3 of the last 3 months, monthly",
-        "detail": "Among the 100 most traded",
-        "hold_months": 1,
-        "trail": 0,
-        "stop": 0,
-        "take": 0,
-        "tested": {
-          "per_year": 0.3793,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.5126,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.3793
-        },
-        "changes": {
-          "plain": {
-            "per_year": 0.3793,
-            "later_per_year": 0.2065,
-            "worst_drop": -0.5126
-          },
-          "later_since": 2022,
-          "rows": [
-            {
-              "label": "Sell 15% off the high",
-              "per_year": 0.411,
-              "later_per_year": 0.2251,
-              "worst_drop": -0.449,
-              "verdict": "higher"
-            },
-            {
-              "label": "Sell 20% off the high",
-              "per_year": 0.3927,
-              "later_per_year": 0.2161,
-              "worst_drop": -0.4956,
-              "verdict": "higher"
-            },
-            {
-              "label": "Sell 30% off the high",
-              "per_year": 0.3553,
-              "later_per_year": 0.1869,
-              "worst_drop": -0.5096,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 10% under cost",
-              "per_year": 0.4204,
-              "later_per_year": 0.2358,
-              "worst_drop": -0.4684,
-              "verdict": "higher"
-            },
-            {
-              "label": "Stop loss 20% under cost",
-              "per_year": 0.3927,
-              "later_per_year": 0.2161,
-              "worst_drop": -0.4956,
-              "verdict": "higher"
-            },
-            {
-              "label": "Take profit at +50%",
-              "per_year": 0.378,
-              "later_per_year": 0.2057,
-              "worst_drop": -0.5126,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +100%",
-              "per_year": 0.3792,
-              "later_per_year": 0.2064,
-              "worst_drop": -0.5126,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +300%",
-              "per_year": 0.3793,
-              "later_per_year": 0.2065,
-              "worst_drop": -0.5126,
-              "verdict": "worse"
-            },
-            {
-              "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.3927,
-              "later_per_year": 0.2161,
-              "worst_drop": -0.4956,
-              "verdict": "higher"
-            },
-            {
-              "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.2511,
-              "later_per_year": 0.083,
-              "worst_drop": -0.506,
-              "verdict": "worse"
-            }
-          ]
-        },
-        "picks": [
-          {
-            "ticker": "APP",
-            "name": "Applovin Corporation",
-            "sector": "Communication Services",
-            "facts": {
-              "months": 3,
-              "skipped": 0,
-              "gain": 0.741,
-              "last_month": 0.2666,
-              "swing": 83,
-              "under_high": 31,
-              "checks": 7,
-              "profitable": true,
-              "sales": 0.147
-            }
-          },
-          {
-            "ticker": "ZS",
-            "name": "Zscaler, Inc.",
-            "sector": "Technology",
-            "facts": {
-              "months": 3,
-              "skipped": 0,
-              "gain": 0.4305,
-              "last_month": 0.2085,
-              "swing": 78,
-              "under_high": 3,
-              "checks": 5,
-              "profitable": false,
-              "sales": 0.24
-            }
-          },
-          {
-            "ticker": "REGN",
-            "name": "Regeneron Pharmaceuticals, Inc.",
-            "sector": "Healthcare",
-            "facts": {
-              "months": 3,
-              "skipped": 0,
-              "gain": 0.3841,
-              "last_month": 0.0578,
-              "swing": 33,
-              "under_high": 1,
-              "checks": null,
-              "profitable": true,
-              "sales": 0.186
-            }
           }
         ]
       },
@@ -2437,12 +2261,12 @@
         "horizon": "6m",
         "says": "Buy the 5 stocks with the biggest gain over 1 year, ignoring the latest month, only ones passing at least 7 of 9 financial health checks, every 6 months.",
         "every_start": {
-          "lists": 103,
-          "beat": 69,
-          "lost": 24,
-          "typical": 0.1354,
-          "typical_market": 0.0805,
-          "worst": -0.4584
+          "lists": 173,
+          "beat": 112,
+          "lost": 36,
+          "typical": 0.1085,
+          "typical_market": 0.0815,
+          "worst": -0.4586
         },
         "name": "Best buys, 6 months",
         "detail": "5 companies passing at least 7 of 9 financial health checks, with the biggest 12-month gains before the latest month",
@@ -2451,109 +2275,106 @@
         "stop": 0,
         "take": 0,
         "tested": {
-          "per_year": 0.3734,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.495,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.3579
+          "per_year": 0.3262,
+          "market_per_year": 0.1426,
+          "worst_drop": -0.4688,
+          "since": "2012-07-02",
+          "shared_since": 2013,
+          "shared_per_year": 0.3405,
+          "before": {
+            "since": "2012-07-02",
+            "per_year": 0.2527,
+            "market_per_year": 0.1544
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.3733,
+            "market_per_year": 0.1354
+          },
+          "crash": null,
+          "monthly_per_year": 0.2518
         },
         "changes": {
           "plain": {
-            "per_year": 0.3734,
-            "later_per_year": 0.428,
-            "worst_drop": -0.495
+            "per_year": 0.3262,
+            "later_per_year": 0.4279,
+            "worst_drop": -0.4688
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "Sell 15% off the high",
-              "per_year": 0.1599,
+              "per_year": 0.1514,
               "later_per_year": 0.1825,
               "worst_drop": -0.2299,
               "verdict": "worse"
             },
             {
               "label": "Sell 20% off the high",
-              "per_year": 0.159,
+              "per_year": 0.179,
               "later_per_year": 0.211,
               "worst_drop": -0.2764,
               "verdict": "worse"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 0.3297,
-              "later_per_year": 0.4536,
-              "worst_drop": -0.3404,
+              "per_year": 0.302,
+              "later_per_year": 0.4514,
+              "worst_drop": -0.3452,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 0.2357,
+              "per_year": 0.1947,
               "later_per_year": 0.3034,
               "worst_drop": -0.1988,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 0.2675,
+              "per_year": 0.2495,
               "later_per_year": 0.3542,
               "worst_drop": -0.2887,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 0.2719,
-              "later_per_year": 0.2422,
-              "worst_drop": -0.4995,
+              "per_year": 0.2657,
+              "later_per_year": 0.2421,
+              "worst_drop": -0.4736,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 0.3958,
-              "later_per_year": 0.4703,
-              "worst_drop": -0.4861,
+              "per_year": 0.3396,
+              "later_per_year": 0.4702,
+              "worst_drop": -0.4595,
               "verdict": "higher"
             },
             {
               "label": "Take profit at +300%",
-              "per_year": 0.3731,
-              "later_per_year": 0.4275,
-              "worst_drop": -0.495,
+              "per_year": 0.3261,
+              "later_per_year": 0.4273,
+              "worst_drop": -0.4688,
               "verdict": "worse"
             },
             {
               "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.159,
+              "per_year": 0.179,
               "later_per_year": 0.211,
               "worst_drop": -0.2764,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1967,
-              "later_per_year": 0.2076,
-              "worst_drop": -0.4958,
+              "per_year": 0.2078,
+              "later_per_year": 0.2075,
+              "worst_drop": -0.4698,
               "verdict": "worse"
             }
           ]
         },
         "picks": [
-          {
-            "ticker": "MU",
-            "name": "Micron Technology, Inc.",
-            "sector": "Technology",
-            "facts": {
-              "months": 12,
-              "skipped": 1,
-              "gain": 1.4205,
-              "last_month": 0.0317,
-              "swing": 86,
-              "under_high": 41,
-              "checks": 8,
-              "profitable": true,
-              "sales": 2.148
-            }
-          },
           {
             "ticker": "OKTA",
             "name": "Okta, Inc.",
@@ -2561,13 +2382,29 @@
             "facts": {
               "months": 12,
               "skipped": 1,
-              "gain": 1.3992,
-              "last_month": 0.1109,
+              "gain": 1.5099,
+              "last_month": 0.1216,
               "swing": 72,
-              "under_high": 3,
+              "under_high": 0,
               "checks": 8,
               "profitable": true,
               "sales": 0.114
+            }
+          },
+          {
+            "ticker": "MU",
+            "name": "Micron Technology, Inc.",
+            "sector": "Technology",
+            "facts": {
+              "months": 12,
+              "skipped": 1,
+              "gain": 1.4081,
+              "last_month": 0.0317,
+              "swing": 88,
+              "under_high": 42,
+              "checks": 8,
+              "profitable": true,
+              "sales": 2.148
             }
           },
           {
@@ -2577,10 +2414,10 @@
             "facts": {
               "months": 12,
               "skipped": 1,
-              "gain": 1.3055,
+              "gain": 1.3248,
               "last_month": 0.0133,
-              "swing": 39,
-              "under_high": 21,
+              "swing": 38,
+              "under_high": 22,
               "checks": 8,
               "profitable": true,
               "sales": 0.312
@@ -2593,10 +2430,10 @@
             "facts": {
               "months": 12,
               "skipped": 1,
-              "gain": 1.1173,
+              "gain": 1.134,
               "last_month": 0.1121,
               "swing": 40,
-              "under_high": 17,
+              "under_high": 18,
               "checks": 8,
               "profitable": true,
               "sales": 0.246
@@ -2609,9 +2446,9 @@
             "facts": {
               "months": 12,
               "skipped": 1,
-              "gain": 1.0516,
+              "gain": 1.0281,
               "last_month": 0.0695,
-              "swing": 82,
+              "swing": 81,
               "under_high": 45,
               "checks": 7,
               "profitable": true,
@@ -2629,89 +2466,105 @@
         "stop": 0,
         "take": 0,
         "tested": {
-          "per_year": 0.3559,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.6582,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.2915
+          "per_year": 0.1677,
+          "market_per_year": 0.1059,
+          "worst_drop": -0.757,
+          "since": "2007-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.2806,
+          "before": {
+            "since": "2007-01-03",
+            "per_year": 0.0421,
+            "market_per_year": 0.0823
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.3417,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.6151,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.1114
         },
         "changes": {
           "plain": {
-            "per_year": 0.3559,
-            "later_per_year": 0.2822,
-            "worst_drop": -0.6582
+            "per_year": 0.1677,
+            "later_per_year": 0.2583,
+            "worst_drop": -0.757
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "Sell 15% off the high",
-              "per_year": 0.0275,
+              "per_year": 0.0192,
               "later_per_year": -0.0192,
-              "worst_drop": -0.4239,
+              "worst_drop": -0.4237,
               "verdict": "worse"
             },
             {
               "label": "Sell 20% off the high",
-              "per_year": 0.017,
+              "per_year": 0.0367,
               "later_per_year": -0.0037,
-              "worst_drop": -0.5014,
+              "worst_drop": -0.5012,
               "verdict": "worse"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 0.1463,
-              "later_per_year": 0.2385,
+              "per_year": 0.1229,
+              "later_per_year": 0.2337,
               "worst_drop": -0.4717,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 0.1402,
-              "later_per_year": 0.2268,
-              "worst_drop": -0.4149,
+              "per_year": 0.0776,
+              "later_per_year": 0.2259,
+              "worst_drop": -0.4334,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 0.2619,
-              "later_per_year": 0.2385,
-              "worst_drop": -0.392,
+              "per_year": 0.1244,
+              "later_per_year": 0.2376,
+              "worst_drop": -0.4514,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 0.1206,
-              "later_per_year": 0.015,
+              "per_year": 0.106,
+              "later_per_year": -0.0063,
               "worst_drop": -0.6106,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 0.25,
-              "later_per_year": 0.1831,
-              "worst_drop": -0.6582,
+              "per_year": 0.1232,
+              "later_per_year": 0.1668,
+              "worst_drop": -0.757,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +300%",
-              "per_year": 0.3226,
-              "later_per_year": 0.2495,
-              "worst_drop": -0.6582,
+              "per_year": 0.1547,
+              "later_per_year": 0.2263,
+              "worst_drop": -0.757,
               "verdict": "worse"
             },
             {
               "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.017,
+              "per_year": 0.0367,
               "later_per_year": -0.0037,
-              "worst_drop": -0.5014,
+              "worst_drop": -0.5012,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1526,
-              "later_per_year": 0.0841,
+              "per_year": 0.1488,
+              "later_per_year": 0.0614,
               "worst_drop": -0.7066,
-              "verdict": "worse"
+              "verdict": "calmer"
             }
           ]
         },
@@ -2722,18 +2575,326 @@
             "sector": "Healthcare"
           },
           {
+            "ticker": "SNDK",
+            "name": "Sandisk",
+            "sector": "Technology"
+          },
+          {
             "ticker": "DELL",
             "name": "Dell Technologies Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "OKTA",
+            "name": "Okta, Inc.",
             "sector": "Technology"
           },
           {
             "ticker": "PANW",
             "name": "Palo Alto Networks, Inc.",
             "sector": "Technology"
+          }
+        ]
+      },
+      {
+        "id": "top3-90",
+        "horizon": "momentum",
+        "says": "Buy the 3 stocks with the biggest gain over 3 months, every month.",
+        "every_start": {
+          "lists": 252,
+          "beat": 126,
+          "lost": 113,
+          "typical": 0.0122,
+          "typical_market": 0.0167,
+          "worst": -0.3829
+        },
+        "name": "Top 3 of the last 3 months, monthly",
+        "detail": "Among the 100 most traded",
+        "hold_months": 1,
+        "trail": 0,
+        "stop": 0,
+        "take": 0,
+        "tested": {
+          "per_year": 0.1775,
+          "market_per_year": 0.1073,
+          "worst_drop": -0.5945,
+          "since": "2006-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.28,
+          "before": {
+            "since": "2006-01-03",
+            "per_year": 0.0417,
+            "market_per_year": 0.0867
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.3862,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.5048,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.1775
+        },
+        "changes": {
+          "plain": {
+            "per_year": 0.1775,
+            "later_per_year": 0.2176,
+            "worst_drop": -0.5945
+          },
+          "later_since": 2022,
+          "rows": [
+            {
+              "label": "Sell 15% off the high",
+              "per_year": 0.1853,
+              "later_per_year": 0.2195,
+              "worst_drop": -0.5686,
+              "verdict": "higher"
+            },
+            {
+              "label": "Sell 20% off the high",
+              "per_year": 0.1655,
+              "later_per_year": 0.2273,
+              "worst_drop": -0.6255,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 30% off the high",
+              "per_year": 0.1619,
+              "later_per_year": 0.1979,
+              "worst_drop": -0.6115,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 10% under cost",
+              "per_year": 0.1731,
+              "later_per_year": 0.2245,
+              "worst_drop": -0.5742,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 20% under cost",
+              "per_year": 0.1655,
+              "later_per_year": 0.2273,
+              "worst_drop": -0.6255,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +50%",
+              "per_year": 0.177,
+              "later_per_year": 0.2168,
+              "worst_drop": -0.5945,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +100%",
+              "per_year": 0.1774,
+              "later_per_year": 0.2174,
+              "worst_drop": -0.5945,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +300%",
+              "per_year": 0.1775,
+              "later_per_year": 0.2176,
+              "worst_drop": -0.5945,
+              "verdict": "worse"
+            },
+            {
+              "label": "20% trailing stop and +300% take profit",
+              "per_year": 0.1655,
+              "later_per_year": 0.2273,
+              "worst_drop": -0.6255,
+              "verdict": "worse"
+            },
+            {
+              "label": "Cash when the S&P is below its 200-day average",
+              "per_year": 0.1582,
+              "later_per_year": 0.0929,
+              "worst_drop": -0.5676,
+              "verdict": "worse"
+            }
+          ]
+        },
+        "picks": [
+          {
+            "ticker": "APP",
+            "name": "Applovin Corporation",
+            "sector": "Communication Services",
+            "facts": {
+              "months": 3,
+              "skipped": 0,
+              "gain": 0.741,
+              "last_month": 0.2366,
+              "swing": 81,
+              "under_high": 29,
+              "checks": 7,
+              "profitable": true,
+              "sales": 0.147
+            }
           },
           {
-            "ticker": "OKTA",
-            "name": "Okta, Inc.",
+            "ticker": "MRNA",
+            "name": "Moderna, Inc.",
+            "sector": "Healthcare",
+            "facts": {
+              "months": 3,
+              "skipped": 0,
+              "gain": 0.3034,
+              "last_month": 0.0295,
+              "swing": 130,
+              "under_high": 7,
+              "checks": 3,
+              "profitable": false,
+              "sales": 0.131
+            }
+          },
+          {
+            "ticker": "IBM",
+            "name": "International Business Machines",
+            "sector": "Technology",
+            "facts": {
+              "months": 3,
+              "skipped": 0,
+              "gain": 0.2937,
+              "last_month": 0.1602,
+              "swing": 52,
+              "under_high": 14,
+              "checks": 8,
+              "profitable": true,
+              "sales": 0.068
+            }
+          }
+        ]
+      },
+      {
+        "id": "best-3m",
+        "name": "Best buys, 3 months",
+        "detail": "5 profitable companies with the most 12-month gain for the size of their price swings",
+        "hold_months": 3,
+        "trail": 0,
+        "stop": 0,
+        "take": 0,
+        "tested": {
+          "per_year": 0.2313,
+          "market_per_year": 0.1342,
+          "worst_drop": -0.3847,
+          "since": "2011-04-01",
+          "shared_since": 2013,
+          "shared_per_year": 0.2612,
+          "before": {
+            "since": "2011-04-01",
+            "per_year": 0.1652,
+            "market_per_year": 0.1326
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.2834,
+            "market_per_year": 0.1354
+          },
+          "crash": null,
+          "monthly_per_year": 0.2829
+        },
+        "changes": {
+          "plain": {
+            "per_year": 0.2313,
+            "later_per_year": 0.3725,
+            "worst_drop": -0.3847
+          },
+          "later_since": 2022,
+          "rows": [
+            {
+              "label": "Sell 15% off the high",
+              "per_year": 0.1935,
+              "later_per_year": 0.2509,
+              "worst_drop": -0.3263,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 20% off the high",
+              "per_year": 0.1786,
+              "later_per_year": 0.2241,
+              "worst_drop": -0.356,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 30% off the high",
+              "per_year": 0.2093,
+              "later_per_year": 0.3202,
+              "worst_drop": -0.4251,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 10% under cost",
+              "per_year": 0.1535,
+              "later_per_year": 0.2198,
+              "worst_drop": -0.2947,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 20% under cost",
+              "per_year": 0.1773,
+              "later_per_year": 0.2275,
+              "worst_drop": -0.3542,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +50%",
+              "per_year": 0.2424,
+              "later_per_year": 0.326,
+              "worst_drop": -0.4008,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +100%",
+              "per_year": 0.2408,
+              "later_per_year": 0.3726,
+              "worst_drop": -0.3849,
+              "verdict": "higher"
+            },
+            {
+              "label": "Take profit at +300%",
+              "per_year": 0.2313,
+              "later_per_year": 0.3725,
+              "worst_drop": -0.3847,
+              "verdict": "worse"
+            },
+            {
+              "label": "20% trailing stop and +300% take profit",
+              "per_year": 0.1786,
+              "later_per_year": 0.2241,
+              "worst_drop": -0.356,
+              "verdict": "worse"
+            },
+            {
+              "label": "Cash when the S&P is below its 200-day average",
+              "per_year": 0.1366,
+              "later_per_year": 0.1349,
+              "worst_drop": -0.3847,
+              "verdict": "worse"
+            }
+          ]
+        },
+        "picks": [
+          {
+            "ticker": "MPC",
+            "name": "Marathon Petroleum Corporation",
+            "sector": "Energy"
+          },
+          {
+            "ticker": "VLO",
+            "name": "Valero Energy Corporation",
+            "sector": "Energy"
+          },
+          {
+            "ticker": "PSX",
+            "name": "Phillips 66",
+            "sector": "Energy"
+          },
+          {
+            "ticker": "PANW",
+            "name": "Palo Alto Networks, Inc.",
             "sector": "Technology"
           },
           {
@@ -2752,93 +2913,111 @@
         "stop": 0,
         "take": 0,
         "tested": {
-          "per_year": 0.3372,
-          "market_per_year": 0.1354,
+          "per_year": 0.2462,
+          "market_per_year": 0.1435,
           "worst_drop": -0.326,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.1367
+          "since": "2012-01-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.2555,
+          "before": {
+            "since": "2012-01-03",
+            "per_year": 0.1227,
+            "market_per_year": 0.1557
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.336,
+            "market_per_year": 0.1354
+          },
+          "crash": null,
+          "monthly_per_year": 0.1284
         },
         "changes": {
           "plain": {
-            "per_year": 0.3372,
-            "later_per_year": 0.368,
+            "per_year": 0.2462,
+            "later_per_year": 0.3661,
             "worst_drop": -0.326
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "Sell 15% off the high",
-              "per_year": 0.0686,
+              "per_year": 0.0615,
               "later_per_year": 0.0907,
-              "worst_drop": -0.1509,
+              "worst_drop": -0.2473,
               "verdict": "worse"
             },
             {
               "label": "Sell 20% off the high",
-              "per_year": 0.1056,
-              "later_per_year": 0.1473,
-              "worst_drop": -0.1916,
+              "per_year": 0.0971,
+              "later_per_year": 0.1477,
+              "worst_drop": -0.1957,
               "verdict": "worse"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 0.1499,
-              "later_per_year": 0.1826,
+              "per_year": 0.1337,
+              "later_per_year": 0.1785,
               "worst_drop": -0.2727,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 0.1755,
-              "later_per_year": 0.2926,
-              "worst_drop": -0.233,
+              "per_year": 0.1404,
+              "later_per_year": 0.2915,
+              "worst_drop": -0.2352,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 0.2469,
-              "later_per_year": 0.2809,
+              "per_year": 0.1882,
+              "later_per_year": 0.2789,
               "worst_drop": -0.2305,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 0.1796,
-              "later_per_year": 0.1823,
+              "per_year": 0.1475,
+              "later_per_year": 0.1814,
               "worst_drop": -0.2465,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 0.2659,
-              "later_per_year": 0.283,
+              "per_year": 0.2061,
+              "later_per_year": 0.2823,
               "worst_drop": -0.326,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +300%",
-              "per_year": 0.2927,
-              "later_per_year": 0.3091,
+              "per_year": 0.2212,
+              "later_per_year": 0.3072,
               "worst_drop": -0.326,
               "verdict": "worse"
             },
             {
               "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.1018,
-              "later_per_year": 0.1401,
-              "worst_drop": -0.1916,
+              "per_year": 0.0948,
+              "later_per_year": 0.1406,
+              "worst_drop": -0.1957,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.2217,
-              "later_per_year": 0.2322,
-              "worst_drop": -0.2674,
+              "per_year": 0.1733,
+              "later_per_year": 0.2303,
+              "worst_drop": -0.2752,
               "verdict": "worse"
             }
           ]
         },
         "picks": [
+          {
+            "ticker": "PBF",
+            "name": "PBF Energy Inc.",
+            "sector": "Energy"
+          },
           {
             "ticker": "VLO",
             "name": "Valero Energy Corporation",
@@ -2847,11 +3026,6 @@
           {
             "ticker": "MPC",
             "name": "Marathon Petroleum Corporation",
-            "sector": "Energy"
-          },
-          {
-            "ticker": "PSX",
-            "name": "Phillips 66",
             "sector": "Energy"
           },
           {
@@ -2875,409 +3049,123 @@
             "sector": "Real Estate"
           },
           {
-            "ticker": "EQIX",
-            "name": "Equinix, Inc.",
-            "sector": "Real Estate"
-          },
-          {
             "ticker": "HST",
             "name": "Host Hotels & Resorts, Inc.",
             "sector": "Real Estate"
-          }
-        ]
-      },
-      {
-        "id": "worst35",
-        "name": "Worst 35 of the last three years",
-        "detail": "Held three years",
-        "hold_months": 36,
-        "trail": 0,
-        "stop": 0,
-        "take": 0,
-        "tested": {
-          "per_year": 0.3246,
-          "market_per_year": 0.1398,
-          "worst_drop": -0.5045,
-          "since": "2020-01-02",
-          "monthly_per_year": 0.194
-        },
-        "changes": {
-          "plain": {
-            "per_year": 0.3246,
-            "later_per_year": 0.1094,
-            "worst_drop": -0.5045
-          },
-          "later_since": 2022,
-          "rows": [
-            {
-              "label": "Sell 15% off the high",
-              "per_year": 0.0078,
-              "later_per_year": -0.0314,
-              "worst_drop": -0.153,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 20% off the high",
-              "per_year": -0.0068,
-              "later_per_year": -0.0448,
-              "worst_drop": -0.2094,
-              "verdict": "worse"
-            },
-            {
-              "label": "Sell 30% off the high",
-              "per_year": 0.0138,
-              "later_per_year": -0.0138,
-              "worst_drop": -0.3146,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 10% under cost",
-              "per_year": 0.2318,
-              "later_per_year": -0.0047,
-              "worst_drop": -0.2402,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 20% under cost",
-              "per_year": 0.2119,
-              "later_per_year": -0.0186,
-              "worst_drop": -0.2517,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +50%",
-              "per_year": 0.1124,
-              "later_per_year": 0.0711,
-              "worst_drop": -0.4813,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +100%",
-              "per_year": 0.1175,
-              "later_per_year": 0.0987,
-              "worst_drop": -0.5045,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +300%",
-              "per_year": 0.1765,
-              "later_per_year": 0.1221,
-              "worst_drop": -0.5045,
-              "verdict": "worse"
-            },
-            {
-              "label": "20% trailing stop and +300% take profit",
-              "per_year": -0.0076,
-              "later_per_year": -0.0448,
-              "worst_drop": -0.2094,
-              "verdict": "worse"
-            },
-            {
-              "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1571,
-              "later_per_year": 0.0218,
-              "worst_drop": -0.2721,
-              "verdict": "worse"
-            }
-          ]
-        },
-        "picks": [
-          {
-            "ticker": "ENPH",
-            "name": "Enphase Energy, Inc.",
-            "sector": "Technology"
           },
           {
-            "ticker": "LULU",
-            "name": "lululemon athletica inc.",
-            "sector": "Consumer Cyclical"
-          },
-          {
-            "ticker": "HUBS",
-            "name": "HubSpot, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "NKE",
-            "name": "Nike, Inc.",
-            "sector": "Consumer Cyclical"
-          },
-          {
-            "ticker": "BBWI",
-            "name": "Bath & Body Works, Inc.",
-            "sector": "Consumer Cyclical"
-          },
-          {
-            "ticker": "ADBE",
-            "name": "Adobe Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "CSGP",
-            "name": "CoStar Group, Inc.",
+            "ticker": "IRM",
+            "name": "Iron Mountain Incorporated (Del",
             "sector": "Real Estate"
-          },
-          {
-            "ticker": "PATH",
-            "name": "UiPath, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "FISV",
-            "name": "Fiserv, Inc.",
-            "sector": "Financial Services"
-          },
-          {
-            "ticker": "ZTS",
-            "name": "Zoetis Inc.",
-            "sector": "Healthcare"
-          },
-          {
-            "ticker": "FIS",
-            "name": "Fidelity National Information S",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "INTU",
-            "name": "Intuit Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "LEN",
-            "name": "Lennar Corporation",
-            "sector": "Consumer Cyclical"
-          },
-          {
-            "ticker": "CHTR",
-            "name": "Charter Communications, Inc.",
-            "sector": "Communication Services"
-          },
-          {
-            "ticker": "POOL",
-            "name": "Pool Corporation",
-            "sector": "Industrials"
-          },
-          {
-            "ticker": "EPAM",
-            "name": "EPAM Systems, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "GIS",
-            "name": "General Mills, Inc.",
-            "sector": "Consumer Defensive"
-          },
-          {
-            "ticker": "TEAM",
-            "name": "Atlassian Corporation",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "FICO",
-            "name": "Fair Isaac Corporation",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "PINS",
-            "name": "Pinterest, Inc.",
-            "sector": "Communication Services"
-          },
-          {
-            "ticker": "CPB",
-            "name": "The Campbell's Company",
-            "sector": "Consumer Defensive"
-          },
-          {
-            "ticker": "CAG",
-            "name": "ConAgra Brands, Inc.",
-            "sector": "Consumer Defensive"
-          },
-          {
-            "ticker": "DOW",
-            "name": "Dow Inc.",
-            "sector": "Basic Materials"
-          },
-          {
-            "ticker": "NOW",
-            "name": "ServiceNow, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "STZ",
-            "name": "Constellation Brands, Inc.",
-            "sector": "Consumer Defensive"
-          },
-          {
-            "ticker": "CRM",
-            "name": "Salesforce, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "LYB",
-            "name": "LyondellBasell Industries NV",
-            "sector": "Basic Materials"
-          },
-          {
-            "ticker": "WDAY",
-            "name": "Workday, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "COO",
-            "name": "The Cooper Companies, Inc.",
-            "sector": "Healthcare"
-          },
-          {
-            "ticker": "BA",
-            "name": "Boeing Company (The)",
-            "sector": "Industrials"
-          },
-          {
-            "ticker": "GFS",
-            "name": "GlobalFoundries Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "CELH",
-            "name": "Celsius Holdings, Inc.",
-            "sector": "Consumer Defensive"
-          },
-          {
-            "ticker": "MOH",
-            "name": "Molina Healthcare Inc",
-            "sector": "Healthcare"
-          },
-          {
-            "ticker": "WING",
-            "name": "Wingstop Inc.",
-            "sector": "Consumer Cyclical"
-          },
-          {
-            "ticker": "DXCM",
-            "name": "DexCom, Inc.",
-            "sector": "Healthcare"
           }
         ]
       },
       {
-        "id": "best-3m",
-        "name": "Best buys, 3 months",
-        "detail": "5 profitable companies with the most 12-month gain for the size of their price swings",
+        "id": "saved-2-quarter",
+        "name": "Last year\u2019s top 2, quarterly",
+        "detail": "Among the 500 most traded, with a 20% trailing stop and a 300% take profit",
         "hold_months": 3,
-        "trail": 0,
+        "trail": 0.2,
         "stop": 0,
-        "take": 0,
+        "take": 3,
         "tested": {
-          "per_year": 0.2838,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.3831,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.3955
+          "per_year": 0.1117,
+          "market_per_year": 0.1072,
+          "worst_drop": -0.8044,
+          "since": "2006-04-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.2257,
+          "before": {
+            "since": "2006-04-03",
+            "per_year": -0.0751,
+            "market_per_year": 0.0861
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.4134,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.2907,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.0051
         },
         "changes": {
           "plain": {
-            "per_year": 0.2838,
-            "later_per_year": 0.3732,
-            "worst_drop": -0.3831
+            "per_year": 0.1117,
+            "later_per_year": 0.5523,
+            "worst_drop": -0.8044
           },
           "later_since": 2022,
           "rows": [
             {
-              "label": "Sell 15% off the high",
-              "per_year": 0.2206,
-              "later_per_year": 0.2527,
-              "worst_drop": -0.3213,
+              "label": "No trailing stop",
+              "per_year": 0.0469,
+              "later_per_year": 0.5358,
+              "worst_drop": -0.9465,
               "verdict": "worse"
             },
             {
-              "label": "Sell 20% off the high",
-              "per_year": 0.1816,
-              "later_per_year": 0.2306,
-              "worst_drop": -0.3491,
+              "label": "Sell 15% off the high",
+              "per_year": 0.1123,
+              "later_per_year": 0.4406,
+              "worst_drop": -0.7894,
               "verdict": "worse"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 0.2442,
-              "later_per_year": 0.3256,
-              "worst_drop": -0.413,
+              "per_year": 0.0635,
+              "later_per_year": 0.5457,
+              "worst_drop": -0.8781,
               "verdict": "worse"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 0.1787,
-              "later_per_year": 0.2193,
-              "worst_drop": -0.2947,
-              "verdict": "worse"
-            },
-            {
-              "label": "Stop loss 20% under cost",
-              "per_year": 0.1784,
-              "later_per_year": 0.234,
-              "worst_drop": -0.3473,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +50%",
-              "per_year": 0.3041,
-              "later_per_year": 0.3267,
-              "worst_drop": -0.3993,
-              "verdict": "worse"
-            },
-            {
-              "label": "Take profit at +100%",
-              "per_year": 0.3011,
-              "later_per_year": 0.3733,
-              "worst_drop": -0.3833,
+              "per_year": 0.1343,
+              "later_per_year": 0.558,
+              "worst_drop": -0.7189,
               "verdict": "higher"
             },
             {
-              "label": "Take profit at +300%",
-              "per_year": 0.2838,
-              "later_per_year": 0.3732,
-              "worst_drop": -0.3831,
+              "label": "Stop loss 20% under cost",
+              "per_year": 0.1117,
+              "later_per_year": 0.5523,
+              "worst_drop": -0.8044,
               "verdict": "worse"
             },
             {
-              "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.1816,
-              "later_per_year": 0.2306,
-              "worst_drop": -0.3491,
+              "label": "Take profit at +50%",
+              "per_year": 0.1169,
+              "later_per_year": 0.4228,
+              "worst_drop": -0.8044,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +100%",
+              "per_year": 0.1093,
+              "later_per_year": 0.4626,
+              "worst_drop": -0.8044,
               "verdict": "worse"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1234,
-              "later_per_year": 0.1355,
-              "worst_drop": -0.3831,
+              "per_year": 0.0679,
+              "later_per_year": 0.3013,
+              "worst_drop": -0.7105,
               "verdict": "worse"
             }
           ]
         },
         "picks": [
           {
-            "ticker": "MPC",
-            "name": "Marathon Petroleum Corporation",
-            "sector": "Energy"
+            "ticker": "MRNA",
+            "name": "Moderna, Inc.",
+            "sector": "Healthcare"
           },
           {
-            "ticker": "VLO",
-            "name": "Valero Energy Corporation",
-            "sector": "Energy"
-          },
-          {
-            "ticker": "PSX",
-            "name": "Phillips 66",
-            "sector": "Energy"
-          },
-          {
-            "ticker": "PANW",
-            "name": "Palo Alto Networks, Inc.",
-            "sector": "Technology"
-          },
-          {
-            "ticker": "FTNT",
-            "name": "Fortinet, Inc.",
+            "ticker": "SNDK",
+            "name": "Sandisk",
             "sector": "Technology"
           }
         ]
@@ -3291,89 +3179,105 @@
         "stop": 0,
         "take": 0,
         "tested": {
-          "per_year": 0.2786,
-          "market_per_year": 0.1354,
-          "worst_drop": -0.3469,
-          "since": "2018-01-02",
-          "monthly_per_year": 0.2958
+          "per_year": 0.1191,
+          "market_per_year": 0.1072,
+          "worst_drop": -0.6911,
+          "since": "2006-04-03",
+          "shared_since": 2013,
+          "shared_per_year": 0.2065,
+          "before": {
+            "since": "2006-04-03",
+            "per_year": 0.0141,
+            "market_per_year": 0.0861
+          },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.2727,
+            "market_per_year": 0.1354
+          },
+          "crash": {
+            "change": -0.5737,
+            "market": -0.3432
+          },
+          "monthly_per_year": 0.1226
         },
         "changes": {
           "plain": {
-            "per_year": 0.2786,
-            "later_per_year": 0.3838,
-            "worst_drop": -0.3469
+            "per_year": 0.1191,
+            "later_per_year": 0.3723,
+            "worst_drop": -0.6911
           },
           "later_since": 2022,
           "rows": [
             {
               "label": "Sell 15% off the high",
-              "per_year": 0.2229,
-              "later_per_year": 0.2447,
-              "worst_drop": -0.3438,
-              "verdict": "worse"
+              "per_year": 0.1129,
+              "later_per_year": 0.2433,
+              "worst_drop": -0.4014,
+              "verdict": "calmer"
             },
             {
               "label": "Sell 20% off the high",
-              "per_year": 0.1888,
-              "later_per_year": 0.2324,
-              "worst_drop": -0.4225,
-              "verdict": "worse"
+              "per_year": 0.1041,
+              "later_per_year": 0.2267,
+              "worst_drop": -0.4596,
+              "verdict": "calmer"
             },
             {
               "label": "Sell 30% off the high",
-              "per_year": 0.2251,
-              "later_per_year": 0.3434,
-              "worst_drop": -0.4198,
-              "verdict": "worse"
+              "per_year": 0.1064,
+              "later_per_year": 0.3307,
+              "worst_drop": -0.6047,
+              "verdict": "calmer"
             },
             {
               "label": "Stop loss 10% under cost",
-              "per_year": 0.2006,
-              "later_per_year": 0.2412,
-              "worst_drop": -0.366,
-              "verdict": "worse"
+              "per_year": 0.107,
+              "later_per_year": 0.2456,
+              "worst_drop": -0.3658,
+              "verdict": "calmer"
             },
             {
               "label": "Stop loss 20% under cost",
-              "per_year": 0.1886,
-              "later_per_year": 0.2384,
-              "worst_drop": -0.4413,
-              "verdict": "worse"
+              "per_year": 0.1066,
+              "later_per_year": 0.2327,
+              "worst_drop": -0.4514,
+              "verdict": "calmer"
             },
             {
               "label": "Take profit at +50%",
-              "per_year": 0.263,
-              "later_per_year": 0.3133,
-              "worst_drop": -0.3469,
+              "per_year": 0.1142,
+              "later_per_year": 0.3024,
+              "worst_drop": -0.6911,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +100%",
-              "per_year": 0.2879,
-              "later_per_year": 0.3669,
-              "worst_drop": -0.3541,
+              "per_year": 0.1227,
+              "later_per_year": 0.3555,
+              "worst_drop": -0.6911,
               "verdict": "worse"
             },
             {
               "label": "Take profit at +300%",
-              "per_year": 0.2786,
-              "later_per_year": 0.3838,
-              "worst_drop": -0.3469,
+              "per_year": 0.1191,
+              "later_per_year": 0.3723,
+              "worst_drop": -0.6911,
               "verdict": "worse"
             },
             {
               "label": "20% trailing stop and +300% take profit",
-              "per_year": 0.1888,
-              "later_per_year": 0.2324,
-              "worst_drop": -0.4225,
-              "verdict": "worse"
+              "per_year": 0.1041,
+              "later_per_year": 0.2267,
+              "worst_drop": -0.4596,
+              "verdict": "calmer"
             },
             {
               "label": "Cash when the S&P is below its 200-day average",
-              "per_year": 0.1061,
-              "later_per_year": 0.1613,
+              "per_year": 0.1041,
+              "later_per_year": 0.1516,
               "worst_drop": -0.4149,
-              "verdict": "worse"
+              "verdict": "calmer"
             }
           ]
         },
@@ -3409,6 +3313,16 @@
             "sector": "Technology"
           },
           {
+            "ticker": "TRGP",
+            "name": "Targa Resources, Inc.",
+            "sector": "Energy"
+          },
+          {
+            "ticker": "OKTA",
+            "name": "Okta, Inc.",
+            "sector": "Technology"
+          },
+          {
             "ticker": "GKOS",
             "name": "Glaukos Corporation",
             "sector": "Healthcare"
@@ -3417,16 +3331,292 @@
             "ticker": "DGX",
             "name": "Quest Diagnostics Incorporated",
             "sector": "Healthcare"
+          }
+        ]
+      },
+      {
+        "id": "worst35",
+        "name": "Worst 35 of the last three years",
+        "detail": "Held three years",
+        "hold_months": 36,
+        "trail": 0,
+        "stop": 0,
+        "take": 0,
+        "tested": {
+          "per_year": 0.1194,
+          "market_per_year": 0.142,
+          "worst_drop": -0.6303,
+          "since": "2009-01-02",
+          "shared_since": 2013,
+          "shared_per_year": 0.121,
+          "before": {
+            "since": "2009-01-02",
+            "per_year": 0.1312,
+            "market_per_year": 0.1486
           },
+          "after": {
+            "since": "2018-01-02",
+            "per_year": 0.1077,
+            "market_per_year": 0.1354
+          },
+          "crash": null,
+          "monthly_per_year": 0.1057
+        },
+        "changes": {
+          "plain": {
+            "per_year": 0.1194,
+            "later_per_year": 0.1095,
+            "worst_drop": -0.6303
+          },
+          "later_since": 2022,
+          "rows": [
+            {
+              "label": "Sell 15% off the high",
+              "per_year": 0.0013,
+              "later_per_year": -0.0314,
+              "worst_drop": -0.1761,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 20% off the high",
+              "per_year": 0.0175,
+              "later_per_year": -0.0454,
+              "worst_drop": -0.1748,
+              "verdict": "worse"
+            },
+            {
+              "label": "Sell 30% off the high",
+              "per_year": 0.0265,
+              "later_per_year": -0.0133,
+              "worst_drop": -0.3675,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 10% under cost",
+              "per_year": 0.0324,
+              "later_per_year": -0.0048,
+              "worst_drop": -0.2274,
+              "verdict": "worse"
+            },
+            {
+              "label": "Stop loss 20% under cost",
+              "per_year": 0.0524,
+              "later_per_year": -0.0194,
+              "worst_drop": -0.3276,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +50%",
+              "per_year": 0.0401,
+              "later_per_year": 0.071,
+              "worst_drop": -0.4993,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +100%",
+              "per_year": 0.0725,
+              "later_per_year": 0.0991,
+              "worst_drop": -0.5907,
+              "verdict": "worse"
+            },
+            {
+              "label": "Take profit at +300%",
+              "per_year": 0.1131,
+              "later_per_year": 0.1214,
+              "worst_drop": -0.6303,
+              "verdict": "worse"
+            },
+            {
+              "label": "20% trailing stop and +300% take profit",
+              "per_year": 0.0161,
+              "later_per_year": -0.0454,
+              "worst_drop": -0.1719,
+              "verdict": "worse"
+            },
+            {
+              "label": "Cash when the S&P is below its 200-day average",
+              "per_year": 0.0653,
+              "later_per_year": 0.0219,
+              "worst_drop": -0.6233,
+              "verdict": "worse"
+            }
+          ]
+        },
+        "picks": [
           {
-            "ticker": "ARMK",
-            "name": "Aramark",
+            "ticker": "QXO",
+            "name": "QXO, Inc.",
             "sector": "Industrials"
           },
           {
-            "ticker": "DINO",
-            "name": "HF Sinclair Corporation",
-            "sector": "Energy"
+            "ticker": "LULU",
+            "name": "lululemon athletica inc.",
+            "sector": "Consumer Cyclical"
+          },
+          {
+            "ticker": "TTD",
+            "name": "The Trade Desk",
+            "sector": "Communication Services"
+          },
+          {
+            "ticker": "HUBS",
+            "name": "HubSpot, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "NKE",
+            "name": "Nike, Inc.",
+            "sector": "Consumer Cyclical"
+          },
+          {
+            "ticker": "SNAP",
+            "name": "Snap",
+            "sector": "Communication Services"
+          },
+          {
+            "ticker": "ADBE",
+            "name": "Adobe Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "PATH",
+            "name": "UiPath, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "FISV",
+            "name": "Fiserv, Inc.",
+            "sector": "Financial Services"
+          },
+          {
+            "ticker": "FLUT",
+            "name": "Flutter Entertainment plc",
+            "sector": "Communication Services"
+          },
+          {
+            "ticker": "FIS",
+            "name": "Fidelity National Information S",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "ZTS",
+            "name": "Zoetis Inc.",
+            "sector": "Healthcare"
+          },
+          {
+            "ticker": "LEN",
+            "name": "Lennar Corporation",
+            "sector": "Consumer Cyclical"
+          },
+          {
+            "ticker": "INTU",
+            "name": "Intuit Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "CHTR",
+            "name": "Charter Communications, Inc.",
+            "sector": "Communication Services"
+          },
+          {
+            "ticker": "TEAM",
+            "name": "Atlassian Corporation",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "PINS",
+            "name": "Pinterest, Inc.",
+            "sector": "Communication Services"
+          },
+          {
+            "ticker": "GIS",
+            "name": "General Mills, Inc.",
+            "sector": "Consumer Defensive"
+          },
+          {
+            "ticker": "RIVN",
+            "name": "Rivian",
+            "sector": "Consumer Cyclical"
+          },
+          {
+            "ticker": "FICO",
+            "name": "Fair Isaac Corporation",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "COIN",
+            "name": "Coinbase",
+            "sector": "Financial Services"
+          },
+          {
+            "ticker": "CAG",
+            "name": "ConAgra Brands, Inc.",
+            "sector": "Consumer Defensive"
+          },
+          {
+            "ticker": "DOW",
+            "name": "Dow Inc.",
+            "sector": "Basic Materials"
+          },
+          {
+            "ticker": "NOW",
+            "name": "ServiceNow, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "ALB",
+            "name": "Albemarle Corporation",
+            "sector": "Basic Materials"
+          },
+          {
+            "ticker": "STZ",
+            "name": "Constellation Brands, Inc.",
+            "sector": "Consumer Defensive"
+          },
+          {
+            "ticker": "WDAY",
+            "name": "Workday, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "CRM",
+            "name": "Salesforce, Inc.",
+            "sector": "Technology"
+          },
+          {
+            "ticker": "LYB",
+            "name": "LyondellBasell Industries NV",
+            "sector": "Basic Materials"
+          },
+          {
+            "ticker": "BA",
+            "name": "Boeing Company (The)",
+            "sector": "Industrials"
+          },
+          {
+            "ticker": "CELH",
+            "name": "Celsius Holdings, Inc.",
+            "sector": "Consumer Defensive"
+          },
+          {
+            "ticker": "PODD",
+            "name": "Insulet Corporation",
+            "sector": "Healthcare"
+          },
+          {
+            "ticker": "DXCM",
+            "name": "DexCom, Inc.",
+            "sector": "Healthcare"
+          },
+          {
+            "ticker": "DECK",
+            "name": "Deckers Outdoor Corporation",
+            "sector": "Consumer Cyclical"
+          },
+          {
+            "ticker": "CLF",
+            "name": "Cleveland-Cliffs Inc.",
+            "sector": "Basic Materials"
           }
         ]
       }
@@ -3544,8 +3734,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "b10e9dcd4548b2fc0a8e04182c2a73c721230169",
+    "git_commit_sha": "78ca8c584e10c8ed890b63850c1aef7c6e732d33",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2026-12-31T05:27:13.528433+00:00"
+    "generated_at": "2027-01-01T00:15:57.822721+00:00"
   }
 }
