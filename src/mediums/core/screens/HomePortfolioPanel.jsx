@@ -9,7 +9,8 @@ import {
   enrichPortfolio, currentHoldingsSeries, selectPeriod, latestMarketDayReturn,
   BENCHMARKS, compareBenchmarkSeries, performanceMetrics, riskFreeAnnualRate, annualizeReturnPct,
 } from '../../../lib/portfolioAnalytics.js'
-import { buildPortfolioPriceData, mergePositionSnapshots } from '../../../lib/portfolioPosition.js'
+import { buildPortfolioPriceData, fillMissingQuotes, mergePositionSnapshots } from '../../../lib/portfolioPosition.js'
+import { usePortfolioQuotes } from '../../../lib/usePortfolioQuotes.js'
 import { liveTodayPortfolioReturn } from '../../../lib/afterHoursQuotes.js'
 import { dailyMoveForPosition } from '../../../lib/marketPresentation.js'
 import { signedPct } from '../../../lib/formatters.js'
@@ -73,11 +74,13 @@ function HomePortfolioContent({ report }) {
   const [period, setPeriod] = useState(preferences.defaultChartPeriod && PERIODS.includes(preferences.defaultChartPeriod) ? preferences.defaultChartPeriod : '1M')
   const [holdingsSort, setHoldingsSort] = useState('day')
 
+  // Live quotes only fill in holdings the published report does not cover.
+  const portfolioQuotes = usePortfolioQuotes(positions.map((position) => position.ticker))
   const priceData = useMemo(() => {
     if (!report) return {}
     const published = buildPortfolioPriceData(report.screen_universe || [], report.portfolio_coverage || [], report.research || [])
-    return mergePositionSnapshots(published, positions, report.generated_at)
-  }, [report, positions])
+    return fillMissingQuotes(mergePositionSnapshots(published, positions, report.generated_at), portfolioQuotes.quotes)
+  }, [report, positions, portfolioQuotes.quotes])
 
   const portfolio = useMemo(() => enrichPortfolio(positions, priceData), [positions, priceData])
   const holdingsSeries = useMemo(

@@ -13,7 +13,7 @@ import {
   portfolioVsBenchmark,
 } from '../../lib/portfolioPerformance'
 import {
-  buildPortfolioPriceData, latestRecordedPrices, mergePortfolioQuotes, mergePositionSnapshots,
+  buildPortfolioPriceData, fillMissingQuotes, latestRecordedPrices, mergePortfolioQuotes, mergePositionSnapshots,
   mergeRecordedPrices,
 } from '../../lib/portfolioPosition'
 import { buildRatingContext, researchRating } from '../../lib/researchRating.js'
@@ -104,7 +104,7 @@ export function buildPriceModel({ data, positions, quotes, recordedSnapshots = [
   const quoteRefreshIsNewest = quotes.fetchedAt
     && new Date(quotes.fetchedAt) >= new Date(data?.generated_at || 0)
   return {
-    priceData: mergePortfolioQuotes(recordedPriceData, quoteRefreshIsNewest ? quotes.quotes : {}),
+    priceData: (quoteRefreshIsNewest ? mergePortfolioQuotes : fillMissingQuotes)(recordedPriceData, quotes.quotes),
     pricesUpdatedAt: quoteRefreshIsNewest ? quotes.fetchedAt : data?.generated_at,
     // Tagged the same way mergePortfolioQuotes tags a holding's live quote, since this is the
     // raw Netlify-function payload rather than something already run through that merge.
@@ -118,7 +118,7 @@ export function buildPriceModel({ data, positions, quotes, recordedSnapshots = [
  * Turns stored positions plus resolved prices into everything the Summary view renders:
  * enriched rows, account totals, allocation splits, and the benchmark comparisons.
  */
-export function buildHoldingsModel({ data, positions, priceData, etfData }) {
+export function buildHoldingsModel({ data, positions, priceData, etfData, notFoundTickers = [] }) {
   const research = data?.research || []
   const benchmarkHistory = data?.benchmark_history
 
@@ -142,6 +142,7 @@ export function buildHoldingsModel({ data, positions, priceData, etfData }) {
     const enriched = {
       ...pos,
       ticker,
+      tickerNotFound: currentPrice == null && notFoundTickers.includes(ticker),
       currentPrice,
       totalCost,
       currentValue,

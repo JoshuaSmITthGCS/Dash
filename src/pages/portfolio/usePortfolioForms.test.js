@@ -568,3 +568,30 @@ describe('a sale books where the money went, not only what it earned', () => {
     expect(proceeds.effectiveDate).toBe('2026-09-02')
   })
 })
+
+describe('correcting a mistyped ticker', () => {
+  const held = { id: 'ZC-1', ticker: 'ZC', shares: 2, costBasis: 30, purchaseDate: '2026-12-31', snapshotPrice: 9 }
+
+  it('saves the new ticker on the same lot, without carrying over the old ticker price', async () => {
+    const { result, portfolio } = setup({ positions: [held], portfolioOverrides: { closedTickers: ['ZCSH'] } })
+    act(() => { result.current.startEdit(held) })
+    act(() => { result.current.setEditForm({ ...result.current.editForm, ticker: 'zcsh ' }) })
+    await act(async () => { await result.current.saveEdit('ZC-1') })
+    expect(portfolio.updatePosition).toHaveBeenCalledWith('ZC-1', expect.objectContaining({
+      ticker: 'ZCSH', shares: 2, costBasis: 30, snapshotPrice: null, snapshotValue: null,
+    }))
+    expect(portfolio.clearClosedPosition).toHaveBeenCalledWith('ZCSH')
+    expect(result.current.syncMessage).toBe('ZC changed to ZCSH.')
+  })
+
+  it('does not write a ticker when it did not change, and refuses an invalid one', async () => {
+    const { result, portfolio } = setup({ positions: [held] })
+    act(() => { result.current.startEdit(held) })
+    await act(async () => { await result.current.saveEdit('ZC-1') })
+    expect(portfolio.updatePosition.mock.calls[0][1]).not.toHaveProperty('ticker')
+    act(() => { result.current.startEdit(held) })
+    act(() => { result.current.setEditForm({ ...result.current.editForm, ticker: '$$' }) })
+    await act(async () => { await result.current.saveEdit('ZC-1') })
+    expect(portfolio.updatePosition).toHaveBeenCalledTimes(1)
+  })
+})

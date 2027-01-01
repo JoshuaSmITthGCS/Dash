@@ -10,7 +10,7 @@ const POS = {
 
 function forms(editingId) {
   return {
-    editingId, editForm: { shares: '10', costMode: 'share', costBasis: '150', purchaseDate: '2026-01-01' },
+    editingId, editForm: { ticker: 'AAPL', shares: '10', costMode: 'share', costBasis: '150', purchaseDate: '2026-01-01' },
     setEditForm: vi.fn(), editSaving: false, startEdit: vi.fn(), cancelEdit: vi.fn(), saveEdit: vi.fn(),
     sellingId: null, startSell: vi.fn(), removingId: null, handleRemove: vi.fn(), startLotSell: vi.fn(),
   }
@@ -37,5 +37,29 @@ describe('HoldingCard FIFO cross-lot sell trigger (B3)', () => {
     const button = screen.getByText('Sell across 3 lots')
     button.click()
     expect(formsValue.startLotSell).toHaveBeenCalledWith('AAPL')
+  })
+})
+
+describe('HoldingCard with a ticker nothing trades under', () => {
+  const missing = { ...POS, id: 'ZC', ticker: 'ZC', priceInfo: undefined, currentPrice: null, dayMove: null, tickerNotFound: true }
+
+  it('says so and offers the edit sheet in the essential view', () => {
+    const formsValue = forms(null)
+    render(<HoldingCard pos={missing} essentialOnly forms={formsValue} onSelectStock={vi.fn()} />)
+    expect(screen.getByText('No trades found')).toBeInTheDocument()
+    expect(screen.queryByText('Price pending')).not.toBeInTheDocument()
+    screen.getByText('Fix ticker').click()
+    expect(formsValue.startEdit).toHaveBeenCalledWith(missing)
+  })
+
+  it('opens the sheet with a ticker field in the essential view', () => {
+    render(<HoldingCard pos={missing} essentialOnly forms={forms('ZC')} onSelectStock={vi.fn()} />)
+    expect(screen.getByLabelText('Ticker')).toBeInTheDocument()
+  })
+
+  it('keeps saying pending when the quote simply has not arrived', () => {
+    render(<HoldingCard pos={{ ...missing, tickerNotFound: false }} essentialOnly forms={forms(null)} onSelectStock={vi.fn()} />)
+    expect(screen.getByText('Price pending')).toBeInTheDocument()
+    expect(screen.queryByText('Fix ticker')).not.toBeInTheDocument()
   })
 })
