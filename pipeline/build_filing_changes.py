@@ -26,7 +26,7 @@ from common import LOG, load_json, save_json
 from sec_edgar import SecEdgarClient
 
 INDEX = "filing-changes.json"
-METHOD = 1
+METHOD = 2
 WORKERS = 3
 
 

@@ -130,3 +130,35 @@ def test_reads_a_section_titled_in_table_cells_with_a_header_on_every_page():
     blocks = filing_text.section(filing_text.read_blocks(page), "risks")
     assert len(filing_text.split_risks(blocks)) == len(SUBJECTS)
     assert not any(text == "Risk Factors" for text, _ in blocks)
+
+
+def test_a_group_title_is_not_glued_to_the_risk_below_it():
+    blocks = [("Risks Related to Our Common Stock",) * 2, ("Our share price may swing widely after earnings.",) * 2,
+              (body("trading venues"), ""), ("Our growth depends on leases we may not be able",) * 2,
+              ("to renew when they expire next year.",) * 2, (body("leases"), "")]
+    assert [item["heading"] for item in filing_text.split_risks(blocks)] == [
+        "Our share price may swing widely after earnings.",
+        "Our growth depends on leases we may not be able to renew when they expire next year."]
+
+
+def test_a_line_opening_in_lower_case_is_not_a_heading():
+    blocks = [("Our share price may swing widely after earnings.",) * 2, (body("trading venues"), ""),
+              ("products and services, or lead to claims for damages.",) * 2, (body("claims"), "")]
+    risks = filing_text.split_risks(blocks)
+    assert [item["heading"] for item in risks] == ["Our share price may swing widely after earnings."]
+    assert "lead to claims" in risks[0]["body"]
+
+
+def test_a_reworded_risk_is_rewritten_not_new_and_removed():
+    def heading(text, body_text):
+        return f'<div><b>{text}</b></div><div>{body_text}</div>'
+    before = heading("Labor disputes and union activities may adversely affect our business.",
+                     "Many warehouse crews belong to unions, and strikes have closed several sites for days at a "
+                     "time. Talks over the next contract start in spring and could fail without warning.")
+    after = heading("Work stoppages caused by union activities or labor shortages could disrupt plants.",
+                    "Organized employees staff most of our larger factories today. A walkout during peak season would leave "
+                    "orders unfilled, and replacement hiring takes months under current agreements nationwide.")
+    common = [risk(subject) for subject in SUBJECTS]
+    risks = filing_text.compare(filing([*common, after]), filing([*common, before]))["risks"]
+    assert (risks["new"], risks["removed"]) == ([], [])
+    assert ["union activities" in item["heading"] for item in risks["rewritten"]] == [True]

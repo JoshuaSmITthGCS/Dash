@@ -49,9 +49,13 @@ and the index `public/data/filing-changes.json`. A run stops after 50 minutes an
 best scores first. Each filing pair is read once.
 
 `pipeline/filing_text.py` compares wording, not paragraph order: a risk is new when at least 60% of its
-four-word runs appear nowhere in last year's risk section and no old risk had a similar heading. Digits are
+four-word runs appear nowhere in last year's risk section and no old risk had a similar heading. A new risk and a dropped one
+whose headings share at least 60% of their subject words are one reworded risk. Digits are
 ignored, so updated figures are not changes. It cannot judge how serious a risk is. Filings whose headings
 cannot be told apart show only the share of new wording, and foreign filers (20-F, 40-F) are not read.
+A company page says so when at least half of the risk section is new wording, because reworded risks can then
+still show as new. The first real run (2026-12-31) compared 837 of 878 companies, 20 of them without separate risks.
+Raise `METHOD` after changing the comparison, so that every pair is read again (about 15 minutes).
 None of this feeds the research score.
 
 ## Rules
