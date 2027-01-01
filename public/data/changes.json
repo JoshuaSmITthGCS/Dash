@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T00:25:17.434650+00:00",
+  "generated_at": "2027-01-01T02:24:33.112489+00:00",
   "as_of": "2026-12-31",
   "since": {
     "week": "2026-12-23",
@@ -304,17 +304,17 @@
       }
     },
     "ACN": {
-      "score": 78.8,
+      "score": 81.8,
       "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-31",
+          "date": "2026-12-30",
           "kind": "crossed_80",
-          "up": false
+          "up": true
         }
       ],
       "week": {
-        "score": -2.9,
+        "score": 0.1,
         "price": 0.0453,
         "sp500": -0.015,
         "why": [
@@ -329,7 +329,7 @@
         ]
       },
       "month": {
-        "score": -2.5,
+        "score": 0.5,
         "price": -0.0181,
         "sp500": -0.0098,
         "why": [
@@ -767,17 +767,17 @@
       }
     },
     "ALB": {
-      "score": 57.7,
+      "score": 57.8,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.3,
+        "score": 0.4,
         "price": -0.0172,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 1.2,
+        "score": 1.3,
         "price": -0.0161,
         "sp500": -0.0098,
         "why": [
@@ -860,11 +860,11 @@
       }
     },
     "ALL": {
-      "score": 82.8,
+      "score": 82.9,
       "stance": "ATTRACTIVE",
       "events": [],
       "week": {
-        "score": 0.0,
+        "score": 0.1,
         "price": 0.0046,
         "sp500": -0.015,
         "why": [
@@ -875,7 +875,7 @@
         ]
       },
       "month": {
-        "score": -0.6,
+        "score": -0.5,
         "price": -0.0145,
         "sp500": -0.0098,
         "why": [
@@ -941,14 +941,14 @@
       }
     },
     "AMAT": {
-      "score": 72.9,
-      "stance": "PROMISING",
+      "score": 75.2,
+      "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-17",
+          "date": "2026-12-31",
           "kind": "rating",
-          "from": "ATTRACTIVE",
-          "to": "PROMISING"
+          "from": "PROMISING",
+          "to": "ATTRACTIVE"
         },
         {
           "date": "2026-12-08",
@@ -957,10 +957,14 @@
         }
       ],
       "week": {
-        "score": 1.7,
+        "score": 4.0,
         "price": -0.0526,
         "sp500": -0.015,
         "why": [
+          [
+            "valuation",
+            8.5
+          ],
           [
             "market_behavior",
             4.9
@@ -968,17 +972,17 @@
         ]
       },
       "month": {
-        "score": -0.2,
+        "score": 2.1,
         "price": -0.1369,
         "sp500": -0.0098,
         "why": [
           [
-            "market_behavior",
-            -5.7
+            "valuation",
+            5.5
           ],
           [
-            "valuation",
-            -3.0
+            "market_behavior",
+            -5.7
           ],
           [
             "growth",
@@ -1155,11 +1159,11 @@
       }
     },
     "AMKR": {
-      "score": 47.7,
+      "score": 48.6,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 1.4,
+        "score": 2.3,
         "price": -0.0449,
         "sp500": -0.015,
         "why": [
@@ -1170,7 +1174,7 @@
         ]
       },
       "month": {
-        "score": -1.5,
+        "score": -0.6,
         "price": -0.1761,
         "sp500": -0.0098,
         "why": [
@@ -1240,7 +1244,7 @@
       }
     },
     "AMTM": {
-      "score": 57.5,
+      "score": 58.4,
       "stance": "MIXED",
       "events": [
         {
@@ -1258,21 +1262,21 @@
         }
       ],
       "week": {
-        "score": -2.8,
+        "score": -1.9,
         "price": -0.0362,
         "sp500": -0.015,
-        "why": []
-      },
-      "month": {
-        "score": 3.8,
-        "price": 0.0013,
-        "sp500": -0.0098,
         "why": [
           [
             "valuation",
-            -4.2
+            4.2
           ]
         ]
+      },
+      "month": {
+        "score": 4.7,
+        "price": 0.0013,
+        "sp500": -0.0098,
+        "why": []
       }
     },
     "AMZN": {
@@ -1422,7 +1426,7 @@
       }
     },
     "APA": {
-      "score": 83.2,
+      "score": 86.2,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -1444,13 +1448,13 @@
         }
       ],
       "week": {
-        "score": -1.6,
+        "score": 1.4,
         "price": 0.0257,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.4,
+        "score": 2.6,
         "price": -0.0883,
         "sp500": -0.0098,
         "why": [
@@ -1639,28 +1643,28 @@
       }
     },
     "AR": {
-      "score": 77.7,
+      "score": 80.7,
       "stance": "ATTRACTIVE",
       "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "crossed_80",
+          "up": true
+        },
         {
           "date": "2026-12-30",
           "kind": "flagged",
           "board": "swing_M"
-        },
-        {
-          "date": "2026-12-17",
-          "kind": "crossed_80",
-          "up": false
         }
       ],
       "week": {
-        "score": 0.2,
+        "score": 3.2,
         "price": -0.0191,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.8,
+        "score": 2.2,
         "price": -0.1429,
         "sp500": -0.0177,
         "why": [
@@ -1887,11 +1891,6 @@
       "score": 32.5,
       "stance": "CAUTION",
       "events": [
-        {
-          "date": "2026-12-31",
-          "kind": "flagged",
-          "board": "swing_M"
-        },
         {
           "date": "2026-12-31",
           "kind": "flagged",
@@ -2994,24 +2993,24 @@
       }
     },
     "BKR": {
-      "score": 76.1,
-      "stance": "ATTRACTIVE",
+      "score": 73.1,
+      "stance": "PROMISING",
       "events": [
         {
-          "date": "2026-12-24",
+          "date": "2026-12-31",
           "kind": "rating",
-          "from": "PROMISING",
-          "to": "ATTRACTIVE"
+          "from": "ATTRACTIVE",
+          "to": "PROMISING"
         }
       ],
       "week": {
-        "score": 3.2,
+        "score": 0.2,
         "price": -0.0081,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 1.1,
+        "score": -1.9,
         "price": -0.0324,
         "sp500": -0.0181,
         "why": [
@@ -3214,7 +3213,7 @@
       }
     },
     "BPOP": {
-      "score": 82.3,
+      "score": 80.8,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -3224,13 +3223,13 @@
         }
       ],
       "week": {
-        "score": 0.2,
+        "score": -1.3,
         "price": 0.0011,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -2.9,
+        "score": -4.4,
         "price": -0.1163,
         "sp500": -0.0098,
         "why": [
@@ -3423,17 +3422,17 @@
       }
     },
     "BSX": {
-      "score": 68.0,
+      "score": 67.9,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.1,
+        "score": 0.0,
         "price": -0.0135,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 0.0,
+        "score": -0.1,
         "price": 0.0246,
         "sp500": -0.0098,
         "why": [
@@ -3699,7 +3698,7 @@
       }
     },
     "CAH": {
-      "score": 78.6,
+      "score": 77.1,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -3716,7 +3715,7 @@
         }
       ],
       "week": {
-        "score": -0.4,
+        "score": -1.9,
         "price": 0.0102,
         "sp500": -0.015,
         "why": [
@@ -3727,7 +3726,7 @@
         ]
       },
       "month": {
-        "score": 0.3,
+        "score": -1.2,
         "price": 0.0005,
         "sp500": -0.0098,
         "why": [
@@ -4131,17 +4130,17 @@
       }
     },
     "CCK": {
-      "score": 81.6,
+      "score": 83.1,
       "stance": "ATTRACTIVE",
       "events": [],
       "week": {
-        "score": 0.1,
+        "score": 1.6,
         "price": -0.0107,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.2,
+        "score": 1.3,
         "price": -0.0316,
         "sp500": -0.0098,
         "why": [
@@ -4682,7 +4681,7 @@
       }
     },
     "CHRD": {
-      "score": 76.7,
+      "score": 79.7,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -4693,7 +4692,7 @@
         }
       ],
       "week": {
-        "score": 0.5,
+        "score": 3.5,
         "price": 0.0264,
         "sp500": -0.015,
         "why": [
@@ -4704,7 +4703,7 @@
         ]
       },
       "month": {
-        "score": 2.0,
+        "score": 5.0,
         "price": -0.0185,
         "sp500": -0.0181,
         "why": []
@@ -5974,6 +5973,11 @@
       "stance": "PROMISING",
       "events": [
         {
+          "date": "2026-12-31",
+          "kind": "flagged",
+          "board": "swing_M"
+        },
+        {
           "date": "2026-12-08",
           "kind": "finished",
           "board": "swing_S",
@@ -6126,7 +6130,7 @@
       }
     },
     "CRM": {
-      "score": 77.5,
+      "score": 77.4,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -6144,13 +6148,13 @@
         }
       ],
       "week": {
-        "score": 0.1,
+        "score": 0.0,
         "price": -0.0083,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 0.3,
+        "score": 0.2,
         "price": -0.212,
         "sp500": -0.0098,
         "why": [
@@ -6407,7 +6411,7 @@
       }
     },
     "CSL": {
-      "score": 77.3,
+      "score": 78.4,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -6418,10 +6422,14 @@
         }
       ],
       "week": {
-        "score": 0.5,
+        "score": 1.6,
         "price": -0.0216,
         "sp500": -0.015,
         "why": [
+          [
+            "valuation",
+            5.1
+          ],
           [
             "market_behavior",
             2.5
@@ -6429,10 +6437,14 @@
         ]
       },
       "month": {
-        "score": 0.4,
+        "score": 1.5,
         "price": -0.0464,
         "sp500": -0.0098,
         "why": [
+          [
+            "valuation",
+            5.1
+          ],
           [
             "market_behavior",
             1.6
@@ -7153,7 +7165,7 @@
       }
     },
     "DELL": {
-      "score": 67.7,
+      "score": 70.7,
       "stance": "PROMISING",
       "events": [
         {
@@ -7163,7 +7175,7 @@
         }
       ],
       "week": {
-        "score": -3.4,
+        "score": -0.4,
         "price": -0.0088,
         "sp500": -0.015,
         "why": [
@@ -7174,7 +7186,7 @@
         ]
       },
       "month": {
-        "score": -3.3,
+        "score": -0.3,
         "price": 0.0889,
         "sp500": -0.0098,
         "why": [
@@ -7691,7 +7703,13 @@
     "DOW": {
       "score": 58.1,
       "stance": "MIXED",
-      "events": [],
+      "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "flagged",
+          "board": "swing_M"
+        }
+      ],
       "week": {
         "score": 0.2,
         "price": 0.031,
@@ -8065,13 +8083,13 @@
       }
     },
     "DVN": {
-      "score": 80.2,
+      "score": 78.7,
       "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-10",
+          "date": "2026-12-31",
           "kind": "crossed_80",
-          "up": true
+          "up": false
         },
         {
           "date": "2026-12-07",
@@ -8087,7 +8105,7 @@
         }
       ],
       "week": {
-        "score": -0.5,
+        "score": -2.0,
         "price": 0.0271,
         "sp500": -0.015,
         "why": [
@@ -8098,7 +8116,7 @@
         ]
       },
       "month": {
-        "score": -1.4,
+        "score": -2.9,
         "price": 0.002,
         "sp500": -0.0098,
         "why": [
@@ -8151,11 +8169,11 @@
       }
     },
     "DXCM": {
-      "score": 67.8,
+      "score": 67.9,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.0,
+        "score": 0.1,
         "price": 0.0166,
         "sp500": -0.015,
         "why": [
@@ -8170,7 +8188,7 @@
         ]
       },
       "month": {
-        "score": 1.0,
+        "score": 1.1,
         "price": -0.0074,
         "sp500": -0.0098,
         "why": [
@@ -9265,11 +9283,11 @@
       }
     },
     "ETN": {
-      "score": 69.1,
+      "score": 69.0,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 3.5,
+        "score": 3.4,
         "price": -0.0339,
         "sp500": -0.015,
         "why": [
@@ -9280,7 +9298,7 @@
         ]
       },
       "month": {
-        "score": -1.3,
+        "score": -1.4,
         "price": -0.0181,
         "sp500": -0.0098,
         "why": []
@@ -10651,7 +10669,7 @@
       }
     },
     "FTI": {
-      "score": 85.9,
+      "score": 82.9,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -10661,7 +10679,7 @@
         }
       ],
       "week": {
-        "score": 0.6,
+        "score": -2.4,
         "price": -0.0021,
         "sp500": -0.015,
         "why": [
@@ -10672,7 +10690,7 @@
         ]
       },
       "month": {
-        "score": -0.4,
+        "score": -3.4,
         "price": 0.0161,
         "sp500": -0.0098,
         "why": [
@@ -11486,6 +11504,11 @@
       "stance": "PROMISING",
       "events": [
         {
+          "date": "2026-12-31",
+          "kind": "flagged",
+          "board": "swing_M"
+        },
+        {
           "date": "2026-12-29",
           "kind": "rating",
           "from": "MIXED",
@@ -12212,17 +12235,17 @@
       }
     },
     "HALO": {
-      "score": 63.6,
+      "score": 63.7,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 3.2,
+        "score": 3.3,
         "price": 0.0082,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 1.2,
+        "score": 1.3,
         "price": 0.0867,
         "sp500": -0.0098,
         "why": [
@@ -13723,11 +13746,11 @@
       }
     },
     "INTU": {
-      "score": 83.4,
+      "score": 82.6,
       "stance": "ATTRACTIVE",
       "events": [],
       "week": {
-        "score": -0.3,
+        "score": -1.1,
         "price": -0.0144,
         "sp500": -0.015,
         "why": [
@@ -13742,7 +13765,7 @@
         ]
       },
       "month": {
-        "score": -0.6,
+        "score": -1.4,
         "price": 0.0164,
         "sp500": -0.0098,
         "why": [
@@ -14014,8 +14037,8 @@
       ],
       "week": {
         "score": -0.9,
-        "price": -0.0024,
-        "sp500": -0.0066,
+        "price": -0.0123,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
@@ -14025,8 +14048,8 @@
       },
       "month": {
         "score": 2.1,
-        "price": -0.0203,
-        "sp500": -0.0013,
+        "price": -0.03,
+        "sp500": -0.0098,
         "why": [
           [
             "market_behavior",
@@ -15322,11 +15345,11 @@
       }
     },
     "LEU": {
-      "score": 50.4,
+      "score": 53.4,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 1.0,
+        "score": 4.0,
         "price": -0.0464,
         "sp500": -0.015,
         "why": [
@@ -15337,7 +15360,7 @@
         ]
       },
       "month": {
-        "score": 0.8,
+        "score": 3.8,
         "price": -0.1419,
         "sp500": -0.0098,
         "why": [
@@ -15349,19 +15372,19 @@
       }
     },
     "LFUS": {
-      "score": 58.8,
-      "stance": "MIXED",
+      "score": 61.8,
+      "stance": "PROMISING",
       "events": [
-        {
-          "date": "2026-12-31",
-          "kind": "rating",
-          "from": "PROMISING",
-          "to": "MIXED"
-        },
         {
           "date": "2026-12-30",
           "kind": "flagged",
           "board": "swing_S"
+        },
+        {
+          "date": "2026-12-04",
+          "kind": "rating",
+          "from": "MIXED",
+          "to": "PROMISING"
         },
         {
           "date": "2026-12-02",
@@ -15372,13 +15395,13 @@
         }
       ],
       "week": {
-        "score": -4.4,
+        "score": -1.4,
         "price": -0.025,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -1.6,
+        "score": 1.4,
         "price": -0.0035,
         "sp500": -0.0098,
         "why": [
@@ -16566,7 +16589,7 @@
       }
     },
     "MCY": {
-      "score": 76.9,
+      "score": 76.0,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -16576,24 +16599,23 @@
         }
       ],
       "week": {
-        "score": 0.6,
+        "score": -0.3,
         "price": -0.0081,
         "sp500": -0.015,
-        "why": [
-          [
-            "valuation",
-            3.8
-          ]
-        ]
+        "why": []
       },
       "month": {
-        "score": -3.2,
+        "score": -4.1,
         "price": -0.1089,
         "sp500": -0.0098,
         "why": [
           [
             "market_behavior",
             -14.9
+          ],
+          [
+            "valuation",
+            -3.8
           ]
         ]
       }
@@ -16827,14 +16849,14 @@
       }
     },
     "MGY": {
-      "score": 75.9,
-      "stance": "ATTRACTIVE",
+      "score": 71.9,
+      "stance": "PROMISING",
       "events": [
         {
-          "date": "2026-12-30",
+          "date": "2026-12-31",
           "kind": "rating",
-          "from": "PROMISING",
-          "to": "ATTRACTIVE"
+          "from": "ATTRACTIVE",
+          "to": "PROMISING"
         },
         {
           "date": "2026-12-04",
@@ -16845,21 +16867,21 @@
         }
       ],
       "week": {
-        "score": 0.0,
+        "score": -4.0,
         "price": 0.0126,
         "sp500": -0.015,
-        "why": []
-      },
-      "month": {
-        "score": 2.5,
-        "price": -0.0292,
-        "sp500": -0.0098,
         "why": [
           [
             "valuation",
-            4.6
+            -4.6
           ]
         ]
+      },
+      "month": {
+        "score": -1.5,
+        "price": -0.0292,
+        "sp500": -0.0098,
+        "why": []
       }
     },
     "MHK": {
@@ -17857,17 +17879,17 @@
       }
     },
     "MTG": {
-      "score": 70.7,
+      "score": 70.8,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.1,
+        "score": 0.2,
         "price": -0.0061,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.8,
+        "score": -0.7,
         "price": -0.0294,
         "sp500": -0.0098,
         "why": [
@@ -17992,7 +18014,7 @@
       }
     },
     "MU": {
-      "score": 86.6,
+      "score": 87.6,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -18014,7 +18036,7 @@
         }
       ],
       "week": {
-        "score": -2.7,
+        "score": -1.7,
         "price": -0.118,
         "sp500": -0.015,
         "why": [
@@ -18029,7 +18051,7 @@
         ]
       },
       "month": {
-        "score": -2.0,
+        "score": -1.0,
         "price": -0.0151,
         "sp500": -0.0098,
         "why": [
@@ -18775,11 +18797,11 @@
       }
     },
     "NTNX": {
-      "score": 60.9,
+      "score": 61.9,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -0.7,
+        "score": 0.3,
         "price": 0.0525,
         "sp500": -0.015,
         "why": [
@@ -18790,7 +18812,7 @@
         ]
       },
       "month": {
-        "score": 1.4,
+        "score": 2.4,
         "price": 0.1339,
         "sp500": -0.0098,
         "why": [
@@ -18837,7 +18859,7 @@
       }
     },
     "NUE": {
-      "score": 71.7,
+      "score": 68.8,
       "stance": "PROMISING",
       "events": [
         {
@@ -18860,13 +18882,13 @@
         }
       ],
       "week": {
-        "score": 0.2,
+        "score": -2.7,
         "price": -0.0004,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -3.0,
+        "score": -5.9,
         "price": 0.0583,
         "sp500": -0.0098,
         "why": [
@@ -19922,11 +19944,11 @@
       }
     },
     "OXY": {
-      "score": 75.5,
+      "score": 78.5,
       "stance": "ATTRACTIVE",
       "events": [],
       "week": {
-        "score": -0.4,
+        "score": 2.6,
         "price": 0.0231,
         "sp500": -0.015,
         "why": [
@@ -19937,7 +19959,7 @@
         ]
       },
       "month": {
-        "score": -0.5,
+        "score": 2.5,
         "price": -0.0363,
         "sp500": -0.0098,
         "why": [
@@ -20512,14 +20534,18 @@
       }
     },
     "PGY": {
-      "score": 63.2,
+      "score": 62.0,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -1.0,
+        "score": -2.2,
         "price": -0.0567,
         "sp500": -0.015,
         "why": [
+          [
+            "valuation",
+            -5.5
+          ],
           [
             "market_behavior",
             2.8
@@ -20527,13 +20553,13 @@
         ]
       },
       "month": {
-        "score": -10.3,
+        "score": -11.5,
         "price": -0.1044,
         "sp500": -0.0177,
         "why": [
           [
             "valuation",
-            -14.2
+            -19.7
           ],
           [
             "market_behavior",
@@ -21357,9 +21383,15 @@
       }
     },
     "PSX": {
-      "score": 77.6,
-      "stance": "ATTRACTIVE",
+      "score": 74.6,
+      "stance": "PROMISING",
       "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "rating",
+          "from": "ATTRACTIVE",
+          "to": "PROMISING"
+        },
         {
           "date": "2026-12-30",
           "kind": "flagged",
@@ -21369,22 +21401,16 @@
           "date": "2026-12-30",
           "kind": "flagged",
           "board": "swing_S"
-        },
-        {
-          "date": "2026-12-24",
-          "kind": "rating",
-          "from": "PROMISING",
-          "to": "ATTRACTIVE"
         }
       ],
       "week": {
-        "score": 3.2,
+        "score": 0.2,
         "price": 0.0299,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 2.4,
+        "score": -0.6,
         "price": 0.0358,
         "sp500": -0.0181,
         "why": [
@@ -21513,35 +21539,39 @@
       }
     },
     "PYPL": {
-      "score": 74.9,
-      "stance": "PROMISING",
+      "score": 75.3,
+      "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-31",
+          "date": "2026-12-24",
           "kind": "rating",
-          "from": "ATTRACTIVE",
-          "to": "PROMISING"
+          "from": "PROMISING",
+          "to": "ATTRACTIVE"
         }
       ],
       "week": {
-        "score": 0.6,
+        "score": 1.0,
         "price": -0.0344,
         "sp500": -0.015,
         "why": [
           [
             "market_behavior",
             2.4
+          ],
+          [
+            "valuation",
+            1.8
           ]
         ]
       },
       "month": {
-        "score": -1.5,
+        "score": -1.1,
         "price": -0.0791,
         "sp500": -0.0098,
         "why": [
           [
             "valuation",
-            -6.8
+            -5.0
           ]
         ]
       }
@@ -21960,7 +21990,7 @@
       }
     },
     "RGA": {
-      "score": 77.8,
+      "score": 76.3,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -21970,7 +22000,7 @@
         }
       ],
       "week": {
-        "score": -1.0,
+        "score": -2.5,
         "price": 0.0052,
         "sp500": -0.015,
         "why": [
@@ -21981,7 +22011,7 @@
         ]
       },
       "month": {
-        "score": -1.3,
+        "score": -2.8,
         "price": -0.0952,
         "sp500": -0.0098,
         "why": [
@@ -22127,24 +22157,24 @@
       }
     },
     "RHP": {
-      "score": 49.2,
+      "score": 52.2,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.5,
-        "price": -0.001,
-        "sp500": 0.0079,
+        "score": 3.5,
+        "price": -0.0088,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.7
+            2.8
           ]
         ]
       },
       "month": {
-        "score": -1.7,
-        "price": -0.0636,
-        "sp500": 0.0047,
+        "score": 1.3,
+        "price": -0.0709,
+        "sp500": -0.0181,
         "why": []
       }
     },
@@ -22175,23 +22205,23 @@
       }
     },
     "RJF": {
-      "score": 79.9,
+      "score": 80.0,
       "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-18",
+          "date": "2026-12-31",
           "kind": "crossed_80",
-          "up": false
+          "up": true
         }
       ],
       "week": {
-        "score": 2.0,
+        "score": 2.1,
         "price": -0.0242,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -3.3,
+        "score": -3.2,
         "price": -0.0822,
         "sp500": -0.0098,
         "why": [
@@ -22211,7 +22241,7 @@
       }
     },
     "RKLB": {
-      "score": 37.8,
+      "score": 37.9,
       "stance": "CAUTION",
       "events": [
         {
@@ -22223,7 +22253,7 @@
         }
       ],
       "week": {
-        "score": 4.9,
+        "score": 5.0,
         "price": -0.0949,
         "sp500": -0.015,
         "why": [
@@ -22238,7 +22268,7 @@
         ]
       },
       "month": {
-        "score": -4.5,
+        "score": -4.4,
         "price": -0.0427,
         "sp500": -0.0098,
         "why": [
@@ -22296,19 +22326,19 @@
       }
     },
     "RLI": {
-      "score": 67.3,
+      "score": 67.1,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.1,
-        "price": 0.0042,
-        "sp500": 0.0079,
+        "score": -0.1,
+        "price": 0.0107,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 3.0,
-        "price": -0.0591,
-        "sp500": 0.0047,
+        "score": 2.8,
+        "price": -0.053,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -22316,13 +22346,13 @@
           ],
           [
             "market_behavior",
-            -5.2
+            -6.8
           ]
         ]
       }
     },
     "RMBS": {
-      "score": 64.8,
+      "score": 66.8,
       "stance": "PROMISING",
       "events": [
         {
@@ -22338,29 +22368,38 @@
         }
       ],
       "week": {
-        "score": 0.3,
-        "price": -0.0097,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": -10.3,
-        "price": 0.1143,
-        "sp500": 0.0047,
+        "score": 2.3,
+        "price": -0.0239,
+        "sp500": -0.015,
         "why": [
           [
             "valuation",
-            -20.3
+            6.6
           ],
           [
             "market_behavior",
-            -6.4
+            4.2
+          ]
+        ]
+      },
+      "month": {
+        "score": -8.3,
+        "price": 0.0983,
+        "sp500": -0.0181,
+        "why": [
+          [
+            "valuation",
+            -13.7
+          ],
+          [
+            "market_behavior",
+            -3.5
           ]
         ]
       }
     },
     "RMD": {
-      "score": 73.5,
+      "score": 73.1,
       "stance": "PROMISING",
       "events": [
         {
@@ -22371,24 +22410,19 @@
         }
       ],
       "week": {
-        "score": 0.3,
-        "price": 0.0119,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            1.9
-          ]
-        ]
+        "score": -0.1,
+        "price": -0.0121,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": 1.0,
-        "price": 0.0516,
-        "sp500": 0.0047,
+        "score": 0.6,
+        "price": 0.0266,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            4.9
+            2.6
           ]
         ]
       }
@@ -22422,29 +22456,29 @@
       }
     },
     "ROIV": {
-      "score": 38.9,
+      "score": 44.9,
       "stance": "CAUTION",
       "events": [],
       "week": {
-        "score": 0.0,
-        "price": 0.0097,
-        "sp500": 0.0079,
+        "score": 6.0,
+        "price": -0.0104,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 0.7,
-        "price": -0.0737,
-        "sp500": 0.0047,
+        "score": 6.7,
+        "price": -0.0922,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -4.5
+            -4.9
           ]
         ]
       }
     },
     "ROK": {
-      "score": 64.8,
+      "score": 71.6,
       "stance": "PROMISING",
       "events": [
         {
@@ -22454,32 +22488,28 @@
         }
       ],
       "week": {
-        "score": -0.9,
-        "price": 0.0087,
-        "sp500": 0.0079,
+        "score": 5.9,
+        "price": -0.0252,
+        "sp500": -0.015,
         "why": [
           [
             "valuation",
-            -5.1
+            11.4
           ],
           [
             "market_behavior",
-            1.6
+            2.0
           ]
         ]
       },
       "month": {
-        "score": -8.3,
-        "price": 0.004,
-        "sp500": 0.0047,
+        "score": -1.5,
+        "price": -0.0298,
+        "sp500": -0.0181,
         "why": [
           [
-            "valuation",
-            -16.5
-          ],
-          [
             "market_behavior",
-            -4.6
+            -4.2
           ],
           [
             "financial_health",
@@ -22489,46 +22519,51 @@
       }
     },
     "ROL": {
-      "score": 50.4,
+      "score": 53.3,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": -4.0,
-        "price": 0.0134,
-        "sp500": 0.0079,
+        "score": -1.1,
+        "price": 0.0037,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.2
+            2.0
           ]
         ]
       },
       "month": {
-        "score": -0.3,
-        "price": 0.0214,
-        "sp500": 0.0047,
+        "score": 2.6,
+        "price": 0.0116,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            5.1
+            4.9
           ]
         ]
       }
     },
     "ROP": {
-      "score": 69.8,
+      "score": 65.6,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.0,
-        "price": 0.0078,
-        "sp500": 0.0079,
-        "why": []
+        "score": -4.2,
+        "price": 0.0084,
+        "sp500": -0.015,
+        "why": [
+          [
+            "market_behavior",
+            1.4
+          ]
+        ]
       },
       "month": {
-        "score": 4.2,
-        "price": -0.0624,
-        "sp500": 0.0047,
+        "score": 0.0,
+        "price": -0.0619,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -22536,13 +22571,13 @@
           ],
           [
             "market_behavior",
-            1.5
+            2.2
           ]
         ]
       }
     },
     "ROST": {
-      "score": 75.4,
+      "score": 78.2,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -22565,30 +22600,30 @@
         }
       ],
       "week": {
-        "score": 0.8,
-        "price": -0.0109,
-        "sp500": 0.0079,
+        "score": 3.6,
+        "price": -0.002,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            3.3
+            2.6
           ]
         ]
       },
       "month": {
-        "score": 0.5,
-        "price": -0.0608,
-        "sp500": 0.0047,
+        "score": 3.3,
+        "price": -0.0524,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -7.9
+            -8.6
           ]
         ]
       }
     },
     "RPM": {
-      "score": 75.4,
+      "score": 75.9,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -22604,28 +22639,24 @@
         }
       ],
       "week": {
-        "score": 0.4,
-        "price": 0.008,
-        "sp500": 0.0079,
+        "score": 0.9,
+        "price": -0.0344,
+        "sp500": -0.015,
         "why": [
           [
-            "market_behavior",
-            2.4
+            "valuation",
+            3.0
           ]
         ]
       },
       "month": {
-        "score": 1.7,
-        "price": -0.0469,
-        "sp500": 0.0047,
+        "score": 2.2,
+        "price": -0.087,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            3.1
-          ],
-          [
-            "valuation",
-            -2.3
+            1.9
           ]
         ]
       }
@@ -22654,29 +22685,34 @@
       }
     },
     "RRX": {
-      "score": 71.1,
+      "score": 66.8,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.2,
-        "price": 0.0128,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": 1.1,
-        "price": 0.0175,
-        "sp500": 0.0047,
+        "score": -4.1,
+        "price": -0.0388,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            5.3
+            1.8
+          ]
+        ]
+      },
+      "month": {
+        "score": -3.2,
+        "price": -0.0344,
+        "sp500": -0.0181,
+        "why": [
+          [
+            "market_behavior",
+            6.3
           ]
         ]
       }
     },
     "RS": {
-      "score": 67.2,
+      "score": 68.8,
       "stance": "PROMISING",
       "events": [
         {
@@ -22686,34 +22722,30 @@
         }
       ],
       "week": {
-        "score": -1.0,
-        "price": 0.0019,
-        "sp500": 0.0079,
+        "score": 0.6,
+        "price": -0.0079,
+        "sp500": -0.015,
         "why": [
           [
-            "valuation",
-            -6.0
-          ],
-          [
             "market_behavior",
-            1.8
+            3.1
           ]
         ]
       },
       "month": {
-        "score": 0.7,
-        "price": -0.028,
-        "sp500": 0.0047,
+        "score": 2.3,
+        "price": -0.0375,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
-            3.3
+            9.3
           ]
         ]
       }
     },
     "RSG": {
-      "score": 60.3,
+      "score": 63.5,
       "stance": "PROMISING",
       "events": [
         {
@@ -22724,24 +22756,24 @@
         }
       ],
       "week": {
-        "score": 0.4,
-        "price": 0.0089,
-        "sp500": 0.0079,
+        "score": 3.6,
+        "price": 0.0154,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.3
+            3.4
           ]
         ]
       },
       "month": {
-        "score": 2.5,
-        "price": 0.0066,
-        "sp500": 0.0047,
+        "score": 5.7,
+        "price": 0.0131,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            3.3
+            4.4
           ],
           [
             "valuation",
@@ -22751,52 +22783,53 @@
       }
     },
     "RTX": {
-      "score": 59.9,
-      "stance": "MIXED",
+      "score": 63.1,
+      "stance": "PROMISING",
       "events": [
         {
-          "date": "2026-12-23",
+          "date": "2026-12-31",
           "kind": "rating",
-          "from": "PROMISING",
-          "to": "MIXED"
+          "from": "MIXED",
+          "to": "PROMISING"
         }
       ],
       "week": {
-        "score": 0.2,
-        "price": 0.0116,
-        "sp500": 0.0079,
-        "why": []
+        "score": 3.4,
+        "price": -0.0062,
+        "sp500": -0.015,
+        "why": [
+          [
+            "market_behavior",
+            2.0
+          ]
+        ]
       },
       "month": {
-        "score": -4.6,
-        "price": 0.0351,
-        "sp500": 0.0047,
+        "score": -1.4,
+        "price": 0.0169,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
             -6.1
-          ],
-          [
-            "market_behavior",
-            -1.6
           ]
         ]
       }
     },
     "RUN": {
-      "score": 39.0,
+      "score": 39.1,
       "stance": "CAUTION",
       "events": [],
       "week": {
-        "score": 0.0,
-        "price": 0.0419,
-        "sp500": 0.0079,
+        "score": 0.1,
+        "price": 0.0292,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 1.8,
-        "price": 0.1277,
-        "sp500": 0.0047,
+        "score": 1.9,
+        "price": 0.114,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -22804,7 +22837,7 @@
           ],
           [
             "market_behavior",
-            3.8
+            4.1
           ]
         ]
       }
@@ -22837,7 +22870,7 @@
       }
     },
     "RVTY": {
-      "score": 53.5,
+      "score": 56.4,
       "stance": "MIXED",
       "events": [
         {
@@ -22852,79 +22885,86 @@
         }
       ],
       "week": {
-        "score": -1.7,
-        "price": 0.0062,
-        "sp500": 0.0079,
+        "score": 1.2,
+        "price": -0.0081,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.8,
-        "price": 0.01,
-        "sp500": 0.0047,
-        "why": [
-          [
-            "market_behavior",
-            3.0
-          ]
-        ]
-      }
-    },
-    "RYAN": {
-      "score": 54.8,
-      "stance": "MIXED",
-      "events": [],
-      "week": {
-        "score": 0.7,
-        "price": 0.0145,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            2.8
-          ]
-        ]
-      },
-      "month": {
-        "score": 1.4,
-        "price": -0.0485,
-        "sp500": 0.0047,
-        "why": [
-          [
-            "market_behavior",
-            7.2
-          ]
-        ]
-      }
-    },
-    "RYN": {
-      "score": 43.2,
-      "stance": "CAUTION",
-      "events": [],
-      "week": {
-        "score": 0.5,
-        "price": 0.0149,
-        "sp500": 0.0079,
+        "score": 2.1,
+        "price": -0.0043,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
             2.6
           ]
         ]
-      },
-      "month": {
-        "score": 1.0,
-        "price": -0.0813,
-        "sp500": 0.0047,
+      }
+    },
+    "RYAN": {
+      "score": 55.0,
+      "stance": "MIXED",
+      "events": [],
+      "week": {
+        "score": 0.9,
+        "price": 0.0151,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            -2.5
+            4.2
+          ]
+        ]
+      },
+      "month": {
+        "score": 1.6,
+        "price": -0.0479,
+        "sp500": -0.0181,
+        "why": [
+          [
+            "market_behavior",
+            8.6
+          ]
+        ]
+      }
+    },
+    "RYN": {
+      "score": 46.2,
+      "stance": "MIXED",
+      "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "rating",
+          "from": "CAUTION",
+          "to": "MIXED"
+        }
+      ],
+      "week": {
+        "score": 3.5,
+        "price": -0.0181,
+        "sp500": -0.015,
+        "why": [
+          [
+            "market_behavior",
+            2.5
+          ]
+        ]
+      },
+      "month": {
+        "score": 4.0,
+        "price": -0.1111,
+        "sp500": -0.0181,
+        "why": [
+          [
+            "market_behavior",
+            -2.6
           ]
         ]
       }
     },
     "SAIA": {
-      "score": 61.7,
+      "score": 62.1,
       "stance": "PROMISING",
       "events": [
         {
@@ -22940,24 +22980,23 @@
         }
       ],
       "week": {
-        "score": -1.9,
-        "price": 0.0198,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "valuation",
-            -1.7
-          ]
-        ]
+        "score": -1.5,
+        "price": -0.0116,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": -3.0,
-        "price": -0.0589,
-        "sp500": 0.0047,
+        "score": -2.6,
+        "price": -0.0878,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -8.5
+            -8.6
+          ],
+          [
+            "valuation",
+            1.7
           ]
         ]
       }
@@ -23006,61 +23045,56 @@
       }
     },
     "SAM": {
-      "score": 74.8,
+      "score": 72.9,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.3,
-        "price": -0.0061,
-        "sp500": 0.0079,
+        "score": -1.6,
+        "price": -0.0298,
+        "sp500": -0.015,
         "why": [
           [
-            "market_behavior",
-            1.4
+            "valuation",
+            6.1
           ]
         ]
       },
       "month": {
-        "score": 2.4,
-        "price": -0.0248,
-        "sp500": 0.0047,
+        "score": 0.5,
+        "price": -0.048,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
-            2.8
+            8.9
           ]
         ]
       }
     },
     "SBRA": {
-      "score": 50.9,
+      "score": 50.6,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.4,
-        "price": 0.0148,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            2.4
-          ]
-        ]
+        "score": 0.1,
+        "price": -0.0287,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": 1.3,
-        "price": 0.0569,
-        "sp500": 0.0047,
+        "score": 1.0,
+        "price": 0.0117,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            7.3
+            5.4
           ]
         ]
       }
     },
     "SBUX": {
-      "score": 55.2,
+      "score": 58.0,
       "stance": "MIXED",
       "events": [
         {
@@ -23070,20 +23104,20 @@
         }
       ],
       "week": {
-        "score": 1.1,
-        "price": 0.0136,
-        "sp500": 0.0079,
+        "score": 3.9,
+        "price": 0.0046,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            5.2
+            4.4
           ]
         ]
       },
       "month": {
-        "score": -1.0,
-        "price": -0.0303,
-        "sp500": 0.0047,
+        "score": 1.8,
+        "price": -0.0389,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -23091,7 +23125,7 @@
           ],
           [
             "market_behavior",
-            3.6
+            2.8
           ],
           [
             "capital_allocation",
@@ -23139,23 +23173,27 @@
       }
     },
     "SCI": {
-      "score": 65.6,
+      "score": 65.5,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.3,
-        "price": 0.0056,
-        "sp500": 0.0079,
+        "score": 0.2,
+        "price": -0.0143,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.6,
-        "price": 0.0375,
-        "sp500": 0.0047,
+        "score": -0.7,
+        "price": 0.017,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
             -9.4
+          ],
+          [
+            "market_behavior",
+            -1.4
           ]
         ]
       }
@@ -23243,24 +23281,19 @@
       }
     },
     "SFM": {
-      "score": 73.5,
+      "score": 70.0,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.6,
-        "price": 0.0133,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            3.3
-          ]
-        ]
+        "score": -2.9,
+        "price": -0.0094,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": 1.4,
-        "price": -0.0082,
-        "sp500": 0.0047,
+        "score": -2.1,
+        "price": -0.0304,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -23268,7 +23301,7 @@
           ],
           [
             "market_behavior",
-            -3.9
+            -6.6
           ],
           [
             "profitability",
@@ -23278,32 +23311,28 @@
       }
     },
     "SHAK": {
-      "score": 48.9,
+      "score": 52.5,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": -2.7,
-        "price": 0.0005,
-        "sp500": 0.0079,
+        "score": 0.9,
+        "price": -0.0283,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            1.5
+            4.8
           ]
         ]
       },
       "month": {
-        "score": 0.2,
-        "price": -0.1406,
-        "sp500": 0.0047,
+        "score": 3.8,
+        "price": -0.1653,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
             8.5
-          ],
-          [
-            "market_behavior",
-            -2.3
           ]
         ]
       }
@@ -23314,19 +23343,19 @@
       "events": [],
       "week": {
         "score": 0.3,
-        "price": 0.011,
-        "sp500": 0.0079,
+        "price": -0.0292,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            1.6
+            1.9
           ]
         ]
       },
       "month": {
         "score": 3.5,
-        "price": -0.0327,
-        "sp500": 0.0047,
+        "price": -0.0712,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -23334,7 +23363,7 @@
           ],
           [
             "market_behavior",
-            5.3
+            5.6
           ]
         ]
       }
@@ -23357,34 +23386,34 @@
       }
     },
     "SITE": {
-      "score": 63.0,
+      "score": 64.5,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -1.0,
-        "price": 0.0101,
-        "sp500": 0.0079,
+        "score": 0.5,
+        "price": -0.0135,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.9
+            2.7
           ]
         ]
       },
       "month": {
-        "score": -3.2,
-        "price": -0.0395,
-        "sp500": 0.0047,
+        "score": -1.7,
+        "price": -0.0619,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            6.5
+            6.3
           ]
         ]
       }
     },
     "SJM": {
-      "score": 58.7,
+      "score": 58.4,
       "stance": "MIXED",
       "events": [
         {
@@ -23395,15 +23424,15 @@
         }
       ],
       "week": {
-        "score": 0.1,
-        "price": 0.0202,
-        "sp500": 0.0079,
+        "score": -0.2,
+        "price": 0.0087,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 6.9,
-        "price": -0.0073,
-        "sp500": 0.0047,
+        "score": 6.6,
+        "price": -0.0185,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -23411,7 +23440,7 @@
           ],
           [
             "market_behavior",
-            6.2
+            4.6
           ],
           [
             "financial_health",
@@ -23421,7 +23450,7 @@
       }
     },
     "SLAB": {
-      "score": 51.1,
+      "score": 49.3,
       "stance": "MIXED",
       "events": [
         {
@@ -23431,156 +23460,156 @@
         }
       ],
       "week": {
-        "score": 0.0,
-        "price": 0.0024,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": 1.9,
-        "price": 0.011,
-        "sp500": 0.0047,
+        "score": -1.8,
+        "price": -0.0067,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.7
+            -1.9
           ]
         ]
+      },
+      "month": {
+        "score": 0.1,
+        "price": 0.0018,
+        "sp500": -0.0181,
+        "why": []
       }
     },
     "SLB": {
-      "score": 68.5,
+      "score": 69.1,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -2.0,
-        "price": 0.0166,
-        "sp500": 0.0079,
+        "score": -1.4,
+        "price": 0.0084,
+        "sp500": -0.015,
         "why": [
           [
             "valuation",
             -6.0
           ],
           [
-            "financial_health",
-            3.6
+            "market_behavior",
+            5.3
           ],
           [
-            "market_behavior",
-            2.1
+            "financial_health",
+            3.6
           ]
         ]
       },
       "month": {
-        "score": -1.7,
-        "price": -0.0524,
-        "sp500": 0.0047,
+        "score": -1.1,
+        "price": -0.06,
+        "sp500": -0.0181,
         "why": [
-          [
-            "market_behavior",
-            -6.3
-          ],
           [
             "valuation",
             3.9
+          ],
+          [
+            "market_behavior",
+            -3.1
           ]
         ]
       }
     },
     "SLG": {
-      "score": 28.9,
+      "score": 31.4,
       "stance": "CAUTION",
       "events": [],
       "week": {
-        "score": 0.5,
-        "price": 0.0137,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            2.8
-          ]
-        ]
+        "score": 3.0,
+        "price": -0.0569,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": 1.4,
-        "price": 0.1125,
-        "sp500": 0.0047,
+        "score": 3.9,
+        "price": 0.035,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            7.4
+            4.5
           ]
         ]
       }
     },
     "SLGN": {
-      "score": 69.2,
+      "score": 67.4,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.8,
-        "price": 0.019,
-        "sp500": 0.0079,
+        "score": -1.0,
+        "price": -0.013,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            3.7
+            2.3
           ]
         ]
       },
       "month": {
-        "score": 0.9,
-        "price": -0.0657,
-        "sp500": 0.0047,
+        "score": -0.9,
+        "price": -0.095,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -4.4
+            -5.8
           ]
         ]
       }
     },
     "SLM": {
-      "score": 55.6,
+      "score": 47.1,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.2,
-        "price": 0.015,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": -1.5,
-        "price": -0.0366,
-        "sp500": 0.0047,
-        "why": []
-      }
-    },
-    "SMG": {
-      "score": 56.6,
-      "stance": "MIXED",
-      "events": [],
-      "week": {
-        "score": -1.1,
-        "price": 0.0139,
-        "sp500": 0.0079,
+        "score": -8.3,
+        "price": -0.0523,
+        "sp500": -0.015,
         "why": [
           [
-            "market_behavior",
-            1.9
+            "valuation",
+            -24.0
           ]
         ]
       },
       "month": {
-        "score": -2.6,
-        "price": -0.1159,
-        "sp500": 0.0047,
+        "score": -10.0,
+        "price": -0.1006,
+        "sp500": -0.0181,
+        "why": [
+          [
+            "valuation",
+            -24.0
+          ]
+        ]
+      }
+    },
+    "SMG": {
+      "score": 53.3,
+      "stance": "MIXED",
+      "events": [],
+      "week": {
+        "score": -4.4,
+        "price": -0.039,
+        "sp500": -0.015,
+        "why": []
+      },
+      "month": {
+        "score": -5.9,
+        "price": -0.1621,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -8.2
+            -9.6
           ],
           [
             "profitability",
@@ -23599,8 +23628,8 @@
       "events": [],
       "week": {
         "score": -6.1,
-        "price": 0.086,
-        "sp500": 0.0079,
+        "price": 0.0251,
+        "sp500": -0.015,
         "why": [
           [
             "valuation",
@@ -23610,8 +23639,8 @@
       },
       "month": {
         "score": -0.7,
-        "price": -0.2191,
-        "sp500": 0.0047,
+        "price": -0.2629,
+        "sp500": -0.0181,
         "why": [
           [
             "financial_health",
@@ -23621,23 +23650,23 @@
       }
     },
     "SNA": {
-      "score": 69.9,
+      "score": 66.8,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.1,
-        "price": 0.0113,
-        "sp500": 0.0079,
+        "score": -3.0,
+        "price": -0.0137,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.1,
-        "price": -0.0026,
-        "sp500": 0.0047,
+        "score": -3.2,
+        "price": -0.0272,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -2.2
+            -2.8
           ],
           [
             "valuation",
@@ -23647,7 +23676,7 @@
       }
     },
     "SNDR": {
-      "score": 66.2,
+      "score": 63.0,
       "stance": "PROMISING",
       "events": [
         {
@@ -23657,50 +23686,46 @@
         }
       ],
       "week": {
-        "score": 0.1,
-        "price": 0.0036,
-        "sp500": 0.0079,
+        "score": -3.1,
+        "price": -0.0119,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -2.8,
-        "price": -0.0489,
-        "sp500": 0.0047,
+        "score": -6.0,
+        "price": -0.0636,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -15.3
+            -16.5
           ]
         ]
       }
     },
     "SNOW": {
-      "score": 42.9,
+      "score": 43.8,
       "stance": "CAUTION",
       "events": [],
       "week": {
-        "score": 0.4,
-        "price": 0.013,
-        "sp500": 0.0079,
+        "score": 1.3,
+        "price": 0.0617,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.3
+            7.1
           ]
         ]
       },
       "month": {
-        "score": -1.0,
-        "price": 0.0451,
-        "sp500": 0.0047,
+        "score": -0.1,
+        "price": 0.0953,
+        "sp500": -0.0181,
         "why": [
           [
             "financial_health",
             -6.2
-          ],
-          [
-            "market_behavior",
-            -3.6
           ],
           [
             "valuation",
@@ -23710,7 +23735,7 @@
       }
     },
     "SNPS": {
-      "score": 43.4,
+      "score": 43.0,
       "stance": "CAUTION",
       "events": [
         {
@@ -23726,19 +23751,24 @@
         }
       ],
       "week": {
-        "score": 0.3,
-        "price": 0.02,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": -5.6,
-        "price": -0.0075,
-        "sp500": 0.0047,
+        "score": -0.1,
+        "price": -0.029,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            -14.9
+            -1.5
+          ]
+        ]
+      },
+      "month": {
+        "score": -6.0,
+        "price": -0.0552,
+        "sp500": -0.0181,
+        "why": [
+          [
+            "market_behavior",
+            -17.3
           ],
           [
             "growth",
@@ -23787,25 +23817,25 @@
       }
     },
     "SO": {
-      "score": 52.3,
+      "score": 51.9,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": -1.4,
-        "price": 0.0121,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": -1.1,
-        "price": -0.0153,
-        "sp500": 0.0047,
+        "score": -1.8,
+        "price": -0.0066,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            1.8
+            -1.8
           ]
         ]
+      },
+      "month": {
+        "score": -1.5,
+        "price": -0.0336,
+        "sp500": -0.0181,
+        "why": []
       }
     },
     "SOLS": {
@@ -23854,28 +23884,28 @@
       }
     },
     "SON": {
-      "score": 61.6,
+      "score": 61.4,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.5,
-        "price": 0.0105,
-        "sp500": 0.0079,
+        "score": 0.3,
+        "price": -0.0171,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.5
+            1.5
           ]
         ]
       },
       "month": {
-        "score": -0.2,
-        "price": -0.0372,
-        "sp500": 0.0047,
+        "score": -0.4,
+        "price": -0.0635,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -6.4
+            -7.4
           ],
           [
             "financial_health",
@@ -23885,11 +23915,11 @@
       }
     },
     "SPB": {
-      "score": 63.7,
+      "score": 63.8,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -0.4,
+        "score": -0.3,
         "price": -0.0458,
         "sp500": -0.015,
         "why": [
@@ -23900,7 +23930,7 @@
         ]
       },
       "month": {
-        "score": 3.1,
+        "score": 3.2,
         "price": -0.1891,
         "sp500": -0.0098,
         "why": [
@@ -23932,14 +23962,14 @@
       ],
       "week": {
         "score": 0.3,
-        "price": 0.0064,
-        "sp500": 0.0079,
+        "price": -0.0171,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
         "score": -7.4,
-        "price": -0.0244,
-        "sp500": 0.0047,
+        "price": -0.0472,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -23951,42 +23981,42 @@
           ],
           [
             "market_behavior",
-            -2.5
+            -2.4
           ]
         ]
       }
     },
     "SPGI": {
-      "score": 67.8,
+      "score": 70.9,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.1,
-        "price": 0.0026,
-        "sp500": 0.0079,
+        "score": 3.2,
+        "price": -0.0046,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -1.6,
-        "price": 0.0282,
-        "sp500": 0.0047,
+        "score": 1.5,
+        "price": 0.0208,
+        "sp500": -0.0181,
         "why": []
       }
     },
     "SPSC": {
-      "score": 73.0,
+      "score": 70.0,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.1,
-        "price": 0.0067,
-        "sp500": 0.0079,
+        "score": -2.9,
+        "price": -0.0063,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 1.9,
-        "price": -0.0347,
-        "sp500": 0.0047,
+        "score": -1.1,
+        "price": -0.0473,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -23994,25 +24024,25 @@
           ],
           [
             "market_behavior",
-            -10.3
+            -11.2
           ]
         ]
       }
     },
     "SR": {
-      "score": 50.1,
+      "score": 51.2,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.3,
-        "price": 0.0097,
-        "sp500": 0.0079,
+        "score": 1.4,
+        "price": -0.0174,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 3.3,
-        "price": -0.0654,
-        "sp500": 0.0047,
+        "score": 4.4,
+        "price": -0.0904,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -24020,62 +24050,62 @@
           ],
           [
             "market_behavior",
-            -2.6
+            -4.8
           ]
         ]
       }
     },
     "SRE": {
-      "score": 51.7,
+      "score": 51.3,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.1,
-        "price": 0.0052,
-        "sp500": 0.0079,
-        "why": []
-      },
-      "month": {
-        "score": 0.6,
-        "price": -0.0192,
-        "sp500": 0.0047,
+        "score": -0.3,
+        "price": -0.0303,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.8
+            -1.6
           ]
         ]
+      },
+      "month": {
+        "score": 0.2,
+        "price": -0.0538,
+        "sp500": -0.0181,
+        "why": []
       }
     },
     "SRPT": {
-      "score": 54.3,
+      "score": 51.2,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.5,
-        "price": 0.0417,
-        "sp500": 0.0079,
+        "score": -2.6,
+        "price": 0.0119,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.8
+            2.2
           ]
         ]
       },
       "month": {
-        "score": -2.4,
-        "price": -0.0844,
-        "sp500": 0.0047,
+        "score": -5.5,
+        "price": -0.1106,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -13.3
+            -13.9
           ]
         ]
       }
     },
     "SSB": {
-      "score": 65.3,
+      "score": 62.2,
       "stance": "PROMISING",
       "events": [
         {
@@ -24086,24 +24116,24 @@
         }
       ],
       "week": {
-        "score": 0.5,
-        "price": 0.0111,
-        "sp500": 0.0079,
+        "score": -2.6,
+        "price": -0.0137,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.8
+            2.0
           ]
         ]
       },
       "month": {
-        "score": 3.0,
-        "price": -0.0842,
-        "sp500": 0.0047,
+        "score": -0.1,
+        "price": -0.1067,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -14.6
+            -15.4
           ],
           [
             "valuation",
@@ -24113,31 +24143,31 @@
       }
     },
     "SSD": {
-      "score": 74.5,
-      "stance": "PROMISING",
+      "score": 76.0,
+      "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-07",
+          "date": "2026-12-31",
           "kind": "rating",
-          "from": "ATTRACTIVE",
-          "to": "PROMISING"
+          "from": "PROMISING",
+          "to": "ATTRACTIVE"
         }
       ],
       "week": {
-        "score": 1.9,
-        "price": -0.0016,
-        "sp500": 0.0079,
+        "score": 3.4,
+        "price": -0.0298,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.2
+            2.0
           ]
         ]
       },
       "month": {
-        "score": 1.5,
-        "price": -0.0713,
-        "sp500": 0.0047,
+        "score": 3.0,
+        "price": -0.0976,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
@@ -24147,7 +24177,7 @@
       }
     },
     "SSNC": {
-      "score": 68.5,
+      "score": 65.4,
       "stance": "PROMISING",
       "events": [
         {
@@ -24159,30 +24189,29 @@
         }
       ],
       "week": {
-        "score": 0.4,
-        "price": 0.0187,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            1.8
-          ]
-        ]
+        "score": -2.7,
+        "price": 0.0029,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": -3.1,
-        "price": 0.1007,
-        "sp500": 0.0047,
+        "score": -6.2,
+        "price": 0.0836,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
             -12.4
+          ],
+          [
+            "market_behavior",
+            -1.6
           ]
         ]
       }
     },
     "STAG": {
-      "score": 54.8,
+      "score": 55.5,
       "stance": "MIXED",
       "events": [
         {
@@ -24193,85 +24222,85 @@
         }
       ],
       "week": {
-        "score": -3.4,
-        "price": 0.015,
-        "sp500": 0.0079,
+        "score": -2.7,
+        "price": -0.0316,
+        "sp500": -0.015,
+        "why": []
+      },
+      "month": {
+        "score": 2.0,
+        "price": -0.0139,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
-            -4.8
+            4.8
           ],
           [
             "market_behavior",
-            4.1
-          ]
-        ]
-      },
-      "month": {
-        "score": 1.3,
-        "price": 0.0335,
-        "sp500": 0.0047,
-        "why": [
-          [
-            "market_behavior",
-            7.3
+            4.5
           ]
         ]
       }
     },
     "STE": {
-      "score": 73.8,
+      "score": 72.1,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.2,
-        "price": 0.0066,
-        "sp500": 0.0079,
+        "score": -1.5,
+        "price": -0.0205,
+        "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 1.2,
-        "price": -0.0067,
-        "sp500": 0.0047,
+        "score": -0.5,
+        "price": -0.0335,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            5.7
+            4.6
           ]
         ]
       }
     },
     "STLD": {
-      "score": 65.4,
+      "score": 67.4,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 0.5,
-        "price": 0.0007,
-        "sp500": 0.0079,
+        "score": 2.5,
+        "price": -0.0016,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.3
+            5.3
           ]
         ]
       },
       "month": {
-        "score": -2.7,
-        "price": -0.0057,
-        "sp500": 0.0047,
+        "score": -0.7,
+        "price": -0.0079,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -7.1
+            -4.1
           ]
         ]
       }
     },
     "STRL": {
-      "score": 73.3,
+      "score": 70.7,
       "stance": "PROMISING",
       "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "flagged",
+          "board": "swing_M"
+        },
         {
           "date": "2026-12-04",
           "kind": "flagged",
@@ -24285,10 +24314,14 @@
         }
       ],
       "week": {
-        "score": 0.3,
-        "price": -0.0142,
-        "sp500": 0.0079,
+        "score": -2.3,
+        "price": -0.0488,
+        "sp500": -0.015,
         "why": [
+          [
+            "market_behavior",
+            2.3
+          ],
           [
             "valuation",
             1.4
@@ -24296,40 +24329,35 @@
         ]
       },
       "month": {
-        "score": -2.2,
-        "price": -0.1256,
-        "sp500": 0.0047,
+        "score": -4.8,
+        "price": -0.1563,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -12.5
+            -10.1
           ]
         ]
       }
     },
     "STT": {
-      "score": 66.2,
+      "score": 70.8,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -1.0,
-        "price": 0.0126,
-        "sp500": 0.0079,
-        "why": [
-          [
-            "market_behavior",
-            2.1
-          ]
-        ]
+        "score": 3.6,
+        "price": -0.021,
+        "sp500": -0.015,
+        "why": []
       },
       "month": {
-        "score": -4.1,
-        "price": -0.0306,
-        "sp500": 0.0047,
+        "score": 0.5,
+        "price": -0.0627,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            -8.7
+            -9.8
           ],
           [
             "valuation",
@@ -24339,34 +24367,34 @@
       }
     },
     "STWD": {
-      "score": 51.6,
+      "score": 47.1,
       "stance": "MIXED",
       "events": [],
       "week": {
-        "score": 0.3,
-        "price": 0.018,
-        "sp500": 0.0079,
+        "score": -4.2,
+        "price": -0.0432,
+        "sp500": -0.015,
         "why": [
           [
             "market_behavior",
-            2.0
+            1.8
           ]
         ]
       },
       "month": {
-        "score": 3.3,
-        "price": 0.0405,
-        "sp500": 0.0047,
+        "score": -1.2,
+        "price": -0.0221,
+        "sp500": -0.0181,
         "why": [
           [
             "market_behavior",
-            1.6
+            1.4
           ]
         ]
       }
     },
     "STX": {
-      "score": 67.2,
+      "score": 68.5,
       "stance": "PROMISING",
       "events": [
         {
@@ -24381,63 +24409,66 @@
         }
       ],
       "week": {
-        "score": -0.8,
+        "score": 0.5,
         "price": -0.0102,
         "sp500": -0.015,
-        "why": [
-          [
-            "valuation",
-            -5.7
-          ]
-        ]
+        "why": []
       },
       "month": {
-        "score": -0.7,
+        "score": 0.6,
         "price": 0.0645,
         "sp500": -0.0098,
         "why": [
           [
-            "valuation",
-            -8.1
-          ],
-          [
             "financial_health",
             4.8
+          ],
+          [
+            "valuation",
+            -2.4
           ]
         ]
       }
     },
     "STZ": {
-      "score": 70.0,
+      "score": 71.8,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": -3.6,
-        "price": -0.0044,
-        "sp500": 0.0079,
+        "score": -1.8,
+        "price": -0.0532,
+        "sp500": -0.015,
         "why": [
           [
             "valuation",
-            -5.7
+            6.3
           ],
           [
             "market_behavior",
-            -4.2
+            -6.0
+          ],
+          [
+            "profitability",
+            4.0
           ]
         ]
       },
       "month": {
-        "score": 2.2,
-        "price": -0.0613,
-        "sp500": 0.0047,
+        "score": 4.0,
+        "price": -0.1073,
+        "sp500": -0.0181,
         "why": [
           [
             "valuation",
-            4.8
+            16.8
           ],
           [
             "market_behavior",
-            -3.0
+            -4.8
+          ],
+          [
+            "profitability",
+            4.0
           ]
         ]
       }
@@ -24817,17 +24848,17 @@
       }
     },
     "TDW": {
-      "score": 78.4,
+      "score": 81.4,
       "stance": "ATTRACTIVE",
       "events": [
         {
-          "date": "2026-12-17",
+          "date": "2026-12-31",
           "kind": "crossed_80",
-          "up": false
+          "up": true
         }
       ],
       "week": {
-        "score": 0.6,
+        "score": 3.6,
         "price": 0.0027,
         "sp500": -0.015,
         "why": [
@@ -24838,7 +24869,7 @@
         ]
       },
       "month": {
-        "score": 1.9,
+        "score": 4.9,
         "price": -0.0999,
         "sp500": -0.0098,
         "why": [
@@ -24956,11 +24987,11 @@
       }
     },
     "TER": {
-      "score": 66.4,
+      "score": 64.9,
       "stance": "PROMISING",
       "events": [],
       "week": {
-        "score": 1.9,
+        "score": 0.4,
         "price": -0.0492,
         "sp500": -0.015,
         "why": [
@@ -24971,7 +25002,7 @@
         ]
       },
       "month": {
-        "score": -2.9,
+        "score": -4.4,
         "price": -0.0902,
         "sp500": -0.0098,
         "why": [
@@ -25196,7 +25227,7 @@
       }
     },
     "THC": {
-      "score": 85.9,
+      "score": 86.0,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -25211,13 +25242,13 @@
         }
       ],
       "week": {
-        "score": -2.8,
+        "score": -2.7,
         "price": -0.0223,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 2.8,
+        "score": 2.9,
         "price": 0.081,
         "sp500": -0.0098,
         "why": [
@@ -25867,7 +25898,7 @@
       }
     },
     "TSM": {
-      "score": 94.4,
+      "score": 94.3,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -25877,7 +25908,7 @@
         }
       ],
       "week": {
-        "score": 0.7,
+        "score": 0.6,
         "price": -0.0308,
         "sp500": -0.015,
         "why": [
@@ -25888,7 +25919,7 @@
         ]
       },
       "month": {
-        "score": -2.9,
+        "score": -3.0,
         "price": -0.0719,
         "sp500": -0.0098,
         "why": [
@@ -26342,17 +26373,17 @@
       }
     },
     "UEC": {
-      "score": 31.9,
+      "score": 28.9,
       "stance": "CAUTION",
       "events": [],
       "week": {
-        "score": -0.4,
+        "score": -3.4,
         "price": -0.0398,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 2.9,
+        "score": -0.1,
         "price": -0.1019,
         "sp500": -0.0098,
         "why": [
@@ -26838,7 +26869,7 @@
       }
     },
     "UTHR": {
-      "score": 77.8,
+      "score": 76.3,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -26850,13 +26881,13 @@
         }
       ],
       "week": {
-        "score": -0.1,
+        "score": -1.6,
         "price": -0.019,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": 2.2,
+        "score": 0.7,
         "price": -0.0173,
         "sp500": -0.0181,
         "why": [
@@ -27111,18 +27142,18 @@
       }
     },
     "VLO": {
-      "score": 80.4,
+      "score": 77.4,
       "stance": "ATTRACTIVE",
       "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "crossed_80",
+          "up": false
+        },
         {
           "date": "2026-12-30",
           "kind": "flagged",
           "board": "swing_M"
-        },
-        {
-          "date": "2026-12-18",
-          "kind": "crossed_80",
-          "up": true
         },
         {
           "date": "2026-12-08",
@@ -27138,13 +27169,13 @@
         }
       ],
       "week": {
-        "score": 0.2,
+        "score": -2.8,
         "price": 0.0307,
         "sp500": -0.015,
         "why": []
       },
       "month": {
-        "score": -0.6,
+        "score": -3.6,
         "price": 0.1145,
         "sp500": -0.0098,
         "why": [
@@ -28007,7 +28038,7 @@
       }
     },
     "WDC": {
-      "score": 68.4,
+      "score": 68.5,
       "stance": "PROMISING",
       "events": [
         {
@@ -28030,7 +28061,7 @@
         }
       ],
       "week": {
-        "score": -3.1,
+        "score": -3.0,
         "price": -0.0457,
         "sp500": -0.015,
         "why": [
@@ -28041,7 +28072,7 @@
         ]
       },
       "month": {
-        "score": -7.0,
+        "score": -6.9,
         "price": 0.0759,
         "sp500": -0.0098,
         "why": [
@@ -28219,7 +28250,7 @@
       }
     },
     "WFRD": {
-      "score": 80.6,
+      "score": 83.6,
       "stance": "ATTRACTIVE",
       "events": [
         {
@@ -28234,7 +28265,7 @@
         }
       ],
       "week": {
-        "score": 0.6,
+        "score": 3.6,
         "price": -0.0051,
         "sp500": -0.015,
         "why": [
@@ -28245,7 +28276,7 @@
         ]
       },
       "month": {
-        "score": -1.1,
+        "score": 1.9,
         "price": 0.0484,
         "sp500": -0.0098,
         "why": [
@@ -29048,7 +29079,13 @@
     "XEL": {
       "score": 49.1,
       "stance": "MIXED",
-      "events": [],
+      "events": [
+        {
+          "date": "2026-12-31",
+          "kind": "flagged",
+          "board": "swing_M"
+        }
+      ],
       "week": {
         "score": 0.0,
         "price": 0.0129,
@@ -29625,8 +29662,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "78ca8c584e10c8ed890b63850c1aef7c6e732d33",
+    "git_commit_sha": "976297f47015ec03b49d96f394de689c27a3138f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2027-01-01T00:25:17.434650+00:00"
+    "generated_at": "2027-01-01T02:24:33.112489+00:00"
   }
 }

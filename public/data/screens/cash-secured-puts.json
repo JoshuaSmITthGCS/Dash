@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "model_version": "cash-secured-put-v1.0.0",
   "config_version": "screens-v1.0.0",
-  "generated_at": "2027-01-01T00:07:04.325758+00:00",
+  "generated_at": "2027-01-01T02:11:49.118030+00:00",
   "status": "success",
   "window": {
     "min_days_to_expiration": 1,
@@ -18,7 +18,7 @@
       "sector": "Communication Services",
       "peer_group": "Interactive Media Platform",
       "percentile": 100.0,
-      "score": 0.5754,
+      "score": 0.5771,
       "structural_score": 37.4,
       "data_coverage": 0.7,
       "price": 85.94000244140625,
@@ -67,8 +67,8 @@
       "sector": "Technology",
       "peer_group": "Semiconductor",
       "percentile": 93.75,
-      "score": 0.3191,
-      "structural_score": 94.4,
+      "score": 0.3204,
+      "structural_score": 94.3,
       "data_coverage": 0.89,
       "price": 339.0899963378906,
       "trend_20d": -0.085,
@@ -100,7 +100,7 @@
         "probability_assigned": 0.107,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
-        "research_confidence": 39.516
+        "research_confidence": 39.427
       },
       "reason_codes": [],
       "track_record": {
@@ -116,8 +116,8 @@
       "sector": "Industrials",
       "peer_group": "Aerospace Defense",
       "percentile": 87.5,
-      "score": 0.3102,
-      "structural_score": 37.8,
+      "score": 0.3123,
+      "structural_score": 37.9,
       "data_coverage": 0.7,
       "price": 51.95000076293945,
       "trend_20d": -0.1129,
@@ -149,7 +149,7 @@
         "probability_assigned": 0.3587,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
-        "research_confidence": -8.54
+        "research_confidence": -8.47
       },
       "reason_codes": [],
       "track_record": {
@@ -165,7 +165,7 @@
       "sector": "Energy",
       "peer_group": "Integrated oil and gas producers",
       "percentile": 81.25,
-      "score": 0.2022,
+      "score": 0.1959,
       "structural_score": 81.2,
       "data_coverage": 0.87,
       "price": 163.72999572753906,
@@ -214,7 +214,7 @@
       "sector": "Communication Services",
       "peer_group": "Interactive Media Platform",
       "percentile": 75.0,
-      "score": 0.1964,
+      "score": 0.1929,
       "structural_score": 66.3,
       "data_coverage": 0.88,
       "price": 703.1300048828125,
@@ -263,7 +263,7 @@
       "sector": "Technology",
       "peer_group": "Networking Equipment",
       "percentile": 68.75,
-      "score": 0.1447,
+      "score": 0.1478,
       "structural_score": 26.1,
       "data_coverage": 0.65,
       "price": 24.829999923706055,
@@ -307,12 +307,110 @@
     },
     {
       "rank": 7,
+      "ticker": "MU",
+      "eligibility": true,
+      "sector": "Technology",
+      "peer_group": "Semiconductor",
+      "percentile": 56.25,
+      "score": 0.1249,
+      "structural_score": 87.6,
+      "data_coverage": 0.91,
+      "price": 680.030029296875,
+      "trend_20d": -0.0549,
+      "realized_volatility_20d": 0.7933,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 7,
+      "capital_required": 66500.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 665.0,
+          "bid": 16.25,
+          "ask": 16.75,
+          "mid": 16.5,
+          "spread_pct": 0.0303,
+          "implied_volatility": 0.5854533642578125,
+          "open_interest": 215,
+          "delta": -0.3759
+        }
+      ],
+      "metrics": {
+        "premium": 16.5,
+        "collateral": 66500.0,
+        "effective_cost_basis": 648.5,
+        "annualized_yield": 1.2938,
+        "expected_value_pct": 0.0338,
+        "probability_otm": 0.5929,
+        "probability_assigned": 0.4071,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": 0.1313,
+        "research_confidence": 34.216
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-30",
+        "pnl_dollars": -1170.21,
+        "pnl_pct_of_capital": -1.73
+      }
+    },
+    {
+      "rank": 8,
+      "ticker": "MU",
+      "eligibility": true,
+      "sector": "Technology",
+      "peer_group": "Semiconductor",
+      "percentile": 62.5,
+      "score": 0.1249,
+      "structural_score": 87.6,
+      "data_coverage": 0.91,
+      "price": 680.030029296875,
+      "trend_20d": -0.0549,
+      "realized_volatility_20d": 0.7933,
+      "expiration": "2027-01-08",
+      "days_to_expiration": 7,
+      "capital_required": 66500.0,
+      "legs": [
+        {
+          "action": "sell",
+          "option_type": "put",
+          "strike": 665.0,
+          "bid": 16.25,
+          "ask": 16.75,
+          "mid": 16.5,
+          "spread_pct": 0.0303,
+          "implied_volatility": 0.5854533642578125,
+          "open_interest": 215,
+          "delta": -0.3759
+        }
+      ],
+      "metrics": {
+        "premium": 16.5,
+        "collateral": 66500.0,
+        "effective_cost_basis": 648.5,
+        "annualized_yield": 1.2938,
+        "expected_value_pct": 0.0338,
+        "probability_otm": 0.5929,
+        "probability_assigned": 0.4071,
+        "suggested_position_pct": 0.02,
+        "news_sentiment": 0.1313,
+        "research_confidence": 34.216
+      },
+      "reason_codes": [],
+      "track_record": {
+        "date_predicted": "2026-12-30",
+        "pnl_dollars": -1170.21,
+        "pnl_pct_of_capital": -1.73
+      }
+    },
+    {
+      "rank": 9,
       "ticker": "C",
       "eligibility": true,
       "sector": "Financial Services",
       "peer_group": "Banks",
-      "percentile": 62.5,
-      "score": 0.1237,
+      "percentile": 50.0,
+      "score": 0.12,
       "structural_score": 74.3,
       "data_coverage": 0.65,
       "price": 109.69999694824219,
@@ -355,111 +453,13 @@
       }
     },
     {
-      "rank": 8,
-      "ticker": "MU",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 50.0,
-      "score": 0.1236,
-      "structural_score": 86.6,
-      "data_coverage": 0.9,
-      "price": 680.030029296875,
-      "trend_20d": -0.0549,
-      "realized_volatility_20d": 0.7933,
-      "expiration": "2027-01-08",
-      "days_to_expiration": 7,
-      "capital_required": 66500.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 665.0,
-          "bid": 16.25,
-          "ask": 16.75,
-          "mid": 16.5,
-          "spread_pct": 0.0303,
-          "implied_volatility": 0.5854533642578125,
-          "open_interest": 215,
-          "delta": -0.3759
-        }
-      ],
-      "metrics": {
-        "premium": 16.5,
-        "collateral": 66500.0,
-        "effective_cost_basis": 648.5,
-        "annualized_yield": 1.2938,
-        "expected_value_pct": 0.0338,
-        "probability_otm": 0.5929,
-        "probability_assigned": 0.4071,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": 0.0312,
-        "research_confidence": 32.94
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-30",
-        "pnl_dollars": -1170.21,
-        "pnl_pct_of_capital": -1.73
-      }
-    },
-    {
-      "rank": 9,
-      "ticker": "MU",
-      "eligibility": true,
-      "sector": "Technology",
-      "peer_group": "Semiconductor",
-      "percentile": 56.25,
-      "score": 0.1236,
-      "structural_score": 86.6,
-      "data_coverage": 0.9,
-      "price": 680.030029296875,
-      "trend_20d": -0.0549,
-      "realized_volatility_20d": 0.7933,
-      "expiration": "2027-01-08",
-      "days_to_expiration": 7,
-      "capital_required": 66500.0,
-      "legs": [
-        {
-          "action": "sell",
-          "option_type": "put",
-          "strike": 665.0,
-          "bid": 16.25,
-          "ask": 16.75,
-          "mid": 16.5,
-          "spread_pct": 0.0303,
-          "implied_volatility": 0.5854533642578125,
-          "open_interest": 215,
-          "delta": -0.3759
-        }
-      ],
-      "metrics": {
-        "premium": 16.5,
-        "collateral": 66500.0,
-        "effective_cost_basis": 648.5,
-        "annualized_yield": 1.2938,
-        "expected_value_pct": 0.0338,
-        "probability_otm": 0.5929,
-        "probability_assigned": 0.4071,
-        "suggested_position_pct": 0.02,
-        "news_sentiment": 0.0312,
-        "research_confidence": 32.94
-      },
-      "reason_codes": [],
-      "track_record": {
-        "date_predicted": "2026-12-30",
-        "pnl_dollars": -1170.21,
-        "pnl_pct_of_capital": -1.73
-      }
-    },
-    {
       "rank": 10,
       "ticker": "AMZN",
       "eligibility": true,
       "sector": "Consumer Cyclical",
       "peer_group": "Ecommerce Retail",
       "percentile": 43.75,
-      "score": 0.0521,
+      "score": 0.0491,
       "structural_score": 64.2,
       "data_coverage": 0.87,
       "price": 270.0199890136719,
@@ -508,7 +508,7 @@
       "sector": "Technology",
       "peer_group": "Technology",
       "percentile": 37.5,
-      "score": -0.0154,
+      "score": -0.0196,
       "structural_score": 70.0,
       "data_coverage": 0.89,
       "price": 337.3299865722656,
@@ -557,8 +557,8 @@
       "sector": "Energy",
       "peer_group": "Commodity producers",
       "percentile": 31.25,
-      "score": -0.1066,
-      "structural_score": 75.5,
+      "score": -0.0937,
+      "structural_score": 78.5,
       "data_coverage": 0.87,
       "price": 53.130001068115234,
       "trend_20d": -0.0526,
@@ -590,7 +590,7 @@
         "probability_assigned": 0.3156,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
-        "research_confidence": 22.185
+        "research_confidence": 24.795
       },
       "reason_codes": [],
       "track_record": {
@@ -606,7 +606,7 @@
       "sector": "Technology",
       "peer_group": "Semiconductor",
       "percentile": 25.0,
-      "score": -0.1255,
+      "score": -0.1281,
       "structural_score": 61.8,
       "data_coverage": 0.89,
       "price": 386.8500061035156,
@@ -655,7 +655,7 @@
       "sector": "Technology",
       "peer_group": "Semiconductor",
       "percentile": 18.75,
-      "score": -0.32,
+      "score": -0.3231,
       "structural_score": 64.3,
       "data_coverage": 0.89,
       "price": 466.3699951171875,
@@ -704,7 +704,7 @@
       "sector": "Financial Services",
       "peer_group": "Large banks",
       "percentile": 12.5,
-      "score": -0.4767,
+      "score": -0.4797,
       "structural_score": 67.2,
       "data_coverage": 0.7,
       "price": 46.4900016784668,
@@ -753,8 +753,8 @@
       "sector": "Technology",
       "peer_group": "Semiconductor Capital Equipment",
       "percentile": 6.25,
-      "score": -0.5585,
-      "structural_score": 72.9,
+      "score": -0.5491,
+      "structural_score": 75.2,
       "data_coverage": 0.89,
       "price": 286.239990234375,
       "trend_20d": -0.1358,
@@ -786,7 +786,7 @@
         "probability_assigned": 0.0045,
         "suggested_position_pct": 0.02,
         "news_sentiment": null,
-        "research_confidence": 20.381
+        "research_confidence": 22.428
       },
       "reason_codes": [],
       "track_record": {
@@ -802,7 +802,7 @@
       "sector": "Technology",
       "peer_group": "Saas",
       "percentile": 0.0,
-      "score": -0.568,
+      "score": -0.5719,
       "structural_score": 68.0,
       "data_coverage": 0.89,
       "price": 457.30999755859375,
@@ -847,8 +847,8 @@
   ],
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "78ca8c584e10c8ed890b63850c1aef7c6e732d33",
+    "git_commit_sha": "976297f47015ec03b49d96f394de689c27a3138f",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2027-01-01T00:07:04.325758+00:00"
+    "generated_at": "2027-01-01T02:11:49.118030+00:00"
   }
 }
