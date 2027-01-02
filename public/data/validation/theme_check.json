@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T23:53:02.624608+00:00",
+  "generated_at": "2027-01-02T02:32:08.002453+00:00",
   "as_of": "2026-12-31",
   "stretch_sessions": 21,
   "pick_count": 5,
@@ -9,9 +9,11 @@
     {
       "id": "aerospace_forging_capacity",
       "name": "Aerospace Forging & Casting Capacity",
-      "eligible": 1,
+      "eligible": 3,
       "current_picks": [
-        "ETN"
+        "WWD",
+        "ETN",
+        "XYL"
       ],
       "breadth": null,
       "picks": null
@@ -19,32 +21,14 @@
     {
       "id": "aging_demographics",
       "name": "Aging Demographics & Care Capacity",
-      "eligible": 5,
+      "eligible": 4,
       "current_picks": [
         "NVST",
         "BSX",
         "ALGN",
-        "TMO",
         "AXGN"
       ],
-      "breadth": {
-        "members": 5,
-        "points": [
-          {
-            "end": "2026-10-30",
-            "ahead": 4
-          },
-          {
-            "end": "2026-12-01",
-            "ahead": 5
-          },
-          {
-            "end": "2026-12-31",
-            "ahead": 3
-          }
-        ],
-        "label": "narrowing"
-      },
+      "breadth": null,
       "picks": {
         "stretches": [
           {
@@ -85,28 +69,28 @@
     {
       "id": "ai_infrastructure",
       "name": "AI Infrastructure Buildout",
-      "eligible": 24,
+      "eligible": 23,
       "current_picks": [
         "CRUS",
         "MU",
         "TEL",
         "EME",
-        "AMAT"
+        "QCOM"
       ],
       "breadth": {
-        "members": 24,
+        "members": 23,
         "points": [
           {
             "end": "2026-10-30",
-            "ahead": 6
+            "ahead": 4
           },
           {
             "end": "2026-12-01",
-            "ahead": 11
+            "ahead": 12
           },
           {
             "end": "2026-12-31",
-            "ahead": 7
+            "ahead": 8
           }
         ],
         "label": "narrowing"
@@ -196,9 +180,9 @@
       "current_picks": [
         "ADBE",
         "CRM",
-        "IDCC",
         "AAOI",
-        "ETN"
+        "ETN",
+        "IDCC"
       ],
       "breadth": {
         "members": 9,
@@ -213,7 +197,7 @@
           },
           {
             "end": "2026-12-31",
-            "ahead": 1
+            "ahead": 2
           }
         ],
         "label": "steady"
@@ -258,14 +242,32 @@
     {
       "id": "battery_storage",
       "name": "Grid-Scale Battery Storage",
-      "eligible": 4,
+      "eligible": 6,
       "current_picks": [
         "ENS",
         "VRT",
         "ETN",
-        "CEG"
+        "CEG",
+        "VST"
       ],
-      "breadth": null,
+      "breadth": {
+        "members": 6,
+        "points": [
+          {
+            "end": "2026-10-30",
+            "ahead": 1
+          },
+          {
+            "end": "2026-12-01",
+            "ahead": 3
+          },
+          {
+            "end": "2026-12-31",
+            "ahead": 2
+          }
+        ],
+        "label": "steady"
+      },
       "picks": {
         "stretches": [
           {
@@ -306,24 +308,24 @@
     {
       "id": "cybersecurity",
       "name": "Cybersecurity",
-      "eligible": 10,
+      "eligible": 11,
       "current_picks": [
-        "IDCC",
         "LDOS",
         "G",
-        "ACN",
-        "CRM"
+        "CRM",
+        "ADBE",
+        "IDCC"
       ],
       "breadth": {
-        "members": 10,
+        "members": 11,
         "points": [
           {
             "end": "2026-10-30",
-            "ahead": 6
+            "ahead": 7
           },
           {
             "end": "2026-12-01",
-            "ahead": 3
+            "ahead": 4
           },
           {
             "end": "2026-12-31",
@@ -372,16 +374,16 @@
     {
       "id": "data_center_cooling",
       "name": "Data Center Cooling & Thermal Management",
-      "eligible": 6,
+      "eligible": 7,
       "current_picks": [
         "EME",
         "ENS",
         "ETN",
         "VRT",
-        "ACM"
+        "XYL"
       ],
       "breadth": {
-        "members": 6,
+        "members": 7,
         "points": [
           {
             "end": "2026-10-30",
@@ -389,7 +391,7 @@
           },
           {
             "end": "2026-12-01",
-            "ahead": 3
+            "ahead": 4
           },
           {
             "end": "2026-12-31",
@@ -431,31 +433,31 @@
     {
       "id": "defense_rearmament",
       "name": "Allied Rearmament & Munitions Capacity",
-      "eligible": 5,
+      "eligible": 7,
       "current_picks": [
         "G",
-        "ACN",
         "LDOS",
         "JKHY",
-        "RKLB"
+        "ACN",
+        "WWD"
       ],
       "breadth": {
-        "members": 5,
+        "members": 7,
         "points": [
           {
             "end": "2026-10-30",
-            "ahead": 4
+            "ahead": 5
           },
           {
             "end": "2026-12-01",
-            "ahead": 3
+            "ahead": 5
           },
           {
             "end": "2026-12-31",
             "ahead": 2
           }
         ],
-        "label": "steady"
+        "label": "narrowing"
       },
       "picks": {
         "stretches": [
@@ -497,31 +499,31 @@
     {
       "id": "digital_payments",
       "name": "Digital Payments & Financial Infrastructure",
-      "eligible": 12,
+      "eligible": 13,
       "current_picks": [
         "G",
         "ADBE",
-        "IDCC",
         "LDOS",
-        "CRM"
+        "CRM",
+        "SYF"
       ],
       "breadth": {
-        "members": 12,
+        "members": 13,
         "points": [
           {
             "end": "2026-10-30",
-            "ahead": 9
+            "ahead": 10
           },
           {
             "end": "2026-12-01",
-            "ahead": 5
+            "ahead": 6
           },
           {
             "end": "2026-12-31",
-            "ahead": 5
+            "ahead": 4
           }
         ],
-        "label": "steady"
+        "label": "narrowing"
       },
       "picks": {
         "stretches": [
@@ -563,7 +565,7 @@
     {
       "id": "energy_security",
       "name": "Energy Security & Firm Power",
-      "eligible": 11,
+      "eligible": 13,
       "current_picks": [
         "APA",
         "EME",
@@ -572,22 +574,22 @@
         "ETN"
       ],
       "breadth": {
-        "members": 11,
+        "members": 13,
         "points": [
           {
             "end": "2026-10-30",
-            "ahead": 6
+            "ahead": 7
           },
           {
             "end": "2026-12-01",
-            "ahead": 4
+            "ahead": 7
           },
           {
             "end": "2026-12-31",
             "ahead": 4
           }
         ],
-        "label": "steady"
+        "label": "narrowing"
       },
       "picks": {
         "stretches": [
@@ -629,7 +631,7 @@
     {
       "id": "grid_electrification",
       "name": "Grid & Electrification Buildout",
-      "eligible": 9,
+      "eligible": 11,
       "current_picks": [
         "EME",
         "ENS",
@@ -638,7 +640,7 @@
         "VRT"
       ],
       "breadth": {
-        "members": 9,
+        "members": 11,
         "points": [
           {
             "end": "2026-10-30",
@@ -646,11 +648,11 @@
           },
           {
             "end": "2026-12-01",
-            "ahead": 5
+            "ahead": 7
           },
           {
             "end": "2026-12-31",
-            "ahead": 3
+            "ahead": 4
           }
         ],
         "label": "narrowing"
@@ -695,14 +697,32 @@
     {
       "id": "grid_power_equipment",
       "name": "Grid Power Equipment Backlog",
-      "eligible": 4,
+      "eligible": 5,
       "current_picks": [
         "EME",
         "ENS",
         "VRT",
-        "ETN"
+        "ETN",
+        "XYL"
       ],
-      "breadth": null,
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-30",
+            "ahead": 0
+          },
+          {
+            "end": "2026-12-01",
+            "ahead": 2
+          },
+          {
+            "end": "2026-12-31",
+            "ahead": 0
+          }
+        ],
+        "label": "narrowing"
+      },
       "picks": {
         "stretches": [
           {
@@ -729,14 +749,32 @@
     {
       "id": "nuclear_smr",
       "name": "Nuclear Power Restart & SMRs",
-      "eligible": 4,
+      "eligible": 5,
       "current_picks": [
         "ETN",
+        "XYL",
+        "VST",
         "CEG",
-        "UUUU",
         "LEU"
       ],
-      "breadth": null,
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-30",
+            "ahead": 1
+          },
+          {
+            "end": "2026-12-01",
+            "ahead": 3
+          },
+          {
+            "end": "2026-12-31",
+            "ahead": 2
+          }
+        ],
+        "label": "steady"
+      },
       "picks": {
         "stretches": [
           {
@@ -780,8 +818,8 @@
       "eligible": 3,
       "current_picks": [
         "NVST",
-        "DXCM",
-        "TMO"
+        "WST",
+        "DXCM"
       ],
       "breadth": null,
       "picks": {
@@ -808,22 +846,32 @@
       }
     },
     {
+      "id": "ot_industrial_cybersecurity",
+      "name": "OT/Industrial Cybersecurity",
+      "eligible": 1,
+      "current_picks": [
+        "XYL"
+      ],
+      "breadth": null,
+      "picks": null
+    },
+    {
       "id": "reshoring_industrial_capacity",
       "name": "Reshoring & Industrial Capacity",
-      "eligible": 14,
+      "eligible": 13,
       "current_picks": [
         "MU",
         "EME",
         "ENS",
-        "AMAT",
-        "VRT"
+        "VRT",
+        "MAS"
       ],
       "breadth": {
-        "members": 14,
+        "members": 13,
         "points": [
           {
             "end": "2026-10-30",
-            "ahead": 5
+            "ahead": 3
           },
           {
             "end": "2026-12-01",
@@ -876,16 +924,16 @@
     {
       "id": "semicap_equipment",
       "name": "Semiconductor Cap Equipment & Fab Buildout",
-      "eligible": 5,
+      "eligible": 6,
       "current_picks": [
         "MU",
-        "AMAT",
         "AVGO",
+        "AMAT",
         "AMD",
         "QCOM"
       ],
       "breadth": {
-        "members": 5,
+        "members": 6,
         "points": [
           {
             "end": "2026-10-30",
@@ -897,7 +945,7 @@
           },
           {
             "end": "2026-12-31",
-            "ahead": 2
+            "ahead": 3
           }
         ],
         "label": "steady"
@@ -986,32 +1034,14 @@
     {
       "id": "surgical_robotics",
       "name": "Surgical & Medical Robotics",
-      "eligible": 5,
+      "eligible": 4,
       "current_picks": [
         "NVST",
         "GMED",
         "BSX",
-        "SYK",
-        "TMO"
+        "XRAY"
       ],
-      "breadth": {
-        "members": 5,
-        "points": [
-          {
-            "end": "2026-10-30",
-            "ahead": 4
-          },
-          {
-            "end": "2026-12-01",
-            "ahead": 4
-          },
-          {
-            "end": "2026-12-31",
-            "ahead": 3
-          }
-        ],
-        "label": "steady"
-      },
+      "breadth": null,
       "picks": {
         "stretches": [
           {
@@ -1052,14 +1082,32 @@
     {
       "id": "water_infrastructure",
       "name": "Water Infrastructure & Treatment",
-      "eligible": 4,
+      "eligible": 5,
       "current_picks": [
         "EME",
         "ETN",
+        "XYL",
         "ACM",
         "AMTM"
       ],
-      "breadth": null,
+      "breadth": {
+        "members": 5,
+        "points": [
+          {
+            "end": "2026-10-30",
+            "ahead": 2
+          },
+          {
+            "end": "2026-12-01",
+            "ahead": 4
+          },
+          {
+            "end": "2026-12-31",
+            "ahead": 1
+          }
+        ],
+        "label": "narrowing"
+      },
       "picks": {
         "stretches": [
           {
@@ -1094,8 +1142,8 @@
   "model_version": "3.2.0",
   "model_metadata": {
     "semantic_version": "3.2.0",
-    "git_commit_sha": "470a5454a5217140cde6744e718ff78b52f2fd8d",
+    "git_commit_sha": "0bd830e171fade6ba304d362fd85e263d69dc943",
     "config_hash": "3d7b6a169871ad90105b84796a46797de30dccfdf151b5ca98deab3ddab603b1",
-    "generated_at": "2027-01-01T23:53:02.624608+00:00"
+    "generated_at": "2027-01-02T02:32:08.002453+00:00"
   }
 }
